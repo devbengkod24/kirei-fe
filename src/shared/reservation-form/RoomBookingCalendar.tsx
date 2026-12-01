@@ -2,7 +2,9 @@
 
 import type { FloorPlanRoom, UnitBooking } from "@/types/facility";
 import type { RoomStatus } from "./availability";
-import { RoomColumnHeader, RoomLabel, SksSlotHeaders } from "@/shared/room-grid/RoomGridHeaders";
+import { RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
+import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
+import { ROOM_STICKY_CELL_CLASS, SksGridTable, sksBreakBorder } from "@/shared/room-grid/SksGridTable";
 import { buildRoomSksCells, pickSksSlotRange, slotInChosenRange } from "./roomCalendarSegments";
 
 export interface RoomBookingCalendarProps {
@@ -52,36 +54,23 @@ export function RoomBookingCalendar({
 }: RoomBookingCalendarProps) {
   return (
     <div className={`flex flex-col gap-2 ${fill ? "min-h-0 flex-1" : ""}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <ul aria-label="Keterangan warna kalender" className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
-          {LEGEND.map((item) => (
-            <li key={item.label} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className={`size-3 rounded-sm border ${item.className}`} />
-              {item.label}
-            </li>
-          ))}
-        </ul>
-        {showHint && (
-          <p className="text-[11px] text-muted">
-            Geser ke kanan untuk slot SKS lain. Klik slot kosong untuk memilih ruangan dan rentang SKS.
-          </p>
-        )}
-      </div>
+      <RoomGridLegend
+        items={LEGEND}
+        ariaLabel="Keterangan warna kalender"
+        className="gap-2 px-1"
+        hint={
+          showHint
+            ? "Geser ke kanan untuk slot SKS lain. Klik slot kosong untuk memilih ruangan dan rentang SKS."
+            : undefined
+        }
+      />
 
-      <div
-        className={`overflow-auto rounded-lg border border-border bg-surface ${fill ? "min-h-60 flex-1 lg:min-h-0" : "max-h-[460px]"}`}
+      <SksGridTable
+        caption="Kalender ketersediaan ruangan per slot SKS, 07.00 sampai 21.00 WIB"
+        slotWidthClassName="w-32 min-w-32"
+        scrollClassName={`rounded-lg border border-border ${fill ? "min-h-60 flex-1 lg:min-h-0" : "max-h-[460px]"}`}
       >
-        <table className="w-max min-w-full border-separate border-spacing-0 text-left">
-          <caption className="sr-only">Kalender ketersediaan ruangan per slot SKS, 07.00 sampai 21.00 WIB</caption>
-          <thead>
-            <tr>
-              <RoomColumnHeader />
-              <SksSlotHeaders widthClassName="w-32 min-w-32" />
-            </tr>
-          </thead>
-
-          <tbody>
-            {rooms.map((room) => {
+        {rooms.map((room) => {
               const info = statuses.get(room.id) ?? { status: "available" as RoomStatus, selectable: true };
               const filtered = info.status === "filtered";
               const isSelectedRoom = room.id === selectedRoomId && info.selectable;
@@ -89,10 +78,7 @@ export function RoomBookingCalendar({
 
               return (
                 <tr key={room.id} className={filtered ? "opacity-45" : ""}>
-                  <th
-                    scope="row"
-                    className="sticky left-0 z-20 w-28 min-w-28 border-r border-b border-border bg-surface p-0 align-stretch"
-                  >
+                  <th scope="row" className={`${ROOM_STICKY_CELL_CLASS} p-0 align-stretch`}>
                     <button
                       type="button"
                       aria-pressed={isSelectedRoom}
@@ -112,7 +98,7 @@ export function RoomBookingCalendar({
                   {cells.map((cell, index) => {
                     const { slot, booking } = cell;
                     const slotRange = `${displayTime(slot.start)} - ${displayTime(slot.end)}`;
-                    const breakClass = slot.afterBreak ? "border-l-2 border-l-border" : "";
+                    const breakClass = sksBreakBorder(slot);
                     const inChosenTime = !filtered && slotInChosenRange(slot, startTime, endTime);
 
                     if (booking) {
@@ -198,9 +184,7 @@ export function RoomBookingCalendar({
                 </tr>
               );
             })}
-          </tbody>
-        </table>
-      </div>
+      </SksGridTable>
     </div>
   );
 }

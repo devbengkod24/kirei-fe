@@ -1,6 +1,7 @@
 "use client";
 
 import { RoomColumnLabel, RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
+import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
 import type { TimeSlot } from "@/shared/reservation-form/sportsHallSlots";
 import type { FloorPlanRoom } from "@/types/facility";
 import type { ReservationRecord } from "@/types/reservation";
@@ -89,19 +90,10 @@ export function FloorTimeline({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4">
-        <ul aria-label="Keterangan warna" className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
-          {LEGEND.map((item) => (
-            <li key={item.label} className="flex items-center gap-2">
-              <span aria-hidden="true" className={`size-3 rounded-sm border ${item.className}`} />
-              {item.label}
-            </li>
-          ))}
-        </ul>
-        {onCreate && (
-          <p className="text-[11px] text-muted">Klik area kosong di baris kelas untuk membuat reservasi.</p>
-        )}
-      </div>
+      <RoomGridLegend
+        items={LEGEND}
+        hint={onCreate ? "Klik area kosong di baris kelas untuk membuat reservasi." : undefined}
+      />
 
       <div
         data-timeline-scroller

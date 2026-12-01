@@ -14,7 +14,7 @@ Dokumen untuk issue #13. Isinya memetakan halaman dan komponen yang dipakai saat
 | Halaman / File | Section / Komponen | Deskripsi dan Pemetaan Isi |
 |---|---|---|
 | Buat Reservasi (`src/app/(ormawa)/reservasi/baru/page.tsx`) | `ReservationTypePicker` | Pilihan jenis fasilitas: Ruangan, Kendaraan, GOR. Setiap kartu menuju form jenisnya. |
-| | `CreateReservationBreadcrumb` (`src/app/(ormawa)/reservasi/baru/layout.tsx`) | Breadcrumb Dashboard -> Buat Reservasi -> jenis, tampil di semua halaman Buat Reservasi. |
+| | `ReservationTypeBreadcrumb` (`src/shared/reservation-form/ReservationTypeBreadcrumb.tsx`, dipasang di `src/app/(ormawa)/reservasi/baru/layout.tsx`) | Breadcrumb Dashboard -> Buat Reservasi -> jenis, tampil di semua halaman Buat Reservasi. |
 | Form Ruangan (`src/app/(ormawa)/reservasi/baru/ruangan/page.tsx`) | `ReservationFormPage` (`src/shared/reservation-form/ReservationFormPage.tsx`) | Memuat data gedung, denah, booking, dan peraturan, lalu merender `RoomReservationForm`. Mode diambil dari `borrowerBooking(role)`: `organisasi` memakai mode `request` (surat dan draft), `dosen` memakai `request_without_letter` (tanpa surat, tanpa draft). |
 | | `ReservationSteps` | Panduan tahapan: Pilih lokasi & tanggal -> Pilih waktu reservasi -> Pilih ruangan yang tersedia pada denah -> Upload berkas. Untuk dosen tahap Upload berkas tidak ditampilkan. |
 | | Panel Gedung & Lantai (`RoomReservationForm`) | Pilihan Lokasi (gedung) dan Lantai. Di bawahnya tampil pemilik gedung, mis. "Milik Fakultas Ilmu Komputer". |

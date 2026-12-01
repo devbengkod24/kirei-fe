@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth/requireRole";
 import { ADMIN_GEDUNG_ROUTES } from "@/modules/admin-gedung/routes";
-import { getRoomReservationOptions } from "@/shared/reservation-form/getReservationOptions";
-import { RoomReservationForm } from "@/shared/reservation-form/RoomReservationForm";
+import { ReservationFormPage } from "@/shared/reservation-form/ReservationFormPage";
 
 export const metadata: Metadata = { title: "Reservasi Internal" };
 
@@ -10,11 +9,11 @@ export const metadata: Metadata = { title: "Reservasi Internal" };
 // no phone, no loan letter or draft, and only the faculty's buildings.
 export default async function Page() {
   const user = await requireRole(["admin_fakultas"]);
-  const options = await getRoomReservationOptions({ fakultasId: user.fakultasId });
 
   return (
-    <RoomReservationForm
-      {...options}
+    <ReservationFormPage
+      tipe="ruangan"
+      scope={{ fakultasId: user.fakultasId }}
       requester={{ name: user.name, fakultasId: user.fakultasId }}
       owner={{ id: user.id, name: user.name, email: user.email, detail: "Admin Gedung" }}
       mode="internal"

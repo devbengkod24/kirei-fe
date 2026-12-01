@@ -5,13 +5,12 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FilterPopoverButton, TOOLBAR_BUTTON_CLASS } from "@/components/ui/FilterPopoverButton";
 import { Pagination } from "@/components/ui/Pagination";
-import { Popover } from "@/components/ui/Popover";
 import { useLiveState } from "@/hooks/useLiveData";
 import { usePagination } from "@/hooks/usePagination";
 import { formatRelativeDayWIB, formatTimeWIB } from "@/lib/date";
 import { announcementsSchema, LIVE_NAMES } from "@/shared/live-data/liveSchemas";
-import { FILTER_BUTTON } from "@/shared/reports/UserReportList";
 import type { Announcement } from "@/types/announcement";
 import { ANNOUNCEMENT_CATEGORY } from "./announcement-labels";
 import { AnnouncementFilterForm } from "./AnnouncementFilterForm";
@@ -51,18 +50,11 @@ export function AnnouncementManager({ announcements: initial, loadedAt, canManag
           Pengumuman
         </h2>
         <div className="flex flex-wrap gap-2">
-          <Popover
+          <FilterPopoverButton
             open={filterOpen}
             onOpenChange={setFilterOpen}
             label="Filter pengumuman"
-            triggerClassName={FILTER_BUTTON}
-            trigger={
-              <>
-                <Image src="/icons/admin/filter.svg" alt="" width={14} height={14} />
-                Filter{filtered && <span className="sr-only"> (aktif)</span>}
-                {filtered && <span aria-hidden="true" className="ml-1 rounded-sm bg-surface px-1 text-[10px] text-primary">aktif</span>}
-              </>
-            }
+            active={filtered}
           >
             <AnnouncementFilterForm
               value={filter}
@@ -73,9 +65,9 @@ export function AnnouncementManager({ announcements: initial, loadedAt, canManag
                 setFilterOpen(false);
               }}
             />
-          </Popover>
+          </FilterPopoverButton>
           {canManage && (
-            <button type="button" onClick={() => setCreating(true)} className={FILTER_BUTTON}>
+            <button type="button" onClick={() => setCreating(true)} className={TOOLBAR_BUTTON_CLASS}>
               <Image src="/icons/admin/plus.svg" alt="" width={14} height={14} />
               Tambah Pengumuman
             </button>

@@ -4,11 +4,12 @@
 
 import { formatDateShortWIB, formatTimeWIB, toWibDateKey } from "@/lib/date";
 import {
+  buildDateRangePart,
   exportRowsToExcel,
   exportRowsToPdf,
   type ExportColumn,
   type ExportRow,
-} from "@/shared/reservation-history/historyExport";
+} from "@/shared/export/tabularExport";
 import type { UserReport } from "@/types/report";
 import { REPORT_CATEGORY_LABEL } from "./report-labels";
 
@@ -41,13 +42,10 @@ export function buildReportExportFilename(
   ext: "xlsx" | "pdf",
   fallbackNow: Date = new Date(),
 ): string {
-  if (reports.length === 0) {
-    return `laporan-pengguna-${toWibDateKey(fallbackNow)}.${ext}`;
-  }
-  const keys = reports.map((item) => toWibDateKey(item.createdAt)).sort();
-  const from = keys[0];
-  const to = keys[keys.length - 1];
-  const rangePart = from === to ? from : `${from}_sd_${to}`;
+  const rangePart = buildDateRangePart(
+    reports.map((item) => toWibDateKey(item.createdAt)),
+    fallbackNow,
+  );
   return `laporan-pengguna-${rangePart}.${ext}`;
 }
 

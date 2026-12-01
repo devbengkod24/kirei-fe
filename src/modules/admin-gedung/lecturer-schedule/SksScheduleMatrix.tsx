@@ -2,7 +2,9 @@
 
 import { useMemo } from "react";
 import { SKS_SLOTS, type SksSlot } from "@/config/sks";
-import { RoomColumnHeader, RoomLabel, SksSlotHeaders } from "@/shared/room-grid/RoomGridHeaders";
+import { RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
+import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
+import { ROOM_STICKY_CELL_CLASS, SksGridTable, sksBreakBorder } from "@/shared/room-grid/SksGridTable";
 import type { FloorPlanRoom } from "@/types/facility";
 import { itemKey, type TimelineItem } from "@/shared/floor-timeline/timelineDetail";
 import type { ReservationRecord } from "@/types/reservation";
@@ -113,43 +115,28 @@ export function SksScheduleMatrix({ rooms, dateKey, reservations, schedules, act
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4">
-        <ul aria-label="Keterangan warna" className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
-          {LEGEND.map((item) => (
-            <li key={item.label} className="flex items-center gap-2">
-              <span aria-hidden="true" className={`size-3 rounded-sm border ${item.className}`} />
-              {item.label}
-            </li>
-          ))}
-        </ul>
-        <p className="text-[11px] text-muted">Geser ke kanan untuk melihat slot SKS lainnya. Klik kartu untuk detail.</p>
-      </div>
+      <RoomGridLegend
+        items={LEGEND}
+        hint="Geser ke kanan untuk melihat slot SKS lainnya. Klik kartu untuk detail."
+      />
 
-      <div data-timeline-scroller className="max-h-[70vh] overflow-auto border-y border-border bg-surface">
-        <table className="w-max min-w-full border-separate border-spacing-0 text-left">
-          <caption className="sr-only">Matriks jadwal ruangan per slot SKS, 07.00 sampai 21.00 WIB</caption>
-          <thead>
-            <tr>
-              <RoomColumnHeader />
-              <SksSlotHeaders widthClassName="w-40 min-w-40" />
-            </tr>
-          </thead>
-
-          <tbody>
-            {rooms.map((room) => {
+      <SksGridTable
+        caption="Matriks jadwal ruangan per slot SKS, 07.00 sampai 21.00 WIB"
+        slotWidthClassName="w-40 min-w-40"
+        scrollClassName="max-h-[70vh] border-y border-border"
+        trackScroll
+      >
+        {rooms.map((room) => {
               const cells = matrix.get(room.code) ?? [];
               return (
                 <tr key={room.id}>
-                  <th
-                    scope="row"
-                    className="sticky left-0 z-10 w-28 min-w-28 border-r border-b border-border bg-surface px-3 py-3 align-middle"
-                  >
+                  <th scope="row" className={`${ROOM_STICKY_CELL_CLASS} px-3 py-3 align-middle`}>
                     <RoomLabel code={room.code} category={room.category} />
                   </th>
 
                   {SKS_SLOTS.map((slot, index) => {
                     const items = cells[index] ?? [];
-                    const breakClass = slot.afterBreak ? "border-l-2 border-l-border" : "";
+                    const breakClass = sksBreakBorder(slot);
 
                     if (items.length === 0) {
                       return (
@@ -193,9 +180,7 @@ export function SksScheduleMatrix({ rooms, dateKey, reservations, schedules, act
                 </tr>
               );
             })}
-          </tbody>
-        </table>
-      </div>
+      </SksGridTable>
     </div>
   );
 }
