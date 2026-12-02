@@ -33,8 +33,11 @@ export const buildingsSchema: z.ZodType<Building[]> = z.array(
   z.object({
     id: z.string(),
     name: z.string(),
+    kind: z.enum(["gedung", "gor"]).optional(),
     fakultasId: z.string().nullable(),
     fakultasName: z.string().nullable(),
+    lockedToUniversity: z.boolean().optional(),
+    isActive: z.boolean().optional(),
     floors: z.array(
       z.object({ id: z.string(), number: z.number(), planWidth: z.number(), planHeight: z.number(), rooms: z.array(floorPlanRoomSchema) }),
     ),

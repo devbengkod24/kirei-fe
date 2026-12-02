@@ -10,6 +10,6 @@ export async function getUserReports(scope: AdminScope): Promise<UserReport[]> {
   // TODO: replace with the orval client for user reports (no-store, filtered by scope).
   // The "empty" data mode starts without reports; the ones sent in the browser are added on the client.
   if ((await getDataMode()) === "empty") return [];
-  const roomCodes = new Set(mockRoomsInScope(scope.fakultasId).map((room) => room.code));
+  const roomCodes = new Set(mockRoomsInScope(scope).map((room) => room.code));
   return buildReportsMock(new Date()).filter((report) => report.roomCode === null || roomCodes.has(report.roomCode));
 }

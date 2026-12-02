@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Field, SelectInput } from "@/components/form/Field";
 import {
   FILTER_SELECT_CLASS,
@@ -11,10 +11,13 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Toast } from "@/components/ui/Toast";
 import { useLiveState } from "@/hooks/useLiveData";
+import { isRoomBuilding } from "@/shared/facilities/buildingKind";
+import { useStoredBuildings } from "@/shared/live-data/useLiveFacilities";
 import type { Building, Room, RoomManagedBy, RoomType } from "@/types/room";
 import { AddRoomDialog } from "./AddRoomDialog";
 import { EditRoomDialog } from "./EditRoomDialog";
 import {
+  isUniversityLockedBuilding,
   managedByLabel,
   ROOM_TYPE_LABEL,
   roomManagedBy,
@@ -43,11 +46,42 @@ export interface RoomManagerProps {
 
 /** Kelola Ruangan: pick a building floor, then edit one room, or switch to Pilih banyak to change several at once. */
 export function RoomManager({
-  buildings,
+  buildings: initialBuildings,
   rooms: initialRooms,
   canChangeManager,
   canAddRoom,
 }: RoomManagerProps) {
+  const storedBuildings = useStoredBuildings();
+  const buildings = useMemo(() => {
+    if (!storedBuildings) return initialBuildings;
+    const initialIds = new Set(initialBuildings.map((item) => item.id));
+    const updated = initialBuildings.map((item) => {
+      const live = storedBuildings.find((entry) => entry.id === item.id);
+      if (!live) return item;
+      return {
+        ...item,
+        name: live.name,
+        fakultasId: live.fakultasId,
+        lockedToUniversity: live.lockedToUniversity,
+        isActive: live.isActive,
+        floors: live.floors.map((floor) => floor.number).sort((a, b) => a - b),
+      };
+    });
+    if (!canChangeManager) return updated;
+    const added: Building[] = storedBuildings
+      .filter((entry) => isRoomBuilding(entry) && !initialIds.has(entry.id))
+      .map((entry) => ({
+        id: entry.id,
+        name: entry.name,
+        kind: "gedung",
+        fakultasId: entry.fakultasId,
+        lockedToUniversity: entry.lockedToUniversity,
+        isActive: entry.isActive,
+        floors: entry.floors.map((floor) => floor.number).sort((a, b) => a - b),
+      }));
+    return [...updated, ...added];
+  }, [initialBuildings, storedBuildings, canChangeManager]);
+
   // Saved changes sit on top of the server's rooms; the "empty" data mode keeps them in this browser.
   const [edits, setEdits] = useLiveState(
     ROOM_EDITS_NAME,
@@ -84,9 +118,18 @@ export function RoomManager({
   );
   const selected =
     visible.find((room) => room.id === selectedId) ?? visible[0] ?? null;
+  const selectedLocked = isUniversityLockedBuilding(building);
+
+  const lockedBuildingIds = useMemo(
+    () => new Set(buildings.filter((item) => item.lockedToUniversity).map((item) => item.id)),
+    [buildings],
+  );
   const picked = rooms.filter((room) => pickedIds.has(room.id));
+  const pickedUnlocked = picked.filter((room) => !lockedBuildingIds.has(room.buildingId));
+  const lockedPickedCount = picked.length - pickedUnlocked.length;
+  const allPickedLocked = picked.length > 0 && pickedUnlocked.length === 0;
   // Rooms picked from several buildings each go to their own building's admin.
-  const pickedBuildingIds = new Set(picked.map((room) => room.buildingId));
+  const pickedBuildingIds = new Set(pickedUnlocked.map((room) => room.buildingId));
   const pickedBuildingAdmin =
     pickedBuildingIds.size === 1
       ? managedByLabel("gedung", buildingName([...pickedBuildingIds][0]))
@@ -108,22 +151,30 @@ export function RoomManager({
 
   const changePickedManager = () => {
     if (!bulkManagedBy || picked.length === 0) return;
+    if (bulkManagedBy === "gedung" && allPickedLocked) {
+      setNotice("Seluruh ruangan yang dipilih dikunci ke Admin Universitas (BIUM) sehingga tidak bisa dialihkan.");
+      return;
+    }
     // TODO: PATCH the rooms' manager through the orval client.
     setEdits(
-      editManyRooms(allRooms, edits, pickedIds, { managedBy: bulkManagedBy }),
+      editManyRooms(allRooms, edits, pickedIds, { managedBy: bulkManagedBy }, lockedBuildingIds),
     );
     const label =
       bulkManagedBy === "gedung"
         ? pickedBuildingAdmin
         : managedByLabel("universitas", "");
-    setNotice(`${picked.length} ruangan sekarang dikelola ${label}.`);
+    const eligibleCount = bulkManagedBy === "gedung" ? pickedUnlocked.length : picked.length;
+    const skippedNote =
+      bulkManagedBy === "gedung" && lockedPickedCount > 0
+        ? ` ${lockedPickedCount} ruangan gedung BIUM tetap dikunci.`
+        : "";
+    setNotice(`${eligibleCount} ruangan sekarang dikelola ${label}.${skippedNote}`);
   };
 
   if (buildings.length === 0) {
     return (
       <Card className="px-6 py-12 text-center text-sm text-muted">
-        Belum ada gedung yang bisa dikelola. Gedung ditambahkan oleh Admin
-        Universitas.
+        Tidak ada gedung ruang kelas pada cakupan akun ini. Untuk mengelola reservasi GOR atau fasilitas lainnya, gunakan menu Dashboard, Reservasi Internal, atau Kelola Reservasi.
       </Card>
     );
   }
@@ -234,6 +285,7 @@ export function RoomManager({
                 const active = picking
                   ? pickedIds.has(room.id)
                   : room.id === selected?.id;
+                const managedByUniv = canChangeManager && roomManagedBy(room, building) === "universitas";
                 return (
                   <li key={room.id}>
                     <button
@@ -242,7 +294,7 @@ export function RoomManager({
                       onClick={() =>
                         picking ? togglePicked(room.id) : setSelectedId(room.id)
                       }
-                      className={`flex min-h-[100px] w-full flex-col items-center justify-center gap-1 rounded-md border p-1.5 text-xs transition-colors ${
+                      className={`flex min-h-[100px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-md border p-1.5 text-xs transition-colors ${
                         active
                           ? "border-primary bg-primary text-on-primary"
                           : "border-border bg-surface text-ink hover:border-primary/50 hover:bg-primary-soft"
@@ -257,6 +309,15 @@ export function RoomManager({
                         </span>
                       )}
                       {roomTitle(room)}
+                      {managedByUniv && (
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                            active ? "bg-surface/20 text-on-primary" : "bg-primary-soft text-primary"
+                          }`}
+                        >
+                          {building?.lockedToUniversity ? "BIUM" : "Hak Univ"}
+                        </span>
+                      )}
                       {!room.isActive && (
                         <span
                           className={active ? "text-on-primary" : "text-muted"}
@@ -308,7 +369,7 @@ export function RoomManager({
                       type="button"
                       onClick={() => togglePicked(room.id)}
                       aria-label={`Batalkan pilihan ${roomTitle(room)}`}
-                      className="flex size-11 shrink-0 items-center justify-center rounded-md text-muted hover:bg-surface hover:text-danger"
+                      className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted hover:bg-surface hover:text-danger"
                     >
                       <span aria-hidden="true">×</span>
                     </button>
@@ -329,7 +390,7 @@ export function RoomManager({
                   <option value="" disabled>
                     Pilih pengelola
                   </option>
-                  <option value="gedung">
+                  <option value="gedung" disabled={allPickedLocked}>
                     {pickedBuildingIds.size === 0
                       ? "Admin gedung"
                       : pickedBuildingAdmin}
@@ -339,9 +400,14 @@ export function RoomManager({
                   </option>
                 </SelectInput>
               </Field>
+              {lockedPickedCount > 0 && (
+                <p className="text-[11px] text-muted">
+                  Ruangan di gedung BIUM (seperti Gedung E) dikunci dan tetap dikelola Admin Universitas.
+                </p>
+              )}
               <Button
                 variant="primary-outline"
-                disabled={picked.length === 0 || !bulkManagedBy}
+                disabled={picked.length === 0 || !bulkManagedBy || (bulkManagedBy === "gedung" && allPickedLocked)}
                 onClick={changePickedManager}
               >
                 Ganti pengelola
@@ -364,7 +430,7 @@ export function RoomManager({
                     type="button"
                     onClick={() => setEditing(true)}
                     aria-label={`Edit ${roomTitle(selected)}`}
-                    className="flex size-11 items-center justify-center rounded-md bg-warning-strong hover:bg-warning"
+                    className="flex size-11 cursor-pointer items-center justify-center rounded-md bg-warning-strong hover:bg-warning"
                   >
                     <Image
                       src="/icons/admin/edit-room.svg"
@@ -394,6 +460,7 @@ export function RoomManager({
                         {managedByLabel(
                           roomManagedBy(selected, building),
                           building?.name ?? "gedung",
+                          selectedLocked,
                         )}
                       </dd>
                     </div>
@@ -407,6 +474,11 @@ export function RoomManager({
                     </dd>
                   </div>
                 </dl>
+                {canChangeManager && selectedLocked && (
+                  <p className="rounded-md bg-page px-3 py-2 text-[11px] text-muted">
+                    Seluruh ruangan di gedung ini dikelola oleh Admin Universitas (BIUM).
+                  </p>
+                )}
               </>
             ) : (
               <p className="py-16 text-center text-sm text-muted">

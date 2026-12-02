@@ -4,7 +4,7 @@ import { ADMIN_GEDUNG_NAV } from "./nav";
 
 export function AdminGedungShell({ children }: { children: React.ReactNode }) {
   return (
-    <RoleShell nav={ADMIN_GEDUNG_NAV} headerEnd={<SuspendedUserAvatar roles={["admin_fakultas"]} />}>
+    <RoleShell nav={ADMIN_GEDUNG_NAV} headerEnd={<SuspendedUserAvatar roles={["admin_gedung"]} />}>
       {children}
     </RoleShell>
   );

@@ -93,6 +93,10 @@ export interface ReservationListing {
   buildingName?: string;
   /** A booking that needs no approval (Reservasi Internal) is stored as approved right away. */
   approved?: boolean;
+  /** Borrower's home faculty metadata for cross-faculty visibility. */
+  borrowerFakultasId?: string | null;
+  borrowerFakultasName?: string | null;
+  isCrossFaculty?: boolean;
 }
 
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
@@ -144,6 +148,9 @@ export function toMockReservation(request: ReservationRequest, listing: Reservat
     ...(request.type === "gor" && activity ? { activity } : {}),
     rejectionReason: null,
     hardCopySubmitted: false,
+    ...(listing.borrowerFakultasId !== undefined ? { borrowerFakultasId: listing.borrowerFakultasId } : {}),
+    ...(listing.borrowerFakultasName ? { borrowerFakultasName: listing.borrowerFakultasName } : {}),
+    ...(listing.isCrossFaculty !== undefined ? { isCrossFaculty: listing.isCrossFaculty } : {}),
     ownerId: listing.owner.id,
     ownerEmail: listing.owner.email,
     createdAt: now.toISOString(),

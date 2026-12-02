@@ -2,27 +2,17 @@ import { connection } from "next/server";
 import { getDataMode } from "@/lib/data-mode/getDataMode";
 import { toWibDateKey } from "@/lib/date";
 import { MOCK_UNIVERSITY_USER_ACTIVITY, MOCK_WEEKLY_TREND_BY_TYPE } from "@/mocks/admin-dashboard";
-import { MOCK_VEHICLES } from "@/mocks/facilities";
+import { MOCK_BUILDINGS, MOCK_VEHICLES } from "@/mocks/facilities";
 import { buildFacilityRequestsMock, buildReservationsMock } from "@/mocks/reservations";
 import { mockRoomsInScope } from "@/mocks/rooms";
 import { BORROWER_ACCOUNTS, liveDashboardScope, type LiveDashboardScope } from "@/shared/admin-dashboard/getAdminDashboard";
+import type { WeeklyCounts } from "@/shared/admin-dashboard/ReservationTrendCard";
+import type { TypeSummary } from "@/shared/admin-dashboard/TypeSummaryCard";
 import type { AdminScope } from "@/shared/admin-scope";
+import { isGorBuilding } from "@/shared/facilities/buildingKind";
 import { RESERVATION_TYPES, type ReservationRequest, type ReservationType } from "@/types/reservation";
 
-export interface TypeSummary {
-  type: ReservationType;
-  /** Approved or finished reservations that start today. */
-  today: number;
-  /** Requests still waiting for a decision, any date. */
-  pending: number;
-  activeUnits: number;
-  totalUnits: number;
-}
-
-export interface WeeklyCounts {
-  succeeded: number[];
-  cancelled: number[];
-}
+export type { TypeSummary, WeeklyCounts };
 
 export interface UniversityDashboardData {
   summaries: TypeSummary[];
@@ -41,8 +31,9 @@ export async function getUniversityDashboard(scope: AdminScope): Promise<Univers
   // TODO: replace with the orval client for the admin universitas dashboard (no-store, filtered by scope).
   const now = new Date();
   const todayKey = toWibDateKey(now);
-  const rooms = mockRoomsInScope(scope.fakultasId);
+  const rooms = mockRoomsInScope(scope);
   const roomCodes = new Set(rooms.map((room) => room.code));
+  const gorBuildings = MOCK_BUILDINGS.filter(isGorBuilding);
   // The "empty" data mode starts from zero; the dashboard then counts what was made in the browser.
   const seeded = (await getDataMode()) === "sample";
   const requests = seeded
@@ -55,7 +46,7 @@ export async function getUniversityDashboard(scope: AdminScope): Promise<Univers
 
   const units: Record<ReservationType, { active: number; total: number }> = {
     ruangan: { active: rooms.filter((room) => room.isActive).length, total: rooms.length },
-    gor: { active: 1, total: 1 },
+    gor: { active: gorBuildings.filter((building) => building.isActive !== false).length, total: gorBuildings.length },
     kendaraan: {
       active: MOCK_VEHICLES.filter((vehicle) => vehicle.isActive).reduce((sum, vehicle) => sum + vehicle.unitCount, 0),
       total: MOCK_VEHICLES.reduce((sum, vehicle) => sum + vehicle.unitCount, 0),

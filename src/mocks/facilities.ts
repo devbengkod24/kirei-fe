@@ -16,8 +16,10 @@ export const MOCK_BUILDINGS: Building[] = [
   {
     id: "gedung-h",
     name: "Gedung H",
+    kind: "gedung",
     fakultasId: "fik",
     fakultasName: "Fakultas Ilmu Komputer",
+    isActive: true,
     floors: [
       {
         id: "gedung-h-5",
@@ -42,6 +44,17 @@ export const MOCK_BUILDINGS: Building[] = [
         ],
       },
       {
+        id: "gedung-h-6",
+        number: 6,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [
+          room("H.6.1", "meeting", 25, 25, 125, 100),
+          room("H.6.2", "meeting", 150, 25, 125, 100),
+          room("H.6.3", "galeri", 25, 150, 250, 125),
+        ],
+      },
+      {
         id: "gedung-h-7",
         number: 7,
         planWidth: 450,
@@ -57,10 +70,62 @@ export const MOCK_BUILDINGS: Building[] = [
     ],
   },
   {
+    id: "gedung-d",
+    name: "Gedung D",
+    kind: "gedung",
+    fakultasId: "ft",
+    fakultasName: "Fakultas Teknik",
+    isActive: true,
+    floors: [
+      {
+        id: "gedung-d-2",
+        number: 2,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("D.2.1", "kelas", 25, 25, 125, 75), room("D.2.2", "lab", 175, 25, 150, 75)],
+      },
+      {
+        id: "gedung-d-3",
+        number: 3,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("D.3.1", "meeting", 25, 25, 150, 100)],
+      },
+    ],
+  },
+  {
+    id: "gedung-i",
+    name: "Gedung I",
+    kind: "gedung",
+    fakultasId: "fib",
+    fakultasName: "Fakultas Ilmu Budaya",
+    isActive: true,
+    floors: [
+      {
+        id: "gedung-i-2",
+        number: 2,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("I.2.1", "kelas", 25, 25, 125, 75), room("I.2.2", "kelas", 175, 25, 125, 75)],
+      },
+      {
+        id: "gedung-i-3",
+        number: 3,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("I.3.1", "meeting", 25, 25, 150, 100)],
+      },
+    ],
+  },
+  {
     id: "gedung-e",
     name: "Gedung E",
-    fakultasId: "feb",
-    fakultasName: "Fakultas Ekonomi dan Bisnis",
+    kind: "gedung",
+    // Seluruh Gedung E dikunci dan dikelola langsung oleh Admin Universitas (BIUM).
+    fakultasId: null,
+    fakultasName: null,
+    lockedToUniversity: true,
+    isActive: true,
     floors: [
       {
         id: "gedung-e-2",
@@ -80,8 +145,10 @@ export const MOCK_BUILDINGS: Building[] = [
   {
     id: "gedung-rektorat",
     name: "Gedung Rektorat",
+    kind: "gedung",
     fakultasId: null,
     fakultasName: null,
+    isActive: true,
     floors: [
       {
         id: "gedung-rektorat-1",
@@ -91,6 +158,15 @@ export const MOCK_BUILDINGS: Building[] = [
         rooms: [room("R.1.1", "auditorium", 50, 50, 250, 200), room("R.1.2", "meeting", 325, 50, 100, 100)],
       },
     ],
+  },
+  {
+    id: "gor-udinus",
+    name: "GOR Udinus",
+    kind: "gor",
+    fakultasId: null,
+    fakultasName: null,
+    isActive: true,
+    floors: [],
   },
 ];
 

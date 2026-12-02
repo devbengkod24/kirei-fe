@@ -221,4 +221,41 @@ describe("RoomManager", () => {
     expect(within(detail).getByText("Pilih ruangan untuk melihat detailnya.")).toBeTruthy();
     expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
   });
+
+  it("locks BIUM buildings (Gedung E) to Admin Universitas in detail, single edit, and bulk edit", async () => {
+    const biumBuildings: Building[] = [
+      ...BUILDINGS,
+      { id: "gedung-e", name: "Gedung E", fakultasId: null, lockedToUniversity: true, floors: [2] },
+    ];
+    const biumRooms: Room[] = [
+      ...ROOMS,
+      {
+        id: "room-e-2-1",
+        code: "E.2.1",
+        type: "ruang_kelas",
+        buildingId: "gedung-e",
+        floor: 2,
+        isActive: true,
+        plan: null,
+        managedBy: "universitas",
+      },
+    ];
+    render(<RoomManager buildings={biumBuildings} rooms={biumRooms} canChangeManager canAddRoom={false} />);
+
+    fireEvent.change(screen.getByLabelText("Lokasi :"), { target: { value: "gedung-e" } });
+    const detail = screen.getByRole("region", { name: "Detail ruangan" });
+    expect(within(detail).getByText("Admin Universitas (BIUM)")).toBeTruthy();
+    expect(within(detail).getByText(/Seluruh ruangan di gedung ini dikelola oleh Admin Universitas \(BIUM\)/)).toBeTruthy();
+
+    fireEvent.click(within(detail).getByRole("button", { name: "Edit Kelas E.2.1" }));
+    const editDialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
+    expect(within(editDialog).queryByLabelText("Dikelola oleh")).toBeNull();
+    expect(within(editDialog).getByText("Admin Universitas (BIUM)")).toBeTruthy();
+    fireEvent.click(within(editDialog).getByRole("button", { name: "Kembali" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Pilih banyak" }));
+    fireEvent.click(screen.getByRole("button", { name: /Kelas E\.2\.1/ }));
+    const gedungOption = screen.getByRole("option", { name: "Admin gedung" }) as HTMLOptionElement;
+    expect(gedungOption.disabled).toBe(true);
+  });
 });

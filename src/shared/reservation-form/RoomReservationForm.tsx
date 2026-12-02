@@ -50,6 +50,7 @@ import {
   SummaryWhen,
 } from "./summaryParts";
 import { useReservationSubmit } from "./useReservationSubmit";
+import { isRoomBuilding } from "@/shared/facilities/buildingKind";
 import { useLiveBuildings, useLiveLectureBookings } from "@/shared/live-data/useLiveFacilities";
 import { heldBookings, type ReservationOwner } from "@/shared/reservation-store/reservationStore";
 import { useMockReservations } from "@/shared/reservation-store/useMockReservations";
@@ -101,8 +102,12 @@ export function RoomReservationForm({
 }: RoomReservationFormProps) {
   const { askPhone, withLetter, withDraft, needsApproval, requesterLabel, submittedText, minDaysAhead } =
     BOOKING_MODES[mode];
-  // "Empty" data mode: floor plans saved in Kelola Denah and uploaded lecture schedules live in this browser.
-  const buildings = useLiveBuildings(serverBuildings);
+  // "Empty" data mode: floor plans saved in Kelola Denah and buildings added in Kelola Gedung live in this browser.
+  const allLiveBuildings = useLiveBuildings(serverBuildings);
+  const buildings = useMemo(
+    () => allLiveBuildings.filter((item) => isRoomBuilding(item) && item.isActive !== false && item.floors.length > 0),
+    [allLiveBuildings],
+  );
   const lectureBookings = useLiveLectureBookings(buildings, now);
   const schema = useMemo(
     () => createRoomReservationSchema(undefined, mode),
@@ -143,12 +148,15 @@ export function RoomReservationForm({
     onReset: () => setInspectedRoomId(null),
     toDraft: (values) => {
       const chosen = buildings.find((b) => b.id === values.buildingId);
+      const isCrossFaculty = Boolean(chosen && chosen.fakultasId !== null && chosen.fakultasId !== requester.fakultasId);
       return {
         unitName:
           chosen?.floors.find((f) => f.id === values.floorId)?.rooms.find((room) => room.id === values.roomId)?.code ??
           values.roomId,
         buildingName: chosen?.name,
         purpose: values.purpose,
+        borrowerFakultasId: requester.fakultasId,
+        isCrossFaculty,
       };
     },
     owner,

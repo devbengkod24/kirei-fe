@@ -45,7 +45,7 @@ export interface SportsHallReservationFormProps {
   bookings: UnitBooking[];
   /** ISO 8601 server time */
   now: string;
-  requester: { name: string };
+  requester: { name: string; fakultasId?: string | null };
   /**
    * The signed-in user. When set, a sent request is kept in the demo store: waiting for approval,
    * or approved right away in a mode that needs none (Reservasi Internal).
@@ -149,7 +149,10 @@ export function SportsHallReservationForm({
     onReset: () => setSelection(null),
     toDraft: (values) => ({
       unitName: hall.name,
+      buildingName: hall.name,
       purpose: values.notes ? `${values.activity}: ${values.notes}` : values.activity,
+      borrowerFakultasId: requester.fakultasId ?? null,
+      isCrossFaculty: requester.fakultasId != null,
     }),
     owner,
     approvedOnSubmit: !needsApproval,

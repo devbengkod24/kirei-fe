@@ -58,4 +58,21 @@ describe("getReservationRequests", () => {
     const pending = await getReservationRequests({ fakultasId: null }, "persetujuan", "kendaraan");
     expect(pending.every((reservation) => reservation.roomName === "" && reservation.trip)).toBe(true);
   });
+
+  it("scopes rooms and GOR by buildingIds including cross-faculty requests for owned units", async () => {
+    const gedungH = await getReservationCandidates({ buildingIds: ["gedung-h"] }, "ruangan");
+    expect(gedungH.buildingNames).toEqual(["Gedung H"]);
+    expect(gedungH.reservations.every((item) => item.buildingName === "Gedung H")).toBe(true);
+    expect(gedungH.reservations.some((item) => item.isCrossFaculty)).toBe(true);
+
+    const gorAdmin = await getReservationCandidates({ buildingIds: ["gor-udinus"] }, "gor");
+    expect(gorAdmin.roomCodes).toEqual(["GOR Udinus"]);
+    expect(gorAdmin.buildingNames).toEqual(["GOR Udinus"]);
+    expect(gorAdmin.reservations.length).toBeGreaterThan(0);
+    expect(gorAdmin.reservations.some((item) => item.isCrossFaculty)).toBe(true);
+    expect(gorAdmin.reservations.every((item) => item.type === "gor")).toBe(true);
+
+    const otherGorAdmin = await getReservationCandidates({ buildingIds: ["gedung-d"] }, "gor");
+    expect(otherGorAdmin.reservations).toEqual([]);
+  });
 });

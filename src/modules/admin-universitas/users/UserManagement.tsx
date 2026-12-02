@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { INPUT_CLASS } from "@/components/form/Field";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +10,7 @@ import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { useLiveState } from "@/hooks/useLiveData";
 import { usePagination } from "@/hooks/usePagination";
+import { isGorBuilding } from "@/shared/facilities/buildingKind";
 import { useLiveBuildings } from "@/shared/live-data/useLiveFacilities";
 import type { Fakultas } from "@/types/fakultas";
 import type { Building } from "@/types/facility";
@@ -17,14 +18,14 @@ import type { ManagedRole, ManagedUser } from "@/types/managedUser";
 import { AddUserDialog } from "./AddUserDialog";
 import { UserDetailDialog } from "./UserDetailDialog";
 import { managedUsersSchema, searchUsers, toManagedUser } from "./userSchema";
-import { USER_TABS } from "./userTabs";
+import { placeAccountName, USER_TABS } from "./userTabs";
 import { UserTabsNav } from "./UserTabsNav";
 
 export interface UserManagementProps {
   role: ManagedRole;
   users: ManagedUser[];
   fakultasOptions: Fakultas[];
-  /** Buildings and floors, to show and pick where an operator works. */
+  /** Buildings and GOR, to show and pick where Admin Gedung and Operator work. */
   buildings: Building[];
 }
 
@@ -52,9 +53,9 @@ function StatusBadge({ isActive, size = "md" }: { isActive: boolean; size?: "sm"
   );
 }
 
-/** Accounts of one kind: search, add, switch on or off, and set a new password. Columns follow USER_TABS. */
+/** Accounts of one kind: search, add, switch on/off, assign buildings, and set a new password. */
 export function UserManagement({ role, users: initial, fakultasOptions, buildings: serverBuildings }: UserManagementProps) {
-  // "Empty" data mode: the accounts of this kind and the saved floor plans are kept in this browser.
+  // "Empty" data mode: the accounts of this kind and the saved buildings/floor plans are kept in this browser.
   const [users, setUsers] = useLiveState(`users-${role}`, managedUsersSchema, initial);
   const buildings = useLiveBuildings(serverBuildings);
   const [query, setQuery] = useState("");
@@ -62,23 +63,35 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
   const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState("");
   const searchId = useId();
-  const visible = searchUsers(users, query);
+
+  const buildingById = useMemo(() => new Map(buildings.map((building) => [building.id, building])), [buildings]);
+  const buildingNameById = useMemo(
+    () => new Map(buildings.map((building) => [building.id, building.name])),
+    [buildings],
+  );
+  const visible = searchUsers(users, query, buildingNameById);
   const paging = usePagination(visible, 10);
   const { label, fields } = USER_TABS[role];
 
-  // Ormawa belong to nothing; dosen belong to a faculty, admin gedung to a building, operators to one floor.
   const fakultasById = new Map(fakultasOptions.map((fakultas) => [fakultas.id, fakultas]));
   const fakultasOf = (user: ManagedUser) => (user.fakultasId ? fakultasById.get(user.fakultasId) : undefined);
-  const buildingOf = (user: ManagedUser) => buildings.find((item) => item.id === user.buildingId)?.name;
+  const assignedBuildingsOf = (user: ManagedUser) =>
+    (user.buildingIds ?? [])
+      .map((id) => buildingById.get(id))
+      .filter((item): item is Building => item !== undefined);
+  const buildingTextOf = (user: ManagedUser) => {
+    const names = assignedBuildingsOf(user).map((item) => item.name);
+    return names.length > 0 ? names.join(", ") : undefined;
+  };
   const floorOf = (user: ManagedUser) => {
     if (!user.floor) return undefined;
-    const building = buildings.find((item) => item.id === user.floor?.buildingId);
+    const building = buildingById.get(user.floor.buildingId);
     const floor = building?.floors.find((item) => item.id === user.floor?.floorId);
     return building && floor ? `${building.name} · Lantai ${floor.number}` : undefined;
   };
   const placementOf = (user: ManagedUser) => {
     if (fields.floor) return floorOf(user);
-    if (fields.building) return buildingOf(user);
+    if (fields.building) return buildingTextOf(user);
     return fakultasOf(user)?.name;
   };
 
@@ -87,7 +100,7 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
       type="button"
       onClick={() => setViewing(user)}
       aria-label={`Lihat detail ${user.name}`}
-      className="flex size-11 items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
     >
       <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
     </button>
@@ -114,7 +127,7 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
                 setQuery(event.target.value);
                 paging.setPage(1);
               }}
-              placeholder={fields.npp ? "Cari nama, email, atau NPP" : fields.name ? "Cari nama atau email" : "Cari gedung atau email"}
+              placeholder={fields.npp ? "Cari nama, email, atau NPP" : fields.name ? "Cari nama atau email" : "Cari gedung, GOR, atau email"}
               className={`${INPUT_CLASS} min-w-0 flex-1 sm:w-64`}
             />
             <Button onClick={() => setAdding(true)}>+ {label}</Button>
@@ -140,7 +153,7 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
                   {fields.npp && <th scope="col" className={TH}>NPP</th>}
                   <th scope="col" className={TH}>Email</th>
                   {fields.fakultas && <th scope="col" className={TH}>Fakultas</th>}
-                  {fields.building && <th scope="col" className={TH}>Gedung</th>}
+                  {fields.building && <th scope="col" className={TH}>Hak Akses Gedung</th>}
                   {fields.floor && <th scope="col" className={TH}>Tempat tugas</th>}
                   <th scope="col" className={TH}>Status</th>
                   <th scope="col" className={TH}>Aksi</th>
@@ -160,7 +173,21 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
                         {fakultasOf(user)?.shortName ?? "-"}
                       </td>
                     )}
-                    {fields.building && <td className={TD}>{buildingOf(user) ?? "-"}</td>}
+                    {fields.building && (
+                      <td className={TD}>
+                        {assignedBuildingsOf(user).length === 0 ? (
+                          <span className="text-xs text-muted">Belum ditugaskan</span>
+                        ) : (
+                          <div className="flex flex-wrap gap-1">
+                            {assignedBuildingsOf(user).map((building) => (
+                              <Badge key={building.id} tone={isGorBuilding(building) ? "primary" : "neutral"} size="sm">
+                                {building.name}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </td>
+                    )}
                     {fields.floor && <td className={TD}>{floorOf(user) ?? "-"}</td>}
                     <td className={TD}>
                       <StatusBadge isActive={user.isActive} />
@@ -180,11 +207,13 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
                     <span className="text-xs text-muted">
                       <Email address={user.email} />
                     </span>
-                    {/* Accounts without a name are already named after their place. */}
                     {fields.name && (fields.npp || placementOf(user)) && (
                       <span className="text-xs text-muted">
                         {[fields.npp && user.npp && `NPP ${user.npp}`, placementOf(user)].filter(Boolean).join(" · ")}
                       </span>
+                    )}
+                    {fields.building && buildingTextOf(user) && (
+                      <span className="text-xs text-muted">Gedung: {buildingTextOf(user)}</span>
                     )}
                     <StatusBadge isActive={user.isActive} size="sm" />
                   </div>
@@ -208,15 +237,32 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
         <UserDetailDialog
           user={viewing}
           placement={placementOf(viewing)}
+          buildings={fields.building ? buildings : undefined}
           onClose={() => setViewing(null)}
-          onSave={({ isActive, newPassword }) => {
-            // TODO: PATCH the status and PUT the new password through the orval client; the password never enters state.
-            setUsers(users.map((user) => (user.id === viewing.id ? { ...user, isActive } : user)));
+          onSave={({ isActive, newPassword, buildingIds }) => {
+            const assigned = buildingIds
+              ? buildings.filter((building) => buildingIds.includes(building.id))
+              : undefined;
+            const updatedName =
+              assigned && viewing.role === "admin_gedung" ? placeAccountName("admin_gedung", assigned) : viewing.name;
+            // TODO: PATCH status/buildings and PUT new password through the orval client; password never enters state.
+            setUsers(
+              users.map((user) =>
+                user.id === viewing.id
+                  ? {
+                      ...user,
+                      isActive,
+                      ...(buildingIds ? { buildingIds, name: updatedName } : {}),
+                    }
+                  : user,
+              ),
+            );
             const changes = [
               isActive !== viewing.isActive && `sekarang ${isActive ? "aktif" : "tidak aktif"}`,
+              buildingIds && `hak akses diperbarui ke ${assigned?.map((b) => b.name).join(", ")}`,
               newPassword && "memakai kata sandi baru",
             ].filter(Boolean);
-            setNotice(`Akun ${viewing.name} ${changes.join(" dan ")}.`);
+            setNotice(`Akun ${updatedName} ${changes.join(" dan ")}.`);
             setViewing(null);
           }}
         />

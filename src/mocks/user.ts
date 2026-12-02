@@ -15,8 +15,18 @@ export const MOCK_ADMIN_GEDUNG: CurrentUser = {
   id: "usr-100231",
   name: "Adhitya Nugraha S.Kom, M.CS",
   email: "admin.fik@dinus.ac.id",
-  role: "admin_fakultas",
+  role: "admin_gedung",
   fakultasId: "fik",
+  buildingIds: ["gedung-h"],
+};
+
+export const MOCK_ADMIN_GOR: CurrentUser = {
+  id: "usr-100232",
+  name: "Admin GOR Udinus",
+  email: "admin.gor@dinus.ac.id",
+  role: "admin_gedung",
+  fakultasId: null,
+  buildingIds: ["gor-udinus"],
 };
 
 export const MOCK_ADMIN_UNIVERSITAS: CurrentUser = {
@@ -30,7 +40,7 @@ export const MOCK_ADMIN_UNIVERSITAS: CurrentUser = {
 /** Demo password for every mock account. Local development only. */
 export const MOCK_PASSWORD = "kirei123";
 
-/** Accounts the mock login accepts, one per role that has screens so far. */
+/** Accounts the mock login accepts, one per role (plus Admin Gedung khusus GOR). */
 export const MOCK_ACCOUNTS: CurrentUser[] = [
   MOCK_CURRENT_USER,
   {
@@ -40,7 +50,8 @@ export const MOCK_ACCOUNTS: CurrentUser[] = [
     role: "dosen",
     fakultasId: "fik",
   },
-    MOCK_ADMIN_GEDUNG,
+  MOCK_ADMIN_GEDUNG,
+  MOCK_ADMIN_GOR,
   MOCK_ADMIN_UNIVERSITAS,
   {
     id: "usr-700512",

@@ -6,6 +6,7 @@ export const ADMIN_UNIVERSITAS_ROUTES = {
   /** Base paths of the pages with a [tipe] segment; each opens Ruangan. */
   internalReservation: "/admin/reservasi-internal",
   reservations: "/admin/reservasi",
+  buildings: "/admin/gedung",
   rooms: "/admin/ruangan",
   vehicles: "/admin/kendaraan",
   users: "/admin/pengguna",

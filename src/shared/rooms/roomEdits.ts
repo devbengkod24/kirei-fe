@@ -24,16 +24,19 @@ export const roomAdditionsSchema: z.ZodType<Room[]> = z.array(roomSchema);
 
 export const applyRoomEdits = (rooms: Room[], edits: Record<string, Room>) => rooms.map((room) => edits[room.id] ?? room);
 
-/** Pilih banyak: the same change for every chosen room, added to the saved edits. */
+/** Pilih banyak: the same change for every eligible chosen room, skipping BIUM-locked buildings when switching to building admin. */
 export function editManyRooms(
   rooms: Room[],
   edits: Record<string, Room>,
   ids: ReadonlySet<string>,
   change: Partial<Pick<Room, "managedBy">>,
+  lockedBuildingIds: ReadonlySet<string> = new Set(),
 ): Record<string, Room> {
   const next = { ...edits };
   for (const room of applyRoomEdits(rooms, edits)) {
-    if (ids.has(room.id)) next[room.id] = { ...room, ...change };
+    if (!ids.has(room.id)) continue;
+    if (change.managedBy === "gedung" && lockedBuildingIds.has(room.buildingId)) continue;
+    next[room.id] = { ...room, ...change };
   }
   return next;
 }

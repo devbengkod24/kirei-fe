@@ -1,4 +1,4 @@
-import type { AdminScope } from "@/shared/admin-scope";
+import { ALL_ADMIN_SCOPE, type AdminScope } from "@/shared/admin-scope";
 import { getVehicleReservationOptions } from "@/shared/reservation-form/getReservationOptions";
 import { getReservationCandidates, type ReservationTab } from "@/shared/reservation-management/getReservationRequests";
 import { ReservationManagement } from "@/shared/reservation-management/ReservationManagement";
@@ -18,7 +18,7 @@ export interface UniversityReservationsProps {
 
 /** Kelola Reservasi for one type. */
 export async function UniversityReservations({ tipe, tab }: UniversityReservationsProps) {
-  const candidates = await getReservationCandidates({ fakultasId: null }, tipe);
+  const candidates = await getReservationCandidates(ALL_ADMIN_SCOPE, tipe);
   const tabs = <TypeTabs basePath={ADMIN_UNIVERSITAS_ROUTES.reservations} />;
 
   if (tipe !== "kendaraan") {

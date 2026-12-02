@@ -92,7 +92,7 @@ export function ScheduleManager({ fakultasId, building: serverBuilding, schedule
   if (!building) {
     return (
       <Card className="px-6 py-16 text-center text-sm text-muted">
-        Akun ini belum terhubung ke gedung. Minta Admin Universitas menghubungkan akun Anda ke gedung yang Anda kelola.
+        Akun ini belum terhubung ke gedung kuliah (atau hanya mengelola GOR). Jadwal dosen hanya berlaku untuk gedung dengan ruang kelas.
       </Card>
     );
   }

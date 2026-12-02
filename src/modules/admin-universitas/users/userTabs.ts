@@ -8,8 +8,9 @@ export interface UserTabConfig {
   label: string;
   detailTitle: string;
   /**
-   * Which fields the accounts of this tab have. Admin gedung and operator accounts belong to a
-   * place, not a person, so they have no name field; `building` is a whole building, `floor` one floor of it.
+   * Which fields the accounts of this tab have. Admin gedung and operator accounts belong to
+   * buildings/floors, not a named individual profile; `building` supports multi-building/GOR access,
+   * while `floor` assigns an operator to one floor.
    */
   fields: { name: boolean; npp: boolean; fakultas: boolean; building: boolean; floor: boolean };
   namePlaceholder: string;
@@ -34,7 +35,7 @@ export const USER_TABS: Record<ManagedRole, UserTabConfig> = {
     emailPlaceholder: "nama@dsn.dinus.ac.id",
     fakultasMessage: "Pilih fakultas dosen.",
   },
-  admin_fakultas: {
+  admin_gedung: {
     label: "Admin Gedung",
     detailTitle: "Detail Admin Gedung",
     fields: { name: false, npp: false, fakultas: false, building: true, floor: false },
@@ -63,17 +64,28 @@ export const USER_PAGE_TABS: { id: UserPageTab; label: string }[] = [
   { id: STAFF_TAB, label: "Staf" },
 ];
 
-/** The tab in the URL; anything else opens Ormawa. */
+/** The tab in the URL; maps legacy `admin_fakultas` to `admin_gedung` and falls back to Ormawa. */
 export function parseUserTab(value: string | string[] | undefined): UserPageTab {
-  const tab = Array.isArray(value) ? value[0] : value;
+  const raw = Array.isArray(value) ? value[0] : value;
+  const tab = raw === "admin_fakultas" ? "admin_gedung" : raw;
   return USER_PAGE_TABS.some((item) => item.id === tab) ? (tab as UserPageTab) : "organisasi";
 }
 
-/** Display name of an account without a name field, e.g. "Admin Gedung H" or "Operator Gedung H Lantai 5". */
-export function placeAccountName(role: ManagedRole, building: Building, floorId?: string): string {
+/**
+ * Display name of an account without a personal name field:
+ * - operator: "Operator Gedung H Lantai 5"
+ * - admin_gedung: "Admin Gedung H", "Admin GOR Udinus", or "Admin Gedung H & Gedung D"
+ */
+export function placeAccountName(role: ManagedRole, target: Building | Building[], floorId?: string): string {
+  const buildings = Array.isArray(target) ? target : [target];
   if (role === "operator") {
+    const building = buildings[0];
+    if (!building) return "Operator Gedung";
     const floor = building.floors.find((item) => item.id === floorId);
     return `Operator ${building.name}${floor ? ` Lantai ${floor.number}` : ""}`;
   }
-  return `Admin ${building.name}`;
+  if (buildings.length === 0) return "Admin Gedung";
+  if (buildings.length === 1) return `Admin ${buildings[0].name}`;
+  if (buildings.length === 2) return `Admin ${buildings[0].name} & ${buildings[1].name}`;
+  return `Admin ${buildings[0].name} (+${buildings.length - 1} gedung lainnya)`;
 }

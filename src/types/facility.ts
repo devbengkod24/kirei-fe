@@ -2,12 +2,14 @@
 
 export type RoomCategory = "kelas" | "lab" | "meeting" | "auditorium" | "galeri";
 
+export type BuildingKind = "gedung" | "gor";
+
 export interface FloorPlanRoom {
   id: string;
   /** e.g. "H.5.1" */
   code: string;
   category: RoomCategory;
-  /** Seats, set by admin fakultas in Kelola Denah; null until filled in. */
+  /** Seats, set by admin gedung in Kelola Denah; null until filled in. */
   capacity: number | null;
   /** Position and size on the floor plan, in the floor's plan units. */
   x: number;
@@ -28,9 +30,15 @@ export interface Floor {
 export interface Building {
   id: string;
   name: string;
-  /** null for university buildings */
+  /** "gedung" for classroom/office buildings, "gor" for sports halls. Defaults to "gedung". */
+  kind?: BuildingKind;
+  /** null for university buildings and GOR */
   fakultasId: string | null;
   fakultasName: string | null;
+  /** True when all rooms inside are locked to Admin Universitas (BIUM), e.g. Gedung E. */
+  lockedToUniversity?: boolean;
+  /** Whether borrowers can reserve units in this building/GOR. Defaults to true. */
+  isActive?: boolean;
   floors: Floor[];
 }
 

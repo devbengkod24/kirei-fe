@@ -7,7 +7,9 @@ import { CAPS_LABEL_CLASS } from "@/components/form/Field";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { PasswordField } from "@/shared/profile/PasswordField";
+import type { Building } from "@/types/facility";
 import type { ManagedUser } from "@/types/managedUser";
+import { BuildingAccessChecklist } from "./BuildingAccessChecklist";
 import { passwordResetSchema, type PasswordResetValues } from "./userSchema";
 import { USER_TABS } from "./userTabs";
 
@@ -15,12 +17,16 @@ export interface UserDetailChanges {
   isActive: boolean;
   /** Set when the admin gave the account a new password. */
   newPassword: string | null;
+  /** Set when updating building/GOR access for an admin_gedung account. */
+  buildingIds?: string[];
 }
 
 export interface UserDetailDialogProps {
   user: ManagedUser;
-  /** Where the account belongs: a faculty, a building, or "Gedung H · Lantai 5" for an operator. Ormawa have none. */
+  /** Where the account belongs: a faculty, assigned buildings, or "Gedung H · Lantai 5" for an operator. */
   placement?: string;
+  /** Available buildings/GOR for editing hak akses of admin_gedung accounts. */
+  buildings?: Building[];
   onClose: () => void;
   onSave: (changes: UserDetailChanges) => void;
 }
@@ -30,23 +36,51 @@ const STATUS_OPTIONS = [
   { value: false, label: "Tidak Aktif", mark: "✕", activeClass: "bg-surface text-danger shadow-sm" },
 ] as const;
 
+function sameIdSet(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) return false;
+  const setB = new Set(b);
+  return a.every((id) => setB.has(id));
+}
+
 /**
- * Account details, the active switch, and an optional new password for an owner who lost theirs.
- * An inactive account cannot sign in; it is not a penalty.
+ * Account details, optional building access assignment (for admin_gedung), the active switch,
+ * and an optional new password for an owner who lost theirs.
  */
-export function UserDetailDialog({ user, placement, onClose, onSave }: UserDetailDialogProps) {
+export function UserDetailDialog({ user, placement, buildings, onClose, onSave }: UserDetailDialogProps) {
   const [isActive, setIsActive] = useState(user.isActive);
+  const initialBuildingIds = user.buildingIds ?? [];
+  const [buildingIds, setBuildingIds] = useState<string[]>(initialBuildingIds);
+  const [buildingError, setBuildingError] = useState<string | undefined>(undefined);
+
   const passwordForm = useForm<PasswordResetValues>({
     resolver: zodResolver(passwordResetSchema),
     defaultValues: { password: "", confirmation: "" },
   });
   const { errors } = passwordForm.formState;
   const [password, confirmation] = useWatch({ control: passwordForm.control, name: ["password", "confirmation"] });
-  const roleLabel = USER_TABS[user.role].label;
-  const dirty = isActive !== user.isActive || Boolean(password || confirmation);
 
-  // Empty password fields keep the old password; the schema allows that.
-  const submit = passwordForm.handleSubmit((values) => onSave({ isActive, newPassword: values.password || null }));
+  const canEditBuildings = user.role === "admin_gedung" && Array.isArray(buildings);
+  const buildingsChanged = canEditBuildings && !sameIdSet(buildingIds, initialBuildingIds);
+  const roleLabel = USER_TABS[user.role].label;
+  const dirty = isActive !== user.isActive || Boolean(password || confirmation) || buildingsChanged;
+
+  const submit = passwordForm.handleSubmit((values) => {
+    if (canEditBuildings) {
+      const validIds = new Set(buildings.filter((item) => !item.lockedToUniversity).map((item) => item.id));
+      const nextIds = buildingIds.filter((id) => validIds.has(id));
+      if (nextIds.length === 0) {
+        setBuildingError("Pilih minimal satu gedung atau GOR yang dikelola.");
+        return;
+      }
+      onSave({
+        isActive,
+        newPassword: values.password || null,
+        buildingIds: nextIds,
+      });
+      return;
+    }
+    onSave({ isActive, newPassword: values.password || null });
+  });
 
   return (
     <Modal
@@ -78,7 +112,7 @@ export function UserDetailDialog({ user, placement, onClose, onSave }: UserDetai
             )}
             {placement && (
               <>
-                <dt className="sr-only">{user.floor ? "Tempat tugas" : user.buildingId ? "Gedung" : "Fakultas"}</dt>
+                <dt className="sr-only">{user.floor ? "Tempat tugas" : user.buildingIds ? "Hak akses gedung" : "Fakultas"}</dt>
                 <dd className="text-xs text-muted">{placement}</dd>
               </>
             )}
@@ -86,6 +120,18 @@ export function UserDetailDialog({ user, placement, onClose, onSave }: UserDetai
             <dd className="mt-1 text-sm break-all">{user.email}</dd>
           </dl>
         </div>
+
+        {canEditBuildings && (
+          <BuildingAccessChecklist
+            buildings={buildings}
+            selectedIds={buildingIds}
+            onChange={(next) => {
+              setBuildingIds(next);
+              setBuildingError(undefined);
+            }}
+            error={buildingError}
+          />
+        )}
 
         <fieldset className="flex flex-col gap-1">
           <legend className={`${CAPS_LABEL_CLASS} mb-1`}>Status akun {roleLabel.toLowerCase()}</legend>

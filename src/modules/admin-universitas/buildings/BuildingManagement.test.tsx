@@ -1,0 +1,67 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { MOCK_BUILDINGS } from "@/mocks/facilities";
+import { MOCK_FAKULTAS } from "@/mocks/fakultas";
+import { MOCK_MANAGED_USERS } from "@/mocks/users";
+import { BuildingManagement } from "./BuildingManagement";
+
+const ADMINS = MOCK_MANAGED_USERS.filter((user) => user.role === "admin_gedung");
+
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
+    this.open = false;
+  };
+});
+
+afterEach(cleanup);
+
+describe("BuildingManagement", () => {
+  it("lists buildings and GOR along with assigned admin emails and BIUM lock status", () => {
+    render(<BuildingManagement buildings={MOCK_BUILDINGS} admins={ADMINS} fakultasOptions={MOCK_FAKULTAS} />);
+
+    expect(screen.getAllByText("Gedung H").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Gedung D").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Gedung I").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Gedung E").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("GOR Udinus").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Admin Universitas (BIUM)").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("admin.gor@dinus.ac.id").length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "Atur Admin Gedung" }).getAttribute("href")).toBe("/admin/pengguna?tab=admin_gedung");
+  });
+
+  it("filters facilities by type and adds a new building", async () => {
+    render(<BuildingManagement buildings={MOCK_BUILDINGS} admins={ADMINS} fakultasOptions={MOCK_FAKULTAS} />);
+
+    fireEvent.change(screen.getByLabelText("Filter jenis fasilitas"), { target: { value: "gor" } });
+    expect(screen.queryAllByText("Gedung H")).toHaveLength(0);
+    expect(screen.getAllByText("GOR Udinus").length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole("button", { name: "+ Tambah Gedung / GOR" }));
+    const dialog = screen.getByRole("dialog", { name: "Tambah Gedung / GOR" });
+
+    fireEvent.change(within(dialog).getByLabelText("Nama gedung"), { target: { value: "Gedung K" } });
+    fireEvent.change(within(dialog).getByLabelText("Daftar lantai"), { target: { value: "1, 2, 3, 4" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Tambah Fasilitas" }));
+
+    await waitFor(() => expect(screen.getAllByText("Gedung K").length).toBeGreaterThan(0));
+    expect(screen.getByRole("status").textContent).toContain("Gedung K (Gedung) ditambahkan");
+  });
+
+  it("adds a new GOR facility", async () => {
+    render(<BuildingManagement buildings={MOCK_BUILDINGS} admins={ADMINS} fakultasOptions={MOCK_FAKULTAS} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "+ Tambah Gedung / GOR" }));
+    const dialog = screen.getByRole("dialog", { name: "Tambah Gedung / GOR" });
+
+    fireEvent.click(within(dialog).getByRole("radio", { name: /GOR/i }));
+    fireEvent.change(within(dialog).getByLabelText("Nama GOR"), { target: { value: "GOR Futsal Selatan" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Tambah Fasilitas" }));
+
+    await waitFor(() => expect(screen.getAllByText("GOR Futsal Selatan").length).toBeGreaterThan(0));
+    expect(screen.getByRole("status").textContent).toContain("GOR Futsal Selatan (GOR) ditambahkan");
+  });
+});

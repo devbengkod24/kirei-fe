@@ -15,7 +15,7 @@ export const LOGIN_PATH = "/login";
 const ROLE_HOME: Partial<Record<UserRole, string>> = {
   organisasi: "/dashboard",
   dosen: "/dashboard",
-  admin_fakultas: "/gedung/dashboard",
+  admin_gedung: "/gedung/dashboard",
   admin_universitas: "/admin/dashboard",
   operator: "/operator",
 };
@@ -25,9 +25,14 @@ export function homeFor(role: UserRole): string | null {
   return ROLE_HOME[role] ?? null;
 }
 
-/** Demo accounts offered for quick login, limited to roles that have screens. */
+/** Demo accounts offered for quick login, limited to one account per role that has screens. */
 export function getDemoAccounts(): CurrentUser[] {
-  return MOCK_ACCOUNTS.filter((user) => homeFor(user.role) !== null);
+  const seen = new Set<UserRole>();
+  return MOCK_ACCOUNTS.filter((user) => {
+    if (homeFor(user.role) === null || seen.has(user.role)) return false;
+    seen.add(user.role);
+    return true;
+  });
 }
 
 /** The demo user a mock-mode cookie value names. */

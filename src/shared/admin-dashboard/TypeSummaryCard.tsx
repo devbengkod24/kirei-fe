@@ -2,11 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { STAT_TONES } from "@/shared/admin-dashboard/StatTile";
 import { RESERVATION_TYPE_LABEL } from "@/shared/reservation/reservationTypes";
-import type { TypeSummary } from "./getUniversityDashboard";
+import type { ReservationType } from "@/types/reservation";
+
+export interface TypeSummary {
+  type: ReservationType;
+  /** Approved or finished reservations that start today. */
+  today: number;
+  /** Requests still waiting for a decision, any date. */
+  pending: number;
+  activeUnits: number;
+  totalUnits: number;
+}
 
 export interface TypeSummaryCardProps {
   summary: TypeSummary;
-  /** Shown after the type, e.g. "FIK" when the faculty filter is on, or "Universitas". */
+  /** Shown after the type, e.g. "FIK", "Universitas", or "Gedung H". */
   scopeLabel: string;
   href: string;
   tone: keyof typeof STAT_TONES;
@@ -23,10 +33,10 @@ export function TypeSummaryCard({ summary, scopeLabel, href, tone }: TypeSummary
       className={`group flex flex-col gap-3 rounded-md p-3 transition-shadow hover:shadow-[inset_0_0_0_1px_currentColor] ${STAT_TONES[tone]}`}
     >
       <span className="flex items-center justify-between gap-2 text-xs font-medium">
-        <span>
+        <span className="min-w-0 truncate">
           {label} <span className="font-normal opacity-80">· {scopeLabel}</span>
         </span>
-        <Image src="/icons/chevron-right-all.svg" alt="" width={5} height={8} className="opacity-60 group-hover:opacity-100" />
+        <Image src="/icons/chevron-right-all.svg" alt="" width={5} height={8} className="shrink-0 opacity-60 group-hover:opacity-100" />
       </span>
       <dl aria-hidden="true" className="grid grid-cols-3 gap-2">
         <div className="flex flex-col-reverse gap-1">
