@@ -18,6 +18,29 @@ const ROOMS: Room[] = [
   },
 ];
 
+const TWO_ROOMS: Room[] = [
+  {
+    id: "room-h-5-1",
+    code: "H.5.1",
+    type: "ruang_kelas",
+    buildingId: "gedung-h",
+    floor: 5,
+    isActive: true,
+    photoUrl: "/images/rooms/sample-room.png",
+    plan: null,
+  },
+  {
+    id: "room-h-5-2",
+    code: "H.5.2",
+    type: "lab",
+    buildingId: "gedung-h",
+    floor: 5,
+    isActive: false,
+    photoUrl: "/images/rooms/sample-room.png",
+    plan: null,
+  },
+];
+
 beforeAll(() => {
   // jsdom has no modal dialog support.
   HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
@@ -118,5 +141,87 @@ describe("RoomManager", () => {
     fireEvent.click(screen.getByRole("button", { name: "Edit Kelas H.5.1" }));
     const dialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
     expect(within(dialog).queryByText(/Dikelola oleh/)).toBeNull();
+  });
+
+  it("omits photo UI, Pilih banyak, and Ubah gambar for admin gedung while keeping two-column room selection", () => {
+    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager={false} canAddRoom />);
+
+    expect(screen.queryByRole("button", { name: /Pilih banyak/i })).toBeNull();
+    expect(screen.queryByText("Ubah gambar")).toBeNull();
+
+    const detail = screen.getByRole("region", { name: "Detail ruangan" });
+    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
+    expect(within(detail).queryByText("Foto default")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Lab H\.5\.2/ }));
+    expect(screen.getByRole("button", { name: /Lab H\.5\.2/, pressed: true })).toBeTruthy();
+    expect(within(detail).getByRole("heading", { name: "Lab H.5.2" })).toBeTruthy();
+    expect(within(detail).getByRole("button", { name: "Edit Lab H.5.2" })).toBeTruthy();
+    expect(within(detail).getByText("Laboratorium")).toBeTruthy();
+    expect(within(detail).getByText("Lantai 5")).toBeTruthy();
+    expect(within(detail).getByText("Gedung H")).toBeTruthy();
+    expect(within(detail).getByText("Tidak Aktif")).toBeTruthy();
+    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
+
+    const addDialog = openAddDialog();
+    expect(within(addDialog).queryByText("Foto Ruangan")).toBeNull();
+    expect(within(addDialog).queryByText(/Unggah Foto|Ganti Foto|Hapus Foto/i)).toBeNull();
+    expect(addDialog.querySelector('input[type="file"]')).toBeNull();
+    fireEvent.click(within(addDialog).getByRole("button", { name: "Kembali" }));
+
+    fireEvent.click(within(detail).getByRole("button", { name: "Edit Lab H.5.2" }));
+    const editDialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
+    expect(within(editDialog).queryByText("Foto Ruangan")).toBeNull();
+    expect(within(editDialog).queryByText(/Unggah Foto|Ganti Foto|Hapus Foto/i)).toBeNull();
+    expect(editDialog.querySelector('input[type="file"]')).toBeNull();
+  });
+
+  it("omits photo UI and Ubah gambar for admin universitas while keeping room detail, manager edit, and bulk manager selection", async () => {
+    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager canAddRoom={false} />);
+
+    const detail = screen.getByRole("region", { name: "Detail ruangan" });
+    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
+    expect(within(detail).queryByText("Foto default")).toBeNull();
+    expect(within(detail).getByText("Dikelola oleh :")).toBeTruthy();
+    expect(within(detail).getByText("Admin Gedung H")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Lab H\.5\.2/ }));
+    expect(within(detail).getByRole("heading", { name: "Lab H.5.2" })).toBeTruthy();
+    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
+
+    fireEvent.click(within(detail).getByRole("button", { name: "Edit Lab H.5.2" }));
+    const editDialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
+    expect(within(editDialog).queryByText("Foto Ruangan")).toBeNull();
+    expect(editDialog.querySelector('input[type="file"]')).toBeNull();
+    expect(within(editDialog).getByLabelText("Dikelola oleh")).toBeTruthy();
+    fireEvent.change(within(editDialog).getByLabelText("Dikelola oleh"), { target: { value: "universitas" } });
+    fireEvent.click(within(editDialog).getByRole("button", { name: "Simpan" }));
+    await waitFor(() => expect(within(detail).getByText("Admin Universitas")).toBeTruthy());
+    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Pilih banyak" }));
+    expect(screen.queryByText("Ubah gambar")).toBeNull();
+    expect(document.querySelector('input[type="file"]')).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /Kelas H\.5\.1/ }));
+    fireEvent.change(screen.getByLabelText("Pengelola baru"), { target: { value: "universitas" } });
+    fireEvent.click(screen.getByRole("button", { name: "Ganti pengelola" }));
+
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("1 ruangan sekarang dikelola Admin Universitas."));
+
+    fireEvent.click(screen.getByRole("button", { name: "Selesai memilih" }));
+    expect(within(screen.getByRole("region", { name: "Detail ruangan" })).queryByRole("img", { name: /Foto/i })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Kelas H\.5\.1/ }));
+    expect(within(screen.getByRole("region", { name: "Detail ruangan" })).getByText("Admin Universitas")).toBeTruthy();
+  });
+
+  it("shows empty floor/type filter state without photo UI", () => {
+    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager={false} canAddRoom />);
+
+    fireEvent.change(screen.getByLabelText("Tipe"), { target: { value: "auditorium" } });
+    expect(screen.getByText(/Tidak ada ruangan aula \/ auditorium di Gedung H lantai 5\./i)).toBeTruthy();
+    const detail = screen.getByRole("region", { name: "Detail ruangan" });
+    expect(within(detail).getByText("Pilih ruangan untuk melihat detailnya.")).toBeTruthy();
+    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
   });
 });

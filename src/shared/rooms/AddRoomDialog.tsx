@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import type { Building, Room, RoomType } from "@/types/room";
 import { ROOM_TYPE_LABEL } from "./room-labels";
-import { RoomPhotoField, RoomStatusField } from "./RoomFormFields";
-import type { RoomPhotoChange } from "./roomPhoto";
+import { RoomStatusField } from "./RoomFormFields";
 
 export interface AddRoomDialogProps {
   /** The building picked in the Lokasi filter; the new room goes there. */
@@ -17,7 +16,7 @@ export interface AddRoomDialogProps {
   /** Codes of every room, to reject duplicates before the API does. */
   takenCodes: string[];
   onClose: () => void;
-  onSave: (room: Room, photo: RoomPhotoChange) => void;
+  onSave: (room: Room) => void;
 }
 
 interface Errors {
@@ -31,7 +30,6 @@ export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onS
   const [type, setType] = useState<RoomType | "">("");
   const [floor, setFloor] = useState(initialFloor);
   const [isActive, setIsActive] = useState(true);
-  const [photo, setPhoto] = useState<RoomPhotoChange>({ kind: "keep" });
   const [errors, setErrors] = useState<Errors>({});
 
   const submit = (event: React.FormEvent) => {
@@ -42,9 +40,9 @@ export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onS
     else if (takenCodes.includes(trimmed)) next.code = `Ruangan ${trimmed} sudah ada.`;
     if (!type) next.type = "Pilih tipe ruangan.";
     if (next.code || next.type || !type) return setErrors(next);
-    // TODO: POST the room through the orval client (multipart with the photo); map 422 with lib/api/form-errors.
+    // TODO: POST the room through the orval client; map 422 with lib/api/form-errors.
     // TODO: align RoomType with the API (kelas, lab, meeting, auditorium, gor).
-    onSave({ id: crypto.randomUUID(), code: trimmed, type, buildingId: building.id, floor, isActive, photoUrl: null, plan: null }, photo);
+    onSave({ id: crypto.randomUUID(), code: trimmed, type, buildingId: building.id, floor, isActive, photoUrl: null, plan: null });
   };
 
   return (
@@ -64,7 +62,6 @@ export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onS
       }
     >
       <form id="add-room-form" onSubmit={submit} noValidate className="flex flex-col gap-3">
-        <RoomPhotoField savedUrl={null} photo={photo} onChange={setPhoto} alt={`Foto ${code.trim() || "ruangan baru"}`} />
         <Field label="Nama Ruangan" htmlFor="new-room-code" error={errors.code}>
           <input
             id="new-room-code"

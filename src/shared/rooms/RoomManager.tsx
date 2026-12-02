@@ -23,25 +23,11 @@ import {
 import {
   applyRoomEdits,
   editManyRooms,
-  localPhotoUrl,
   ROOM_ADDITIONS_NAME,
   ROOM_EDITS_NAME,
   roomAdditionsSchema,
   roomEditsSchema,
 } from "./roomEdits";
-import { RoomPhotoImage } from "./RoomPhotoImage";
-import {
-  ROOM_PHOTO_ACCEPT,
-  roomPhotoSchema,
-  type RoomPhotoChange,
-} from "./roomPhoto";
-
-async function applyPhoto(room: Room, photo: RoomPhotoChange): Promise<Room> {
-  if (photo.kind === "replace")
-    return { ...room, photoUrl: await localPhotoUrl(photo.file) };
-  if (photo.kind === "remove") return { ...room, photoUrl: null };
-  return room;
-}
 
 const NO_EDITS: Record<string, Room> = {};
 const NO_ADDITIONS: Room[] = [];
@@ -54,9 +40,6 @@ export interface RoomManagerProps {
   /** Admin gedung only: Tambah Ruangan. Admin universitas does not add rooms. */
   canAddRoom: boolean;
 }
-
-const FILE_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-md border px-4 text-sm font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-border-focus";
 
 /** Kelola Ruangan: pick a building floor, then edit one room, or switch to Pilih banyak to change several at once. */
 export function RoomManager({
@@ -88,7 +71,6 @@ export function RoomManager({
   // Pilih banyak: the chosen rooms stay chosen while the filters change.
   const [picking, setPicking] = useState(false);
   const [pickedIds, setPickedIds] = useState<ReadonlySet<string>>(new Set());
-  const [bulkPhotoError, setBulkPhotoError] = useState<string>();
   const [bulkManagedBy, setBulkManagedBy] = useState<RoomManagedBy | "">("");
 
   const building = buildings.find((item) => item.id === buildingId);
@@ -121,20 +103,7 @@ export function RoomManager({
   const stopPicking = () => {
     setPicking(false);
     setPickedIds(new Set());
-    setBulkPhotoError(undefined);
     setBulkManagedBy("");
-  };
-
-  const changePickedPhotos = async (file: File | undefined) => {
-    if (!file || picked.length === 0) return;
-    const parsed = roomPhotoSchema.safeParse(file);
-    if (!parsed.success)
-      return setBulkPhotoError(parsed.error.issues[0]?.message);
-    setBulkPhotoError(undefined);
-    // TODO: send the photo once with the room ids through the orval client.
-    const photoUrl = await localPhotoUrl(parsed.data);
-    setEdits(editManyRooms(allRooms, edits, pickedIds, { photoUrl }));
-    setNotice(`Foto ${picked.length} ruangan diganti.`);
   };
 
   const changePickedManager = () => {
@@ -213,25 +182,29 @@ export function RoomManager({
             ))}
           </SelectInput>
         </FilterField>
-        <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
-          {canAddRoom && !picking && (
-            <Button
-              variant="primary"
-              onClick={() => setAdding(true)}
-              className="flex-1 sm:flex-none"
-            >
-              Tambah Ruangan
-            </Button>
-          )}
-          <Button
-            variant={picking ? "primary" : "primary-outline"}
-            aria-pressed={picking}
-            onClick={() => (picking ? stopPicking() : setPicking(true))}
-            className="flex-1 sm:flex-none"
-          >
-            {picking ? "Selesai memilih" : "Pilih banyak"}
-          </Button>
-        </div>
+        {(canAddRoom || canChangeManager) && (
+          <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
+            {canAddRoom && !picking && (
+              <Button
+                variant="primary"
+                onClick={() => setAdding(true)}
+                className="flex-1 sm:flex-none"
+              >
+                Tambah Ruangan
+              </Button>
+            )}
+            {canChangeManager && (
+              <Button
+                variant={picking ? "primary" : "primary-outline"}
+                aria-pressed={picking}
+                onClick={() => (picking ? stopPicking() : setPicking(true))}
+                className="flex-1 sm:flex-none"
+              >
+                {picking ? "Selesai memilih" : "Pilih banyak"}
+              </Button>
+            )}
+          </div>
+        )}
       </Card>
 
       <Toast message={notice} onDismiss={() => setNotice("")} />
@@ -304,7 +277,7 @@ export function RoomManager({
           className="hidden border-l border-border lg:block"
         />
 
-        {picking ? (
+        {picking && canChangeManager ? (
           <Card
             as="section"
             aria-labelledby="picked-title"
@@ -344,72 +317,36 @@ export function RoomManager({
               </ul>
             )}
 
-            <div className="flex flex-col gap-1 border-t border-border pt-3">
-              <label
-                className={`${FILE_BUTTON} ${
-                  picked.length === 0
-                    ? "cursor-not-allowed border-border text-muted"
-                    : "cursor-pointer border-primary bg-surface text-primary hover:bg-primary-soft"
-                }`}
-              >
-                <input
-                  type="file"
-                  accept={ROOM_PHOTO_ACCEPT}
-                  disabled={picked.length === 0}
-                  className="sr-only"
-                  aria-describedby={
-                    bulkPhotoError ? "bulk-photo-error" : undefined
+            <div className="flex flex-col gap-2 border-t border-border pt-3">
+              <Field label="Pengelola baru" htmlFor="bulk-manager">
+                <SelectInput
+                  id="bulk-manager"
+                  value={bulkManagedBy}
+                  onChange={(event) =>
+                    setBulkManagedBy(event.target.value as RoomManagedBy)
                   }
-                  onChange={(event) => {
-                    void changePickedPhotos(event.target.files?.[0]);
-                    event.target.value = "";
-                  }}
-                />
-                Ubah gambar
-              </label>
-              {bulkPhotoError && (
-                <p
-                  id="bulk-photo-error"
-                  role="alert"
-                  className="text-[11px] text-danger"
                 >
-                  {bulkPhotoError}
-                </p>
-              )}
+                  <option value="" disabled>
+                    Pilih pengelola
+                  </option>
+                  <option value="gedung">
+                    {pickedBuildingIds.size === 0
+                      ? "Admin gedung"
+                      : pickedBuildingAdmin}
+                  </option>
+                  <option value="universitas">
+                    {managedByLabel("universitas", "")}
+                  </option>
+                </SelectInput>
+              </Field>
+              <Button
+                variant="primary-outline"
+                disabled={picked.length === 0 || !bulkManagedBy}
+                onClick={changePickedManager}
+              >
+                Ganti pengelola
+              </Button>
             </div>
-
-            {canChangeManager && (
-              <div className="flex flex-col gap-2 border-t border-border pt-3">
-                <Field label="Pengelola baru" htmlFor="bulk-manager">
-                  <SelectInput
-                    id="bulk-manager"
-                    value={bulkManagedBy}
-                    onChange={(event) =>
-                      setBulkManagedBy(event.target.value as RoomManagedBy)
-                    }
-                  >
-                    <option value="" disabled>
-                      Pilih pengelola
-                    </option>
-                    <option value="gedung">
-                      {pickedBuildingIds.size === 0
-                        ? "Admin gedung"
-                        : pickedBuildingAdmin}
-                    </option>
-                    <option value="universitas">
-                      {managedByLabel("universitas", "")}
-                    </option>
-                  </SelectInput>
-                </Field>
-                <Button
-                  variant="primary-outline"
-                  disabled={picked.length === 0 || !bulkManagedBy}
-                  onClick={changePickedManager}
-                >
-                  Ganti pengelola
-                </Button>
-              </div>
-            )}
           </Card>
         ) : (
           <Card
@@ -419,13 +356,6 @@ export function RoomManager({
           >
             {selected ? (
               <>
-                <div className="relative aspect-[339/189] overflow-hidden rounded-md border border-border bg-page">
-                  <RoomPhotoImage
-                    url={selected.photoUrl}
-                    alt={`Foto ${roomTitle(selected)}`}
-                    sizes="363px"
-                  />
-                </div>
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-xl font-semibold">
                     {roomTitle(selected)}
@@ -493,8 +423,7 @@ export function RoomManager({
           initialFloor={floor}
           takenCodes={rooms.map((room) => room.code)}
           onClose={() => setAdding(false)}
-          onSave={async (room, photo) => {
-            const saved = await applyPhoto(room, photo);
+          onSave={(saved) => {
             setAdditions([...additions, saved]);
             setAdding(false);
             setType("semua");
@@ -514,8 +443,7 @@ export function RoomManager({
             .filter((room) => room.id !== selected.id)
             .map((room) => room.code)}
           onClose={() => setEditing(false)}
-          onSave={async (updated, photo) => {
-            const saved = await applyPhoto(updated, photo);
+          onSave={(saved) => {
             setEdits({ ...edits, [saved.id]: saved });
             // a new type would hide the room behind the type filter
             if (type !== "semua" && saved.type !== type) setType("semua");

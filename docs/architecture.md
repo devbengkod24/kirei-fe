@@ -131,7 +131,7 @@ src/modules/admin-gedung/lecturer-schedule/  → Kelola Jadwal: timeline jadwal 
 src/shared/floor-timeline/                     → timeline ruangan ala editor video (FloorTimeline, slots, kartu detail), dipakai operator dan Kelola Jadwal
 src/shared/layout/RoleShell.tsx                → shell + menu ikon, dipakai semua role
 src/shared/admin-dashboard/                    → dashboard admin (stat, grafik mingguan, reservasi hari ini, laporan)
-src/shared/rooms/                              → Kelola Ruangan + dialog edit (termasuk foto ruangan, roomPhoto.ts)
+src/shared/rooms/                              → Kelola Ruangan + dialog tambah/edit ruangan (tanpa unggah foto)
 src/shared/reservation-form/                   → Reservasi Internal memakai RoomReservationForm yang sama dengan peminjam (mode="internal", scope fakultas); mode diatur di bookingMode.ts
 src/shared/reservation-management/             → Kelola Reservasi: tab Persetujuan/Riwayat sebagai URL, prop tipe
 src/shared/reports/, src/shared/announcements/ → daftar + filter (logika filter murni, ada tes)

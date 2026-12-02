@@ -13,6 +13,8 @@ export default async function Page() {
       tipe="ruangan"
       requester={{ name: user.name, fakultasId: user.fakultasId }}
       owner={borrowerOwner(user)}
+      // The breadcrumb above takes about 3.25rem more than the admin gedung page.
+      fitClassName="lg:h-[calc(100dvh-10.5rem)]"
       {...borrowerBooking(user.role, "ruangan")}
     />
   );

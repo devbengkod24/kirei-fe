@@ -3,12 +3,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { SelectInput } from "@/components/form/Field";
 import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
 import { Card } from "@/components/ui/Card";
 import { MaskIcon } from "@/components/ui/MaskIcon";
-import { ROOM_CLOSE_TIME, ROOM_OPEN_TIME } from "@/config/reservation";
 import {
   addDaysToKey,
   formatDateLongWIB,
@@ -16,12 +15,7 @@ import {
   toWibDateKey,
   wibToIso,
 } from "@/lib/date";
-import type {
-  Building,
-  FloorPlanRoom,
-  RoomCategory,
-  UnitBooking,
-} from "@/types/facility";
+import type { Building, FloorPlanRoom, UnitBooking } from "@/types/facility";
 import { BOOKING_MODES, type BookingMode } from "./bookingMode";
 import {
   crossFacultyApprover,
@@ -31,9 +25,8 @@ import {
   toIsoRange,
 } from "./availability";
 import { toRoomReservationRequest } from "./createReservation";
-import { ROOM_CATEGORY_LABEL, ROOM_STATUS_LABEL } from "./labels";
-import { LetterPanel, ReviewButton } from "./LetterPanel";
-import { PanelHeading } from "./PanelHeading";
+import { ROOM_STATUS_LABEL } from "./labels";
+import { ReviewButton } from "./LetterPanel";
 import { ReservationSteps, STEPS_BY_TYPE } from "./ReservationSteps";
 import {
   ReservationSubmitDialog,
@@ -41,7 +34,6 @@ import {
 } from "./ReservationSubmitDialog";
 import { RoomBookingCalendar } from "./RoomBookingCalendar";
 import { RoomPreview } from "./RoomPreview";
-import { TimeWheel } from "./TimeWheel";
 import {
   ROOM_RESERVATION_FIELD_MAP,
   SCHEDULE_FIELDS,
@@ -82,18 +74,12 @@ export interface RoomReservationFormProps {
   purposePlaceholder?: string;
   links: ReservationLinks;
   /**
-   * Internal mode only: height classes that make the form fill the screen below the page header,
+   * Height classes that make the form fill the desktop viewport below the page header,
    * so the page itself does not scroll (the calendar scrolls inside).
    */
   fitClassName?: string;
 }
 
-const CATEGORIES = Object.keys(ROOM_CATEGORY_LABEL) as RoomCategory[];
-
-const FIELD_ROW =
-  "flex min-h-11 items-center gap-2 rounded-md border border-border px-2.5";
-const SELECT =
-  "min-h-11 w-full min-w-0 appearance-none rounded-sm bg-primary-soft py-1 pr-7 pl-2 text-center text-[11px] font-medium text-primary hover:bg-primary-tint lg:min-h-8";
 const ERROR = "text-[11px] text-danger";
 
 function firstFloorId(building: Building | undefined) {
@@ -115,7 +101,6 @@ export function RoomReservationForm({
 }: RoomReservationFormProps) {
   const { askPhone, withLetter, withDraft, needsApproval, requesterLabel, submittedText, minDaysAhead } =
     BOOKING_MODES[mode];
-  const compact = mode === "internal";
   // "Empty" data mode: floor plans saved in Kelola Denah and uploaded lecture schedules live in this browser.
   const buildings = useLiveBuildings(serverBuildings);
   const lectureBookings = useLiveLectureBookings(buildings, now);
@@ -145,25 +130,17 @@ export function RoomReservationForm({
   const { register, setValue, control, formState } = form;
   const { errors } = formState;
 
-  const [buildingId, floorId, date, startTime, endTime, roomId, letter] =
-    useWatch({
-      control,
-      name: [
-        "buildingId",
-        "floorId",
-        "date",
-        "startTime",
-        "endTime",
-        "roomId",
-        "letter",
-      ],
-    });
-  const [category, setCategory] = useState<RoomCategory | null>(null);
+  const [buildingId, floorId, date, startTime, endTime, roomId] = useWatch({
+    control,
+    name: ["buildingId", "floorId", "date", "startTime", "endTime", "roomId"],
+  });
+  // Reason panel for a room that cannot be picked; it closes once that room becomes pickable again.
+  const [inspectedRoomId, setInspectedRoomId] = useState<string | null>(null);
   const flow = useReservationSubmit(form, {
     defaults,
     toRequest: toRoomReservationRequest,
     fieldMap: ROOM_RESERVATION_FIELD_MAP,
-    onReset: () => setCategory(null),
+    onReset: () => setInspectedRoomId(null),
     toDraft: (values) => {
       const chosen = buildings.find((b) => b.id === values.buildingId);
       return {
@@ -199,7 +176,7 @@ export function RoomReservationForm({
         bookings,
         startsAt: range?.startsAt ?? null,
         endsAt: range?.endsAt ?? null,
-        category,
+        category: null,
         selectedRoomId: roomId,
         canUseBookedSlot,
       }),
@@ -219,8 +196,6 @@ export function RoomReservationForm({
       ? crossFacultyApprover(requester.fakultasId, building)
       : null;
 
-  // Reason panel for a room that cannot be picked; it closes once that room becomes pickable again.
-  const [inspectedRoomId, setInspectedRoomId] = useState<string | null>(null);
   const inspectedCandidate =
     floor?.rooms.find((room) => room.id === inspectedRoomId) ?? null;
   const inspectedStatus = inspectedCandidate
@@ -283,36 +258,6 @@ export function RoomReservationForm({
     </option>
   ));
 
-  const buildingSelect = (
-    <div className="relative flex-1">
-      <select id="reservation-building" className={SELECT} {...buildingField}>
-        {buildingOptions}
-      </select>
-      <Image
-        src="/icons/caret-down.svg"
-        alt=""
-        width={16}
-        height={16}
-        className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2"
-      />
-    </div>
-  );
-
-  const floorSelect = (
-    <div className="relative flex-1">
-      <select id="reservation-floor" className={SELECT} {...floorField}>
-        {floorOptions}
-      </select>
-      <Image
-        src="/icons/caret-down.svg"
-        alt=""
-        width={16}
-        height={16}
-        className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2"
-      />
-    </div>
-  );
-
   const dateInputProps = {
     id: "reservation-date",
     type: "date",
@@ -320,27 +265,6 @@ export function RoomReservationForm({
     "aria-invalid": errors.date ? true : undefined,
     ...register("date"),
   } as const;
-
-  const categoryFilter = (
-    <div role="group" aria-label="Filter jenis ruangan" className="flex flex-wrap gap-2">
-      {CATEGORIES.map((option) => {
-        const active = option === category;
-        return (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={active}
-            onClick={() => setCategory(active ? null : option)}
-            className={`min-h-11 cursor-pointer rounded-inner px-2.5 text-[11px] font-medium tracking-wide sm:min-h-8 ${
-              active ? "bg-primary-soft text-primary" : "bg-chip text-muted hover:bg-border"
-            }`}
-          >
-            {ROOM_CATEGORY_LABEL[option]}
-          </button>
-        );
-      })}
-    </div>
-  );
 
   const calendar =
     floor && floor.rooms.length > 0 ? (
@@ -355,8 +279,8 @@ export function RoomReservationForm({
         onSelectRoom={selectRoom}
         onPickGap={pickRoomGap}
         onInspect={(room) => setInspectedRoomId(room.id === inspectedRoomId ? null : room.id)}
-        fill={compact}
-        showHint={!compact}
+        fill
+        showHint={false}
       />
     ) : (
       <p className="flex min-h-48 flex-1 items-center justify-center rounded-lg border border-border px-6 text-center text-xs text-muted">
@@ -378,30 +302,21 @@ export function RoomReservationForm({
           Tutup
         </button>
       </p>
-      {inspectedStatus === "filtered" ? (
-        <p>
-          Ruangan ini {ROOM_CATEGORY_LABEL[inspectedRoom.category]}, bukan {category ? ROOM_CATEGORY_LABEL[category] : ""}.
-          Ganti filter jenis ruangan untuk memilihnya.
+      <p>
+        Sudah dipesan pada jam yang Anda pilih ({startTime.replace(":", ".")} - {endTime.replace(":", ".")} WIB). Pilih
+        jam lain atau ruangan lain.
+      </p>
+      {inspectedBookings.length > 0 && (
+        <p className="text-muted">
+          Terpakai pada {formatDateLongWIB(wibToIso(date, "12:00"))}:{" "}
+          {inspectedBookings
+            .map(
+              (booking) =>
+                `${formatTimeSpanWIB(booking.startsAt, booking.endsAt)} WIB${booking.label ? ` (${booking.label})` : ""}`,
+            )
+            .join(", ")}
+          .
         </p>
-      ) : (
-        <>
-          <p>
-            Sudah dipesan pada jam yang Anda pilih ({startTime.replace(":", ".")} - {endTime.replace(":", ".")} WIB). Pilih
-            jam lain atau ruangan lain.
-          </p>
-          {inspectedBookings.length > 0 && (
-            <p className="text-muted">
-              Terpakai pada {formatDateLongWIB(wibToIso(date, "12:00"))}:{" "}
-              {inspectedBookings
-                .map(
-                  (booking) =>
-                    `${formatTimeSpanWIB(booking.startsAt, booking.endsAt)} WIB${booking.label ? ` (${booking.label})` : ""}`,
-                )
-                .join(", ")}
-              .
-            </p>
-          )}
-        </>
       )}
     </div>
   );
@@ -491,204 +406,67 @@ export function RoomReservationForm({
     </ReservationSubmitDialog>
   );
 
-  if (compact) {
-    // Reservasi Internal: filters on top, calendar and the chosen room side by side, sized to the screen.
-    // The time comes from the slot picked on the calendar, so there is no time picker.
-    return (
-      <FormProvider {...form}>
-        <form noValidate onSubmit={(event) => event.preventDefault()} className={`flex flex-col gap-3 ${fitClassName}`}>
-          <Card as="section" aria-label="Lokasi dan tanggal" className="flex flex-wrap items-center gap-2 p-3">
-            {/* Admin gedung manages one building, so there is nothing to pick; admin universitas picks one. */}
-            {buildings.length > 1 && (
-              <FilterField label="Lokasi :" htmlFor="reservation-building">
-                <SelectInput id="reservation-building" className={FILTER_SELECT_CLASS} {...buildingField}>
-                  {buildingOptions}
-                </SelectInput>
-              </FilterField>
-            )}
-            <FilterField label="Lantai" htmlFor="reservation-floor">
-              <SelectInput id="reservation-floor" className={FILTER_SELECT_CLASS} {...floorField}>
-                {floorOptions}
-              </SelectInput>
-            </FilterField>
-            <FilterField label="Tanggal" htmlFor="reservation-date">
-              <input {...dateInputProps} className={FILTER_INPUT_CLASS} />
-            </FilterField>
-            <ReviewButton onReview={openReview} className="sm:ml-auto sm:w-auto sm:px-6" />
-            {errors.date && <p className={`${ERROR} w-full`}>{errors.date.message}</p>}
-          </Card>
+  const baseSteps = buildings.length > 1 ? STEPS_BY_TYPE.ruangan.slice(0, 2) : STEPS_BY_TYPE.ruanganInternal;
+  const steps = withLetter ? [...baseSteps, STEPS_BY_TYPE.ruangan[2]] : baseSteps;
 
-          <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <Card className="flex min-h-0 flex-col gap-3 p-3">
-              <ReservationSteps steps={STEPS_BY_TYPE.ruanganInternal} />
-              {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
-                <p className="flex items-center gap-1.5 px-1 text-xs font-semibold">
-                  <MaskIcon src="/icons/calendar-outline.svg" size={14} className="text-muted" />
-                  <time dateTime={date}>{formatDateLongWIB(wibToIso(date, "12:00"))}</time>
-                </p>
-              )}
-              {calendar}
-              {inspectedPanel}
-              {roomError}
-              {(errors.startTime || errors.endTime) && (
-                <p role="alert" className={ERROR}>
-                  {errors.startTime?.message ?? errors.endTime?.message}
-                </p>
-              )}
-            </Card>
-
-            <Card as="section" aria-label="Ruangan dipilih" className="flex min-h-0 flex-col gap-3 overflow-y-auto p-3">
-              <RoomPreview room={selectedRoom} approver={approver} />
-              <p className="text-xs">
-                <span className="font-semibold">Waktu: </span>
-                {selectedRoom
-                  ? `${startTime.replace(":", ".")} - ${endTime.replace(":", ".")} WIB`
-                  : "pilih slot kosong pada kalender"}
-              </p>
-              {rulesSection}
-            </Card>
-          </div>
-
-          {submitDialog}
-        </form>
-      </FormProvider>
-    );
-  }
-
+  // Unified room reservation layout across all roles: top filters, side-by-side calendar and detail card.
+  // The time comes from the slot picked on the calendar, and letter/phone/purpose live inside the submit dialog.
   return (
     <FormProvider {...form}>
-      <form
-        noValidate
-        onSubmit={(event) => event.preventDefault()}
-        className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start"
-      >
-        <Card className="order-2 flex flex-col gap-3 p-3 lg:order-none lg:col-start-1 lg:row-start-1">
-          <ReservationSteps steps={withLetter ? STEPS_BY_TYPE.ruangan : STEPS_BY_TYPE.ruangan.slice(0, 3)} />
-          <hr className="border-border" />
+      <form noValidate onSubmit={(event) => event.preventDefault()} className={`flex flex-col gap-3 ${fitClassName}`}>
+        <Card as="section" aria-label="Lokasi dan tanggal" className="flex flex-wrap items-center gap-2 p-3">
+          {/* Admin gedung manages one building, so there is nothing to pick; multi-building roles pick one. */}
+          {buildings.length > 1 && (
+            <FilterField label="Lokasi :" htmlFor="reservation-building">
+              <SelectInput id="reservation-building" className={FILTER_SELECT_CLASS} {...buildingField}>
+                {buildingOptions}
+              </SelectInput>
+            </FilterField>
+          )}
+          <FilterField label="Lantai" htmlFor="reservation-floor">
+            <SelectInput id="reservation-floor" className={FILTER_SELECT_CLASS} {...floorField}>
+              {floorOptions}
+            </SelectInput>
+          </FilterField>
+          <FilterField label="Tanggal" htmlFor="reservation-date">
+            <input {...dateInputProps} className={FILTER_INPUT_CLASS} />
+          </FilterField>
+          <ReviewButton onReview={openReview} className="sm:ml-auto sm:w-auto sm:px-6" />
+          {minDaysAhead > 0 && (
+            <p className="w-full text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>
+          )}
+          {errors.date && <p className={`${ERROR} w-full`}>{errors.date.message}</p>}
+        </Card>
 
-          {categoryFilter}
-
-          <div className="flex flex-col gap-3">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <Card className="flex min-h-0 flex-col gap-3 p-3">
+            <ReservationSteps steps={steps} />
+            {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
+              <p className="flex items-center gap-1.5 px-1 text-xs font-semibold">
+                <MaskIcon src="/icons/calendar-outline.svg" size={14} className="text-muted" />
+                <time dateTime={date}>{formatDateLongWIB(wibToIso(date, "12:00"))}</time>
+              </p>
+            )}
             {calendar}
             {inspectedPanel}
             {roomError}
-            <RoomPreview room={selectedRoom} approver={approver} />
-          </div>
-
-          {rulesSection}
-        </Card>
-
-        <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-2">
-          <Card as="section" aria-labelledby="panel-location" className="order-1 flex flex-col gap-3 p-3 lg:order-none">
-            <PanelHeading id="panel-location" iconSrc="/icons/building-solid.svg" iconWidth={13} iconHeight={15}>
-              Gedung &amp; Lantai
-            </PanelHeading>
-            <div className={FIELD_ROW}>
-              <label htmlFor="reservation-building" className="shrink-0 text-xs">
-                Lokasi<RequiredMark /> :
-              </label>
-              {buildingSelect}
-            </div>
-            <div className={FIELD_ROW}>
-              <label htmlFor="reservation-floor" className="shrink-0 text-xs">
-                Lantai<RequiredMark />
-              </label>
-              {floorSelect}
-            </div>
-            {building?.fakultasName && <p className="text-[11px] text-muted">Milik {building.fakultasName}</p>}
-          </Card>
-
-          <Card as="section" aria-labelledby="panel-date" className="order-1 flex flex-col gap-2 p-3 lg:order-none">
-            <PanelHeading id="panel-date" iconSrc="/icons/calendar-outline.svg">
-              <label htmlFor="reservation-date">
-                Tanggal Reservasi<RequiredMark />
-              </label>
-            </PanelHeading>
-            <input
-              {...dateInputProps}
-              className="min-h-11 w-full rounded-md border border-border px-2 text-xs aria-invalid:border-danger-strong"
-            />
-            {minDaysAhead > 0 && <p className="text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>}
-            {errors.date && <p className={ERROR}>{errors.date.message}</p>}
-          </Card>
-
-          <Card as="section" aria-labelledby="panel-time" className="order-1 flex flex-col gap-3 p-3 lg:order-none">
-            <PanelHeading id="panel-time" iconSrc="/icons/clock-outline.svg">
-              Pemilihan Jam Reservasi
-            </PanelHeading>
-            <div className="flex items-center gap-2 rounded-md border border-border p-2">
-              <span className="text-xs">Pukul :</span>
-              <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
-                <label htmlFor="reservation-start" className="text-[9px] font-semibold tracking-wide text-plan-selected">
-                  Mulai<RequiredMark />
-                </label>
-                <Controller
-                  control={control}
-                  name="startTime"
-                  render={({ field }) => (
-                    <TimeWheel
-                      id="reservation-start"
-                      label="mulai"
-                      value={field.value}
-                      onChange={(next) => {
-                        field.onChange(next);
-                        if (formState.touchedFields.endTime) void form.trigger("endTime");
-                      }}
-                      onBlur={field.onBlur}
-                      invalid={Boolean(errors.startTime)}
-                      min={ROOM_OPEN_TIME}
-                      max={ROOM_CLOSE_TIME}
-                    />
-                  )}
-                />
-              </div>
-              <span aria-hidden="true" className="pt-4 text-xs">
-                -
-              </span>
-              <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
-                <label htmlFor="reservation-end" className="text-[9px] font-semibold tracking-wide text-plan-selected">
-                  Selesai<RequiredMark />
-                </label>
-                <Controller
-                  control={control}
-                  name="endTime"
-                  render={({ field }) => (
-                    <TimeWheel
-                      id="reservation-end"
-                      label="selesai"
-                      value={field.value}
-                      onChange={(next) => {
-                        field.onChange(next);
-                        if (formState.touchedFields.startTime) void form.trigger("startTime");
-                      }}
-                      onBlur={field.onBlur}
-                      invalid={Boolean(errors.endTime)}
-                      min={ROOM_OPEN_TIME}
-                      max={ROOM_CLOSE_TIME}
-                    />
-                  )}
-                />
-              </div>
-            </div>
-            <p className="text-[11px] text-muted">
-              Ruangan bisa dipesan pukul {ROOM_OPEN_TIME.replace(":", ".")} sampai {ROOM_CLOSE_TIME.replace(":", ".")} WIB.
-            </p>
             {(errors.startTime || errors.endTime) && (
-              <p className={ERROR}>{errors.startTime?.message ?? errors.endTime?.message}</p>
+              <p role="alert" className={ERROR}>
+                {errors.startTime?.message ?? errors.endTime?.message}
+              </p>
             )}
           </Card>
 
-          {withLetter ? (
-            <LetterPanel
-              className="order-3 lg:order-none"
-              file={letter ?? null}
-              onChange={(file) => setValue("letter", file, { shouldValidate: true })}
-              error={errors.letter?.message}
-              onReview={openReview}
-            />
-          ) : (
-            <ReviewButton className="order-3 lg:order-none" onReview={openReview} />
-          )}
+          <Card as="section" aria-label="Ruangan dipilih" className="flex min-h-0 flex-col gap-3 overflow-y-auto p-3">
+            <RoomPreview room={selectedRoom} approver={approver} />
+            <p className="text-xs">
+              <span className="font-semibold">Waktu: </span>
+              {selectedRoom
+                ? `${startTime.replace(":", ".")} - ${endTime.replace(":", ".")} WIB`
+                : "pilih slot kosong pada kalender"}
+            </p>
+            {rulesSection}
+          </Card>
         </div>
 
         {submitDialog}

@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import type { Building, Room, RoomManagedBy, RoomType } from "@/types/room";
 import { managedByLabel, ROOM_TYPE_LABEL, roomManagedBy } from "./room-labels";
-import { RoomPhotoField, RoomStatusField } from "./RoomFormFields";
-import type { RoomPhotoChange } from "./roomPhoto";
+import { RoomStatusField } from "./RoomFormFields";
 
 export interface EditRoomDialogProps {
   room: Room;
@@ -17,14 +16,13 @@ export interface EditRoomDialogProps {
   /** Codes of the other rooms, to reject duplicates before the API does. */
   takenCodes: string[];
   onClose: () => void;
-  onSave: (room: Room, photo: RoomPhotoChange) => void;
+  onSave: (room: Room) => void;
 }
 
 /** Mounted only while open, so the form always starts from the selected room. */
 export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, onClose, onSave }: EditRoomDialogProps) {
   const [draft, setDraft] = useState(room);
   const [error, setError] = useState<string>();
-  const [photo, setPhoto] = useState<RoomPhotoChange>({ kind: "keep" });
 
   const draftBuilding = buildings.find((building) => building.id === draft.buildingId);
   const managedBy = roomManagedBy(draft, draftBuilding);
@@ -34,9 +32,8 @@ export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, 
     const code = draft.code.trim();
     if (!code) return setError("Nama ruangan wajib diisi.");
     if (takenCodes.includes(code)) return setError(`Ruangan ${code} sudah ada.`);
-    // TODO: PATCH the room through the orval client (multipart when the photo changes) and map 422
-    // errors with lib/api/form-errors.
-    onSave({ ...draft, code }, photo);
+    // TODO: PATCH the room through the orval client and map 422 errors with lib/api/form-errors.
+    onSave({ ...draft, code });
   };
 
   return (
@@ -56,7 +53,6 @@ export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, 
       }
     >
       <form id="edit-room-form" onSubmit={submit} noValidate className="flex flex-col gap-3">
-        <RoomPhotoField savedUrl={room.photoUrl} photo={photo} onChange={setPhoto} alt={`Foto ${draft.code}`} />
         <Field label="Nama Ruangan" htmlFor="room-code" error={error}>
           <input
             id="room-code"

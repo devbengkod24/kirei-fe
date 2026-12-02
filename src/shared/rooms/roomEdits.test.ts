@@ -19,8 +19,8 @@ describe("editManyRooms", () => {
   const rooms = [room("a"), room("b"), room("c")];
 
   it("changes only the chosen rooms", () => {
-    const edits = editManyRooms(rooms, {}, new Set(["a", "c"]), { photoUrl: "/foto.jpg" });
-    expect(applyRoomEdits(rooms, edits).map((item) => item.photoUrl)).toEqual(["/foto.jpg", null, "/foto.jpg"]);
+    const edits = editManyRooms(rooms, {}, new Set(["a", "c"]), { managedBy: "universitas" });
+    expect(applyRoomEdits(rooms, edits).map((item) => item.managedBy)).toEqual(["universitas", undefined, "universitas"]);
   });
 
   it("keeps earlier edits of a room and adds the new change on top", () => {
