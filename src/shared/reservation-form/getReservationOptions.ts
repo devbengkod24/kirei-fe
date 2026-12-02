@@ -28,8 +28,13 @@ export interface RoomReservationOptions {
 
 export interface SportsHallReservationOptions {
   hall: SportsHall;
+  halls: SportsHall[];
   bookings: UnitBooking[];
   now: string;
+}
+
+export function toSportsHall(building: Pick<Building, "id" | "name">): SportsHall {
+  return { ...MOCK_SPORTS_HALL, id: building.id, name: building.name };
 }
 
 /**
@@ -58,13 +63,18 @@ export async function getRoomReservationOptions(scope?: AdminScope): Promise<Roo
 export async function getSportsHallReservationOptions(scope?: AdminScope): Promise<SportsHallReservationOptions> {
   await connection();
   const now = new Date();
-  // TODO: replace with the orval clients for the GOR and its bookings (no-store).
+  // TODO: replace with the orval clients for the GOR list and its bookings (no-store).
   const seeded = (await getDataMode()) === "sample";
-  const matchedGor = scope
-    ? MOCK_BUILDINGS.find((building) => isGorBuilding(building) && matchesAdminScope(building, scope))
-    : MOCK_BUILDINGS.find(isGorBuilding);
-  const hall = matchedGor ? { ...MOCK_SPORTS_HALL, id: matchedGor.id, name: matchedGor.name } : MOCK_SPORTS_HALL;
-  return { hall, bookings: seeded ? buildSportsHallBookingsMock(now) : [], now: now.toISOString() };
+  const matchedGors = MOCK_BUILDINGS.filter(
+    (building) => isGorBuilding(building) && building.isActive !== false && (!scope || matchesAdminScope(building, scope)),
+  );
+  const halls = matchedGors.length > 0 ? matchedGors.map(toSportsHall) : [MOCK_SPORTS_HALL];
+  return {
+    hall: halls[0],
+    halls,
+    bookings: seeded ? buildSportsHallBookingsMock(now) : [],
+    now: now.toISOString(),
+  };
 }
 
 export function facultyNameForId(fakultasId: string | null): string | null {

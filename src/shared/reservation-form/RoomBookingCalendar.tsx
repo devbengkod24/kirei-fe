@@ -1,11 +1,19 @@
 "use client";
 
+import type { SksSlot } from "@/config/sks";
 import type { FloorPlanRoom, UnitBooking } from "@/types/facility";
 import type { RoomStatus } from "./availability";
 import { RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
 import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
+import { lectureCourseName, resolveClassCardMeta } from "@/shared/room-grid/scheduleMeta";
 import { ROOM_STICKY_CELL_CLASS, SksGridTable, sksBreakBorder } from "@/shared/room-grid/SksGridTable";
-import { buildRoomSksCells, pickSksSlotRange, slotInChosenRange } from "./roomCalendarSegments";
+import { buildRoomSksCells, pickSksSlotRange, slotInChosenRange, type RoomSksBooking } from "./roomCalendarSegments";
+
+export interface RoomSlotInspection {
+  room: FloorPlanRoom;
+  booking: RoomSksBooking;
+  slot: SksSlot;
+}
 
 export interface RoomBookingCalendarProps {
   rooms: FloorPlanRoom[];
@@ -18,6 +26,7 @@ export interface RoomBookingCalendarProps {
   onSelectRoom: (room: FloorPlanRoom) => void;
   onPickGap: (room: FloorPlanRoom, startTime: string, endTime: string) => void;
   onInspect: (room: FloorPlanRoom) => void;
+  onInspectBooking?: (detail: RoomSlotInspection) => void;
   /** Grow to the parent's height (a flex column) instead of capping the table at 460px. */
   fill?: boolean;
   /** The "scroll right / click a free slot" hint next to the legend. */
@@ -49,6 +58,7 @@ export function RoomBookingCalendar({
   onSelectRoom,
   onPickGap,
   onInspect,
+  onInspectBooking,
   fill = false,
   showHint = true,
 }: RoomBookingCalendarProps) {
@@ -67,7 +77,7 @@ export function RoomBookingCalendar({
 
       <SksGridTable
         caption="Kalender ketersediaan ruangan per slot SKS, 07.00 sampai 21.00 WIB"
-        slotWidthClassName="w-32 min-w-32"
+        slotWidthClassName="w-44 min-w-44"
         scrollClassName={`rounded-lg border border-border ${fill ? "min-h-60 flex-1 lg:min-h-0" : "max-h-[460px]"}`}
       >
         {rooms.map((room) => {
@@ -102,32 +112,102 @@ export function RoomBookingCalendar({
                     const inChosenTime = !filtered && slotInChosenRange(slot, startTime, endTime);
 
                     if (booking) {
-                      const title = booking.isLecture
-                        ? booking.label?.replace(/^jadwal kuliah\s+/i, "") || "Jadwal Kuliah"
-                        : booking.label || "Dipesan";
+                      if (booking.isLecture) {
+                        const meta = resolveClassCardMeta({
+                          startTimeWib: slot.start,
+                          courseCode: booking.courseCode,
+                          courseName: lectureCourseName(booking),
+                          classGroup: booking.classGroup,
+                          sessionNumber: booking.sessionNumber,
+                          classTimeStatus: booking.classTimeStatus,
+                        });
+                        const openDetail = () =>
+                          onInspectBooking
+                            ? onInspectBooking({ room, booking, slot })
+                            : onInspect(room);
+                        return (
+                          <td
+                            key={slot.slot}
+                            className={`border-r border-b border-border bg-warning-soft/30 p-1.5 align-top last:border-r-0 ${breakClass}`}
+                          >
+                            <div
+                              title={`${room.code}: ${meta.courseCode} ${meta.courseName} (${slotRange} WIB)`}
+                              className="flex min-h-[7.25rem] w-full flex-col justify-between gap-1.5 rounded-md border border-warning/35 border-l-[3px] border-l-warning-strong bg-surface p-2 text-left text-ink"
+                            >
+                              <div className="flex flex-col gap-1">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="truncate text-[10px] font-semibold tracking-wide text-muted tabular-nums">
+                                    {meta.courseCode}
+                                  </span>
+                                  <span
+                                    className={`shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${
+                                      meta.classTimeStatus === "Malam"
+                                        ? "border border-border bg-page text-ink"
+                                        : "bg-primary-soft text-primary"
+                                    }`}
+                                  >
+                                    {meta.classTimeStatus}
+                                  </span>
+                                </div>
+                                <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-ink">
+                                  {meta.courseName}
+                                </span>
+                                <div className="flex flex-wrap items-center gap-1">
+                                  <span className="max-w-full truncate rounded-sm border border-border bg-page px-1.5 py-0.5 text-[10px] font-medium text-ink">
+                                    {meta.classGroup}
+                                  </span>
+                                  <span className="shrink-0 rounded-sm bg-warning-soft px-1.5 py-0.5 text-[10px] font-medium text-ink">
+                                    Sesi {meta.sessionNumber}
+                                  </span>
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={openDetail}
+                                aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${meta.courseName}. Detil`}
+                                className="inline-flex min-h-8 w-full cursor-pointer items-center justify-center rounded-sm border border-primary/35 bg-primary-soft px-2 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                              >
+                                Detil
+                              </button>
+                            </div>
+                          </td>
+                        );
+                      }
+
+                      const title = booking.bookerName || booking.label || "Dipesan";
+                      const openDetail = () =>
+                        onInspectBooking
+                          ? onInspectBooking({ room, booking, slot })
+                          : onInspect(room);
                       return (
                         <td
                           key={slot.slot}
-                          className={`border-r border-b border-border p-1 align-middle last:border-r-0 ${breakClass} ${
-                            booking.isLecture ? "bg-warning-soft/30" : "bg-danger-soft/35"
-                          }`}
+                          className={`border-r border-b border-border bg-danger-soft/35 p-1.5 align-top last:border-r-0 ${breakClass}`}
                         >
-                          <button
-                            type="button"
-                            onClick={() => onInspect(room)}
+                          <div
                             title={`${room.code}: ${title} (${slotRange} WIB)`}
-                            aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${title}. Klik untuk detail`}
-                            className={`flex min-h-12 w-full cursor-pointer flex-col justify-center overflow-hidden rounded-md border border-l-[3px] px-2 py-1 text-left transition-colors ${
-                              booking.isLecture
-                                ? "border-warning/35 border-l-warning-strong bg-surface text-ink hover:bg-warning-soft/50"
-                                : "border-danger/35 border-l-danger-strong bg-surface text-danger hover:bg-danger-soft/60"
-                            }`}
+                            className="flex min-h-[7.25rem] w-full flex-col justify-between gap-1.5 rounded-md border border-danger/35 border-l-[3px] border-l-danger-strong bg-surface p-2 text-left text-danger"
                           >
-                            <span className="truncate text-[11px] font-semibold leading-tight">{title}</span>
-                            <span className="truncate text-[10px] leading-tight text-muted tabular-nums">
-                              {booking.isLecture ? "Kuliah" : "Dipesan"}
-                            </span>
-                          </button>
+                            <div className="flex flex-col gap-1">
+                              <span className="inline-flex w-fit rounded-sm bg-danger-soft px-1.5 py-0.5 text-[10px] font-medium text-danger">
+                                Dipesan
+                              </span>
+                              <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-ink">
+                                {title}
+                              </span>
+                              {booking.purpose && (
+                                <span className="line-clamp-1 text-[10px] text-muted">{booking.purpose}</span>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={openDetail}
+                              aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${title}. Detil`}
+                              className="inline-flex min-h-8 w-full cursor-pointer items-center justify-center rounded-sm border border-primary/35 bg-primary-soft px-2 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                            >
+                              Detil
+                            </button>
+                          </div>
                         </td>
                       );
                     }

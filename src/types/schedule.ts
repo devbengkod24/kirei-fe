@@ -1,5 +1,8 @@
 // TODO: match this shape to the Laravel OpenAPI spec once the Siadin schedule endpoint exists.
 
+export type ClassSessionNumber = 1 | 2 | 3;
+export type ClassTimeStatus = "Pagi" | "Malam";
+
 /** A class meeting taken from Siadin (academic system). Read-only in KIREI; it blocks the room like a reservation does. */
 export interface ClassSchedule {
   id: string;
@@ -9,10 +12,16 @@ export interface ClassSchedule {
   startsAt: string;
   /** ISO 8601 (UTC) */
   endsAt: string;
+  /** Course code, e.g. "A11.54301". */
+  courseCode?: string;
   courseName: string;
   lecturerName: string;
   /** Class group / cohort label, e.g. "A11.4301". */
   classGroup?: string;
+  /** Session number within the daytime/evening block (1, 2, or 3). */
+  sessionNumber?: ClassSessionNumber;
+  /** Morning/daytime ("Pagi") or evening ("Malam") class shift. */
+  classTimeStatus?: ClassTimeStatus;
   /** 1-based starting SKS slot number. */
   sksSlot?: number;
   /** Number of consecutive SKS slots occupied. */
@@ -34,10 +43,14 @@ export interface LecturerScheduleEntry {
   endTime: string;
   /** Room code, e.g. "H.5.1" */
   roomCode: string;
+  /** Course code, e.g. "A11.54301". */
+  courseCode?: string;
   courseName: string;
   lecturerName: string;
   /** Class group / cohort label, e.g. "A11.4301". */
   classGroup: string;
+  sessionNumber?: ClassSessionNumber;
+  classTimeStatus?: ClassTimeStatus;
 }
 
 /** A faculty's weekly lecture schedule. Every entry blocks its room each week of the semester. */

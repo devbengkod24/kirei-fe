@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Vehicle } from "@/types/facility";
 import type { ReservationRequest } from "@/types/reservation";
-import { tripRange, unitsNeeded, vehicleBookings, vehicleOptions } from "./vehicleAvailability";
+import { sortVehicleOptionsByCapacity, tripRange, unitsNeeded, vehicleBookings, vehicleOptions } from "./vehicleAvailability";
 
 const HIACE: Vehicle = { id: "vehicle-hiace", name: "Toyota Hiace", capacity: 15, unitCount: 3, isActive: true };
 const BUS: Vehicle = { id: "vehicle-bus", name: "Bus Udinus", capacity: 40, unitCount: 2, isActive: true };
@@ -133,5 +133,17 @@ describe("vehicle options", () => {
     expect(bus).toMatchObject({ suggested: 1, free: 1 });
     expect(vehicleOptions(VEHICLES, [], DAY_20, 60).find((option) => option.vehicle.id === "vehicle-bus")?.suggested).toBe(2);
     expect(vehicleOptions(VEHICLES, [], null, null)[0]).toMatchObject({ suggested: 1, free: 3, reason: null });
+  });
+
+  it("orders rendered card options strictly by ascending vehicle capacity", () => {
+    const innova: Vehicle = { id: "vehicle-innova", name: "Toyota Innova", capacity: 7, unitCount: 2, isActive: true };
+    const activeElf: Vehicle = { ...ELF, isActive: true };
+    const options = vehicleOptions([BUS, activeElf, HIACE, innova], [], DAY_20, 25);
+    expect(sortVehicleOptionsByCapacity(options).map((option) => option.vehicle.id)).toEqual([
+      "vehicle-innova",
+      "vehicle-hiace",
+      "vehicle-elf",
+      "vehicle-bus",
+    ]);
   });
 });

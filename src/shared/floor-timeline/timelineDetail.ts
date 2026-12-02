@@ -51,9 +51,12 @@ export function timelineDetail(item: TimelineItem): TimelineDetail {
     title: "Jadwal Siadin",
     subtitle: `${schedule.unitName} · ${date}`,
     rows: [
+      ...(schedule.courseCode ? [{ label: "Kode matakuliah", value: schedule.courseCode }] : []),
       { label: "Mata kuliah", value: schedule.courseName },
       { label: "Dosen", value: schedule.lecturerName },
       ...(schedule.classGroup ? [{ label: "Kelompok", value: schedule.classGroup }] : []),
+      ...(schedule.sessionNumber ? [{ label: "Sesi", value: `Sesi ${schedule.sessionNumber}` }] : []),
+      ...(schedule.classTimeStatus ? [{ label: "Status kelas", value: schedule.classTimeStatus }] : []),
       { label: "Ruangan", value: schedule.unitName },
       { label: "Tanggal", value: date },
       { label: "Waktu", value: timeText },

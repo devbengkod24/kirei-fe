@@ -9,7 +9,14 @@ import { Modal } from "@/components/ui/Modal";
 import { buildingKindOf } from "@/shared/facilities/buildingKind";
 import type { Building, BuildingKind } from "@/types/facility";
 import type { Fakultas } from "@/types/fakultas";
-import { createBuildingSchema, formatFloorNumbers, type BuildingInput, type BuildingValues } from "./buildingSchema";
+import {
+  createBuildingSchema,
+  floorCountFromFloors,
+  MAX_FLOOR_COUNT,
+  MIN_FLOOR_COUNT,
+  type BuildingInput,
+  type BuildingValues,
+} from "./buildingSchema";
 
 export interface BuildingDialogProps {
   /** Building/GOR being edited, or null when creating a new one. */
@@ -31,7 +38,7 @@ function toInput(building: Building | null): BuildingInput {
       name: "",
       kind: "gedung",
       fakultasId: "",
-      floorsInput: "1, 2, 3",
+      floorCount: 3,
       lockedToUniversity: false,
       isActive: true,
     };
@@ -41,7 +48,7 @@ function toInput(building: Building | null): BuildingInput {
     name: building.name,
     kind,
     fakultasId: building.fakultasId ?? "",
-    floorsInput: kind === "gedung" ? formatFloorNumbers(building.floors) : "",
+    floorCount: kind === "gedung" ? floorCountFromFloors(building.floors) : 1,
     lockedToUniversity: Boolean(building.lockedToUniversity),
     isActive: building.isActive ?? true,
   };
@@ -55,11 +62,21 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
     mode: "onTouched",
   });
   const { errors } = form.formState;
-  const [kind, lockedToUniversity] = useWatch({ control: form.control, name: ["kind", "lockedToUniversity"] });
+  const [kind, lockedToUniversity, floorCount] = useWatch({
+    control: form.control,
+    name: ["kind", "lockedToUniversity", "floorCount"],
+  });
   const editing = building !== null;
 
   const described = (field: keyof BuildingInput) =>
     errors[field] ? { "aria-invalid": true, "aria-describedby": `building-${field}-error` } : {};
+
+  const floorPreview =
+    Number.isInteger(floorCount) && floorCount >= MIN_FLOOR_COUNT && floorCount <= MAX_FLOOR_COUNT
+      ? floorCount === 1
+        ? "Membuat Lantai 1."
+        : `Membuat Lantai 1 sampai Lantai ${floorCount}.`
+      : `Masukkan angka ${MIN_FLOOR_COUNT} sampai ${MAX_FLOOR_COUNT}.`;
 
   return (
     <Modal
@@ -107,6 +124,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
                           if (option.value === "gor") {
                             form.setValue("lockedToUniversity", false);
                             form.setValue("fakultasId", "");
+                            form.setValue("floorCount", 1);
                           }
                         }}
                         className="sr-only"
@@ -168,15 +186,56 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
         {kind === "gedung" ? (
           <>
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Daftar lantai" htmlFor="building-floorsInput" error={errors.floorsInput?.message}>
-                <input
-                  id="building-floorsInput"
-                  placeholder="Contoh: 1, 2, 3"
-                  {...form.register("floorsInput")}
-                  {...described("floorsInput")}
-                  className={INPUT_CLASS}
-                />
-              </Field>
+              <Controller
+                control={form.control}
+                name="floorCount"
+                render={({ field }) => {
+                  const safeCount = Number.isInteger(field.value) ? field.value : MIN_FLOOR_COUNT;
+                  return (
+                    <Field label="Jumlah lantai" htmlFor="building-floorCount" error={errors.floorCount?.message}>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => field.onChange(Math.max(MIN_FLOOR_COUNT, safeCount - 1))}
+                          disabled={safeCount <= MIN_FLOOR_COUNT}
+                          aria-label="Kurangi jumlah lantai"
+                          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-base font-semibold hover:bg-page disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          -
+                        </button>
+                        <input
+                          id="building-floorCount"
+                          type="number"
+                          inputMode="numeric"
+                          min={MIN_FLOOR_COUNT}
+                          max={MAX_FLOOR_COUNT}
+                          step={1}
+                          value={Number.isNaN(field.value) ? "" : field.value}
+                          onChange={(event) => {
+                            const raw = event.target.value;
+                            field.onChange(raw === "" ? Number.NaN : Number(raw));
+                          }}
+                          aria-invalid={errors.floorCount ? true : undefined}
+                          aria-describedby={errors.floorCount ? "building-floorCount-error" : "building-floorCount-hint"}
+                          className={`${INPUT_CLASS} text-center tabular-nums`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => field.onChange(Math.min(MAX_FLOOR_COUNT, safeCount + 1))}
+                          disabled={safeCount >= MAX_FLOOR_COUNT}
+                          aria-label="Tambah jumlah lantai"
+                          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-base font-semibold hover:bg-page disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <p id="building-floorCount-hint" className="text-[11px] text-muted">
+                        {floorPreview}
+                      </p>
+                    </Field>
+                  );
+                }}
+              />
 
               <Field label="Fakultas terkait (opsional)" htmlFor="building-fakultasId">
                 <SelectInput

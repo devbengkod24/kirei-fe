@@ -14,9 +14,12 @@ const SCHEDULE: ClassSchedule = {
   unitName: "H.5.5",
   startsAt: wib("09:30"),
   endsAt: wib("12:00"),
+  courseCode: "A11.54501",
   courseName: "Kecerdasan Buatan",
   lecturerName: "Prof. Dr. Aris Marjuni, M.Kom.",
   classGroup: "A11.4501",
+  sessionNumber: 1,
+  classTimeStatus: "Pagi",
   sksSlot: 4,
   sksCount: 3,
 };
@@ -63,12 +66,15 @@ describe("SksScheduleMatrix and Admin Gedung nav", () => {
     expect(screen.getByRole("rowheader", { name: "H.5.1 Kelas" })).toBeTruthy();
     expect(screen.getByRole("rowheader", { name: "H.5.5 Lab" })).toBeTruthy();
 
-    // 3 SKS lecture appears in slots 4, 5, and 6
+    // 3 SKS lecture appears in slots 4, 5, and 6 with full metadata and Detil buttons
+    expect(screen.getAllByText("A11.54501")).toHaveLength(3);
     const lectureCards = screen.getAllByText("Kecerdasan Buatan");
     expect(lectureCards).toHaveLength(3);
     expect(screen.getAllByText("A11.4501")).toHaveLength(3);
+    expect(screen.getAllByText("Sesi 1")).toHaveLength(3);
+    expect(screen.getAllByText("Pagi")).toHaveLength(3);
 
-    // Clicking a card triggers the detail popover callback with the timeline scroller container
+    // Clicking Detil triggers the detail popover callback with the timeline scroller container
     fireEvent.click(screen.getByRole("button", { name: /H\.5\.5 slot 4.*Kecerdasan Buatan/ }));
     expect(onOpen).toHaveBeenCalledTimes(1);
     expect(onOpen.mock.calls[0][0]).toEqual({ kind: "siadin", schedule: SCHEDULE });

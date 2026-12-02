@@ -1,5 +1,7 @@
 // TODO: match these shapes to the Laravel OpenAPI spec once the facility endpoints exist.
 
+import type { ClassSessionNumber, ClassTimeStatus } from "./schedule";
+
 export type RoomCategory = "kelas" | "lab" | "meeting" | "auditorium" | "galeri";
 
 export type BuildingKind = "gedung" | "gor";
@@ -63,6 +65,16 @@ export interface UnitBooking {
   endsAt: string;
   /** Why the unit is taken, when it is not an ordinary reservation, e.g. a lecture from the schedule. */
   label?: string;
+  /** Optional structured class metadata for Siadin / uploaded lecture schedules. */
+  courseCode?: string;
+  courseName?: string;
+  classGroup?: string;
+  lecturerName?: string;
+  sessionNumber?: ClassSessionNumber;
+  classTimeStatus?: ClassTimeStatus;
+  /** Optional reservation metadata when occupied by a non-lecture reservation. */
+  bookerName?: string;
+  purpose?: string;
 }
 
 /**

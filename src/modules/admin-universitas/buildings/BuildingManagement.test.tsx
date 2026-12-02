@@ -33,7 +33,7 @@ describe("BuildingManagement", () => {
     expect(screen.getByRole("link", { name: "Atur Admin Gedung" }).getAttribute("href")).toBe("/admin/pengguna?tab=admin_gedung");
   });
 
-  it("filters facilities by type and adds a new building", async () => {
+  it("filters facilities by type and adds a new building using the numeric floor count stepper", async () => {
     render(<BuildingManagement buildings={MOCK_BUILDINGS} admins={ADMINS} fakultasOptions={MOCK_FAKULTAS} />);
 
     fireEvent.change(screen.getByLabelText("Filter jenis fasilitas"), { target: { value: "gor" } });
@@ -44,10 +44,17 @@ describe("BuildingManagement", () => {
     const dialog = screen.getByRole("dialog", { name: "Tambah Gedung / GOR" });
 
     fireEvent.change(within(dialog).getByLabelText("Nama gedung"), { target: { value: "Gedung K" } });
-    fireEvent.change(within(dialog).getByLabelText("Daftar lantai"), { target: { value: "1, 2, 3, 4" } });
+    const floorInput = within(dialog).getByLabelText("Jumlah lantai") as HTMLInputElement;
+    expect(floorInput.type).toBe("number");
+    expect(floorInput.value).toBe("3");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Tambah jumlah lantai" }));
+    expect(floorInput.value).toBe("4");
+    expect(within(dialog).getByText("Membuat Lantai 1 sampai Lantai 4.")).toBeTruthy();
+
     fireEvent.click(within(dialog).getByRole("button", { name: "Tambah Fasilitas" }));
 
     await waitFor(() => expect(screen.getAllByText("Gedung K").length).toBeGreaterThan(0));
+    expect(screen.getAllByText("4 lantai (1, 2, 3, 4)").length).toBeGreaterThan(0);
     expect(screen.getByRole("status").textContent).toContain("Gedung K (Gedung) ditambahkan");
   });
 

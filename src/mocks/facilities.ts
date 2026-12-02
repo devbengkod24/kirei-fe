@@ -168,24 +168,43 @@ export const MOCK_BUILDINGS: Building[] = [
     isActive: true,
     floors: [],
   },
+  {
+    id: "gor-satria",
+    name: "GOR Satria",
+    kind: "gor",
+    fakultasId: null,
+    fakultasName: null,
+    isActive: true,
+    floors: [],
+  },
 ];
 
 /** Bookings over the next days so the plan shows some taken rooms. */
 export function buildRoomBookingsMock(now: Date): UnitBooking[] {
   const todayKey = toWibDateKey(now);
-  const booking = (code: string, days: number, start: string, end: string): UnitBooking => ({
+  const booking = (
+    code: string,
+    days: number,
+    start: string,
+    end: string,
+    bookerName: string,
+    purpose: string,
+  ): UnitBooking => ({
     unitId: `room-${code}`,
     startsAt: new Date(wibDateTime(todayKey, days, start)).toISOString(),
     endsAt: new Date(wibDateTime(todayKey, days, end)).toISOString(),
+    label: bookerName,
+    bookerName,
+    purpose,
   });
 
   return [0, 1, 2, 3, 4, 5, 6].flatMap((days) => [
-    booking("H.5.2", days, "07:00", "21:00"),
-    booking("H.5.11", days, "07:00", "21:00"),
-    booking("H.5.9", days, "08:00", "12:00"),
-    booking("H.5.9", days, "13:00", "17:00"),
-    booking("H.7", days, "09:00", "11:00"),
-    booking("E.2.2", days, "10:00", "15:00"),
+    booking("H.5.2", days, "07:00", "21:00", "Pemeliharaan Lab H.5.2", "Pemeliharaan perangkat komputer rutin"),
+    booking("H.5.11", days, "07:00", "21:00", "Agenda Jurusan TI", "Sesi praktikum terjadwal"),
+    booking("H.5.9", days, "08:00", "12:00", "HMTI Udinus", "Workshop pengembangan web"),
+    booking("H.5.9", days, "13:00", "17:00", "Doscom", "Pelatihan Linux dan DevOps"),
+    booking("H.7", days, "09:00", "11:00", "BEM FIK", "Seminar orientasi mahasiswa"),
+    booking("E.2.2", days, "10:00", "15:00", "BIUM Udinus", "Rapat koordinasi akademik"),
   ]);
 }
 
@@ -205,24 +224,28 @@ export const MOCK_SPORTS_HALL: SportsHall = {
   activities: ["Badminton", "Futsal", "Basket", "Voli"],
 };
 
-/** GOR bookings over the next two weeks; tomorrow is fully booked to show a day with no free slot. */
+/** GOR bookings over the next two weeks; tomorrow is fully booked on GOR Udinus to show a day with no free slot. */
 export function buildSportsHallBookingsMock(now: Date): UnitBooking[] {
   const todayKey = toWibDateKey(now);
-  const booking = (days: number, start: string, end: string): UnitBooking => ({
-    unitId: MOCK_SPORTS_HALL.id,
+  const booking = (unitId: string, days: number, start: string, end: string): UnitBooking => ({
+    unitId,
     startsAt: new Date(wibDateTime(todayKey, days, start)).toISOString(),
     endsAt: new Date(wibDateTime(todayKey, days, end)).toISOString(),
   });
 
   return [
-    booking(1, "07:00", "20:00"),
-    ...[0, 2, 3, 4, 5, 6, 8, 10, 12].flatMap((days) => [booking(days, "08:00", "09:00"), booking(days, "16:00", "18:00")]),
+    booking(MOCK_SPORTS_HALL.id, 1, "07:00", "20:00"),
+    ...[0, 2, 3, 4, 5, 6, 8, 10, 12].flatMap((days) => [
+      booking(MOCK_SPORTS_HALL.id, days, "08:00", "09:00"),
+      booking(MOCK_SPORTS_HALL.id, days, "16:00", "18:00"),
+    ]),
+    ...[0, 2, 4, 6].map((days) => booking("gor-satria", days, "10:00", "12:00")),
   ];
 }
 
 export const MOCK_VEHICLES: Vehicle[] = [
-  { id: "vehicle-hiace", name: "Toyota Hiace", capacity: 15, unitCount: 3, isActive: true, minPassengers: 8 },
-  { id: "vehicle-bus", name: "Bus Udinus", capacity: 40, unitCount: 2, isActive: true, minPassengers: 25 },
   { id: "vehicle-innova", name: "Toyota Innova", capacity: 7, unitCount: 4, isActive: true, minPassengers: 4 },
+  { id: "vehicle-hiace", name: "Toyota Hiace", capacity: 15, unitCount: 3, isActive: true, minPassengers: 8 },
   { id: "vehicle-elf", name: "Isuzu Elf", capacity: 19, unitCount: 1, isActive: false, minPassengers: 10 },
+  { id: "vehicle-bus", name: "Bus Udinus", capacity: 40, unitCount: 2, isActive: true, minPassengers: 25 },
 ];

@@ -1,13 +1,24 @@
 import { SKS_SLOTS, type SksSlot } from "@/config/sks";
 import { toWibTimeKey } from "@/lib/date";
 import type { UnitBooking } from "@/types/facility";
+import type { ClassSessionNumber, ClassTimeStatus } from "@/types/schedule";
 import { roomBookingsOnDay } from "./availability";
 
 export interface RoomSksBooking {
+  startsAt: string;
+  endsAt: string;
   start: string;
   end: string;
   label?: string;
   isLecture: boolean;
+  courseCode?: string;
+  courseName?: string;
+  classGroup?: string;
+  lecturerName?: string;
+  sessionNumber?: ClassSessionNumber;
+  classTimeStatus?: ClassTimeStatus;
+  bookerName?: string;
+  purpose?: string;
 }
 
 export interface RoomSksCell {
@@ -24,10 +35,22 @@ const overlaps = (startA: string, endA: string, startB: string, endB: string) =>
 export function buildRoomSksCells(roomId: string, bookings: UnitBooking[], dateKey: string): RoomSksCell[] {
   const dayBookings: RoomSksBooking[] = roomBookingsOnDay(roomId, bookings, dateKey)
     .map((booking) => ({
+      startsAt: booking.startsAt,
+      endsAt: booking.endsAt,
       start: toWibTimeKey(booking.startsAt),
       end: toWibTimeKey(booking.endsAt),
       label: booking.label,
-      isLecture: Boolean(booking.label?.toLowerCase().startsWith("jadwal kuliah")),
+      isLecture: Boolean(
+        booking.courseCode || booking.courseName || booking.label?.toLowerCase().startsWith("jadwal kuliah"),
+      ),
+      courseCode: booking.courseCode,
+      courseName: booking.courseName,
+      classGroup: booking.classGroup,
+      lecturerName: booking.lecturerName,
+      sessionNumber: booking.sessionNumber,
+      classTimeStatus: booking.classTimeStatus,
+      bookerName: booking.bookerName,
+      purpose: booking.purpose,
     }))
     .sort((a, b) => Number(b.isLecture) - Number(a.isLecture) || a.start.localeCompare(b.start));
 

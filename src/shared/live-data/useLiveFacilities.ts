@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useLiveData } from "@/hooks/useLiveData";
 import { toWibDateKey, wibToIso } from "@/lib/date";
 import { lecturerScheduleBookings } from "@/shared/reservation-form/lecturerScheduleBookings";
+import { deriveClassTimeStatus, deriveSessionNumber } from "@/shared/room-grid/scheduleMeta";
 import type { Building, Floor, UnitBooking } from "@/types/facility";
 import type { ClassSchedule, LecturerSchedule } from "@/types/schedule";
 import { buildingsSchema, lecturerSchedulesSchema, LIVE_NAMES } from "./liveSchemas";
@@ -65,9 +66,12 @@ export function lecturesOnDay(schedules: LecturerSchedule[], roomCodes: string[]
             unitName: entry.roomCode,
             startsAt: wibToIso(dateKey, entry.startTime),
             endsAt: wibToIso(dateKey, entry.endTime),
+            courseCode: entry.courseCode,
             courseName: entry.courseName,
             lecturerName: entry.lecturerName,
             classGroup: entry.classGroup,
+            sessionNumber: entry.sessionNumber ?? deriveSessionNumber(entry.startTime),
+            classTimeStatus: entry.classTimeStatus ?? deriveClassTimeStatus(entry.startTime),
             sksSlot: entry.sksSlot,
             sksCount: entry.sksCount,
           })),

@@ -60,7 +60,19 @@ export async function ReservationFormPage({
     }
     case "gor": {
       const options = await getSportsHallReservationOptions(scope);
-      return <SportsHallReservationForm {...options} requester={requester} owner={owner} mode={mode} links={links} />;
+      return (
+        <SportsHallReservationForm
+          hall={options.hall}
+          halls={options.halls}
+          bookings={options.bookings}
+          now={options.now}
+          allowLiveHalls={!scope}
+          requester={requester}
+          owner={owner}
+          mode={mode}
+          links={links}
+        />
+      );
     }
     case "kendaraan": {
       const options = await getVehicleReservationOptions();

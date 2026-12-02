@@ -40,7 +40,7 @@ export interface RoomManagerProps {
   rooms: Room[];
   /** Admin universitas: choose between the building's admin and admin universitas, one room or many at once. */
   canChangeManager: boolean;
-  /** Admin gedung only: Tambah Ruangan. Admin universitas does not add rooms. */
+  /** Show "Tambah Ruangan" toolbar and empty-floor room creation CTA. */
   canAddRoom: boolean;
 }
 
@@ -107,13 +107,15 @@ export function RoomManager({
   const [pickedIds, setPickedIds] = useState<ReadonlySet<string>>(new Set());
   const [bulkManagedBy, setBulkManagedBy] = useState<RoomManagedBy | "">("");
 
-  const building = buildings.find((item) => item.id === buildingId);
+  const activeBuildingId = buildings.some((item) => item.id === buildingId) ? buildingId : (buildings[0]?.id ?? "");
+  const building = buildings.find((item) => item.id === activeBuildingId);
+  const activeFloor = building && building.floors.includes(floor) ? floor : (building?.floors[0] ?? 0);
   const buildingName = (id: string) =>
     buildings.find((item) => item.id === id)?.name ?? "";
   const visible = rooms.filter(
     (room) =>
-      room.buildingId === buildingId &&
-      room.floor === floor &&
+      room.buildingId === activeBuildingId &&
+      room.floor === activeFloor &&
       (type === "semua" || room.type === type),
   );
   const selected =
@@ -202,7 +204,7 @@ export function RoomManager({
         <FilterField label="Lokasi :" htmlFor="room-filter-building">
           <SelectInput
             id="room-filter-building"
-            value={buildingId}
+            value={activeBuildingId}
             onChange={(event) => {
               const next = buildings.find(
                 (item) => item.id === event.target.value,
@@ -222,7 +224,8 @@ export function RoomManager({
         <FilterField label="Lantai" htmlFor="room-filter-floor">
           <SelectInput
             id="room-filter-floor"
-            value={floor}
+            value={activeFloor}
+            disabled={!building || building.floors.length === 0}
             onChange={(event) => setFloor(Number(event.target.value))}
             className={FILTER_SELECT_CLASS}
           >
@@ -235,7 +238,7 @@ export function RoomManager({
         </FilterField>
         {(canAddRoom || canChangeManager) && (
           <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
-            {canAddRoom && !picking && (
+            {canAddRoom && !picking && building && activeFloor > 0 && (
               <Button
                 variant="primary"
                 onClick={() => setAdding(true)}
@@ -272,13 +275,18 @@ export function RoomManager({
             </p>
           )}
           {visible.length === 0 ? (
-            <p className="py-16 text-center text-sm text-muted">
-              Tidak ada ruangan{" "}
-              {type === "semua"
-                ? ""
-                : ROOM_TYPE_LABEL[type].toLowerCase() + " "}
-              di {building?.name} lantai {floor}.
-            </p>
+            <div className="flex flex-col items-center gap-3 py-14 text-center">
+              <p className="text-sm text-muted">
+                {activeFloor > 0
+                  ? `Tidak ada ruangan ${type === "semua" ? "" : ROOM_TYPE_LABEL[type].toLowerCase() + " "}di ${building?.name} lantai ${activeFloor}.`
+                  : `${building?.name ?? "Gedung ini"} belum memiliki lantai. Atur jumlah lantai di Kelola Gedung terlebih dahulu.`}
+              </p>
+              {canAddRoom && !picking && building && activeFloor > 0 && (
+                <Button variant="primary" onClick={() => setAdding(true)}>
+                  + Tambah Ruangan di Lantai {activeFloor}
+                </Button>
+              )}
+            </div>
           ) : (
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
               {visible.map((room) => {
@@ -489,10 +497,11 @@ export function RoomManager({
         )}
       </div>
 
-      {adding && building && (
+      {adding && building && activeFloor > 0 && (
         <AddRoomDialog
           building={building}
-          initialFloor={floor}
+          initialFloor={activeFloor}
+          canChangeManager={canChangeManager}
           takenCodes={rooms.map((room) => room.code)}
           onClose={() => setAdding(false)}
           onSave={(saved) => {

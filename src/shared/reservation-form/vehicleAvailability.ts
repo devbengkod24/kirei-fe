@@ -90,8 +90,15 @@ export function vehicleOptions(
       return { vehicle, suggested: Math.max(1, Math.min(needed, free)), free, maxPeople, fits, belowMin, reason };
     })
     // types that seat everyone first, then the rest, then too-small groups, then the ones with nothing left;
-    // ties keep the list order
-    .sort((a, b) => rank(a) - rank(b));
+    // ties order by ascending capacity
+    .sort((a, b) => rank(a) - rank(b) || a.vehicle.capacity - b.vehicle.capacity || a.vehicle.name.localeCompare(b.vehicle.name));
+}
+
+/** Orders vehicle cards strictly from smallest capacity to largest capacity. */
+export function sortVehicleOptionsByCapacity(options: VehicleOption[]): VehicleOption[] {
+  return [...options].sort(
+    (a, b) => a.vehicle.capacity - b.vehicle.capacity || a.vehicle.name.localeCompare(b.vehicle.name),
+  );
 }
 
 const rank = (option: VehicleOption) => (option.reason ? 3 : option.belowMin ? 2 : option.fits ? 0 : 1);

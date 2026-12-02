@@ -29,6 +29,7 @@ import { FieldError, RequiredMark, SummaryRow } from "./summaryParts";
 import { useReservationSubmit } from "./useReservationSubmit";
 import {
   passengerSeats,
+  sortVehicleOptionsByCapacity,
   tripRange,
   unitsNeeded,
   vehicleBookings,
@@ -78,7 +79,7 @@ const CHOICE =
 
 // A small tile per vehicle type: icon and name. The color says whether it seats the group; the checked one gets the primary outline.
 const TILE =
-  "flex flex-col items-center gap-1 rounded-md border px-2 py-2.5 text-center has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
+  "flex cursor-pointer flex-col items-center gap-1 rounded-md border px-2 py-2.5 text-center has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:disabled]:cursor-not-allowed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
 
 type TileState = "waiting" | "available" | "short" | "belowMin" | "gone";
 
@@ -208,6 +209,7 @@ export function VehicleReservationForm({
     tripRange(startDate, endDate),
     Number.isInteger(groupSize) && groupSize > 0 ? groupSize : null,
   );
+  const sortedOptions = sortVehicleOptionsByCapacity(options);
   const chosen = options.find((option) => option.vehicle.id === vehicleId);
   const unitCount = Number(units);
   // No more units than the group fills: 10 people take 1 Hiace (14 seats), 15 people may take 2.
@@ -399,7 +401,7 @@ export function VehicleReservationForm({
                 <p className="text-[11px] text-muted">Isi jumlah peserta dulu untuk memilih kendaraan.</p>
               )}
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {options.map((option) => {
+                {sortedOptions.map((option) => {
                   const state = tileState(option, hasGroup);
                   const locked = state === "waiting" || state === "belowMin" || state === "gone";
                   const min = option.vehicle.minPassengers ?? 1;
@@ -415,9 +417,11 @@ export function VehicleReservationForm({
                       <VehicleIcon vehicle={option.vehicle} className={`h-7 w-9 ${locked ? "text-muted" : "text-primary"}`} />
                       <span className={`text-xs font-medium ${locked ? "" : "text-ink"}`}>
                         {option.vehicle.name}
-                        <span className="sr-only">, {TILE_STATE_TEXT[state]}</span>
+                        <span className="sr-only">, {option.vehicle.capacity} kursi, {TILE_STATE_TEXT[state]}</span>
                       </span>
-                      {min > 1 && <span className="text-[10px] text-muted">min. {min} orang</span>}
+                      <span className="text-[10px] text-muted">
+                        Kapasitas {option.vehicle.capacity} kursi{min > 1 ? ` · min. ${min} orang` : ""}
+                      </span>
                     </label>
                   );
                 })}

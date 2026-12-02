@@ -6,8 +6,10 @@ import { useEffect, useMemo, useState } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { SelectInput } from "@/components/form/Field";
 import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MaskIcon } from "@/components/ui/MaskIcon";
+import { Modal } from "@/components/ui/Modal";
 import {
   addDaysToKey,
   formatDateLongWIB,
@@ -15,6 +17,7 @@ import {
   toWibDateKey,
   wibToIso,
 } from "@/lib/date";
+import { lectureCourseName, resolveClassCardMeta } from "@/shared/room-grid/scheduleMeta";
 import type { Building, FloorPlanRoom, UnitBooking } from "@/types/facility";
 import { BOOKING_MODES, type BookingMode } from "./bookingMode";
 import {
@@ -32,7 +35,7 @@ import {
   ReservationSubmitDialog,
   type ReservationLinks,
 } from "./ReservationSubmitDialog";
-import { RoomBookingCalendar } from "./RoomBookingCalendar";
+import { RoomBookingCalendar, type RoomSlotInspection } from "./RoomBookingCalendar";
 import { RoomPreview } from "./RoomPreview";
 import {
   ROOM_RESERVATION_FIELD_MAP,
@@ -141,11 +144,15 @@ export function RoomReservationForm({
   });
   // Reason panel for a room that cannot be picked; it closes once that room becomes pickable again.
   const [inspectedRoomId, setInspectedRoomId] = useState<string | null>(null);
+  const [inspectedSlot, setInspectedSlot] = useState<RoomSlotInspection | null>(null);
   const flow = useReservationSubmit(form, {
     defaults,
     toRequest: toRoomReservationRequest,
     fieldMap: ROOM_RESERVATION_FIELD_MAP,
-    onReset: () => setInspectedRoomId(null),
+    onReset: () => {
+      setInspectedRoomId(null);
+      setInspectedSlot(null);
+    },
     toDraft: (values) => {
       const chosen = buildings.find((b) => b.id === values.buildingId);
       const isCrossFaculty = Boolean(chosen && chosen.fakultasId !== null && chosen.fakultasId !== requester.fakultasId);
@@ -219,6 +226,7 @@ export function RoomReservationForm({
 
   const selectRoom = (room: FloorPlanRoom) => {
     setInspectedRoomId(null);
+    setInspectedSlot(null);
     setValue("roomId", room.id === roomId ? "" : room.id, {
       shouldValidate: Boolean(errors.roomId),
     });
@@ -226,6 +234,7 @@ export function RoomReservationForm({
 
   const pickRoomGap = (room: FloorPlanRoom, nextStart: string, nextEnd: string) => {
     setInspectedRoomId(null);
+    setInspectedSlot(null);
     if (nextStart !== startTime) {
       setValue("startTime", nextStart, { shouldValidate: Boolean(errors.startTime) });
     }
@@ -250,11 +259,19 @@ export function RoomReservationForm({
 
   const buildingField = register("buildingId", {
     onChange: (event) => {
+      setInspectedRoomId(null);
+      setInspectedSlot(null);
       setValue("floorId", firstFloorId(buildings.find((b) => b.id === event.target.value)));
       setValue("roomId", "");
     },
   });
-  const floorField = register("floorId", { onChange: () => setValue("roomId", "") });
+  const floorField = register("floorId", {
+    onChange: () => {
+      setInspectedRoomId(null);
+      setInspectedSlot(null);
+      setValue("roomId", "");
+    },
+  });
   const buildingOptions = buildings.map((option) => (
     <option key={option.id} value={option.id}>
       {option.name}
@@ -287,6 +304,10 @@ export function RoomReservationForm({
         onSelectRoom={selectRoom}
         onPickGap={pickRoomGap}
         onInspect={(room) => setInspectedRoomId(room.id === inspectedRoomId ? null : room.id)}
+        onInspectBooking={(detail) => {
+          setInspectedRoomId(null);
+          setInspectedSlot(detail);
+        }}
         fill
         showHint={false}
       />
@@ -479,6 +500,98 @@ export function RoomReservationForm({
 
         {submitDialog}
       </form>
+      {inspectedSlot && (() => {
+        const { room, booking, slot } = inspectedSlot;
+        const slotRange = `${slot.start.replace(":", ".")} - ${slot.end.replace(":", ".")} WIB`;
+        const bookingRange = `${formatTimeSpanWIB(booking.startsAt, booking.endsAt)} WIB`;
+        const dateLabel = /^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDateLongWIB(wibToIso(date, "12:00")) : date;
+        if (booking.isLecture) {
+          const meta = resolveClassCardMeta({
+            startTimeWib: slot.start,
+            courseCode: booking.courseCode,
+            courseName: lectureCourseName(booking),
+            classGroup: booking.classGroup,
+            sessionNumber: booking.sessionNumber,
+            classTimeStatus: booking.classTimeStatus,
+          });
+          return (
+            <Modal
+              open
+              onClose={() => setInspectedSlot(null)}
+              title="Detail Jadwal Kelas"
+              footer={
+                <Button variant="primary" onClick={() => setInspectedSlot(null)}>
+                  Tutup
+                </Button>
+              }
+            >
+              <p className="mb-3 text-xs text-muted">
+                {room.code} · Slot {slot.slot} ({slotRange})
+              </p>
+              <dl className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-xs">
+                <dt className="text-muted">Kode Matakuliah</dt>
+                <dd className="font-medium text-ink tabular-nums">{meta.courseCode}</dd>
+                <dt className="text-muted">Nama Matakuliah</dt>
+                <dd className="font-medium text-ink">{meta.courseName}</dd>
+                <dt className="text-muted">Kode Kelas</dt>
+                <dd className="font-medium text-ink">{meta.classGroup}</dd>
+                <dt className="text-muted">Sesi</dt>
+                <dd className="font-medium text-ink">Sesi {meta.sessionNumber}</dd>
+                <dt className="text-muted">Status Kelas</dt>
+                <dd className="font-medium text-ink">{meta.classTimeStatus}</dd>
+                {booking.lecturerName && (
+                  <>
+                    <dt className="text-muted">Dosen</dt>
+                    <dd className="font-medium text-ink">{booking.lecturerName}</dd>
+                  </>
+                )}
+                <dt className="text-muted">Ruangan</dt>
+                <dd className="font-medium text-ink">{room.code}</dd>
+                <dt className="text-muted">Tanggal</dt>
+                <dd className="font-medium text-ink">{dateLabel}</dd>
+                <dt className="text-muted">Waktu Kuliah</dt>
+                <dd className="font-medium text-ink tabular-nums">{bookingRange}</dd>
+              </dl>
+            </Modal>
+          );
+        }
+
+        const bookingTitle = booking.bookerName || booking.label || "Dipesan";
+        return (
+          <Modal
+            open
+            onClose={() => setInspectedSlot(null)}
+            title="Detail Pemesanan Slot"
+            footer={
+              <Button variant="primary" onClick={() => setInspectedSlot(null)}>
+                Tutup
+              </Button>
+            }
+          >
+            <p className="mb-3 text-xs text-muted">
+              {room.code} · Slot {slot.slot} ({slotRange})
+            </p>
+            <dl className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-xs">
+              <dt className="text-muted">Keterangan</dt>
+              <dd className="font-medium text-ink">{bookingTitle}</dd>
+              {booking.purpose && (
+                <>
+                  <dt className="text-muted">Keperluan</dt>
+                  <dd className="font-medium text-ink">{booking.purpose}</dd>
+                </>
+              )}
+              <dt className="text-muted">Ruangan</dt>
+              <dd className="font-medium text-ink">{room.code}</dd>
+              <dt className="text-muted">Tanggal</dt>
+              <dd className="font-medium text-ink">{dateLabel}</dd>
+              <dt className="text-muted">Waktu</dt>
+              <dd className="font-medium text-ink tabular-nums">{bookingRange}</dd>
+              <dt className="text-muted">Status</dt>
+              <dd className="font-medium text-ink">Sudah dipesan</dd>
+            </dl>
+          </Modal>
+        );
+      })()}
     </FormProvider>
   );
 }

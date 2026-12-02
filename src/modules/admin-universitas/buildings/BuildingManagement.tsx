@@ -155,7 +155,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
     buildingKindOf(building) === "gor"
       ? "Arena GOR"
       : building.floors.length > 0
-        ? `Lantai ${formatFloorNumbers(building.floors)}`
+        ? `${building.floors.length} lantai (${formatFloorNumbers(building.floors)})`
         : "Belum ada lantai";
 
   return (

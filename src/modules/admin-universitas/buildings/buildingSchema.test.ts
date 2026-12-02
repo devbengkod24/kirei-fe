@@ -3,20 +3,19 @@ import { MOCK_BUILDINGS } from "@/mocks/facilities";
 import { MOCK_FAKULTAS } from "@/mocks/fakultas";
 import {
   createBuildingSchema,
+  floorCountFromFloors,
+  floorNumbersFromCount,
   formatFloorNumbers,
-  parseFloorNumbers,
   searchBuildings,
   toManagedBuilding,
 } from "./buildingSchema";
 
-describe("parseFloorNumbers", () => {
-  it("parses, deduplicates, and sorts comma-separated floor numbers", () => {
-    expect(parseFloorNumbers(" 7, 5, 6, 5 ")).toEqual([5, 6, 7]);
-    expect(parseFloorNumbers("1")).toEqual([1]);
-    expect(parseFloorNumbers("")).toBeNull();
-    expect(parseFloorNumbers("0, 2")).toBeNull();
-    expect(parseFloorNumbers("21")).toBeNull();
-    expect(parseFloorNumbers("lantai 5")).toBeNull();
+describe("floor count helpers", () => {
+  it("generates sequential floor numbers from numeric count", () => {
+    expect(floorNumbersFromCount(4)).toEqual([1, 2, 3, 4]);
+    expect(floorNumbersFromCount(1)).toEqual([1]);
+    expect(floorCountFromFloors([{ number: 5 }, { number: 7 }])).toBe(7);
+    expect(floorCountFromFloors([])).toBe(3);
   });
 
   it("formats floor numbers cleanly", () => {
@@ -33,12 +32,12 @@ describe("parseFloorNumbers", () => {
 describe("createBuildingSchema & toManagedBuilding", () => {
   const schema = createBuildingSchema(MOCK_BUILDINGS, null);
 
-  it("creates a new classroom building with requested floors", () => {
+  it("creates a new classroom building with floors 1..N from numeric floorCount", () => {
     const values = schema.parse({
       name: " Gedung B ",
       kind: "gedung",
       fakultasId: "fik",
-      floorsInput: "3, 1, 2",
+      floorCount: 4,
       lockedToUniversity: false,
       isActive: true,
     });
@@ -52,7 +51,7 @@ describe("createBuildingSchema & toManagedBuilding", () => {
       lockedToUniversity: false,
       isActive: true,
     });
-    expect(building.floors.map((f) => f.number)).toEqual([1, 2, 3]);
+    expect(building.floors.map((f) => f.number)).toEqual([1, 2, 3, 4]);
   });
 
   it("creates a new GOR without floors or BIUM lock", () => {
@@ -60,7 +59,7 @@ describe("createBuildingSchema & toManagedBuilding", () => {
       name: "GOR Badminton Baru",
       kind: "gor",
       fakultasId: "fik",
-      floorsInput: "",
+      floorCount: 1,
       lockedToUniversity: true,
       isActive: true,
     });
@@ -82,7 +81,7 @@ describe("createBuildingSchema & toManagedBuilding", () => {
       name: "Gedung Bersama",
       kind: "gedung",
       fakultasId: "fik",
-      floorsInput: "1, 2",
+      floorCount: 2,
       lockedToUniversity: true,
       isActive: true,
     });
@@ -92,12 +91,12 @@ describe("createBuildingSchema & toManagedBuilding", () => {
     expect(building.lockedToUniversity).toBe(true);
   });
 
-  it("rejects duplicate names and invalid floors on buildings", () => {
+  it("rejects duplicate names and out-of-range numeric floorCount on buildings", () => {
     const bad = schema.safeParse({
       name: "gedung h",
       kind: "gedung",
       fakultasId: "",
-      floorsInput: "abc",
+      floorCount: 0,
       lockedToUniversity: false,
       isActive: true,
     });
@@ -105,18 +104,28 @@ describe("createBuildingSchema & toManagedBuilding", () => {
     if (!bad.success) {
       const paths = bad.error.issues.map((issue) => issue.path.join("."));
       expect(paths).toContain("name");
-      expect(paths).toContain("floorsInput");
+      expect(paths).toContain("floorCount");
     }
+    expect(
+      schema.safeParse({
+        name: "Gedung Valid",
+        kind: "gedung",
+        fakultasId: "",
+        floorCount: 21,
+        lockedToUniversity: false,
+        isActive: true,
+      }).success,
+    ).toBe(false);
   });
 
-  it("preserves existing floor rooms when editing a building's floors", () => {
+  it("preserves existing floor rooms when editing a building floor count", () => {
     const existing = MOCK_BUILDINGS[0];
     const editSchema = createBuildingSchema(MOCK_BUILDINGS, existing.id);
     const values = editSchema.parse({
       name: existing.name,
       kind: "gedung",
       fakultasId: existing.fakultasId ?? "",
-      floorsInput: "5, 6, 7, 8",
+      floorCount: 8,
       lockedToUniversity: false,
       isActive: true,
     });

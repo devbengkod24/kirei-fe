@@ -3,26 +3,21 @@ import { buildingKindOf } from "@/shared/facilities/buildingKind";
 import type { Building, BuildingKind, Floor } from "@/types/facility";
 import type { Fakultas } from "@/types/fakultas";
 
-const MAX_FLOOR_NUMBER = 20;
+export const MIN_FLOOR_COUNT = 1;
+export const MAX_FLOOR_COUNT = 20;
 
-/** Parses comma-separated floor numbers (1..20), sorted and deduplicated; null when empty or invalid. */
-export function parseFloorNumbers(raw: string): number[] | null {
-  const tokens = raw
-    .split(",")
-    .map((part) => part.trim())
-    .filter(Boolean);
-  if (tokens.length === 0) return null;
-  const numbers: number[] = [];
-  for (const token of tokens) {
-    if (!/^\d+$/.test(token)) return null;
-    const parsed = Number(token);
-    if (!Number.isInteger(parsed) || parsed < 1 || parsed > MAX_FLOOR_NUMBER) return null;
-    numbers.push(parsed);
-  }
-  return Array.from(new Set(numbers)).sort((a, b) => a - b);
+/** Builds sequential floor numbers `1..count` from a numeric floor count. */
+export function floorNumbersFromCount(count: number): number[] {
+  return Array.from({ length: count }, (_, index) => index + 1);
 }
 
-/** Formats floor numbers back to the form input string, e.g. "5, 6, 7". */
+/** Derives editable numeric floor count from existing floors, falling back to 3. */
+export function floorCountFromFloors(floors: Pick<Floor, "number">[]): number {
+  if (floors.length === 0) return 3;
+  return Math.min(MAX_FLOOR_COUNT, Math.max(MIN_FLOOR_COUNT, ...floors.map((floor) => floor.number)));
+}
+
+/** Formats floor numbers as a sorted comma-separated display string, e.g. "1, 2, 3, 4". */
 export function formatFloorNumbers(floors: Pick<Floor, "number">[]): string {
   return floors.map((floor) => floor.number).sort((a, b) => a - b).join(", ");
 }
@@ -45,16 +40,19 @@ export function createBuildingSchema(existing: Building[], editingId: string | n
         .refine((name) => !taken.has(name.toLowerCase()), "Nama gedung atau GOR sudah digunakan."),
       kind: z.enum(["gedung", "gor"]),
       fakultasId: z.string(),
-      floorsInput: z.string().trim(),
+      floorCount: z.number(),
       lockedToUniversity: z.boolean(),
       isActive: z.boolean(),
     })
     .superRefine((values, ctx) => {
-      if (values.kind === "gedung" && !parseFloorNumbers(values.floorsInput)) {
+      if (
+        values.kind === "gedung" &&
+        (!Number.isInteger(values.floorCount) || values.floorCount < MIN_FLOOR_COUNT || values.floorCount > MAX_FLOOR_COUNT)
+      ) {
         ctx.addIssue({
           code: "custom",
-          path: ["floorsInput"],
-          message: "Tulis nomor lantai 1-20 dipisahkan koma, contoh: 1, 2, 3.",
+          path: ["floorCount"],
+          message: `Jumlah lantai harus antara ${MIN_FLOOR_COUNT} sampai ${MAX_FLOOR_COUNT}.`,
         });
       }
     });
@@ -66,7 +64,7 @@ export type BuildingValues = z.output<ReturnType<typeof createBuildingSchema>>;
 const DEFAULT_PLAN_WIDTH = 450;
 const DEFAULT_PLAN_HEIGHT = 300;
 
-/** Builds or updates a `Building`, preserving existing floor plans for unchanged floor numbers. */
+/** Builds or updates a `Building`, generating floors 1..N while keeping existing floor rooms intact. */
 export function toManagedBuilding(
   values: BuildingValues,
   existingBuilding: Building | null,
@@ -87,7 +85,10 @@ export function toManagedBuilding(
     };
   }
 
-  const floorNumbers = parseFloorNumbers(values.floorsInput) ?? [1];
+  const count = Number.isInteger(values.floorCount)
+    ? Math.max(MIN_FLOOR_COUNT, Math.min(MAX_FLOOR_COUNT, values.floorCount))
+    : MIN_FLOOR_COUNT;
+  const floorNumbers = floorNumbersFromCount(count);
   const existingFloorsByNumber = new Map(existingBuilding?.floors.map((floor) => [floor.number, floor]) ?? []);
   const floors: Floor[] = floorNumbers.map(
     (number) =>

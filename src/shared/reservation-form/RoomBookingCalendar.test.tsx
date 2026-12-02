@@ -14,7 +14,17 @@ const ROOMS: FloorPlanRoom[] = [
 ];
 
 const BOOKINGS: UnitBooking[] = [
-  { unitId: "room-h-5-5", startsAt: wib("09:30"), endsAt: wib("12:00"), label: "jadwal kuliah Kecerdasan Buatan" },
+  {
+    unitId: "room-h-5-5",
+    startsAt: wib("09:30"),
+    endsAt: wib("12:00"),
+    label: "jadwal kuliah Kecerdasan Buatan",
+    courseCode: "A11.54501",
+    courseName: "Kecerdasan Buatan",
+    classGroup: "A11.4501",
+    sessionNumber: 1,
+    classTimeStatus: "Pagi",
+  },
 ];
 
 const STATUSES = new Map<string, { status: RoomStatus; selectable: boolean }>([
@@ -62,9 +72,62 @@ describe("RoomBookingCalendar", () => {
     fireEvent.click(screen.getByRole("button", { name: /Pilih H\.5\.1 slot 1 \(07\.00 - 07\.50 WIB\)/ }));
     expect(onPickGap).toHaveBeenCalledWith(ROOMS[0], "07:00", "07:50");
 
-    // Clicking a booked lecture slot opens inspection
+    // Booked lecture card displays course code, course name, class code, session, shift status, and Detil button
+    expect(screen.getAllByText("A11.54501")).toHaveLength(3);
+    expect(screen.getAllByText("Kecerdasan Buatan")).toHaveLength(3);
+    expect(screen.getAllByText("A11.4501")).toHaveLength(3);
+    expect(screen.getAllByText("Sesi 1")).toHaveLength(3);
+    expect(screen.getAllByText("Pagi")).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: /Detil/ })).toHaveLength(3);
+
+    // Clicking Detil falls back to onInspect(room) when onInspectBooking is not supplied
     fireEvent.click(screen.getByRole("button", { name: /H\.5\.5 slot 4 \(09\.30 - 10\.20 WIB\) terpakai/ }));
     expect(onInspect).toHaveBeenCalledWith(ROOMS[1]);
+  });
+
+  it("calls onInspectBooking with slot and class metadata when Detil button is clicked", () => {
+    const onInspect = vi.fn();
+    const onInspectBooking = vi.fn();
+    const eveningBookings: UnitBooking[] = [
+      ...BOOKINGS,
+      {
+        unitId: "room-h-5-1",
+        startsAt: wib("18:30"),
+        endsAt: wib("20:10"),
+        label: "jadwal kuliah Rekayasa Perangkat Lunak",
+        courseCode: "A11.54601",
+        courseName: "Rekayasa Perangkat Lunak",
+        classGroup: "A11.4508",
+        sessionNumber: 1,
+        classTimeStatus: "Malam",
+      },
+    ];
+
+    render(
+      <RoomBookingCalendar
+        rooms={ROOMS}
+        bookings={eveningBookings}
+        dateKey="2026-11-26"
+        startTime="12:30"
+        endTime="13:20"
+        statuses={STATUSES}
+        selectedRoomId=""
+        onSelectRoom={vi.fn()}
+        onPickGap={vi.fn()}
+        onInspect={onInspect}
+        onInspectBooking={onInspectBooking}
+      />,
+    );
+
+    expect(screen.getAllByText("Malam")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: /H\.5\.1 slot 13 \(18\.30 - 19\.20 WIB\) terpakai/ }));
+    expect(onInspectBooking).toHaveBeenCalledTimes(1);
+    expect(onInspectBooking.mock.calls[0][0]).toMatchObject({
+      room: ROOMS[0],
+      slot: { slot: 13 },
+      booking: { courseCode: "A11.54601", classGroup: "A11.4508", classTimeStatus: "Malam" },
+    });
+    expect(onInspect).not.toHaveBeenCalled();
   });
 
   it("unselects the clicked chosen slot, not its neighbour", () => {

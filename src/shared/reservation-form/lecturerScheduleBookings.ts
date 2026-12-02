@@ -1,4 +1,5 @@
 import { toWibDateKey, wibToIso } from "@/lib/date";
+import { deriveClassTimeStatus, deriveSessionNumber } from "@/shared/room-grid/scheduleMeta";
 import type { Building, UnitBooking } from "@/types/facility";
 import type { LecturerSchedule } from "@/types/schedule";
 
@@ -40,6 +41,12 @@ export function lecturerScheduleBookings(
           startsAt: wibToIso(dateKey, entry.startTime),
           endsAt: wibToIso(dateKey, entry.endTime),
           label: `jadwal kuliah ${entry.courseName}`,
+          courseCode: entry.courseCode,
+          courseName: entry.courseName,
+          classGroup: entry.classGroup,
+          lecturerName: entry.lecturerName,
+          sessionNumber: entry.sessionNumber ?? deriveSessionNumber(entry.startTime),
+          classTimeStatus: entry.classTimeStatus ?? deriveClassTimeStatus(entry.startTime),
         });
       }
       dateKey = toWibDateKey(Date.parse(wibToIso(dateKey, "12:00")) + DAY_MS);

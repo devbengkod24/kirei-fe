@@ -50,13 +50,40 @@ describe("timelineDetail", () => {
     expect(detail.rows[4].value).toMatch(/^07\.30/);
   });
 
-  it("includes Kelompok and SKS range when present on a Siadin class", () => {
+  it("includes Kode matakuliah, Kelompok, Sesi, Status kelas, and SKS range when present on a Siadin class", () => {
     const detail = timelineDetail({
       kind: "siadin",
-      schedule: { ...SCHEDULE, classGroup: "A11.4301", sksSlot: 1, sksCount: 3 },
+      schedule: {
+        ...SCHEDULE,
+        courseCode: "A11.54303",
+        classGroup: "A11.4301",
+        sessionNumber: 1,
+        classTimeStatus: "Pagi",
+        sksSlot: 1,
+        sksCount: 3,
+      },
     });
+    expect(detail.rows).toContainEqual({ label: "Kode matakuliah", value: "A11.54303" });
     expect(detail.rows).toContainEqual({ label: "Kelompok", value: "A11.4301" });
+    expect(detail.rows).toContainEqual({ label: "Sesi", value: "Sesi 1" });
+    expect(detail.rows).toContainEqual({ label: "Status kelas", value: "Pagi" });
     expect(detail.rows.find((row) => row.label === "Waktu")?.value).toContain("Slot 1-3 (3 SKS)");
+  });
+
+  it("includes Kode matakuliah, Sesi, and Status kelas when provided on a Siadin class", () => {
+    const detail = timelineDetail({
+      kind: "siadin",
+      schedule: {
+        ...SCHEDULE,
+        courseCode: "A11.54303",
+        classGroup: "A11.4303",
+        sessionNumber: 2,
+        classTimeStatus: "Malam",
+      },
+    });
+    expect(detail.rows).toContainEqual({ label: "Kode matakuliah", value: "A11.54303" });
+    expect(detail.rows).toContainEqual({ label: "Sesi", value: "Sesi 2" });
+    expect(detail.rows).toContainEqual({ label: "Status kelas", value: "Malam" });
   });
 });
 

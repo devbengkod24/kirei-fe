@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Kelola Ruangan" };
 
 export default async function Page() {
   await requireRole(["admin_universitas"]);
-  // All classroom buildings: admin universitas is not limited by faculty/building scope.
+  // All classroom buildings: admin universitas can also add rooms per floor (including new buildings).
   const { buildings, rooms } = await getRooms(ALL_ADMIN_SCOPE);
 
-  return <RoomManager buildings={buildings} rooms={rooms} canChangeManager canAddRoom={false} />;
+  return <RoomManager buildings={buildings} rooms={rooms} canChangeManager canAddRoom />;
 }
