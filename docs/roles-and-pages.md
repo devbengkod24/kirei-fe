@@ -37,6 +37,8 @@ Ormawa dan dosen memakai layar dan URL yang sama. Menu dan URL ada di `modules/o
 
 **Perbedaan dosen.** Dosen tidak punya draft. Untuk ruangan dan GOR dosen tidak memakai surat peminjaman: form memakai `mode="request_without_letter"` (tanpa langkah unggah surat, tanpa validasi surat, tanpa "Simpan Draft", tetap menunggu persetujuan admin). Untuk kendaraan dosen tetap wajib mengunggah surat: form memakai `mode="request_without_draft"` (surat wajib, tanpa "Simpan Draft"). Menu dosen (`DOSEN_NAV`) tidak memuat Draft Reservasi, `/reservasi/draft` mengembalikan dosen ke dashboard, dan FAQ dosen (`DOSEN_FAQ_ITEMS`) tidak membahas draft dan menyebut surat hanya untuk kendaraan. Pilihan per role ada di `modules/ormawa/borrowerBooking.ts`, bukan di `shared/`.
 
+**Sidebar.** Menu dikelompokkan per domain: `Ringkasan` (Dashboard), `Reservasi` (Buat Reservasi, Draft Reservasi untuk ormawa, Reservasi & Riwayat), dan `Informasi & Akun` untuk ormawa atau `Informasi & Bantuan` untuk dosen.
+
 | Menu | URL | Isi | Komponen |
 |---|---|---|---|
 | Dashboard | `/dashboard` | Sapaan, kalender log reservasi, kartu Total Reservasi, reservasi hari ini, pengumuman terbaru | `shared/dashboard` (`UserDashboard`) |
@@ -62,6 +64,8 @@ Di UI role ini bernama **Admin Gedung** (termasuk varian **Admin Gedung khusus G
 
 Semua data terkunci ke gedung dan/atau GOR yang ditugaskan (`scope={{ buildingIds: user.buildingIds }}`). Akun khusus GOR otomatis menampilkan antrean GOR pada Dashboard, Kelola Reservasi, dan Reservasi Internal; akun campuran gedung dan GOR menampilkan pengalih Ruangan / GOR.
 
+**Sidebar.** Menu dikelompokkan ke `Ringkasan` (Dashboard), `Pengelolaan Gedung` (Kelola Ruangan, Kelola Jadwal), `Operasional Reservasi` (Reservasi Internal, Kelola Reservasi dengan sub-menu `Persetujuan` dan `Riwayat Reservasi`), dan `Layanan & Info` (Laporan Pengguna, Pengumuman). Pemisahan Ruangan / GOR tetap memakai `SegmentedNav` di area konten.
+
 | Menu | URL | Isi | Komponen |
 |---|---|---|---|
 | Dashboard | `/gedung/dashboard` | Selaras dengan Admin Universitas: kartu ringkasan per tipe kelola (`TypeSummaryCard`), jumlah permohonan lintas fakultas, grafik mingguan (`ReservationTrendCard`), kartu Permohonan Menunggu Persetujuan (`IncomingRequestsCard` dengan badge Lintas Fakultas), reservasi hari ini, aktivitas pengguna, dan laporan pengguna terbaru | `shared/admin-dashboard` (`AdminDashboard`) |
@@ -78,6 +82,8 @@ Persetujuan dan Riwayat tampil sebagai dua tab rata kanan di satu halaman "Kelol
 ## Admin Universitas
 
 Mengambil alih semua menu SuperAdmin lama. Satu sidebar untuk semua tipe. Menu yang fiturnya sama untuk ruangan, kendaraan, dan GOR membuka halaman dengan **tab tipe** di atasnya (Ruangan · Kendaraan · GOR, `TypeTabs`). Tipe dibawa di segmen dinamis `[tipe]` (`ruangan | kendaraan | gor`); link menu membuka Ruangan. `/admin` mengarah ke `/admin/dashboard`.
+
+**Sidebar.** Menu dikelompokkan ke `Ringkasan` (Dashboard), `Operasional Reservasi` (Reservasi Internal, Kelola Reservasi dengan sub-menu `Persetujuan` dan `Riwayat Reservasi`), `Master Data & Aset` (Kelola Gedung, Kelola Ruangan, Kelola Kendaraan), dan `Administrasi & Info` (Kelola Pengguna, Pengumuman). Pemisahan Ruangan | Kendaraan | GOR tetap menggunakan `TypeTabs` di area konten.
 
 | Menu | Tab tipe | URL | Isi | Komponen |
 |---|---|---|---|---|

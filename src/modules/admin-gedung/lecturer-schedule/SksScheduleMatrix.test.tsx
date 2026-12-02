@@ -87,7 +87,7 @@ describe("SksScheduleMatrix and Admin Gedung nav", () => {
   });
 
   it("no longer includes Kelola Denah in Admin Gedung navigation", () => {
-    const labels = ADMIN_GEDUNG_NAV.flat().map((item) => item.label);
+    const labels = ADMIN_GEDUNG_NAV.flatMap((group) => group.items).map((item) => item.label);
     expect(labels).not.toContain("Kelola Denah");
     expect(labels).toContain("Kelola Jadwal");
     expect(labels).toContain("Laporan Pengguna");

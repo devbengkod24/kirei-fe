@@ -2,18 +2,34 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+export interface NavSubItem {
+  href: string;
+  label: string;
+  /** RegExp source; when set it replaces prefix matching. */
+  activePattern?: string;
+}
 
 export interface NavItem {
   href: string;
   label: string;
   icon: React.ReactNode;
+  /** RegExp source; when set it replaces prefix matching. */
+  activePattern?: string;
+  children?: NavSubItem[];
+}
+
+export interface NavGroup {
+  /** Optional heading shown above the group. */
+  label?: string;
+  items: NavItem[];
 }
 
 export interface ShellProps {
   brand: React.ReactNode;
-  /** Each group is separated by a divider line. */
-  navGroups: NavItem[][];
+  /** Each group is separated by a divider line and optional domain heading. */
+  navGroups: NavGroup[];
   sidebarFooter?: React.ReactNode;
   headerEnd?: React.ReactNode;
   children: React.ReactNode;
@@ -23,39 +39,90 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function matches(pathname: string, item: { href: string; activePattern?: string }) {
+  if (item.activePattern) return new RegExp(item.activePattern).test(pathname);
+  return isActive(pathname, item.href);
+}
+
 function NavList({
   groups,
   pathname,
   onNavigate,
 }: {
-  groups: NavItem[][];
+  groups: NavGroup[];
   pathname: string;
   onNavigate?: () => void;
 }) {
+  const headingIdPrefix = useId();
+
   return (
     <>
-      {groups.map((group, index) => (
-        <ul key={index} className={`flex flex-col ${index > 0 ? "mx-4 mt-2 border-t border-border pt-2" : ""}`}>
-          {group.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <li key={item.href} className={`py-0.5 ${index > 0 ? "" : "px-4"}`}>
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-2 rounded-md px-4 text-sm transition-colors ${
-                    active ? "bg-primary text-on-primary" : "text-ink hover:bg-primary-soft hover:text-primary"
-                  }`}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      ))}
+      {groups.map((group, index) => {
+        const headingId = group.label ? `${headingIdPrefix}-group-${index}` : undefined;
+        return (
+          <div
+            key={group.label ?? index}
+            className={index > 0 ? "mx-4 mt-3 border-t border-border pt-3" : "mx-4"}
+          >
+            {group.label && (
+              <p
+                id={headingId}
+                className="px-4 pb-1 text-[11px] font-semibold tracking-wide text-muted uppercase"
+              >
+                {group.label}
+              </p>
+            )}
+            <ul aria-labelledby={headingId} className="flex flex-col">
+              {group.items.map((item) => {
+                const childActive = Boolean(item.children?.some((child) => matches(pathname, child)));
+                const parentActive = !childActive && matches(pathname, item);
+                const parentClass = parentActive
+                  ? "bg-primary text-on-primary"
+                  : childActive
+                    ? "bg-primary-soft text-primary font-medium"
+                    : "text-ink hover:bg-primary-soft hover:text-primary";
+
+                return (
+                  <li key={item.href} className="py-0.5">
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      aria-current={parentActive ? "page" : undefined}
+                      className={`flex min-h-11 items-center gap-2 rounded-md px-4 text-sm transition-colors ${parentClass}`}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </Link>
+                    {item.children && item.children.length > 0 && (
+                      <ul className="mt-0.5 ml-6 flex flex-col gap-0.5 border-l border-border pl-2">
+                        {item.children.map((child) => {
+                          const subActive = matches(pathname, child);
+                          return (
+                            <li key={child.href}>
+                              <Link
+                                href={child.href}
+                                onClick={onNavigate}
+                                aria-current={subActive ? "page" : undefined}
+                                className={`flex min-h-11 items-center rounded-md px-3 text-sm transition-colors ${
+                                  subActive
+                                    ? "bg-primary text-on-primary"
+                                    : "text-ink hover:bg-primary-soft hover:text-primary"
+                                }`}
+                              >
+                                <span>{child.label}</span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </>
   );
 }
@@ -66,7 +133,11 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const pageTitle = navGroups.flat().find((item) => isActive(pathname, item.href))?.label ?? "";
+  const allItems = navGroups.flatMap((group) => group.items);
+  const pageTitle =
+    allItems.flatMap((item) => item.children ?? []).find((child) => matches(pathname, child))?.label ??
+    allItems.find((item) => matches(pathname, item))?.label ??
+    "";
 
   useEffect(() => {
     if (!drawerOpen) return;
