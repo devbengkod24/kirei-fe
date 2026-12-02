@@ -31,7 +31,7 @@ import { ApproveReservationDialog } from "./ApproveReservationDialog";
 import { RejectReservationDialog } from "./RejectReservationDialog";
 import { TYPE_COLUMNS } from "./typeColumns";
 import { VehicleCrewPanel } from "./VehicleCrewPanel";
-import { vehicleHistoryCsv } from "./vehicleReport";
+import { facilityHistoryCsv, vehicleHistoryCsv } from "./vehicleReport";
 
 export interface ReservationTableProps {
   tipe: ReservationType;
@@ -43,8 +43,8 @@ export interface ReservationTableProps {
   /** Buildings in the admin's scope, so a room added later in Kelola Denah still counts. */
   buildingNames?: string[];
   /**
-   * Drivers for vehicle requests. When set, the detail of a vehicle request shows the Sopir and Uang
-   * cards, and the vehicle history gets an "Ekspor Laporan" button.
+   * Drivers for vehicle requests. When set, the approve and detail dialogs of a vehicle request show
+   * the Sopir and Uang cards, and the vehicle report lists the drivers.
    */
   staff?: Staff[];
 }
@@ -105,19 +105,31 @@ export function ReservationTable({ tipe, tab, reservations: seeded, roomCodes, b
   const [browserStaff] = useStaff(staff ?? []);
   const vehicleCrew = tipe === "kendaraan" && staff ? browserStaff : null;
 
-  // Sopir and Uang beside every vehicle request the admin opens; a rejected trip needs no drivers or costs.
-  const crewPanel = (reservation: ReservationRequest) =>
-    vehicleCrew && reservation.status !== "ditolak" ? <VehicleCrewPanel reservation={reservation} staff={vehicleCrew} /> : undefined;
+  // Sopir and Uang beside every vehicle request: read-only in Riwayat, editable in Persetujuan.
+  const crewPanel = (reservation: ReservationRequest, readOnly = false) =>
+    vehicleCrew && reservation.status !== "ditolak" ? (
+      <VehicleCrewPanel reservation={reservation} staff={vehicleCrew} readOnly={readOnly} />
+    ) : undefined;
 
   const exportReport = () => {
-    if (!vehicleCrew) return;
-    const csv = vehicleHistoryCsv(reservations, store.assignments ?? {}, vehicleCrew);
+    const csv =
+      tipe === "kendaraan"
+        ? vehicleHistoryCsv(reservations, store.assignments ?? {}, vehicleCrew ?? [])
+        : facilityHistoryCsv(tipe, reservations);
+    const label = RESERVATION_TYPE_LABEL[tipe].toLowerCase();
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    link.download = `riwayat-kendaraan-${toWibDateKey(new Date())}.csv`;
+    link.download = `riwayat-${label}-${toWibDateKey(new Date())}.csv`;
     link.click();
     URL.revokeObjectURL(link.href);
-    setNotice(`Laporan ${reservations.length} reservasi kendaraan diunduh.`);
+    setNotice(`Laporan ${reservations.length} reservasi ${label} diunduh.`);
+  };
+
+  // Vehicle history shows who drives instead of the rejection reason; the reason stays in the detail.
+  const driverName = (reservation: ReservationRequest) => {
+    if (reservation.status === "ditolak") return "-";
+    const driverId = store.assignments?.[reservation.id]?.driverId;
+    return browserStaff.find((member) => member.id === driverId)?.name ?? "-";
   };
 
   const resolve = (reservation: ReservationRequest, decision: Omit<MockDecision, "decidedAt">, message: string) => {
@@ -279,7 +291,7 @@ export function ReservationTable({ tipe, tab, reservations: seeded, roomCodes, b
                 </div>
                 {!isApproval && <ReservationStatusBadge status={reservation.status} size="sm" />}
               </div>
-              {!isApproval && reservation.status === "ditolak" && (
+              {!isApproval && !wholeDays && reservation.status === "ditolak" && (
                 <p className="mb-2 rounded-md bg-danger-soft px-2 py-1 text-xs text-danger">
                   <span className="font-semibold">Alasan ditolak:</span> {rejectionText(reservation)}
                 </p>
