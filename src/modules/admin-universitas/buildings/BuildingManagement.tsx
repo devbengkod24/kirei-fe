@@ -169,7 +169,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
             Tambahkan gedung kuliah, gedung bersama, atau GOR baru, lalu kelola hak aksesnya di Kelola Pengguna.
           </p>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto">
+        <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-2 xl:w-auto">
           <label htmlFor={filterId} className="sr-only">
             Filter jenis fasilitas
           </label>

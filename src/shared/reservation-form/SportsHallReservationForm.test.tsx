@@ -109,4 +109,38 @@ describe("SportsHallReservationForm", () => {
     const dialog = await screen.findByRole("dialog", { name: "Detail Pemesanan" });
     expect(within(dialog).getByText("GOR Satria")).toBeTruthy();
   });
+
+  it("pages bookable dates one week at a time with left and right arrow buttons", () => {
+    render(
+      <SportsHallReservationForm
+        hall={GOR_UDINUS}
+        halls={[GOR_UDINUS]}
+        bookings={BOOKINGS}
+        now={NOW}
+        mode="internal"
+        requester={{ name: "Admin Universitas", fakultasId: null }}
+        links={{ history: "/admin/riwayat" }}
+      />,
+    );
+
+    const prevButton = screen.getByRole("button", { name: "Minggu sebelumnya" }) as HTMLButtonElement;
+    const nextButton = screen.getByRole("button", { name: "Minggu berikutnya" }) as HTMLButtonElement;
+    const weekTwoFirstDayLabel = formatDateLongWIB(wibToIso(addDaysToKey(TODAY_KEY, 7), "12:00"));
+    const weekOneFirstDayLabel = formatDateLongWIB(wibToIso(TODAY_KEY, "12:00"));
+
+    expect(prevButton.disabled).toBe(true);
+    expect(nextButton.disabled).toBe(false);
+    expect(screen.getByRole("button", { name: weekOneFirstDayLabel })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: weekTwoFirstDayLabel })).toBeNull();
+
+    fireEvent.click(nextButton);
+    expect(prevButton.disabled).toBe(false);
+    expect(nextButton.disabled).toBe(true);
+    expect(screen.getByRole("button", { name: weekTwoFirstDayLabel })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: weekOneFirstDayLabel })).toBeNull();
+
+    fireEvent.click(prevButton);
+    expect(prevButton.disabled).toBe(true);
+    expect(screen.getByRole("button", { name: weekOneFirstDayLabel })).toBeTruthy();
+  });
 });

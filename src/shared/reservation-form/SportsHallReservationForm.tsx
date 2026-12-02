@@ -132,6 +132,11 @@ export function SportsHallReservationForm({
     () => upcomingDays(firstKey, SPORTS_HALL_BOOKING_DAYS - minDaysAhead),
     [firstKey, minDaysAhead],
   );
+  const daysPerWeek = 7;
+  const totalWeeks = Math.max(1, Math.ceil(days.length / daysPerWeek));
+  const [weekIndex, setWeekIndex] = useState(0);
+  const activeWeekIndex = Math.min(weekIndex, totalWeeks - 1);
+  const visibleDays = days.slice(activeWeekIndex * daysPerWeek, (activeWeekIndex + 1) * daysPerWeek);
   const slots = useMemo(
     () => buildSlots(activeHall.openTime, activeHall.closeTime, activeHall.slotMinutes),
     [activeHall],
@@ -268,35 +273,61 @@ export function SportsHallReservationForm({
 
           <fieldset>
             <legend className="sr-only">Tanggal reservasi</legend>
-            <div className="grid grid-cols-7 sm:gap-2 lg:px-16">
-              {days.map((day) => {
-                const active = day.dateKey === date;
-                return (
-                  <button
-                    key={day.dateKey}
-                    type="button"
-                    aria-pressed={active}
-                    aria-label={formatDateLongWIB(
-                      wibToIso(day.dateKey, "12:00"),
-                    )}
-                    onClick={() => chooseDay(day.dateKey)}
-                    className={`flex min-h-16 flex-col items-center justify-center rounded-md py-2 ${
-                      active
-                        ? "bg-primary text-on-primary"
-                        : "text-ink hover:bg-primary-soft"
-                    }`}
-                  >
-                    <span
-                      className={`text-[11px] font-semibold uppercase ${active ? "" : "text-muted"}`}
+            <div className="flex items-center gap-1.5 sm:gap-2 lg:px-8">
+              <button
+                type="button"
+                aria-label="Minggu sebelumnya"
+                disabled={activeWeekIndex === 0}
+                onClick={() => setWeekIndex((current) => Math.max(0, current - 1))}
+                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span aria-hidden="true" className="text-lg font-bold leading-none">
+                  &lsaquo;
+                </span>
+              </button>
+              <div className="grid min-w-0 flex-1 grid-cols-7 gap-1 sm:gap-2">
+                {visibleDays.map((day) => {
+                  const active = day.dateKey === date;
+                  return (
+                    <button
+                      key={day.dateKey}
+                      type="button"
+                      aria-pressed={active}
+                      aria-label={formatDateLongWIB(
+                        wibToIso(day.dateKey, "12:00"),
+                      )}
+                      onClick={() => chooseDay(day.dateKey)}
+                      className={`flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-md py-2 ${
+                        active
+                          ? "bg-primary text-on-primary"
+                          : "text-ink hover:bg-primary-soft"
+                      }`}
                     >
-                      {day.weekday}
-                    </span>
-                    <span className="text-xl leading-7 font-extrabold">
-                      {day.day}
-                    </span>
-                  </button>
-                );
-              })}
+                      <span
+                        className={`text-[11px] font-semibold uppercase ${active ? "" : "text-muted"}`}
+                      >
+                        {day.weekday}
+                      </span>
+                      <span className="text-base leading-7 font-extrabold sm:text-xl">
+                        {day.day}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                aria-label="Minggu berikutnya"
+                disabled={activeWeekIndex >= totalWeeks - 1}
+                onClick={() =>
+                  setWeekIndex((current) => Math.min(totalWeeks - 1, current + 1))
+                }
+                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span aria-hidden="true" className="text-lg font-bold leading-none">
+                  &rsaquo;
+                </span>
+              </button>
             </div>
           </fieldset>
 
