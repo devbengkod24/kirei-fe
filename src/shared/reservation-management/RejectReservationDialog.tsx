@@ -10,6 +10,10 @@ export interface RejectReservationDialogProps {
   reservation: ReservationRequest;
   onClose: () => void;
   onReject: (reason: string) => void;
+  /** Panels beside the details, e.g. drivers and costs of a vehicle request. */
+  aside?: React.ReactNode;
+  /** Lets the admin record physical hard copy submission during verification. */
+  onHardCopyChange?: (submitted: boolean) => void;
 }
 
 const REASON_EXAMPLE: Record<ReservationType, string> = {
@@ -18,8 +22,14 @@ const REASON_EXAMPLE: Record<ReservationType, string> = {
   kendaraan: "Contoh: Semua kendaraan sudah terpakai pada tanggal itu.",
 };
 
-/** The reservation details with the reason the borrower will receive; no driver or cost panels. */
-export function RejectReservationDialog({ reservation, onClose, onReject }: RejectReservationDialogProps) {
+/** The full reservation details, like the approve dialog, with the reason the borrower will receive. */
+export function RejectReservationDialog({
+  reservation,
+  onClose,
+  onReject,
+  aside,
+  onHardCopyChange,
+}: RejectReservationDialogProps) {
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string>();
 
@@ -34,6 +44,8 @@ export function RejectReservationDialog({ reservation, onClose, onReject }: Reje
       reservation={reservation}
       onClose={onClose}
       title="Tolak Reservasi"
+      aside={aside}
+      onHardCopyChange={onHardCopyChange}
       intro={<p className="text-sm">Periksa detail pesanan, lalu tulis alasan penolakannya.</p>}
       outro={
         <form id="reject-reservation-form" onSubmit={submit} noValidate>

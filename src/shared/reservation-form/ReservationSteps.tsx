@@ -15,8 +15,13 @@ export const STEPS_BY_TYPE = {
   ruangan: [
     { label: "Pilih lokasi & tanggal", ...DATE },
     { label: "Pilih waktu reservasi", ...TIME },
-    { label: "Pilih ruangan yang tersedia pada denah", icon: "/icons/classroom.svg", size: 19 },
+    { label: "Pilih ruangan yang tersedia pada kalender", icon: "/icons/classroom.svg", size: 19 },
     UPLOAD,
+  ],
+  // Reservasi Internal: the time comes from the slot picked on the calendar, so there is no time step.
+  ruanganInternal: [
+    { label: "Pilih lantai & tanggal", ...DATE },
+    { label: "Klik slot kosong pada kalender untuk memilih ruangan dan jam", icon: "/icons/classroom.svg", size: 19 },
   ],
   gor: [
     { label: "Pilih tanggal", ...DATE },

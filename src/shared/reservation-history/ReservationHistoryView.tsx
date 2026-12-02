@@ -43,6 +43,7 @@ export function ReservationHistoryView({ query, records, now, staff = [], ownerI
     <ReservationHistoryTable
       tipe={query.tipe}
       items={result.items}
+      exportItems={result.allItems}
       page={result.page}
       perPage={query.perPage}
       totalPages={result.totalPages}
