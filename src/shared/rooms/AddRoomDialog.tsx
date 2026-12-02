@@ -42,7 +42,7 @@ export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onS
     if (next.code || next.type || !type) return setErrors(next);
     // TODO: POST the room through the orval client; map 422 with lib/api/form-errors.
     // TODO: align RoomType with the API (kelas, lab, meeting, auditorium, gor).
-    onSave({ id: crypto.randomUUID(), code: trimmed, type, buildingId: building.id, floor, isActive, photoUrl: null, plan: null });
+    onSave({ id: crypto.randomUUID(), code: trimmed, type, buildingId: building.id, floor, isActive, plan: null });
   };
 
   return (

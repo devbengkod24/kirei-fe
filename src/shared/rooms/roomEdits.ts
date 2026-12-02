@@ -11,7 +11,6 @@ const roomSchema = z.object({
   buildingId: z.string(),
   floor: z.number(),
   isActive: z.boolean(),
-  photoUrl: z.string().nullable(),
   plan: z.object({ x: z.number(), y: z.number(), width: z.number(), height: z.number() }).nullable(),
   managedBy: z.enum(["gedung", "universitas"]).optional(),
 });

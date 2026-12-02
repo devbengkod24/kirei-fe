@@ -24,7 +24,6 @@ export interface Room {
   buildingId: string;
   floor: number;
   isActive: boolean;
-  photoUrl: string | null;
   /** null until the room is placed on the floor plan */
   plan: PlanRect | null;
   /** Who manages the room. Missing means the default: see `roomManagedBy`. */

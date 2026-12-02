@@ -21,8 +21,5 @@ export const ROOM_CLOSE_TIME = "21:00";
 /** Ormawa and UKM may not book for today or tomorrow (H-0, H-1), so the earliest day is the one after. */
 export const ORGANISATION_MIN_DAYS_AHEAD = 2;
 
-/** Largest room photo accepted. TODO: match the upload rule in kirei-api once it is documented. */
-export const ROOM_PHOTO_MAX_SIZE_MB = 2;
-
 /** Largest damage report photo accepted. TODO: kirei-api must enforce the same upload rule. */
 export const REPORT_PHOTO_MAX_SIZE_MB = 2;

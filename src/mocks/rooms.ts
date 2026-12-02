@@ -3,8 +3,6 @@ import type { Building, PlanRect, Room, RoomType } from "@/types/room";
 // Sample rooms shaped after the Figma V3 mockup (Gedung H, owned by the sample faculty).
 export const MOCK_BUILDINGS: Building[] = [{ id: "gedung-h", name: "Gedung H", fakultasId: "fik", floors: [5, 6, 7] }];
 
-const PHOTO = "/images/rooms/sample-room.png";
-
 function room(code: string, type: RoomType, floor: number, plan: PlanRect, extra: Partial<Room> = {}): Room {
   return {
     id: `room-${code.toLowerCase().replaceAll(".", "-")}`,
@@ -13,7 +11,6 @@ function room(code: string, type: RoomType, floor: number, plan: PlanRect, extra
     buildingId: "gedung-h",
     floor,
     isActive: true,
-    photoUrl: PHOTO,
     plan,
     ...extra,
   };
@@ -32,7 +29,7 @@ export const MOCK_ROOMS: Room[] = [
   ...classroomRow(5, [9, 10, 11, 12], 2),
   room("H.6.1", "meeting_room", 6, { x: 2, y: 2, width: 30, height: 30 }),
   room("H.6.2", "meeting_room", 6, { x: 34, y: 2, width: 30, height: 30 }, { isActive: false }),
-  room("H.6.3", "gallery", 6, { x: 2, y: 40, width: 62, height: 40 }, { photoUrl: null }),
+  room("H.6.3", "gallery", 6, { x: 2, y: 40, width: 62, height: 40 }),
   room("H.7.1", "ruang_kelas", 7, { x: 2, y: 2, width: 12, height: 28 }),
   room("H.7.2", "ruang_kelas", 7, { x: 14, y: 2, width: 12, height: 28 }),
   room("H.7.3", "ruang_kelas", 7, { x: 26, y: 2, width: 12, height: 28 }),

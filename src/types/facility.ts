@@ -7,7 +7,6 @@ export interface FloorPlanRoom {
   /** e.g. "H.5.1" */
   code: string;
   category: RoomCategory;
-  photoUrl: string | null;
   /** Seats, set by admin fakultas in Kelola Denah; null until filled in. */
   capacity: number | null;
   /** Position and size on the floor plan, in the floor's plan units. */

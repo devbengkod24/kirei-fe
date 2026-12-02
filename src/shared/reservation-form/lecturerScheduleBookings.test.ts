@@ -3,7 +3,7 @@ import type { Building } from "@/types/facility";
 import type { LecturerSchedule } from "@/types/schedule";
 import { lecturerScheduleBookings } from "./lecturerScheduleBookings";
 
-const room = (code: string) => ({ id: `room-${code}`, code, category: "kelas" as const, photoUrl: null, capacity: null, x: 0, y: 0, width: 1, height: 1 });
+const room = (code: string) => ({ id: `room-${code}`, code, category: "kelas" as const, capacity: null, x: 0, y: 0, width: 1, height: 1 });
 
 const BUILDINGS: Building[] = [
   { id: "h", name: "Gedung H", fakultasId: "fik", fakultasName: "FIK", floors: [{ id: "h-5", number: 5, planWidth: 10, planHeight: 10, rooms: [room("H.5.1")] }] },

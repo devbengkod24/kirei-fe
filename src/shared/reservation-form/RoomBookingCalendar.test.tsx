@@ -9,8 +9,8 @@ import { RoomBookingCalendar } from "./RoomBookingCalendar";
 const wib = (time: string) => `2026-11-26T${String(Number(time.slice(0, 2)) - 7).padStart(2, "0")}:${time.slice(3)}:00.000Z`;
 
 const ROOMS: FloorPlanRoom[] = [
-  { id: "room-h-5-1", code: "H.5.1", category: "kelas", photoUrl: null, capacity: 40, x: 0, y: 0, width: 1, height: 1 },
-  { id: "room-h-5-5", code: "H.5.5", category: "kelas", photoUrl: null, capacity: 40, x: 0, y: 0, width: 1, height: 1 },
+  { id: "room-h-5-1", code: "H.5.1", category: "kelas", capacity: 40, x: 0, y: 0, width: 1, height: 1 },
+  { id: "room-h-5-5", code: "H.5.5", category: "kelas", capacity: 40, x: 0, y: 0, width: 1, height: 1 },
 ];
 
 const BOOKINGS: UnitBooking[] = [

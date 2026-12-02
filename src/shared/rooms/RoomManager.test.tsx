@@ -13,7 +13,6 @@ const ROOMS: Room[] = [
     buildingId: "gedung-h",
     floor: 5,
     isActive: true,
-    photoUrl: null,
     plan: null,
   },
 ];
@@ -26,7 +25,6 @@ const TWO_ROOMS: Room[] = [
     buildingId: "gedung-h",
     floor: 5,
     isActive: true,
-    photoUrl: "/images/rooms/sample-room.png",
     plan: null,
   },
   {
@@ -36,7 +34,6 @@ const TWO_ROOMS: Room[] = [
     buildingId: "gedung-h",
     floor: 5,
     isActive: false,
-    photoUrl: "/images/rooms/sample-room.png",
     plan: null,
   },
 ];

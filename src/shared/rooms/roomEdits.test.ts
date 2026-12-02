@@ -10,7 +10,6 @@ const room = (id: string, extra: Partial<Room> = {}): Room => ({
   buildingId: "gedung-h",
   floor: 5,
   isActive: true,
-  photoUrl: null,
   plan: null,
   ...extra,
 });

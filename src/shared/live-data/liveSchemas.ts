@@ -22,7 +22,6 @@ const floorPlanRoomSchema = z.object({
   id: z.string(),
   code: z.string(),
   category: z.enum(["kelas", "lab", "meeting", "auditorium", "galeri"]),
-  photoUrl: z.string().nullable(),
   capacity: z.number().nullable(),
   x: z.number(),
   y: z.number(),

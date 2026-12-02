@@ -34,7 +34,6 @@ const BUILDINGS: Building[] = [
             id: "h-5-1",
             code: "H.5.1",
             category: "kelas",
-            photoUrl: null,
             capacity: 40,
             x: 0,
             y: 0,
@@ -61,7 +60,6 @@ const BUILDINGS: Building[] = [
             id: "g-2-1",
             code: "G.2.1",
             category: "meeting",
-            photoUrl: null,
             capacity: 20,
             x: 0,
             y: 0,
@@ -107,11 +105,14 @@ describe("RoomReservationForm unified layout", () => {
     expect(screen.getByText("Upload berkas")).toBeTruthy();
 
     const detailPanel = screen.getByRole("region", { name: "Ruangan dipilih" });
+    expect(within(detailPanel).getByText("Pilih ruangan pada kalender untuk melihat detailnya.")).toBeTruthy();
+    expect(within(detailPanel).queryByRole("img")).toBeNull();
     expect(within(detailPanel).getByText(/pilih slot kosong pada kalender/i)).toBeTruthy();
     expect(within(detailPanel).getByText("Peraturan Reservasi")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.1 slot 1 (07.00 - 07.50 WIB)" }));
     expect(within(detailPanel).getByText("Ruang: H.5.1")).toBeTruthy();
+    expect(within(detailPanel).queryByRole("img")).toBeNull();
     expect(within(detailPanel).getByText(/07\.00 - 07\.50 WIB/)).toBeTruthy();
 
     fireEvent.click(within(topBar).getByRole("button", { name: "Reservasi sekarang" }));
