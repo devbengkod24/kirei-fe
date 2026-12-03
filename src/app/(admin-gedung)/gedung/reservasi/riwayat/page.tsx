@@ -13,16 +13,11 @@ export default async function Page({ searchParams }: PageProps<"/gedung/reservas
   const raw = await searchParams;
   const { scope, tipe, hasSwitcher } = await resolveAdminGedungFacilityView(user, raw.tipe);
   const candidates = await getReservationCandidates(scope, tipe);
-  const suffix = hasSwitcher ? `?tipe=${tipe}` : "";
 
   return (
     <ReservationManagement
       tipe={tipe}
       tab="riwayat"
-      links={{
-        persetujuan: `${ADMIN_GEDUNG_ROUTES.reservationApprovals}${suffix}`,
-        riwayat: `${ADMIN_GEDUNG_ROUTES.reservationHistory}${suffix}`,
-      }}
       leading={
         hasSwitcher ? (
           <SegmentedNav

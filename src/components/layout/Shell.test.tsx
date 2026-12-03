@@ -67,9 +67,9 @@ describe("Shell", () => {
     expect(within(aside).getByRole("list", { name: "Grup A" })).toBeTruthy();
     expect(within(aside).getByRole("list", { name: "Grup B" })).toBeTruthy();
 
-    const parentLink = within(aside).getByRole("link", { name: "Menu Induk" });
-    expect(parentLink.getAttribute("aria-current")).toBeNull();
-    expect(parentLink.className).toContain("bg-primary-soft");
+    const parentButton = within(aside).getByRole("button", { name: "Menu Induk" });
+    expect(parentButton.getAttribute("aria-expanded")).toBe("true");
+    expect(parentButton.className).toContain("bg-primary-soft");
 
     const childLink = within(aside).getByRole("link", { name: "Anak B" });
     expect(childLink.getAttribute("aria-current")).toBe("page");
@@ -78,7 +78,32 @@ describe("Shell", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Anak B");
   });
 
-  it("opens the mobile drawer with grouped navigation and closes it on link click", () => {
+  it("collapses sub-menus by default outside their routes and toggles them on click", () => {
+    currentPath = "/item-satu";
+
+    render(
+      <Shell brand={<span>Brand</span>} navGroups={GROUPS}>
+        <div>Konten</div>
+      </Shell>,
+    );
+
+    const aside = screen.getByRole("complementary", { name: "Navigasi samping" });
+    const parentButton = within(aside).getByRole("button", { name: "Menu Induk" });
+    expect(parentButton.getAttribute("aria-expanded")).toBe("false");
+    expect(within(aside).queryByRole("link", { name: "Anak A" })).toBeNull();
+    expect(within(aside).queryByRole("link", { name: "Anak B" })).toBeNull();
+
+    fireEvent.click(parentButton);
+    expect(parentButton.getAttribute("aria-expanded")).toBe("true");
+    expect(within(aside).getByRole("link", { name: "Anak A" })).toBeTruthy();
+    expect(within(aside).getByRole("link", { name: "Anak B" })).toBeTruthy();
+
+    fireEvent.click(parentButton);
+    expect(parentButton.getAttribute("aria-expanded")).toBe("false");
+    expect(within(aside).queryByRole("link", { name: "Anak A" })).toBeNull();
+  });
+
+  it("opens the mobile drawer with grouped navigation, expands sub-menu without closing drawer, and closes on link click", () => {
     currentPath = "/item-satu";
 
     render(
@@ -91,6 +116,10 @@ describe("Shell", () => {
     const dialog = screen.getByRole("dialog", { name: "Menu navigasi" });
     expect(within(dialog).getByText("Grup A")).toBeTruthy();
     expect(within(dialog).getByText("Grup B")).toBeTruthy();
+    expect(within(dialog).queryByRole("link", { name: "Anak A" })).toBeNull();
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "Menu Induk" }));
+    expect(screen.getByRole("dialog", { name: "Menu navigasi" })).toBeTruthy();
 
     fireEvent.click(within(dialog).getByRole("link", { name: "Anak A" }));
     expect(screen.queryByRole("dialog", { name: "Menu navigasi" })).toBeNull();

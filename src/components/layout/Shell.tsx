@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { MaskIcon } from "@/components/ui/MaskIcon";
 
 export interface NavSubItem {
   href: string;
@@ -47,10 +48,14 @@ function matches(pathname: string, item: { href: string; activePattern?: string 
 function NavList({
   groups,
   pathname,
+  openOverrides,
+  onToggleItem,
   onNavigate,
 }: {
   groups: NavGroup[];
   pathname: string;
+  openOverrides: Record<string, boolean>;
+  onToggleItem: (href: string, currentlyOpen: boolean) => void;
   onNavigate?: () => void;
 }) {
   const headingIdPrefix = useId();
@@ -73,9 +78,13 @@ function NavList({
               </p>
             )}
             <ul aria-labelledby={headingId} className="flex flex-col">
-              {group.items.map((item) => {
+              {group.items.map((item, itemIndex) => {
+                const hasChildren = Boolean(item.children && item.children.length > 0);
                 const childActive = Boolean(item.children?.some((child) => matches(pathname, child)));
                 const parentActive = !childActive && matches(pathname, item);
+                const isRouteInside = childActive || matches(pathname, item);
+                const isOpen = hasChildren ? (openOverrides[item.href] ?? isRouteInside) : false;
+                const subMenuId = `${headingIdPrefix}-submenu-${index}-${itemIndex}`;
                 const parentClass = parentActive
                   ? "bg-primary text-on-primary"
                   : childActive
@@ -84,17 +93,37 @@ function NavList({
 
                 return (
                   <li key={item.href} className="py-0.5">
-                    <Link
-                      href={item.href}
-                      onClick={onNavigate}
-                      aria-current={parentActive ? "page" : undefined}
-                      className={`flex min-h-11 items-center gap-2 rounded-md px-4 text-sm transition-colors ${parentClass}`}
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                    </Link>
-                    {item.children && item.children.length > 0 && (
-                      <ul className="mt-0.5 ml-6 flex flex-col gap-0.5 border-l border-border pl-2">
+                    {hasChildren ? (
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={subMenuId}
+                        onClick={() => onToggleItem(item.href, isOpen)}
+                        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-4 text-left text-sm transition-colors ${parentClass}`}
+                      >
+                        <span className="flex items-center gap-2">
+                          {item.icon}
+                          <span>{item.label}</span>
+                        </span>
+                        <MaskIcon
+                          src="/icons/chevron-down-small.svg"
+                          size={16}
+                          className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={parentActive ? "page" : undefined}
+                        className={`flex min-h-11 items-center gap-2 rounded-md px-4 text-sm transition-colors ${parentClass}`}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </Link>
+                    )}
+                    {hasChildren && isOpen && item.children && (
+                      <ul id={subMenuId} className="mt-0.5 ml-6 flex flex-col gap-0.5 border-l border-border pl-2">
                         {item.children.map((child) => {
                           const subActive = matches(pathname, child);
                           return (
@@ -130,8 +159,20 @@ function NavList({
 export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: ShellProps) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [userOverride, setUserOverride] = useState<{ pathname: string; open: Record<string, boolean> }>({
+    pathname,
+    open: {},
+  });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const openOverrides = userOverride.pathname === pathname ? userOverride.open : {};
+  const toggleItem = (href: string, currentlyOpen: boolean) => {
+    setUserOverride({
+      pathname,
+      open: { ...openOverrides, [href]: !currentlyOpen },
+    });
+  };
 
   const allItems = navGroups.flatMap((group) => group.items);
   const pageTitle =
@@ -169,7 +210,7 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
         <div className="flex flex-col gap-10 overflow-y-auto py-5">
           <div className="py-2 pr-2 pl-6">{brand}</div>
           <nav aria-label="Menu utama">
-            <NavList groups={navGroups} pathname={pathname} />
+            <NavList groups={navGroups} pathname={pathname} openOverrides={openOverrides} onToggleItem={toggleItem} />
           </nav>
         </div>
         {sidebarFooter && <div className="px-4">{sidebarFooter}</div>}
@@ -195,7 +236,13 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
                 </button>
               </div>
               <nav aria-label="Menu utama">
-                <NavList groups={navGroups} pathname={pathname} onNavigate={closeDrawer} />
+                <NavList
+                  groups={navGroups}
+                  pathname={pathname}
+                  openOverrides={openOverrides}
+                  onToggleItem={toggleItem}
+                  onNavigate={closeDrawer}
+                />
               </nav>
             </div>
             {sidebarFooter && <div className="px-4">{sidebarFooter}</div>}

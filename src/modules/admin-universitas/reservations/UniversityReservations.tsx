@@ -4,7 +4,7 @@ import { getReservationCandidates, type ReservationTab } from "@/shared/reservat
 import { ReservationManagement } from "@/shared/reservation-management/ReservationManagement";
 import type { Fakultas } from "@/types/fakultas";
 import type { ReservationType } from "@/types/reservation";
-import { ADMIN_UNIVERSITAS_ROUTES, reservationsRoute } from "../routes";
+import { ADMIN_UNIVERSITAS_ROUTES } from "../routes";
 import { TypeTabs } from "../TypeTabs";
 import { getStaff } from "../staff/getStaff";
 import { VehicleFleetInfo } from "./VehicleFleetInfo";
@@ -26,7 +26,6 @@ export async function UniversityReservations({ tipe, tab }: UniversityReservatio
       <ReservationManagement
         tipe={tipe}
         tab={tab}
-        links={{ persetujuan: reservationsRoute(tipe, "persetujuan"), riwayat: reservationsRoute(tipe, "riwayat") }}
         {...candidates}
         heading={null}
         leading={tabs}
@@ -39,7 +38,6 @@ export async function UniversityReservations({ tipe, tab }: UniversityReservatio
     <ReservationManagement
       tipe={tipe}
       tab={tab}
-      links={{ persetujuan: reservationsRoute(tipe, "persetujuan"), riwayat: reservationsRoute(tipe, "riwayat") }}
       {...candidates}
       heading={null}
       leading={
