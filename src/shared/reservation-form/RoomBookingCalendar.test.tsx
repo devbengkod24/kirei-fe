@@ -116,6 +116,10 @@ describe("RoomBookingCalendar", () => {
       booking: { courseCode: "A11.54601", classGroup: "A11.4508", classTimeStatus: "Malam" },
     });
     expect(onInspect).not.toHaveBeenCalled();
+
+    // Clicking anywhere on the card opens the same detail.
+    fireEvent.click(screen.getByText("Sesi 1 · Malam"));
+    expect(onInspectBooking).toHaveBeenCalledTimes(2);
   });
 
   it("highlights multiple rooms and slots from selections and supports clearing a room", () => {

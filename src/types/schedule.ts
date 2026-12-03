@@ -33,6 +33,8 @@ export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 /** One weekly lecture from the schedule CSV an admin gedung uploads. */
 export interface LecturerScheduleEntry {
+  /** The schedule's own id from the academic system; not the class code. */
+  scheduleId?: string;
   day: Weekday;
   /** 1-based starting SKS slot (50 minutes/SKS starting at 07:00 WIB). */
   sksSlot: number;
@@ -51,6 +53,12 @@ export interface LecturerScheduleEntry {
   classGroup: string;
   sessionNumber?: ClassSessionNumber;
   classTimeStatus?: ClassTimeStatus;
+  /** Study program offering the class, e.g. "Teknik Informatika - S1". */
+  studyProgram?: string;
+  /** Lecturer's national id (NIDN), when the uploaded schedule carries it. */
+  lecturerId?: string;
+  /** Lecturer's phone number, e.g. "081234500101". */
+  lecturerPhone?: string;
 }
 
 /** A faculty's weekly lecture schedule. Every entry blocks its room each week of the semester. */

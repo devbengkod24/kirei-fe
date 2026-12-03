@@ -18,6 +18,12 @@ export interface RoomSksBooking {
   lecturerName?: string;
   sessionNumber?: ClassSessionNumber;
   classTimeStatus?: ClassTimeStatus;
+  sksCount?: number;
+  fakultasName?: string;
+  studyProgram?: string;
+  lecturerId?: string;
+  lecturerPhone?: string;
+  scheduleId?: string;
   bookerName?: string;
   purpose?: string;
 }
@@ -50,6 +56,12 @@ export function buildRoomSksCells(roomId: string, bookings: UnitBooking[], dateK
       lecturerName: booking.lecturerName,
       sessionNumber: booking.sessionNumber,
       classTimeStatus: booking.classTimeStatus,
+      sksCount: booking.sksCount,
+      fakultasName: booking.fakultasName,
+      studyProgram: booking.studyProgram,
+      lecturerId: booking.lecturerId,
+      lecturerPhone: booking.lecturerPhone,
+      scheduleId: booking.scheduleId,
       bookerName: booking.bookerName,
       purpose: booking.purpose,
     }))

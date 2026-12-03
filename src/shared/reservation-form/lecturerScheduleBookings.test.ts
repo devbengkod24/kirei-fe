@@ -33,6 +33,7 @@ describe("lecturerScheduleBookings", () => {
             courseName: "Basis Data",
             lecturerName: "Rina",
             classGroup: "A11.4301",
+            studyProgram: "Teknik Informatika - S1",
           },
         ]),
       ],
@@ -46,6 +47,8 @@ describe("lecturerScheduleBookings", () => {
       "2026-11-16T01:00:00.000Z",
     ]);
     expect(bookings[0]).toMatchObject({ unitId: "room-H.5.1", endsAt: "2026-11-02T03:00:00.000Z", label: "jadwal kuliah Basis Data" });
+    // The detail modal shows these next to the course name.
+    expect(bookings[0]).toMatchObject({ sksCount: 2, fakultasName: "FIK", studyProgram: "Teknik Informatika - S1" });
   });
 
   it("starts from the given day and skips rooms outside the faculty", () => {

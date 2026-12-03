@@ -152,9 +152,12 @@ export function RoomBookingCalendar({
                           colSpan={span}
                           className={`border-r border-b border-border bg-page p-1.5 align-stretch last:border-r-0 ${breakClass}`}
                         >
+                          {/* The whole card opens the detail for mouse and touch; Detil stays the keyboard and
+                              screen-reader target, and its click bubbles up to this handler. */}
                           <div
                             title={`${room.code}: ${title} (${range} WIB)`}
-                            className={`flex h-full min-h-24 w-full gap-4 rounded-md border p-2.5 text-left text-ink ${
+                            onClick={openDetail}
+                            className={`flex h-full min-h-24 w-full cursor-pointer gap-4 rounded-md border p-2.5 text-left text-ink transition-[filter] hover:brightness-[0.97] ${
                               span > 1 ? "items-center justify-between" : "flex-col justify-between gap-2"
                             } ${booking.isLecture ? "border-schedule bg-schedule-soft" : "border-booked bg-booked-soft"}`}
                           >
@@ -168,7 +171,6 @@ export function RoomBookingCalendar({
                             </div>
                             <button
                               type="button"
-                              onClick={openDetail}
                               aria-label={`${room.code} ${slotLabel} (${range} WIB) ${status}: ${title}. Detil`}
                               className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-surface px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
                                 span > 1 ? "sticky right-3" : "self-end"

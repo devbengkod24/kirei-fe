@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { SelectInput } from "@/components/form/Field";
 import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MaskIcon } from "@/components/ui/MaskIcon";
@@ -502,7 +503,6 @@ export function RoomReservationForm({
       </form>
       {inspectedSlot && (() => {
         const { room, booking, slot } = inspectedSlot;
-        const slotRange = `${slot.start.replace(":", ".")} - ${slot.end.replace(":", ".")} WIB`;
         const bookingRange = `${formatTimeSpanWIB(booking.startsAt, booking.endsAt)} WIB`;
         const dateLabel = /^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDateLongWIB(wibToIso(date, "12:00")) : date;
         if (booking.isLecture) {
@@ -514,44 +514,84 @@ export function RoomReservationForm({
             sessionNumber: booking.sessionNumber,
             classTimeStatus: booking.classTimeStatus,
           });
+          const programLine = [booking.fakultasName, booking.studyProgram].filter(Boolean).join(" · ");
           return (
             <Modal
               open
               onClose={() => setInspectedSlot(null)}
-              title="Detail Jadwal Kelas"
+              title="Detail Jadwal"
+              titleAside={
+                booking.scheduleId ? (
+                  <span className="rounded-md bg-schedule-soft px-2 py-0.5 text-xs font-semibold text-ink tabular-nums">
+                    <span className="sr-only">ID jadwal </span>
+                    {booking.scheduleId}
+                  </span>
+                ) : undefined
+              }
               footer={
                 <Button variant="primary" onClick={() => setInspectedSlot(null)}>
                   Tutup
                 </Button>
               }
             >
-              <p className="mb-3 text-xs text-muted">
-                {room.code} · Slot {slot.slot} ({slotRange})
-              </p>
-              <dl className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-xs">
-                <dt className="text-muted">Kode Matakuliah</dt>
-                <dd className="font-medium text-ink tabular-nums">{meta.courseCode}</dd>
-                <dt className="text-muted">Nama Matakuliah</dt>
-                <dd className="font-medium text-ink">{meta.courseName}</dd>
-                <dt className="text-muted">Kode Kelas</dt>
-                <dd className="font-medium text-ink">{meta.classGroup}</dd>
-                <dt className="text-muted">Sesi</dt>
-                <dd className="font-medium text-ink">Sesi {meta.sessionNumber}</dd>
-                <dt className="text-muted">Status Kelas</dt>
-                <dd className="font-medium text-ink">{meta.classTimeStatus}</dd>
+              <div className="flex flex-col gap-4 text-ink">
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-schedule-soft text-ink">
+                    <MaskIcon src="/icons/classroom.svg" size={22} />
+                  </span>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <p className="text-xs font-medium text-muted tabular-nums">{meta.courseCode}</p>
+                    <h3 className="text-base font-semibold leading-snug text-balance">{meta.courseName}</h3>
+                    <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
+                      {booking.sksCount ? (
+                        <span className="rounded-full border border-schedule bg-schedule-soft px-2 py-0.5">{booking.sksCount} SKS</span>
+                      ) : null}
+                      <span className="rounded-full border border-border px-2 py-0.5 tabular-nums">Kelas {meta.classGroup}</span>
+                    </div>
+                    {programLine && <p className="text-xs text-muted">{programLine}</p>}
+                  </div>
+                </div>
+
                 {booking.lecturerName && (
-                  <>
-                    <dt className="text-muted">Dosen</dt>
-                    <dd className="font-medium text-ink">{booking.lecturerName}</dd>
-                  </>
+                  <section aria-label="Dosen 1" className="flex flex-col gap-2 border-t border-border pt-4">
+                    <h4 className="text-xs font-semibold text-muted">Dosen 1</h4>
+                    <div className="flex items-center gap-3">
+                      <Avatar name={booking.lecturerName.replace(/^((Prof|Dr|Ir)\.\s*)+/, "")} size={40} />
+                      <div className="flex min-w-0 flex-col">
+                        <p className="text-sm font-medium">{booking.lecturerName}</p>
+                        {booking.lecturerPhone && (
+                          <a
+                            href={`tel:${booking.lecturerPhone}`}
+                            className="w-fit text-xs text-primary tabular-nums underline-offset-2 hover:underline"
+                          >
+                            {booking.lecturerPhone}
+                          </a>
+                        )}
+                        {booking.lecturerId && <p className="text-xs text-muted tabular-nums">NIDN {booking.lecturerId}</p>}
+                      </div>
+                    </div>
+                  </section>
                 )}
-                <dt className="text-muted">Ruangan</dt>
-                <dd className="font-medium text-ink">{room.code}</dd>
-                <dt className="text-muted">Tanggal</dt>
-                <dd className="font-medium text-ink">{dateLabel}</dd>
-                <dt className="text-muted">Waktu Kuliah</dt>
-                <dd className="font-medium text-ink tabular-nums">{bookingRange}</dd>
-              </dl>
+
+                <section aria-label={`Sesi ${meta.sessionNumber}`} className="flex flex-col gap-2 border-t border-border pt-4">
+                  <h4 className="text-xs font-semibold text-muted">
+                    Sesi {meta.sessionNumber} · {meta.classTimeStatus}
+                  </h4>
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                      <p className="text-sm font-medium">{dateLabel}</p>
+                      <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">
+                        <MaskIcon src="/icons/clock-outline.svg" size={12} className="text-primary" />
+                        {bookingRange}
+                      </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                      <MaskIcon src="/icons/room.svg" size={12} />
+                      {room.code}
+                    </span>
+                  </div>
+                </section>
+              </div>
             </Modal>
           );
         }
@@ -561,34 +601,44 @@ export function RoomReservationForm({
           <Modal
             open
             onClose={() => setInspectedSlot(null)}
-            title="Detail Pemesanan Slot"
+            title="Detail Pemesanan"
             footer={
               <Button variant="primary" onClick={() => setInspectedSlot(null)}>
                 Tutup
               </Button>
             }
           >
-            <p className="mb-3 text-xs text-muted">
-              {room.code} · Slot {slot.slot} ({slotRange})
-            </p>
-            <dl className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-xs">
-              <dt className="text-muted">Keterangan</dt>
-              <dd className="font-medium text-ink">{bookingTitle}</dd>
-              {booking.purpose && (
-                <>
-                  <dt className="text-muted">Keperluan</dt>
-                  <dd className="font-medium text-ink">{booking.purpose}</dd>
-                </>
-              )}
-              <dt className="text-muted">Ruangan</dt>
-              <dd className="font-medium text-ink">{room.code}</dd>
-              <dt className="text-muted">Tanggal</dt>
-              <dd className="font-medium text-ink">{dateLabel}</dd>
-              <dt className="text-muted">Waktu</dt>
-              <dd className="font-medium text-ink tabular-nums">{bookingRange}</dd>
-              <dt className="text-muted">Status</dt>
-              <dd className="font-medium text-ink">Sudah dipesan</dd>
-            </dl>
+            <div className="flex flex-col gap-4 text-ink">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-booked-soft text-ink">
+                  <MaskIcon src="/icons/calendar-outline.svg" size={22} />
+                </span>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className="text-base font-semibold leading-snug text-balance">{bookingTitle}</h3>
+                  <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
+                    <span className="rounded-full border border-booked bg-booked-soft px-2 py-0.5">Sudah dipesan</span>
+                  </div>
+                  {booking.purpose && <p className="text-xs text-muted">{booking.purpose}</p>}
+                </div>
+              </div>
+
+              <section aria-label="Waktu pemakaian" className="flex flex-col gap-2 border-t border-border pt-4">
+                <h4 className="text-xs font-semibold text-muted">Waktu pemakaian</h4>
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <p className="text-sm font-medium">{dateLabel}</p>
+                    <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">
+                      <MaskIcon src="/icons/clock-outline.svg" size={12} className="text-primary" />
+                      {bookingRange}
+                    </p>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                    <MaskIcon src="/icons/room.svg" size={12} />
+                    {room.code}
+                  </span>
+                </div>
+              </section>
+            </div>
           </Modal>
         );
       })()}

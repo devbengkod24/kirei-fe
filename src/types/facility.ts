@@ -72,6 +72,14 @@ export interface UnitBooking {
   lecturerName?: string;
   sessionNumber?: ClassSessionNumber;
   classTimeStatus?: ClassTimeStatus;
+  sksCount?: number;
+  fakultasName?: string;
+  studyProgram?: string;
+  /** Lecturer's NIDN, when known. */
+  lecturerId?: string;
+  lecturerPhone?: string;
+  /** Lecture schedule id, distinct from the class code. */
+  scheduleId?: string;
   /** Optional reservation metadata when occupied by a non-lecture reservation. */
   bookerName?: string;
   purpose?: string;
