@@ -1,6 +1,7 @@
 import { AppBrand } from "@/components/brand/AppBrand";
 import { Shell, type NavGroup } from "@/components/layout/Shell";
 import { MaskIcon } from "@/components/ui/MaskIcon";
+import { RESERVATION_TYPE_LABEL } from "@/shared/reservation/reservationTypes";
 import { LogoutButton } from "./LogoutButton";
 
 export interface NavSubLinkConfig {
@@ -45,7 +46,13 @@ export function RoleShell({ nav, headerEnd, children }: RoleShellProps) {
   }));
 
   return (
-    <Shell brand={<AppBrand />} navGroups={navGroups} sidebarFooter={<LogoutButton />} headerEnd={headerEnd}>
+    <Shell
+      brand={<AppBrand />}
+      navGroups={navGroups}
+      sidebarFooter={<LogoutButton />}
+      headerEnd={headerEnd}
+      segmentLabels={RESERVATION_TYPE_LABEL}
+    >
       {children}
     </Shell>
   );

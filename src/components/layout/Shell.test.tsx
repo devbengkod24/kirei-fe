@@ -124,4 +124,46 @@ describe("Shell", () => {
     fireEvent.click(within(dialog).getByRole("link", { name: "Anak A" }));
     expect(screen.queryByRole("dialog", { name: "Menu navigasi" })).toBeNull();
   });
+
+  it("shows the trail from the first menu item through parent and child in the header", () => {
+    currentPath = "/induk/anak-b";
+
+    render(
+      <Shell brand={<span>Brand</span>} navGroups={GROUPS}>
+        <div>Konten</div>
+      </Shell>,
+    );
+
+    const trail = within(screen.getByRole("banner")).getByRole("navigation", { name: "Lokasi halaman" });
+    expect(within(trail).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["/item-satu", "/induk"]);
+    expect(within(trail).getByText("Anak B").getAttribute("aria-current")).toBe("page");
+  });
+
+  it("appends the label of a known sub-page segment to the trail", () => {
+    currentPath = "/item-dua/gor";
+
+    render(
+      <Shell brand={<span>Brand</span>} navGroups={GROUPS} segmentLabels={{ gor: "GOR" }}>
+        <div>Konten</div>
+      </Shell>,
+    );
+
+    const trail = within(screen.getByRole("banner")).getByRole("navigation", { name: "Lokasi halaman" });
+    expect(within(trail).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["/item-satu", "/item-dua"]);
+    expect(within(trail).getByText("GOR").getAttribute("aria-current")).toBe("page");
+  });
+
+  it("shows only the current page on the first menu item", () => {
+    currentPath = "/item-satu";
+
+    render(
+      <Shell brand={<span>Brand</span>} navGroups={GROUPS}>
+        <div>Konten</div>
+      </Shell>,
+    );
+
+    const trail = within(screen.getByRole("banner")).getByRole("navigation", { name: "Lokasi halaman" });
+    expect(within(trail).queryByRole("link")).toBeNull();
+    expect(within(trail).getByText("Item Satu").getAttribute("aria-current")).toBe("page");
+  });
 });

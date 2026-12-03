@@ -1,6 +1,7 @@
 "use client";
 
 import type { SksSlot } from "@/config/sks";
+import { MaskIcon } from "@/components/ui/MaskIcon";
 import type { FloorPlanRoom, UnitBooking } from "@/types/facility";
 import { RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
 import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
@@ -129,44 +130,41 @@ export function RoomBookingCalendar({
                         return (
                           <td
                             key={slot.slot}
-                            className={`border-r border-b border-border bg-warning-soft/30 p-1.5 align-top last:border-r-0 ${breakClass}`}
+                            className={`border-r border-b border-border bg-warning-soft/30 p-1.5 align-stretch last:border-r-0 ${breakClass}`}
                           >
                             <div
                               title={`${room.code}: ${meta.courseCode} ${meta.courseName} (${slotRange} WIB)`}
-                              className="flex min-h-[7.25rem] w-full flex-col justify-between gap-1.5 rounded-md border border-warning/35 border-l-[3px] border-l-warning-strong bg-surface p-2 text-left text-ink"
+                              className="flex h-full min-h-[8.5rem] w-full flex-col items-center justify-between gap-2 rounded-md border border-warning/35 border-l-[3px] border-l-warning-strong bg-surface px-2 py-2.5 text-center text-ink"
                             >
-                              <div className="flex flex-col gap-1">
-                                <div className="flex items-center justify-between gap-1">
-                                  <span className="truncate text-[10px] font-semibold tracking-wide text-muted tabular-nums">
-                                    {meta.courseCode}
-                                  </span>
-                                  <span
-                                    className={`shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${
-                                      meta.classTimeStatus === "Malam"
-                                        ? "border border-border bg-page text-ink"
-                                        : "bg-primary-soft text-primary"
-                                    }`}
-                                  >
-                                    {meta.classTimeStatus}
-                                  </span>
-                                </div>
-                                <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-ink">
+                              <div className="flex w-full flex-col items-center gap-1">
+                                <span className="max-w-full truncate text-[11px] font-semibold tracking-wide text-primary tabular-nums">
+                                  {meta.courseCode}
+                                </span>
+                                <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-ink">
                                   {meta.courseName}
                                 </span>
-                                <div className="flex flex-wrap items-center gap-1">
-                                  <span className="max-w-full truncate rounded-sm border border-border bg-page px-1.5 py-0.5 text-[10px] font-medium text-ink">
-                                    {meta.classGroup}
-                                  </span>
-                                  <span className="shrink-0 rounded-sm bg-warning-soft px-1.5 py-0.5 text-[10px] font-medium text-ink">
-                                    Sesi {meta.sessionNumber}
-                                  </span>
-                                </div>
+                                <span className="inline-flex max-w-full truncate rounded-full border border-border bg-page px-2 py-0.5 text-[10px] font-medium text-ink">
+                                  {meta.classGroup}
+                                </span>
+                                <span className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-[10px] font-medium text-ink">
+                                  <MaskIcon src="/icons/clock-outline.svg" size={10} className="text-warning-strong" />
+                                  Sesi {meta.sessionNumber}
+                                </span>
+                                <span
+                                  className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                                    meta.classTimeStatus === "Malam"
+                                      ? "border border-border bg-page text-ink"
+                                      : "bg-primary-soft text-primary"
+                                  }`}
+                                >
+                                  {meta.classTimeStatus}
+                                </span>
                               </div>
                               <button
                                 type="button"
                                 onClick={openDetail}
                                 aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${meta.courseName}. Detil`}
-                                className="inline-flex min-h-8 w-full cursor-pointer items-center justify-center rounded-sm border border-primary/35 bg-primary-soft px-2 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                                className="inline-flex min-h-8 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-primary-soft px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
                               >
                                 Detil
                               </button>
@@ -183,28 +181,30 @@ export function RoomBookingCalendar({
                       return (
                         <td
                           key={slot.slot}
-                          className={`border-r border-b border-border bg-danger-soft/35 p-1.5 align-top last:border-r-0 ${breakClass}`}
+                          className={`border-r border-b border-border bg-danger-soft/35 p-1.5 align-stretch last:border-r-0 ${breakClass}`}
                         >
                           <div
                             title={`${room.code}: ${title} (${slotRange} WIB)`}
-                            className="flex min-h-[7.25rem] w-full flex-col justify-between gap-1.5 rounded-md border border-danger/35 border-l-[3px] border-l-danger-strong bg-surface p-2 text-left text-danger"
+                            className="flex h-full min-h-[8.5rem] w-full flex-col items-center justify-between gap-2 rounded-md border border-danger/35 border-l-[3px] border-l-danger-strong bg-surface px-2 py-2.5 text-center text-danger"
                           >
-                            <div className="flex flex-col gap-1">
-                              <span className="inline-flex w-fit rounded-sm bg-danger-soft px-1.5 py-0.5 text-[10px] font-medium text-danger">
+                            <div className="flex w-full flex-col items-center gap-1">
+                              <span className="inline-flex rounded-full bg-danger-soft px-2 py-0.5 text-[10px] font-medium text-danger">
                                 Dipesan
                               </span>
-                              <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-ink">
+                              <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-ink">
                                 {title}
                               </span>
                               {booking.purpose && (
-                                <span className="line-clamp-1 text-[10px] text-muted">{booking.purpose}</span>
+                                <span className="line-clamp-2 text-[10px] leading-tight text-muted">
+                                  {booking.purpose}
+                                </span>
                               )}
                             </div>
                             <button
                               type="button"
                               onClick={openDetail}
                               aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${title}. Detil`}
-                              className="inline-flex min-h-8 w-full cursor-pointer items-center justify-center rounded-sm border border-primary/35 bg-primary-soft px-2 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                              className="inline-flex min-h-8 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-primary-soft px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
                             >
                               Detil
                             </button>
@@ -220,7 +220,7 @@ export function RoomBookingCalendar({
                     return (
                       <td
                         key={slot.slot}
-                        className={`border-r border-b border-border p-1 align-middle last:border-r-0 ${breakClass} ${
+                        className={`border-r border-b border-border p-1 align-stretch last:border-r-0 ${breakClass} ${
                           isPickedCell ? "bg-primary-soft/65" : "bg-surface"
                         }`}
                       >
@@ -230,15 +230,24 @@ export function RoomBookingCalendar({
                           onClick={() => onToggleSlot(room, cells, index)}
                           title={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} (${slotRange} WIB)`}
                           aria-label={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} slot ${slot.slot} (${slotRange} WIB)`}
-                          className={`flex min-h-12 w-full cursor-pointer flex-col items-center justify-center rounded-md border px-1.5 py-1 text-center transition-colors ${
+                          className={`group flex h-full min-h-14 w-full cursor-pointer flex-col items-center justify-center rounded-md border px-1.5 py-1 text-center transition-colors ${
                             isPickedCell
                               ? "border-plan-selected bg-plan-selected text-on-primary"
-                              : "border-transparent text-transparent hover:border-dashed hover:border-primary/60 hover:bg-primary-soft hover:text-primary focus-visible:border-dashed focus-visible:border-primary focus-visible:bg-primary-soft focus-visible:text-primary"
+                              : "border-transparent text-muted hover:border-dashed hover:border-primary/60 hover:bg-primary-soft hover:text-primary focus-visible:border-dashed focus-visible:border-primary focus-visible:bg-primary-soft focus-visible:text-primary"
                           }`}
                         >
-                          <span className="truncate text-[11px] font-medium leading-tight">
-                            {isPickedCell ? "Dipilih" : "Pilih"}
-                          </span>
+                          {isPickedCell ? (
+                            <span className="truncate text-[11px] font-medium leading-tight">Dipilih</span>
+                          ) : (
+                            <>
+                              <span aria-hidden="true" className="text-xs font-medium group-hover:hidden group-focus-visible:hidden">
+                                -
+                              </span>
+                              <span className="hidden truncate text-[11px] font-medium leading-tight group-hover:inline group-focus-visible:inline">
+                                Pilih
+                              </span>
+                            </>
+                          )}
                         </button>
                       </td>
                     );

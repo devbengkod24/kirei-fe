@@ -16,11 +16,8 @@ export default async function Page({ searchParams }: PageProps<"/gedung/reservas
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-primary-soft px-3 py-2 text-xs text-primary">
-        <p>
-          Pemesanan dari halaman Reservasi Internal langsung berstatus Disetujui tanpa alur persetujuan di Kelola Reservasi.
-        </p>
-        {hasSwitcher && (
+      {hasSwitcher && (
+        <div className="flex justify-end">
           <SegmentedNav
             label="Pilih jenis reservasi internal"
             items={[
@@ -28,8 +25,8 @@ export default async function Page({ searchParams }: PageProps<"/gedung/reservas
               { href: `${ADMIN_GEDUNG_ROUTES.internalReservation}?tipe=gor`, label: "GOR", active: tipe === "gor" },
             ]}
           />
-        )}
-      </div>
+        </div>
+      )}
 
       <ReservationFormPage
         tipe={tipe}
@@ -38,7 +35,7 @@ export default async function Page({ searchParams }: PageProps<"/gedung/reservas
         owner={{ id: user.id, name: user.name, email: user.email, detail: "Admin Gedung" }}
         mode="internal"
         purposePlaceholder={tipe === "gor" ? "Contoh: Kegiatan olahraga resmi fakultas" : "Contoh: Rapat dosen prodi"}
-        fitClassName="lg:h-[calc(100dvh-11rem)]"
+        fitClassName={hasSwitcher ? "lg:h-[calc(100dvh-10.5rem)]" : "lg:h-[calc(100dvh-7.25rem)]"}
         links={{
           history: `${ADMIN_GEDUNG_ROUTES.reservationHistory}${suffix}`,
           historyLabel: "Buka Kelola Reservasi",

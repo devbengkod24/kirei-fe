@@ -18,8 +18,6 @@ export async function InternalReservationForm({ tipe, owner }: InternalReservati
       owner={owner}
       mode="internal"
       purposePlaceholder="Contoh: Rapat pimpinan universitas"
-      // The breadcrumb and secretariat notice above take about 6.6rem more than the admin gedung page.
-      fitClassName="lg:h-[calc(100dvh-14rem)]"
       links={{ history: reservationsRoute(tipe, "riwayat"), historyLabel: "Buka Kelola Reservasi" }}
     />
   );

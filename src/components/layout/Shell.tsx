@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { Breadcrumb, type BreadcrumbItem } from "@/components/ui/Breadcrumb";
 import { MaskIcon } from "@/components/ui/MaskIcon";
 
 export interface NavSubItem {
@@ -33,6 +34,8 @@ export interface ShellProps {
   navGroups: NavGroup[];
   sidebarFooter?: React.ReactNode;
   headerEnd?: React.ReactNode;
+  /** Breadcrumb labels for sub-pages that have no menu entry, keyed by the URL segment after the menu href. */
+  segmentLabels?: Record<string, string>;
   children: React.ReactNode;
 }
 
@@ -43,6 +46,23 @@ function isActive(pathname: string, href: string) {
 function matches(pathname: string, item: { href: string; activePattern?: string }) {
   if (item.activePattern) return new RegExp(item.activePattern).test(pathname);
   return isActive(pathname, item.href);
+}
+
+/** Header trail: first menu item (home) › menu › sub-menu or sub-page. */
+function breadcrumbTrail(items: NavItem[], pathname: string, segmentLabels: Record<string, string>): BreadcrumbItem[] {
+  const parent = items.find((item) => item.children?.some((child) => matches(pathname, child)) || matches(pathname, item));
+  if (!parent) return [];
+
+  const home = items[0];
+  const trail: BreadcrumbItem[] = parent === home ? [] : [{ label: home.label, href: home.href }];
+  trail.push({ label: parent.label, href: parent.href });
+
+  const child = parent.children?.find((entry) => matches(pathname, entry));
+  const segment = pathname.startsWith(`${parent.href}/`) ? pathname.slice(parent.href.length + 1) : "";
+  if (child) trail.push({ label: child.label });
+  else if (segmentLabels[segment]) trail.push({ label: segmentLabels[segment] });
+
+  return trail;
 }
 
 function NavList({
@@ -156,7 +176,7 @@ function NavList({
   );
 }
 
-export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: ShellProps) {
+export function Shell({ brand, navGroups, sidebarFooter, headerEnd, segmentLabels = {}, children }: ShellProps) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [userOverride, setUserOverride] = useState<{ pathname: string; open: Record<string, boolean> }>({
@@ -179,6 +199,7 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
     allItems.flatMap((item) => item.children ?? []).find((child) => matches(pathname, child))?.label ??
     allItems.find((item) => matches(pathname, item))?.label ??
     "";
+  const trail = breadcrumbTrail(allItems, pathname, segmentLabels);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -265,7 +286,11 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
                 <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <h1 className="truncate text-xs leading-6 font-medium text-primary">{pageTitle}</h1>
+            <h1 className="sr-only">{pageTitle}</h1>
+            {/* One line only: it scrolls sideways when long, and small screens drop the home crumb. */}
+            <div className="min-w-0 overflow-x-auto whitespace-nowrap [&_ol]:flex-nowrap max-sm:[&_li:first-child:nth-last-child(n+3)]:hidden max-sm:[&_li:first-child:nth-last-child(n+3)+li>svg]:hidden">
+              {trail.length > 0 && <Breadcrumb items={trail} />}
+            </div>
           </div>
           {headerEnd}
         </header>
