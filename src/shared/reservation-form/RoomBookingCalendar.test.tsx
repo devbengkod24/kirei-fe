@@ -2,8 +2,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { FloorPlanRoom, UnitBooking } from "@/types/facility";
-import type { RoomStatus } from "./availability";
 import { RoomBookingCalendar } from "./RoomBookingCalendar";
+import type { RoomSlotSelection } from "./schema";
 
 // 2026-11-26 in WIB: 07:00 WIB = 00:00Z
 const wib = (time: string) => `2026-11-26T${String(Number(time.slice(0, 2)) - 7).padStart(2, "0")}:${time.slice(3)}:00.000Z`;
@@ -27,17 +27,11 @@ const BOOKINGS: UnitBooking[] = [
   },
 ];
 
-const STATUSES = new Map<string, { status: RoomStatus; selectable: boolean }>([
-  ["room-h-5-1", { status: "available", selectable: true }],
-  ["room-h-5-5", { status: "available", selectable: true }],
-]);
-
 afterEach(cleanup);
 
 describe("RoomBookingCalendar", () => {
-  it("renders 15 SKS columns with sticky non-overlapping room headers and lets users pick SKS slots", () => {
-    const onSelectRoom = vi.fn();
-    const onPickGap = vi.fn();
+  it("renders 15 SKS columns with complete class schedule cards, sticky headers, and Detil button", () => {
+    const onToggleSlot = vi.fn();
     const onInspect = vi.fn();
 
     render(
@@ -45,12 +39,8 @@ describe("RoomBookingCalendar", () => {
         rooms={ROOMS}
         bookings={BOOKINGS}
         dateKey="2026-11-26"
-        startTime="15:30"
-        endTime="17:10"
-        statuses={STATUSES}
-        selectedRoomId=""
-        onSelectRoom={onSelectRoom}
-        onPickGap={onPickGap}
+        selections={[]}
+        onToggleSlot={onToggleSlot}
         onInspect={onInspect}
       />,
     );
@@ -68,9 +58,9 @@ describe("RoomBookingCalendar", () => {
     expect(h51Header.className).toContain("left-0");
     expect(h51Header.className).toContain("z-20");
 
-    // Clicking a free SKS slot selects the room + slot range
+    // Clicking a free SKS slot delegates to onToggleSlot
     fireEvent.click(screen.getByRole("button", { name: /Pilih H\.5\.1 slot 1 \(07\.00 - 07\.50 WIB\)/ }));
-    expect(onPickGap).toHaveBeenCalledWith(ROOMS[0], "07:00", "07:50");
+    expect(onToggleSlot).toHaveBeenCalledWith(ROOMS[0], expect.any(Array), 0);
 
     // Booked lecture card displays course code, course name, class code, session, shift status, and Detil button
     expect(screen.getAllByText("A11.54501")).toHaveLength(3);
@@ -108,12 +98,8 @@ describe("RoomBookingCalendar", () => {
         rooms={ROOMS}
         bookings={eveningBookings}
         dateKey="2026-11-26"
-        startTime="12:30"
-        endTime="13:20"
-        statuses={STATUSES}
-        selectedRoomId=""
-        onSelectRoom={vi.fn()}
-        onPickGap={vi.fn()}
+        selections={[]}
+        onToggleSlot={vi.fn()}
         onInspect={onInspect}
         onInspectBooking={onInspectBooking}
       />,
@@ -130,28 +116,33 @@ describe("RoomBookingCalendar", () => {
     expect(onInspect).not.toHaveBeenCalled();
   });
 
-  it("unselects the clicked chosen slot, not its neighbour", () => {
-    const onSelectRoom = vi.fn();
-    const onPickGap = vi.fn();
-    const props = {
-      rooms: ROOMS,
-      bookings: BOOKINGS,
-      dateKey: "2026-11-26",
-      statuses: STATUSES,
-      selectedRoomId: "room-h-5-1",
-      onSelectRoom,
-      onPickGap,
-      onInspect: vi.fn(),
-    };
-    // Slots 6 and 7 of H.5.1 chosen
-    const { rerender } = render(<RoomBookingCalendar {...props} startTime="11:10" endTime="13:20" />);
+  it("highlights multiple rooms and slots from selections and supports clearing a room", () => {
+    const onToggleSlot = vi.fn();
+    const onClearRoom = vi.fn();
+    const selections: RoomSlotSelection[] = [
+      { roomId: "room-h-5-1", startTime: "07:00", endTime: "08:40" },
+      { roomId: "room-h-5-5", startTime: "12:30", endTime: "13:20" },
+    ];
 
-    fireEvent.click(screen.getByRole("button", { name: /Batalkan H\.5\.1 slot 6 / }));
-    expect(onPickGap).toHaveBeenLastCalledWith(ROOMS[0], "12:30", "13:20");
+    render(
+      <RoomBookingCalendar
+        rooms={ROOMS}
+        bookings={BOOKINGS}
+        dateKey="2026-11-26"
+        selections={selections}
+        onToggleSlot={onToggleSlot}
+        onClearRoom={onClearRoom}
+        onInspect={vi.fn()}
+      />,
+    );
 
-    // Only slot 7 left: clicking it unselects the room
-    rerender(<RoomBookingCalendar {...props} startTime="12:30" endTime="13:20" />);
-    fireEvent.click(screen.getByRole("button", { name: /Batalkan H\.5\.1 slot 7 / }));
-    expect(onSelectRoom).toHaveBeenCalledWith(ROOMS[0]);
+    expect(screen.getByRole("button", { name: /Batalkan H\.5\.1 slot 1 / })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Batalkan H\.5\.1 slot 2 / })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Batalkan H\.5\.5 slot 7 / })).toBeTruthy();
+    expect(screen.getAllByText("1 slot dipilih")).toHaveLength(2);
+
+    const h51RowHeader = screen.getByRole("rowheader", { name: /H\.5\.1/ });
+    fireEvent.click(h51RowHeader.querySelector("button")!);
+    expect(onClearRoom).toHaveBeenCalledWith(ROOMS[0]);
   });
 });

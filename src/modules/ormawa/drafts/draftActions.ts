@@ -18,7 +18,7 @@ export async function submitDraft(draft: StoredDraft, letter: File, owner: Reser
     ends_at: draft.endsAt,
     status: "menunggu_persetujuan",
     letter,
-  }, { owner, unitName: draft.unitName, buildingName: draft.buildingName, purpose: draft.purpose });
+  }, { owner, unitName: draft.unitName, buildingName: draft.buildingName, slots: draft.slots, purpose: draft.purpose });
   if (!response.ok) {
     return { ok: false, message: "message" in response ? response.message : "Data reservasi tidak lengkap." };
   }

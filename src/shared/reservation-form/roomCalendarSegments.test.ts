@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { UnitBooking } from "@/types/facility";
-import { buildRoomSksCells, pickSksSlotRange, slotInChosenRange } from "./roomCalendarSegments";
+import {
+  buildRoomSksCells,
+  pickSksSlotRange,
+  slotInChosenRange,
+  toggleRoomSlotSelection,
+} from "./roomCalendarSegments";
 
 // 2026-11-26 in WIB: 07:00 WIB = 00:00Z
 const wib = (time: string) => `2026-11-26T${String(Number(time.slice(0, 2)) - 7).padStart(2, "0")}:${time.slice(3)}:00.000Z`;
@@ -67,5 +72,78 @@ describe("pickSksSlotRange", () => {
     expect(slotInChosenRange(cells[0].slot, "07:00", "08:40")).toBe(true);
     expect(slotInChosenRange(cells[1].slot, "07:00", "08:40")).toBe(true);
     expect(slotInChosenRange(cells[2].slot, "07:00", "08:40")).toBe(false);
+  });
+});
+
+describe("toggleRoomSlotSelection", () => {
+  const bookings: UnitBooking[] = [
+    { unitId: "room-H.5.1", startsAt: wib("09:30"), endsAt: wib("10:20"), label: "jadwal kuliah Basis Data" },
+  ];
+  const cells = buildRoomSksCells("room-H.5.1", bookings, "2026-11-26");
+
+  it("merges contiguous slots on the same room, splits across breaks, and supports multiple rooms", () => {
+    // Pick slot 1 (07:00-07:50) then slot 2 (07:50-08:40) on H.5.1 -> merges into 07:00-08:40
+    const step1 = toggleRoomSlotSelection([], "room-H.5.1", cells, 0);
+    expect(step1).toEqual({
+      selections: [{ roomId: "room-H.5.1", startTime: "07:00", endTime: "07:50" }],
+      error: null,
+    });
+    const step2 = toggleRoomSlotSelection(step1.selections, "room-H.5.1", cells, 1);
+    expect(step2).toEqual({
+      selections: [{ roomId: "room-H.5.1", startTime: "07:00", endTime: "08:40" }],
+      error: null,
+    });
+
+    // Pick slot 7 (12:30-13:20) after lunch break -> stays separate slot on H.5.1
+    const step3 = toggleRoomSlotSelection(step2.selections, "room-H.5.1", cells, 6);
+    expect(step3.selections).toEqual([
+      { roomId: "room-H.5.1", startTime: "07:00", endTime: "08:40" },
+      { roomId: "room-H.5.1", startTime: "12:30", endTime: "13:20" },
+    ]);
+
+    // Add a second room
+    const step4 = toggleRoomSlotSelection(step3.selections, "room-H.5.2", cells, 0);
+    expect(step4.selections).toHaveLength(3);
+    expect(step4.error).toBeNull();
+  });
+
+  it("unselects clicked cells cleanly and splits when clicking the middle of a range", () => {
+    const initial = [
+      { roomId: "room-H.5.1", startTime: "07:00", endTime: "09:30" }, // slots 1, 2, 3
+    ];
+    const afterMiddle = toggleRoomSlotSelection(initial, "room-H.5.1", cells, 1);
+    expect(afterMiddle).toEqual({
+      selections: [
+        { roomId: "room-H.5.1", startTime: "07:00", endTime: "07:50" },
+        { roomId: "room-H.5.1", startTime: "08:40", endTime: "09:30" },
+      ],
+      error: null,
+    });
+
+    const afterLast = toggleRoomSlotSelection(afterMiddle.selections, "room-H.5.1", cells, 2);
+    expect(afterLast).toEqual({
+      selections: [{ roomId: "room-H.5.1", startTime: "07:00", endTime: "07:50" }],
+      error: null,
+    });
+  });
+
+  it("enforces max rooms and max slots per room limits", () => {
+    const fiveRooms = ["r1", "r2", "r3", "r4", "r5"].map((roomId) => ({
+      roomId,
+      startTime: "07:00",
+      endTime: "07:50",
+    }));
+    const sixth = toggleRoomSlotSelection(fiveRooms, "r6", cells, 0);
+    expect(sixth.error).toBe("Maksimal 5 ruangan dalam satu pengajuan.");
+    expect(sixth.selections).toEqual(fiveRooms);
+
+    const threeSlots = [
+      { roomId: "room-H.5.1", startTime: "07:00", endTime: "07:50" },
+      { roomId: "room-H.5.1", startTime: "08:40", endTime: "09:30" },
+      { roomId: "room-H.5.1", startTime: "10:20", endTime: "11:10" },
+    ];
+    const fourthSlot = toggleRoomSlotSelection(threeSlots, "room-H.5.1", cells, 6);
+    expect(fourthSlot.error).toBe("Maksimal 3 slot waktu per ruangan dalam satu pengajuan.");
+    expect(fourthSlot.selections).toEqual(threeSlots);
   });
 });

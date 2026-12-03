@@ -17,9 +17,7 @@ const valid: RoomReservationInput = {
   buildingId: "gedung-h",
   floorId: "gedung-h-5",
   date: "2026-11-01",
-  startTime: "10:00",
-  endTime: "12:00",
-  roomId: "room-H.5.1",
+  selections: [{ roomId: "room-H.5.1", startTime: "10:00", endTime: "12:00" }],
   phone: "0857-1234-5612",
   purpose: "Rapat pengurus bulanan",
   letter,
@@ -36,42 +34,123 @@ describe("room reservation schema", () => {
     const result = schema.parse(valid);
     expect(result.phone).toBe("085712345612");
     expect(result.purpose).toBe("Rapat pengurus bulanan");
+    expect(result.selections).toHaveLength(1);
   });
 
-  it("requires a room and a later end time", () => {
-    expect(issues({ ...valid, roomId: "" })).toMatchObject({ roomId: "Pilih ruangan pada kalender." });
-    expect(issues({ ...valid, endTime: "09:00" })).toMatchObject({ endTime: "Jam selesai harus setelah jam mulai." });
+  it("accepts multiple rooms and multiple non-overlapping slots on the same floor", () => {
+    const multi = schema.parse({
+      ...valid,
+      selections: [
+        { roomId: "room-H.5.1", startTime: "07:00", endTime: "08:40" },
+        { roomId: "room-H.5.1", startTime: "10:20", endTime: "12:00" },
+        { roomId: "room-H.5.2", startTime: "07:00", endTime: "08:40" },
+      ],
+    });
+    expect(multi.selections).toHaveLength(3);
+  });
+
+  it("requires at least one slot and a later end time", () => {
+    expect(issues({ ...valid, selections: [] })).toMatchObject({
+      selections: "Pilih minimal satu slot kosong pada kalender.",
+    });
+    expect(
+      issues({ ...valid, selections: [{ roomId: "room-H.5.1", startTime: "10:00", endTime: "09:00" }] }),
+    ).toMatchObject({ selections: "Jam selesai harus setelah jam mulai." });
+  });
+
+  it("enforces max 5 rooms, max 3 slots per room, and no overlapping slots on the same room", () => {
+    expect(
+      issues({
+        ...valid,
+        selections: ["r1", "r2", "r3", "r4", "r5", "r6"].map((roomId) => ({
+          roomId,
+          startTime: "08:00",
+          endTime: "09:00",
+        })),
+      }),
+    ).toMatchObject({ selections: "Maksimal 5 ruangan dalam satu pengajuan." });
+
+    expect(
+      issues({
+        ...valid,
+        selections: [
+          { roomId: "room-H.5.1", startTime: "07:00", endTime: "07:50" },
+          { roomId: "room-H.5.1", startTime: "08:40", endTime: "09:30" },
+          { roomId: "room-H.5.1", startTime: "10:20", endTime: "11:10" },
+          { roomId: "room-H.5.1", startTime: "13:20", endTime: "14:10" },
+        ],
+      }),
+    ).toMatchObject({ selections: "Maksimal 3 slot waktu per ruangan dalam satu pengajuan." });
+
+    expect(
+      issues({
+        ...valid,
+        selections: [
+          { roomId: "room-H.5.1", startTime: "08:00", endTime: "10:00" },
+          { roomId: "room-H.5.1", startTime: "09:30", endTime: "11:00" },
+        ],
+      }),
+    ).toMatchObject({ selections: "Slot waktu pada ruangan yang sama tidak boleh tumpang tindih." });
   });
 
   it("rejects a start time that has passed", () => {
-    expect(issues({ ...valid, date: "2026-10-30", startTime: "07:00" })).toMatchObject({ startTime: expect.stringContaining("sudah lewat") });
-    expect(issues({ ...valid, date: "2026-10-29" })).toHaveProperty("startTime");
+    expect(
+      issues({
+        ...valid,
+        date: "2026-10-30",
+        selections: [{ roomId: "room-H.5.1", startTime: "07:00", endTime: "12:00" }],
+      }),
+    ).toMatchObject({ selections: expect.stringContaining("sudah lewat") });
+    expect(issues({ ...valid, date: "2026-10-29" })).toHaveProperty("selections");
   });
 
   it("keeps room bookings within 07.00 to 21.00 WIB", () => {
     const message = "Ruangan hanya bisa dipesan pukul 07.00 sampai 21.00 WIB.";
-    expect(issues({ ...valid, startTime: "06:50", endTime: "08:00" })).toMatchObject({ startTime: message });
-    expect(issues({ ...valid, startTime: "20:00", endTime: "21:10" })).toMatchObject({ endTime: message });
-    expect(issues({ ...valid, startTime: "07:00", endTime: "21:00" })).toEqual({});
+    expect(
+      issues({ ...valid, selections: [{ roomId: "room-H.5.1", startTime: "06:50", endTime: "08:00" }] }),
+    ).toMatchObject({ selections: message });
+    expect(
+      issues({ ...valid, selections: [{ roomId: "room-H.5.1", startTime: "20:00", endTime: "21:10" }] }),
+    ).toMatchObject({ selections: message });
+    expect(
+      issues({ ...valid, selections: [{ roomId: "room-H.5.1", startTime: "07:00", endTime: "21:00" }] }),
+    ).toEqual({});
   });
 
   it("lets ormawa and UKM pick free hourly durations without SKS boundaries", () => {
-    expect(issues({ ...valid, startTime: "09:00", endTime: "10:00" })).toEqual({});
-    expect(issues({ ...valid, startTime: "14:00", endTime: "16:00" })).toEqual({});
-    expect(issues({ ...valid, startTime: "19:00", endTime: "21:00" })).toEqual({});
+    expect(
+      issues({ ...valid, selections: [{ roomId: "room-H.5.1", startTime: "09:00", endTime: "10:00" }] }),
+    ).toEqual({});
+    expect(
+      issues({ ...valid, selections: [{ roomId: "room-H.5.1", startTime: "14:00", endTime: "16:00" }] }),
+    ).toEqual({});
+    expect(
+      issues({ ...valid, selections: [{ roomId: "room-H.5.1", startTime: "19:00", endTime: "21:00" }] }),
+    ).toEqual({});
   });
 
   it("keeps ormawa and UKM off today and tomorrow (H-0, H-1)", () => {
     const message = "Ormawa dan UKM tidak bisa memesan untuk hari ini dan besok. Pilih tanggal lusa atau setelahnya.";
-    expect(issues({ ...valid, date: "2026-10-30", startTime: "13:00", endTime: "15:00" })).toMatchObject({ date: message });
+    expect(
+      issues({
+        ...valid,
+        date: "2026-10-30",
+        selections: [{ roomId: "room-H.5.1", startTime: "13:00", endTime: "15:00" }],
+      }),
+    ).toMatchObject({ date: message });
     expect(issues({ ...valid, date: "2026-10-31" })).toMatchObject({ date: message });
     expect(issues({ ...valid, date: "2026-11-01" })).toEqual({});
   });
 
   it("checks the schedule even while phone and purpose are still empty", () => {
     // the summary dialog opens only after the schedule passes, before phone and purpose are filled
-    const result = issues({ ...valid, phone: "", purpose: "", endTime: "09:00" });
-    expect(result).toHaveProperty("endTime");
+    const result = issues({
+      ...valid,
+      phone: "",
+      purpose: "",
+      selections: [{ roomId: "room-H.5.1", startTime: "10:00", endTime: "09:00" }],
+    });
+    expect(result).toHaveProperty("selections");
     expect(result).toHaveProperty("phone");
   });
 
@@ -114,10 +193,10 @@ describe("room reservation schema for an admin booking", () => {
     expect(adminSchema.safeParse({ ...valid, phone: "", letter: null }).success).toBe(true);
   });
 
-  it("still checks the schedule, room, and purpose", () => {
-    const result = adminSchema.safeParse({ ...valid, phone: "", letter: null, roomId: "", purpose: "" });
+  it("still checks the schedule, selections, and purpose", () => {
+    const result = adminSchema.safeParse({ ...valid, phone: "", letter: null, selections: [], purpose: "" });
     const paths = result.success ? [] : result.error.issues.map((issue) => issue.path.join("."));
-    expect(paths).toEqual(expect.arrayContaining(["roomId", "purpose"]));
+    expect(paths).toEqual(expect.arrayContaining(["selections", "purpose"]));
     expect(paths).not.toContain("phone");
     expect(paths).not.toContain("letter");
   });

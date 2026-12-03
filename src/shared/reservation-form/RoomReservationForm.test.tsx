@@ -97,25 +97,29 @@ describe("RoomReservationForm unified layout", () => {
     expect(within(topBar).getByLabelText("Lokasi :")).toBeTruthy();
     expect(within(topBar).getByLabelText("Lantai")).toBeTruthy();
     expect(within(topBar).getByLabelText("Tanggal")).toBeTruthy();
-    expect(within(topBar).getByRole("button", { name: "Reservasi sekarang" })).toBeTruthy();
+    expect(within(topBar).queryByRole("button", { name: "Reservasi sekarang" })).toBeNull();
     expect(within(topBar).getByText("Ormawa dan UKM memesan paling cepat lusa.")).toBeTruthy();
 
-    expect(screen.queryByText("Pemilihan Jam Reservasi")).toBeNull();
-    expect(screen.queryByRole("group", { name: "Filter jenis ruangan" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Ruangan dipilih" })).toBeNull();
     expect(screen.getByText("Upload berkas")).toBeTruthy();
 
-    const detailPanel = screen.getByRole("region", { name: "Ruangan dipilih" });
-    expect(within(detailPanel).getByText("Pilih ruangan pada kalender untuk melihat detailnya.")).toBeTruthy();
-    expect(within(detailPanel).queryByRole("img")).toBeNull();
-    expect(within(detailPanel).getByText(/pilih slot kosong pada kalender/i)).toBeTruthy();
-    expect(within(detailPanel).getByText("Peraturan Reservasi")).toBeTruthy();
+    const checkoutBar = screen.getByRole("region", { name: "Ringkasan pilihan slot" });
+    const emptyBtn = within(checkoutBar).getByRole("button", { name: "Pilih slot kosong pada kalender" }) as HTMLButtonElement;
+    expect(emptyBtn.disabled).toBe(true);
 
+    // Rules modal opens from the ⓘ button in the checkout bar
+    fireEvent.click(within(checkoutBar).getByRole("button", { name: "Peraturan Reservasi" }));
+    const rulesDialog = await waitFor(() => screen.getByRole("dialog", { name: "Peraturan Reservasi" }));
+    expect(within(rulesDialog).getByText(RULES[0])).toBeTruthy();
+    fireEvent.click(within(rulesDialog).getAllByRole("button", { name: "Tutup" })[0]);
+
+    // Pick two separate slots on H.5.1 and H.5.2 (assuming multi-room / multi-slot on the same floor)
     fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.1 slot 1 (07.00 - 07.50 WIB)" }));
-    expect(within(detailPanel).getByText("Ruang: H.5.1")).toBeTruthy();
-    expect(within(detailPanel).queryByRole("img")).toBeNull();
-    expect(within(detailPanel).getByText(/07\.00 - 07\.50 WIB/)).toBeTruthy();
+    expect(within(checkoutBar).getByText("H.5.1 · 07.00 - 07.50")).toBeTruthy();
+    const reviewBtn = within(checkoutBar).getByRole("button", { name: "Tinjau (1)" }) as HTMLButtonElement;
+    expect(reviewBtn.disabled).toBe(false);
 
-    fireEvent.click(within(topBar).getByRole("button", { name: "Reservasi sekarang" }));
+    fireEvent.click(reviewBtn);
 
     const dialog = await waitFor(() => screen.getByRole("dialog", { name: "Detail Pemesanan" }));
     expect(within(dialog).getByLabelText(/No HP/)).toBeTruthy();
@@ -123,6 +127,99 @@ describe("RoomReservationForm unified layout", () => {
     expect(within(dialog).getByText(/Surat Peminjaman/)).toBeTruthy();
     expect(within(dialog).getByRole("button", { name: "Simpan Draft" })).toBeTruthy();
     expect(within(dialog).getByRole("button", { name: "Pesan" })).toBeTruthy();
+  });
+
+  it("supports multi-room & multi-slot chips, chip removal, and clears selections when building, floor, or date changes", async () => {
+    const multiBuilding: Building[] = [
+      {
+        ...BUILDINGS[0],
+        floors: [
+          {
+            ...BUILDINGS[0].floors[0],
+            rooms: [
+              ...BUILDINGS[0].floors[0].rooms,
+              {
+                id: "h-5-2",
+                code: "H.5.2",
+                category: "lab",
+                capacity: 30,
+                x: 110,
+                y: 0,
+                width: 100,
+                height: 80,
+              },
+            ],
+          },
+          {
+            id: "h-6",
+            number: 6,
+            planWidth: 600,
+            planHeight: 400,
+            rooms: [
+              {
+                id: "h-6-1",
+                code: "H.6.1",
+                category: "kelas",
+                capacity: 40,
+                x: 0,
+                y: 0,
+                width: 100,
+                height: 80,
+              },
+            ],
+          },
+        ],
+      },
+      BUILDINGS[1],
+    ];
+
+    render(
+      <RoomReservationForm
+        buildings={multiBuilding}
+        bookings={[]}
+        now={futureNowIso()}
+        requester={{ name: "HMTI", fakultasId: "fik" }}
+        mode="request"
+        rules={RULES}
+        links={{ history: "/reservasi/riwayat", drafts: "/reservasi/draft" }}
+      />,
+    );
+
+    const checkoutBar = screen.getByRole("region", { name: "Ringkasan pilihan slot" });
+    fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.1 slot 1 (07.00 - 07.50 WIB)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.1 slot 3 (08.40 - 09.30 WIB)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.2 slot 1 (07.00 - 07.50 WIB)" }));
+
+    expect(within(checkoutBar).getByRole("button", { name: "Tinjau (3)" })).toBeTruthy();
+
+    // Remove one chip directly from checkout bar
+    fireEvent.click(within(checkoutBar).getByRole("button", { name: "Hapus pilihan H.5.1 08.40 - 09.30 WIB" }));
+    expect(within(checkoutBar).getByRole("button", { name: "Tinjau (2)" })).toBeTruthy();
+
+    // Opening Detail Pemesanan shows all remaining slots with single No HP / Keperluan / Surat
+    fireEvent.click(within(checkoutBar).getByRole("button", { name: "Tinjau (2)" }));
+    const dialog = await waitFor(() => screen.getByRole("dialog", { name: "Detail Pemesanan" }));
+    expect(within(dialog).getByText("Daftar Slot Dipilih (2 slot)")).toBeTruthy();
+    expect(within(dialog).getByText(/H\.5\.1 · 07\.00 - 07\.50 WIB/)).toBeTruthy();
+    expect(within(dialog).getByText(/H\.5\.2 · 07\.00 - 07\.50 WIB/)).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Kembali" }));
+
+    // Switching floor clears selections
+    fireEvent.change(screen.getByLabelText("Lantai"), { target: { value: "h-6" } });
+    expect((within(checkoutBar).getByRole("button", { name: "Pilih slot kosong pada kalender" }) as HTMLButtonElement).disabled).toBe(true);
+
+    // Re-pick on floor 6 then switch building -> clears selections
+    fireEvent.click(screen.getByRole("button", { name: "Pilih H.6.1 slot 1 (07.00 - 07.50 WIB)" }));
+    expect(within(checkoutBar).getByRole("button", { name: "Tinjau (1)" })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Lokasi :"), { target: { value: "gedung-g" } });
+    expect((within(checkoutBar).getByRole("button", { name: "Pilih slot kosong pada kalender" }) as HTMLButtonElement).disabled).toBe(true);
+
+    // Re-pick on Gedung G then switch date -> clears selections
+    fireEvent.click(screen.getByRole("button", { name: "Pilih G.2.1 slot 1 (07.00 - 07.50 WIB)" }));
+    expect(within(checkoutBar).getByRole("button", { name: "Tinjau (1)" })).toBeTruthy();
+    const nextDate = addDaysToKey(toWibDateKey(new Date()), 15);
+    fireEvent.change(screen.getByLabelText("Tanggal"), { target: { value: nextDate } });
+    expect((within(checkoutBar).getByRole("button", { name: "Pilih slot kosong pada kalender" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it("renders the unified layout for Dosen without H-2 notice, letter upload, or draft button", async () => {
@@ -142,7 +239,7 @@ describe("RoomReservationForm unified layout", () => {
     expect(screen.queryByText("Upload berkas")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.1 slot 1 (07.00 - 07.50 WIB)" }));
-    fireEvent.click(screen.getByRole("button", { name: "Reservasi sekarang" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tinjau (1)" }));
 
     const dialog = await waitFor(() => screen.getByRole("dialog", { name: "Detail Pemesanan" }));
     expect(within(dialog).getByLabelText(/No HP/)).toBeTruthy();
@@ -184,7 +281,7 @@ describe("RoomReservationForm unified layout", () => {
     expect(screen.getByText("Pilih lokasi & tanggal")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.1 slot 1 (07.00 - 07.50 WIB)" }));
-    fireEvent.click(screen.getByRole("button", { name: "Reservasi sekarang" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tinjau (1)" }));
 
     const dialog = await waitFor(() => screen.getByRole("dialog", { name: "Detail Pemesanan" }));
     expect(within(dialog).queryByLabelText(/No HP/)).toBeNull();

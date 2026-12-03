@@ -3,6 +3,7 @@ import { toWibTimeKey } from "@/lib/date";
 import type { UnitBooking } from "@/types/facility";
 import type { ClassSessionNumber, ClassTimeStatus } from "@/types/schedule";
 import { roomBookingsOnDay } from "./availability";
+import { MAX_ROOMS_PER_RESERVATION, MAX_SLOTS_PER_ROOM, type RoomSlotSelection } from "./schema";
 
 export interface RoomSksBooking {
   startsAt: string;
@@ -115,4 +116,117 @@ export function pickSksSlotRange(
   }
 
   return single;
+}
+
+function mergeTouchingRanges(roomId: string, ranges: RoomSlotSelection[]): RoomSlotSelection[] {
+  const sorted = [...ranges].sort((a, b) => a.startTime.localeCompare(b.startTime));
+  const merged: RoomSlotSelection[] = [];
+  for (const item of sorted) {
+    const prev = merged[merged.length - 1];
+    if (prev && prev.endTime === item.startTime) {
+      merged[merged.length - 1] = { ...prev, endTime: item.endTime };
+    } else {
+      merged.push({ roomId, startTime: item.startTime, endTime: item.endTime });
+    }
+  }
+  return merged;
+}
+
+function indicesToContiguousRanges(
+  roomId: string,
+  cells: readonly RoomSksCell[],
+  indices: number[],
+): RoomSlotSelection[] {
+  if (indices.length === 0) return [];
+  const ranges: RoomSlotSelection[] = [];
+  let start = cells[indices[0]].slot.start;
+  let end = cells[indices[0]].slot.end;
+  for (let i = 1; i < indices.length; i++) {
+    const curr = cells[indices[i]].slot;
+    if (indices[i] === indices[i - 1] + 1 && end === curr.start) {
+      end = curr.end;
+    } else {
+      ranges.push({ roomId, startTime: start, endTime: end });
+      start = curr.start;
+      end = curr.end;
+    }
+  }
+  ranges.push({ roomId, startTime: start, endTime: end });
+  return ranges;
+}
+
+/**
+ * Toggles one free SKS cell on a room inside a multi-room / multi-slot selection list:
+ * - Selecting an adjacent free slot merges contiguous slots on the same room (never across a campus break or booked cell).
+ * - Selecting an already-picked slot removes only that slot (splitting when in the middle, unless splitting exceeds `maxSlotsPerRoom`).
+ * - Enforces `maxRooms` distinct rooms and `maxSlotsPerRoom` separate time ranges per room.
+ */
+export function toggleRoomSlotSelection(
+  selections: readonly RoomSlotSelection[],
+  roomId: string,
+  cells: readonly RoomSksCell[],
+  clickedIndex: number,
+  limits?: { maxRooms?: number; maxSlotsPerRoom?: number },
+): { selections: RoomSlotSelection[]; error: string | null } {
+  const maxRooms = limits?.maxRooms ?? MAX_ROOMS_PER_RESERVATION;
+  const maxSlotsPerRoom = limits?.maxSlotsPerRoom ?? MAX_SLOTS_PER_ROOM;
+
+  const clicked = cells[clickedIndex];
+  if (!clicked || clicked.booking !== null) {
+    return { selections: [...selections], error: null };
+  }
+
+  const others = selections.filter((item) => item.roomId !== roomId);
+  const forRoom = selections
+    .filter((item) => item.roomId === roomId)
+    .sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+  const hitIndex = forRoom.findIndex((item) => slotInChosenRange(clicked.slot, item.startTime, item.endTime));
+  if (hitIndex !== -1) {
+    const hit = forRoom[hitIndex];
+    const covered = cells
+      .map((cell, idx) => (slotInChosenRange(cell.slot, hit.startTime, hit.endTime) ? idx : -1))
+      .filter((idx) => idx !== -1 && idx !== clickedIndex);
+
+    let splitRanges = indicesToContiguousRanges(roomId, cells, covered);
+    if (forRoom.length - 1 + splitRanges.length > maxSlotsPerRoom) {
+      splitRanges = indicesToContiguousRanges(
+        roomId,
+        cells,
+        covered.filter((idx) => idx < clickedIndex),
+      );
+    }
+
+    const nextForRoom = [
+      ...forRoom.slice(0, hitIndex),
+      ...splitRanges,
+      ...forRoom.slice(hitIndex + 1),
+    ].sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+    return { selections: [...others, ...nextForRoom], error: null };
+  }
+
+  if (forRoom.length === 0) {
+    const distinctRooms = new Set(others.map((item) => item.roomId)).size;
+    if (distinctRooms >= maxRooms) {
+      return {
+        selections: [...selections],
+        error: `Maksimal ${maxRooms} ruangan dalam satu pengajuan.`,
+      };
+    }
+  }
+
+  const mergedForRoom = mergeTouchingRanges(roomId, [
+    ...forRoom,
+    { roomId, startTime: clicked.slot.start, endTime: clicked.slot.end },
+  ]);
+
+  if (mergedForRoom.length > maxSlotsPerRoom) {
+    return {
+      selections: [...selections],
+      error: `Maksimal ${maxSlotsPerRoom} slot waktu per ruangan dalam satu pengajuan.`,
+    };
+  }
+
+  return { selections: [...others, ...mergedForRoom], error: null };
 }

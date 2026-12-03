@@ -95,6 +95,7 @@ const reservationSchema = z.object({
   activity: z.string().optional(),
   rejectionReason: z.string().nullable(),
   hardCopySubmitted: z.boolean().optional(),
+  slots: z.array(z.object({ roomName: z.string(), startsAt: z.string(), endsAt: z.string() })).optional(),
   borrowerFakultasId: z.string().nullable().optional(),
   borrowerFakultasName: z.string().nullable().optional(),
   isCrossFaculty: z.boolean().optional(),
@@ -263,7 +264,10 @@ export function mergeAdminRequests(
   const created = state.created.filter(
     (reservation) =>
       reservation.type === tipe &&
-      (roomCodes === null || inScope.has(reservation.roomName) || buildings.has(reservation.buildingName)),
+      (roomCodes === null ||
+        inScope.has(reservation.roomName) ||
+        Boolean(reservation.slots?.some((slot) => inScope.has(slot.roomName))) ||
+        buildings.has(reservation.buildingName)),
   );
   return [...seeded, ...created].map((reservation) => {
     const decided = withDecision(reservation, state.decisions);
@@ -289,6 +293,7 @@ export function toHistoryRecord(reservation: MockReservation): ReservationRecord
     purpose: reservation.purpose,
     cancellationReason: null,
     rejectionReason: reservation.rejectionReason,
+    ...(reservation.slots?.length ? { slots: reservation.slots } : {}),
     ...(reservation.trip ? { trip: reservation.trip } : {}),
   };
 }
@@ -321,10 +326,15 @@ export function heldBookings(
 ): UnitBooking[] {
   return state.created.flatMap((created) => {
     const reservation = withDecision(created, state.decisions);
+    if (reservation.type !== tipe || !SLOT_HOLDING_STATUSES.has(reservation.status)) return [];
+    if (reservation.slots && reservation.slots.length > 0) {
+      return reservation.slots.flatMap((slot) => {
+        const unitId = unitIds.get(slot.roomName);
+        return unitId ? [{ unitId, startsAt: slot.startsAt, endsAt: slot.endsAt }] : [];
+      });
+    }
     const unitId = unitIds.get(reservation.roomName);
-    return reservation.type === tipe && unitId && SLOT_HOLDING_STATUSES.has(reservation.status)
-      ? [{ unitId, startsAt: reservation.startsAt, endsAt: reservation.endsAt }]
-      : [];
+    return unitId ? [{ unitId, startsAt: reservation.startsAt, endsAt: reservation.endsAt }] : [];
   });
 }
 
@@ -336,12 +346,23 @@ export function approvedRoomBookings(state: MockReservationState, roomCodes: str
   const rooms = new Set(roomCodes);
   return state.created
     .map((reservation) => withDecision(reservation, state.decisions))
-    .filter(
-      (reservation) =>
-        reservation.type === "ruangan" &&
-        reservation.status === "disetujui" &&
-        rooms.has(reservation.roomName) &&
-        toWibDateKey(reservation.startsAt) === dateKey,
-    )
-    .map(toHistoryRecord);
+    .filter((reservation) => reservation.type === "ruangan" && reservation.status === "disetujui")
+    .flatMap((reservation) => {
+      if (reservation.slots && reservation.slots.length > 0) {
+        return reservation.slots.flatMap((slot, index) => {
+          if (!rooms.has(slot.roomName) || toWibDateKey(slot.startsAt) !== dateKey) return [];
+          return [
+            {
+              ...toHistoryRecord(reservation),
+              id: `${reservation.id}-${index}`,
+              unitName: slot.roomName,
+              startsAt: slot.startsAt,
+              endsAt: slot.endsAt,
+            },
+          ];
+        });
+      }
+      if (!rooms.has(reservation.roomName) || toWibDateKey(reservation.startsAt) !== dateKey) return [];
+      return [toHistoryRecord(reservation)];
+    });
 }

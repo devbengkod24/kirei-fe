@@ -235,4 +235,31 @@ describe("booking form availability", () => {
       { unitId: "hall-1", startsAt: SEEDED.startsAt, endsAt: SEEDED.endsAt },
     ]);
   });
+
+  it("handles multi-slot room bookings across admin scope, heldBookings, operator timeline, and borrower history", () => {
+    const slots = [
+      { roomName: "H.5.2", startsAt: "2026-11-20T00:00:00.000Z", endsAt: "2026-11-20T01:40:00.000Z" },
+      { roomName: "H.5.3", startsAt: "2026-11-20T03:00:00.000Z", endsAt: "2026-11-20T04:40:00.000Z" },
+    ];
+    const multi = created({
+      id: "mock-multi",
+      roomName: "H.5.2, H.5.3",
+      status: "disetujui",
+      startsAt: slots[0].startsAt,
+      endsAt: slots[1].endsAt,
+      slots,
+    });
+    const state = { created: [multi], decisions: {} };
+
+    expect(mergeAdminRequests([], state, "ruangan", ["H.5.3"]).map((item) => item.id)).toEqual(["mock-multi"]);
+    expect(heldBookings(state, "ruangan", roomIds)).toEqual([
+      { unitId: "room-h52", startsAt: slots[0].startsAt, endsAt: slots[0].endsAt },
+      { unitId: "room-h53", startsAt: slots[1].startsAt, endsAt: slots[1].endsAt },
+    ]);
+    expect(approvedRoomBookings(state, ["H.5.2", "H.5.3"], "2026-11-20")).toMatchObject([
+      { id: "mock-multi-0", unitName: "H.5.2", startsAt: slots[0].startsAt, endsAt: slots[0].endsAt },
+      { id: "mock-multi-1", unitName: "H.5.3", startsAt: slots[1].startsAt, endsAt: slots[1].endsAt },
+    ]);
+    expect(mergeOwnHistory([], state, "ruangan", "usr-ormawa")[0].slots).toEqual(slots);
+  });
 });

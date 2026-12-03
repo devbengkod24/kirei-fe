@@ -5,6 +5,7 @@ import type { FieldPath, FieldValues, UseFormReturn } from "react-hook-form";
 import { applyFormErrors } from "@/lib/api/form-errors";
 import { saveDraft, type DraftDetails } from "@/shared/reservation-draft/draftStorage";
 import type { ReservationOwner } from "@/shared/reservation-store/reservationStore";
+import type { ReservationSlot } from "@/types/reservation";
 import { createReservation } from "./createReservation";
 import type { ReservationIntent } from "./schema";
 
@@ -22,6 +23,7 @@ export interface UseReservationSubmitOptions<TInput extends FieldValues, TOutput
   toDraft?: (
     values: TOutput,
   ) => Pick<DraftDetails, "unitName" | "purpose" | "buildingName"> & {
+    slots?: ReservationSlot[];
     borrowerFakultasId?: string | null;
     borrowerFakultasName?: string | null;
     isCrossFaculty?: boolean;

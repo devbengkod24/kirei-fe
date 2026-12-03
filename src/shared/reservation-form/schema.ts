@@ -106,14 +106,23 @@ const ALWAYS = { when: () => true };
 
 /* ---------- Ruangan ---------- */
 
+export const MAX_ROOMS_PER_RESERVATION = 5;
+export const MAX_SLOTS_PER_ROOM = 3;
+
+export const roomSlotSelectionSchema = z.object({
+  roomId: z.string().min(1, "Pilih ruangan pada kalender."),
+  startTime: z.string().regex(TIME, "Pilih jam mulai."),
+  endTime: z.string().regex(TIME, "Pilih jam selesai."),
+});
+
+export type RoomSlotSelection = z.infer<typeof roomSlotSelectionSchema>;
+
 /** Fields checked before the summary dialog opens. */
 export const SCHEDULE_FIELDS = [
   "buildingId",
   "floorId",
   "date",
-  "startTime",
-  "endTime",
-  "roomId",
+  "selections",
 ] as const;
 
 export function createRoomReservationSchema(
@@ -126,41 +135,102 @@ export function createRoomReservationSchema(
       buildingId: z.string().min(1, "Pilih gedung."),
       floorId: z.string().min(1, "Pilih lantai."),
       date: z.string().regex(DATE, "Pilih tanggal reservasi."),
-      startTime: z.string().regex(TIME, "Pilih jam mulai."),
-      endTime: z.string().regex(TIME, "Pilih jam selesai."),
-      roomId: z.string().min(1, "Pilih ruangan pada kalender."),
+      selections: z
+        .array(roomSlotSelectionSchema)
+        .min(1, "Pilih minimal satu slot kosong pada kalender."),
       phone: askPhone ? phoneSchema : z.string(),
       purpose: describe("keperluan", 5),
       ...submissionShape,
     })
     .superRefine((values, ctx) => {
-      if (
-        TIME.test(values.startTime) &&
-        TIME.test(values.endTime) &&
-        values.endTime <= values.startTime
-      ) {
+      const current = now();
+      const byRoom = new Map<string, RoomSlotSelection[]>();
+      for (const selection of values.selections) {
+        const list = byRoom.get(selection.roomId) ?? [];
+        list.push(selection);
+        byRoom.set(selection.roomId, list);
+      }
+
+      if (byRoom.size > MAX_ROOMS_PER_RESERVATION) {
         ctx.addIssue({
           code: "custom",
-          path: ["endTime"],
-          message: "Jam selesai harus setelah jam mulai.",
+          path: ["selections"],
+          message: `Maksimal ${MAX_ROOMS_PER_RESERVATION} ruangan dalam satu pengajuan.`,
         });
       }
-      const hoursMessage = `Ruangan hanya bisa dipesan pukul ${ROOM_OPEN_TIME.replace(":", ".")} sampai ${ROOM_CLOSE_TIME.replace(":", ".")} WIB.`;
-      // "HH:mm" strings compare in clock order
-      if (TIME.test(values.startTime) && values.startTime < ROOM_OPEN_TIME) {
-        ctx.addIssue({ code: "custom", path: ["startTime"], message: hoursMessage });
-      } else if (TIME.test(values.endTime) && values.endTime > ROOM_CLOSE_TIME) {
-        ctx.addIssue({ code: "custom", path: ["endTime"], message: hoursMessage });
+
+      let tooManyPerRoom = false;
+      let hasOverlap = false;
+      for (const list of byRoom.values()) {
+        if (list.length > MAX_SLOTS_PER_ROOM) tooManyPerRoom = true;
+        const sorted = [...list].sort((a, b) => a.startTime.localeCompare(b.startTime));
+        for (let i = 1; i < sorted.length; i++) {
+          if (sorted[i - 1].endTime > sorted[i].startTime) {
+            hasOverlap = true;
+            break;
+          }
+        }
       }
-      requireFutureStart(
-        values.date,
-        values.startTime,
-        values.endTime,
-        now(),
-        "startTime",
-        ctx,
-      );
-      requireMinDaysAhead(values.date, minDaysAhead, now(), ctx);
+      if (tooManyPerRoom) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["selections"],
+          message: `Maksimal ${MAX_SLOTS_PER_ROOM} slot waktu per ruangan dalam satu pengajuan.`,
+        });
+      }
+      if (hasOverlap) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["selections"],
+          message: "Slot waktu pada ruangan yang sama tidak boleh tumpang tindih.",
+        });
+      }
+
+      let hasReversedTime = false;
+      let hasOutsideHours = false;
+      let hasPastStart = false;
+      const hoursMessage = `Ruangan hanya bisa dipesan pukul ${ROOM_OPEN_TIME.replace(":", ".")} sampai ${ROOM_CLOSE_TIME.replace(":", ".")} WIB.`;
+
+      for (const selection of values.selections) {
+        if (
+          !hasReversedTime &&
+          TIME.test(selection.startTime) &&
+          TIME.test(selection.endTime) &&
+          selection.endTime <= selection.startTime
+        ) {
+          hasReversedTime = true;
+          ctx.addIssue({
+            code: "custom",
+            path: ["selections"],
+            message: "Jam selesai harus setelah jam mulai.",
+          });
+        }
+        // "HH:mm" strings compare in clock order
+        if (
+          !hasOutsideHours &&
+          ((TIME.test(selection.startTime) && selection.startTime < ROOM_OPEN_TIME) ||
+            (TIME.test(selection.endTime) && selection.endTime > ROOM_CLOSE_TIME))
+        ) {
+          hasOutsideHours = true;
+          ctx.addIssue({ code: "custom", path: ["selections"], message: hoursMessage });
+        }
+        if (!hasPastStart) {
+          const range = toIsoRange(values.date, selection.startTime, selection.endTime);
+          if (range && Date.parse(range.startsAt) <= current.getTime()) {
+            hasPastStart = true;
+            requireFutureStart(
+              values.date,
+              selection.startTime,
+              selection.endTime,
+              current,
+              "selections",
+              ctx,
+            );
+          }
+        }
+      }
+
+      requireMinDaysAhead(values.date, minDaysAhead, current, ctx);
       if (withLetter) requireLetterToSubmit(values, ctx, withDraft);
     }, ALWAYS);
 }
@@ -175,10 +245,13 @@ export type RoomReservationValues = z.output<
 /** Laravel field names to form fields. TODO: match the request keys in the OpenAPI spec. */
 export const ROOM_RESERVATION_FIELD_MAP = {
   building_id: "buildingId",
-  room_id: "roomId",
+  floor_id: "floorId",
+  room_id: "selections",
+  room_ids: "selections",
+  slots: "selections",
   date: "date",
-  starts_at: "startTime",
-  ends_at: "endTime",
+  starts_at: "selections",
+  ends_at: "selections",
   phone: "phone",
   purpose: "purpose",
   letter: "letter",

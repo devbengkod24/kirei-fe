@@ -2,12 +2,17 @@
 
 import type { SksSlot } from "@/config/sks";
 import type { FloorPlanRoom, UnitBooking } from "@/types/facility";
-import type { RoomStatus } from "./availability";
 import { RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
 import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
 import { lectureCourseName, resolveClassCardMeta } from "@/shared/room-grid/scheduleMeta";
 import { ROOM_STICKY_CELL_CLASS, SksGridTable, sksBreakBorder } from "@/shared/room-grid/SksGridTable";
-import { buildRoomSksCells, pickSksSlotRange, slotInChosenRange, type RoomSksBooking } from "./roomCalendarSegments";
+import {
+  buildRoomSksCells,
+  slotInChosenRange,
+  type RoomSksBooking,
+  type RoomSksCell,
+} from "./roomCalendarSegments";
+import type { RoomSlotSelection } from "./schema";
 
 export interface RoomSlotInspection {
   room: FloorPlanRoom;
@@ -19,12 +24,9 @@ export interface RoomBookingCalendarProps {
   rooms: FloorPlanRoom[];
   bookings: UnitBooking[];
   dateKey: string;
-  startTime: string;
-  endTime: string;
-  statuses: ReadonlyMap<string, { status: RoomStatus; selectable: boolean }>;
-  selectedRoomId: string;
-  onSelectRoom: (room: FloorPlanRoom) => void;
-  onPickGap: (room: FloorPlanRoom, startTime: string, endTime: string) => void;
+  selections: readonly RoomSlotSelection[];
+  onToggleSlot: (room: FloorPlanRoom, cells: readonly RoomSksCell[], slotIndex: number) => void;
+  onClearRoom?: (room: FloorPlanRoom) => void;
   onInspect: (room: FloorPlanRoom) => void;
   onInspectBooking?: (detail: RoomSlotInspection) => void;
   /** Grow to the parent's height (a flex column) instead of capping the table at 460px. */
@@ -51,12 +53,9 @@ export function RoomBookingCalendar({
   rooms,
   bookings,
   dateKey,
-  startTime,
-  endTime,
-  statuses,
-  selectedRoomId,
-  onSelectRoom,
-  onPickGap,
+  selections,
+  onToggleSlot,
+  onClearRoom,
   onInspect,
   onInspectBooking,
   fill = false,
@@ -81,27 +80,30 @@ export function RoomBookingCalendar({
         scrollClassName={`rounded-lg border border-border ${fill ? "min-h-60 flex-1 lg:min-h-0" : "max-h-[460px]"}`}
       >
         {rooms.map((room) => {
-              const info = statuses.get(room.id) ?? { status: "available" as RoomStatus, selectable: true };
-              const filtered = info.status === "filtered";
-              const isSelectedRoom = room.id === selectedRoomId && info.selectable;
+              const roomSelections = selections.filter((item) => item.roomId === room.id);
+              const isSelectedRoom = roomSelections.length > 0;
               const cells = buildRoomSksCells(room.id, bookings, dateKey);
 
               return (
-                <tr key={room.id} className={filtered ? "opacity-45" : ""}>
+                <tr key={room.id}>
                   <th scope="row" className={`${ROOM_STICKY_CELL_CLASS} p-0 align-stretch`}>
                     <button
                       type="button"
                       aria-pressed={isSelectedRoom}
-                      onClick={() => (info.selectable ? onSelectRoom(room) : onInspect(room))}
+                      onClick={() => (isSelectedRoom && onClearRoom ? onClearRoom(room) : onInspect(room))}
+                      title={isSelectedRoom ? `Batalkan semua pilihan di ${room.code}` : `Lihat jadwal ${room.code}`}
                       className={`flex h-full min-h-[60px] w-full cursor-pointer flex-col items-start justify-center px-3 py-2 text-left transition-colors ${
                         isSelectedRoom
                           ? "bg-plan-selected text-on-primary"
-                          : info.selectable
-                            ? "bg-surface text-ink hover:bg-primary-soft"
-                            : "bg-page text-muted hover:bg-danger-soft/40"
+                          : "bg-surface text-ink hover:bg-primary-soft"
                       }`}
                     >
                       <RoomLabel code={room.code} category={room.category} selected={isSelectedRoom} />
+                      {isSelectedRoom && (
+                        <span className="mt-0.5 text-[10px] font-medium text-on-primary/90">
+                          {roomSelections.length} slot dipilih
+                        </span>
+                      )}
                     </button>
                   </th>
 
@@ -109,7 +111,6 @@ export function RoomBookingCalendar({
                     const { slot, booking } = cell;
                     const slotRange = `${displayTime(slot.start)} - ${displayTime(slot.end)}`;
                     const breakClass = sksBreakBorder(slot);
-                    const inChosenTime = !filtered && slotInChosenRange(slot, startTime, endTime);
 
                     if (booking) {
                       if (booking.isLecture) {
@@ -212,41 +213,22 @@ export function RoomBookingCalendar({
                       );
                     }
 
-                    if (filtered) {
-                      return (
-                        <td
-                          key={slot.slot}
-                          className={`border-r border-b border-border bg-page/40 p-1 text-center align-middle last:border-r-0 ${breakClass}`}
-                        >
-                          <span aria-hidden="true" className="text-xs text-muted/60">
-                            -
-                          </span>
-                        </td>
-                      );
-                    }
-
-                    const isPickedCell = isSelectedRoom && inChosenTime;
-                    const nextRange = pickSksSlotRange(cells, index, isSelectedRoom, startTime, endTime);
+                    const isPickedCell = roomSelections.some((selection) =>
+                      slotInChosenRange(slot, selection.startTime, selection.endTime),
+                    );
 
                     return (
                       <td
                         key={slot.slot}
                         className={`border-r border-b border-border p-1 align-middle last:border-r-0 ${breakClass} ${
-                          inChosenTime ? "bg-primary-soft/65" : "bg-surface"
+                          isPickedCell ? "bg-primary-soft/65" : "bg-surface"
                         }`}
                       >
                         <button
                           type="button"
                           aria-pressed={isPickedCell}
-                          // null: the only chosen slot was clicked, so the room is unselected
-                          onClick={() =>
-                            nextRange ? onPickGap(room, nextRange.startTime, nextRange.endTime) : onSelectRoom(room)
-                          }
-                          title={
-                            nextRange
-                              ? `Pilih ${room.code} (${displayTime(nextRange.startTime)} - ${displayTime(nextRange.endTime)} WIB)`
-                              : `Batalkan pilihan ${room.code}`
-                          }
+                          onClick={() => onToggleSlot(room, cells, index)}
+                          title={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} (${slotRange} WIB)`}
                           aria-label={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} slot ${slot.slot} (${slotRange} WIB)`}
                           className={`flex min-h-12 w-full cursor-pointer flex-col items-center justify-center rounded-md border px-1.5 py-1 text-center transition-colors ${
                             isPickedCell
@@ -255,7 +237,7 @@ export function RoomBookingCalendar({
                           }`}
                         >
                           <span className="truncate text-[11px] font-medium leading-tight">
-                            {isPickedCell ? "Dipilih" : `Pilih`}
+                            {isPickedCell ? "Dipilih" : "Pilih"}
                           </span>
                         </button>
                       </td>

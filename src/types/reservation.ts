@@ -20,6 +20,14 @@ export const RESERVATION_TYPES: readonly ReservationType[] = ["ruangan", "kendar
  */
 export type ReservationScope = { mine: true } | { buildingIds?: string[] | null; fakultasId?: string | null };
 
+export interface ReservationSlot {
+  roomName: string;
+  /** ISO 8601 (UTC) */
+  startsAt: string;
+  /** ISO 8601 (UTC) */
+  endsAt: string;
+}
+
 export interface ReservationSummary {
   id: string;
   /** ISO 8601 (UTC) */
@@ -48,6 +56,8 @@ export interface ReservationRecord {
   cancellationReason: string | null;
   /** Written by the approving admin when the reservation was rejected; null for other statuses. */
   rejectionReason: string | null;
+  /** Multi-room / multi-slot room bookings inside one request. */
+  slots?: ReservationSlot[];
   /** Kendaraan only: destinations, group size, vehicle type, and trip kind. */
   trip?: VehicleTrip;
 }
@@ -94,6 +104,8 @@ export interface ReservationRequest extends ReservationSummary {
   rejectionReason: string | null;
   /** Recorded by the admin during verification; does not block approval. TODO: kirei-api store and return hard_copy_submitted. */
   hardCopySubmitted?: boolean;
+  /** Multi-room / multi-slot room bookings inside one request. */
+  slots?: ReservationSlot[];
   /** Borrower's home faculty id/name when applicable, for cross-faculty visibility in owner queues. */
   borrowerFakultasId?: string | null;
   borrowerFakultasName?: string | null;
