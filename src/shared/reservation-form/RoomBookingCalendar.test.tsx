@@ -72,8 +72,9 @@ describe("RoomBookingCalendar", () => {
     expect(screen.getAllByText("-").length).toBeGreaterThan(0);
 
     const lectureCard = screen.getAllByText("A11.54501")[0].closest("[title]")!;
-    expect(lectureCard.className).toContain("items-center");
-    expect(lectureCard.className).toContain("text-center");
+    expect(lectureCard.className).toContain("text-left");
+    expect(screen.getAllByText("A11.54501")[0].parentElement!.textContent).toBe("A11.54501Pagi");
+    expect(screen.getAllByRole("button", { name: /Detil/ })[0].className).toContain("w-full");
 
     // Clicking Detil falls back to onInspect(room) when onInspectBooking is not supplied
     fireEvent.click(screen.getByRole("button", { name: /H\.5\.5 slot 4 \(09\.30 - 10\.20 WIB\) terpakai/ }));

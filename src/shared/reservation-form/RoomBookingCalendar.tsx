@@ -1,7 +1,6 @@
 "use client";
 
 import type { SksSlot } from "@/config/sks";
-import { MaskIcon } from "@/components/ui/MaskIcon";
 import type { FloorPlanRoom, UnitBooking } from "@/types/facility";
 import { RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
 import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
@@ -44,6 +43,9 @@ const LEGEND = [
 ];
 
 const displayTime = (time: string) => time.replace(":", ".");
+
+const DETAIL_BUTTON_CLASS =
+  "inline-flex min-h-8 w-full cursor-pointer items-center justify-center rounded-sm border border-primary/35 bg-primary-soft px-2 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary";
 
 /**
  * Room-by-SKS-slot booking calendar: sticky room column on the left and 15 SKS slot columns
@@ -130,28 +132,18 @@ export function RoomBookingCalendar({
                         return (
                           <td
                             key={slot.slot}
-                            className={`border-r border-b border-border bg-warning-soft/30 p-1.5 align-stretch last:border-r-0 ${breakClass}`}
+                            className={`border-r border-b border-border bg-surface p-1.5 align-stretch last:border-r-0 ${breakClass}`}
                           >
                             <div
                               title={`${room.code}: ${meta.courseCode} ${meta.courseName} (${slotRange} WIB)`}
-                              className="flex h-full min-h-[8.5rem] w-full flex-col items-center justify-between gap-2 rounded-md border border-warning/35 border-l-[3px] border-l-warning-strong bg-surface px-2 py-2.5 text-center text-ink"
+                              className="flex h-full w-full flex-col justify-between gap-1.5 rounded-md border border-warning/35 border-l-[3px] border-l-warning-strong bg-surface p-2 text-left text-ink"
                             >
-                              <div className="flex w-full flex-col items-center gap-1">
-                                <span className="max-w-full truncate text-[11px] font-semibold tracking-wide text-primary tabular-nums">
+                              <div className="flex items-center justify-between gap-1">
+                                <span className="truncate text-[10px] font-semibold tracking-wide text-muted tabular-nums">
                                   {meta.courseCode}
                                 </span>
-                                <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-ink">
-                                  {meta.courseName}
-                                </span>
-                                <span className="inline-flex max-w-full truncate rounded-full border border-border bg-page px-2 py-0.5 text-[10px] font-medium text-ink">
-                                  {meta.classGroup}
-                                </span>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-[10px] font-medium text-ink">
-                                  <MaskIcon src="/icons/clock-outline.svg" size={10} className="text-warning-strong" />
-                                  Sesi {meta.sessionNumber}
-                                </span>
                                 <span
-                                  className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                                  className={`shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${
                                     meta.classTimeStatus === "Malam"
                                       ? "border border-border bg-page text-ink"
                                       : "bg-primary-soft text-primary"
@@ -160,11 +152,22 @@ export function RoomBookingCalendar({
                                   {meta.classTimeStatus}
                                 </span>
                               </div>
+                              <span className="line-clamp-2 text-xs font-semibold leading-snug text-ink">
+                                {meta.courseName}
+                              </span>
+                              <div className="flex flex-wrap items-center gap-1">
+                                <span className="inline-block max-w-full truncate rounded-sm border border-border bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink">
+                                  {meta.classGroup}
+                                </span>
+                                <span className="shrink-0 rounded-sm bg-warning-soft px-1.5 py-0.5 text-[10px] font-medium text-ink">
+                                  Sesi {meta.sessionNumber}
+                                </span>
+                              </div>
                               <button
                                 type="button"
                                 onClick={openDetail}
                                 aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${meta.courseName}. Detil`}
-                                className="inline-flex min-h-8 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-primary-soft px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                                className={DETAIL_BUTTON_CLASS}
                               >
                                 Detil
                               </button>
@@ -185,13 +188,13 @@ export function RoomBookingCalendar({
                         >
                           <div
                             title={`${room.code}: ${title} (${slotRange} WIB)`}
-                            className="flex h-full min-h-[8.5rem] w-full flex-col items-center justify-between gap-2 rounded-md border border-danger/35 border-l-[3px] border-l-danger-strong bg-surface px-2 py-2.5 text-center text-danger"
+                            className="flex h-full w-full flex-col justify-between gap-1.5 rounded-md border border-danger/35 border-l-[3px] border-l-danger-strong bg-surface p-2 text-left text-ink"
                           >
-                            <div className="flex w-full flex-col items-center gap-1">
-                              <span className="inline-flex rounded-full bg-danger-soft px-2 py-0.5 text-[10px] font-medium text-danger">
+                            <div className="flex w-full flex-col items-start gap-1">
+                              <span className="inline-flex rounded-sm bg-danger-soft px-1.5 py-0.5 text-[10px] font-medium text-danger">
                                 Dipesan
                               </span>
-                              <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-ink">
+                              <span className="line-clamp-2 text-xs font-semibold leading-snug text-ink">
                                 {title}
                               </span>
                               {booking.purpose && (
@@ -204,7 +207,7 @@ export function RoomBookingCalendar({
                               type="button"
                               onClick={openDetail}
                               aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${title}. Detil`}
-                              className="inline-flex min-h-8 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-primary-soft px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                              className={DETAIL_BUTTON_CLASS}
                             >
                               Detil
                             </button>
