@@ -26,6 +26,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Agent skills and tooling live outside app source code:
+    ".agents/**",
+    ".claude/**",
   ]),
 ]);
 
