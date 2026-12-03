@@ -6,8 +6,7 @@ import { ORGANISATION_MIN_DAYS_AHEAD } from "@/config/reservation";
  *   needs a phone number and loan letter (or a draft), then waits for the building's admin.
  * - "request_without_letter": a borrower who needs no loan letter; still waits for approval, and
  *   has no draft, since a draft only waits for the letter.
- * - "request_without_draft": a borrower who must send the loan letter with the request but has no
- *   drafts, e.g. a dosen booking a vehicle.
+ * - "request_without_draft": a borrower who needs a loan letter but has no draft list.
  * - "internal": an admin books for the campus (Reservasi Internal); no phone, letter, draft, or
  *   approval, the reservation is created right away.
  */

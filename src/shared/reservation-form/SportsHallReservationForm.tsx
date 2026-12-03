@@ -549,7 +549,6 @@ export function SportsHallReservationForm({
                 },
               ]}
             />
-            <SummaryValue label="Lapangan">Satu lapangan penuh</SummaryValue>
             <SummaryValue label="Jenis Kegiatan">{activity}</SummaryValue>
             {notes.trim() && (
               <SummaryValue label="Keterangan">{notes}</SummaryValue>
