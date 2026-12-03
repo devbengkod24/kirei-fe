@@ -30,7 +30,7 @@ const BOOKINGS: UnitBooking[] = [
 afterEach(cleanup);
 
 describe("RoomBookingCalendar", () => {
-  it("renders 15 SKS columns with complete class schedule cards, sticky headers, and Detil button", () => {
+  it("renders 15 SKS columns, sticky headers, and one merged card per booking", () => {
     const onToggleSlot = vi.fn();
     const onInspect = vi.fn();
 
@@ -62,26 +62,22 @@ describe("RoomBookingCalendar", () => {
     fireEvent.click(screen.getByRole("button", { name: /Pilih H\.5\.1 slot 1 \(07\.00 - 07\.50 WIB\)/ }));
     expect(onToggleSlot).toHaveBeenCalledWith(ROOMS[0], expect.any(Array), 0);
 
-    // Booked lecture card displays course code, course name, class code, session, shift status, and Detil button
-    expect(screen.getAllByText("A11.54501")).toHaveLength(3);
-    expect(screen.getAllByText("Kecerdasan Buatan")).toHaveLength(3);
-    expect(screen.getAllByText("A11.4501")).toHaveLength(3);
-    expect(screen.getAllByText("Sesi 1")).toHaveLength(3);
-    expect(screen.getAllByText("Pagi")).toHaveLength(3);
-    expect(screen.getAllByRole("button", { name: /Detil/ })).toHaveLength(3);
+    // A lecture over three SKS slots is one wide card: course name, course and class codes, session and time of day.
+    const lectureCard = screen.getByRole("button", { name: /H\.5\.5 slot 4-6 \(09\.30 - 12\.00 WIB\) jadwal kuliah: Kecerdasan Buatan/ });
+    expect(lectureCard.closest("td")!.getAttribute("colspan")).toBe("3");
+    expect(screen.getAllByText("Kecerdasan Buatan")).toHaveLength(1);
+    expect(screen.getByText("A11.54501 · A11.4501")).toBeTruthy();
+    expect(screen.getByText("Sesi 1 · Pagi")).toBeTruthy();
+    expect(lectureCard.textContent).toBe("Detil");
+    expect(screen.getAllByRole("button", { name: /Detil$/ })).toHaveLength(1);
     expect(screen.getAllByText("-").length).toBeGreaterThan(0);
 
-    const lectureCard = screen.getAllByText("A11.54501")[0].closest("[title]")!;
-    expect(lectureCard.className).toContain("text-left");
-    expect(screen.getAllByText("A11.54501")[0].parentElement!.textContent).toBe("A11.54501Pagi");
-    expect(screen.getAllByRole("button", { name: /Detil/ })[0].className).toContain("w-full");
-
     // Clicking Detil falls back to onInspect(room) when onInspectBooking is not supplied
-    fireEvent.click(screen.getByRole("button", { name: /H\.5\.5 slot 4 \(09\.30 - 10\.20 WIB\) terpakai/ }));
+    fireEvent.click(lectureCard);
     expect(onInspect).toHaveBeenCalledWith(ROOMS[1]);
   });
 
-  it("calls onInspectBooking with slot and class metadata when Detil button is clicked", () => {
+  it("calls onInspectBooking with the first slot and class metadata when Detil is clicked", () => {
     const onInspect = vi.fn();
     const onInspectBooking = vi.fn();
     const eveningBookings: UnitBooking[] = [
@@ -111,8 +107,8 @@ describe("RoomBookingCalendar", () => {
       />,
     );
 
-    expect(screen.getAllByText("Malam")).toHaveLength(2);
-    fireEvent.click(screen.getByRole("button", { name: /H\.5\.1 slot 13 \(18\.30 - 19\.20 WIB\) terpakai/ }));
+    expect(screen.getByText("Sesi 1 · Malam")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /H\.5\.1 slot 13-14 \(18\.30 - 20\.10 WIB\) jadwal kuliah/ }));
     expect(onInspectBooking).toHaveBeenCalledTimes(1);
     expect(onInspectBooking.mock.calls[0][0]).toMatchObject({
       room: ROOMS[0],

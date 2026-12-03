@@ -23,8 +23,8 @@ export interface SksScheduleMatrixProps {
 }
 
 const LEGEND = [
-  { label: "Jadwal Siadin", className: "border-warning/40 border-l-[3px] border-l-warning-strong bg-warning-soft" },
-  { label: "Reservasi", className: "border-primary/30 border-l-[3px] border-l-primary bg-primary-soft" },
+  { label: "Jadwal Siadin", className: "border-warning/40 bg-warning-soft" },
+  { label: "Reservasi", className: "border-primary/30 bg-primary-soft" },
 ];
 
 const displayTime = (time: string) => time.replace(":", ".");
@@ -59,7 +59,7 @@ function SlotCard({
       <div
         data-slot-card
         title={`${meta.courseCode} ${meta.courseName} (${slotRange}) - ${lecturerName}`}
-        className={`flex w-full flex-col gap-1.5 rounded-md border border-warning/35 border-l-[3px] border-l-warning-strong bg-surface p-2 text-left transition-colors ${activeRing}`}
+        className={`flex w-full flex-col gap-1.5 rounded-md border border-warning/35 bg-surface p-2 text-left transition-colors ${activeRing}`}
       >
         <div className="flex items-center justify-between gap-1">
           <span className="truncate text-[10px] font-semibold tracking-wide text-muted tabular-nums">
@@ -109,7 +109,7 @@ function SlotCard({
     <div
       data-slot-card
       title={`${bookerName} (${slotRange}) - ${purpose}`}
-      className={`flex w-full flex-col gap-1.5 rounded-md border border-primary/25 border-l-[3px] border-l-primary bg-surface p-2 text-left transition-colors ${activeRing}`}
+      className={`flex w-full flex-col gap-1.5 rounded-md border border-primary/25 bg-surface p-2 text-left transition-colors ${activeRing}`}
     >
       <span className="w-fit rounded-sm bg-primary-soft px-1.5 py-0.5 text-[10px] font-medium text-primary">
         Reservasi

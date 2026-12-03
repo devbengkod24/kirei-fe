@@ -36,16 +36,14 @@ export interface RoomBookingCalendarProps {
 }
 
 const LEGEND = [
-  { label: "Dipilih", className: "border-plan-selected bg-plan-selected" },
-  { label: "Jadwal Kuliah", className: "border-warning/40 border-l-[3px] border-l-warning-strong bg-warning-soft" },
-  { label: "Dipesan", className: "border-danger/40 border-l-[3px] border-l-danger-strong bg-danger-soft" },
+  { label: "Dipilih", className: "border-primary bg-primary" },
+  { label: "Jadwal Kuliah", className: "border-schedule bg-schedule-soft" },
+  { label: "Dipesan", className: "border-booked bg-booked-soft" },
   { label: "Tersedia", className: "border-border bg-surface" },
 ];
 
 const displayTime = (time: string) => time.replace(":", ".");
 
-const DETAIL_BUTTON_CLASS =
-  "inline-flex min-h-8 w-full cursor-pointer items-center justify-center rounded-sm border border-primary/35 bg-primary-soft px-2 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary";
 
 /**
  * Room-by-SKS-slot booking calendar: sticky room column on the left and 15 SKS slot columns
@@ -97,7 +95,7 @@ export function RoomBookingCalendar({
                       title={isSelectedRoom ? `Batalkan semua pilihan di ${room.code}` : `Lihat jadwal ${room.code}`}
                       className={`flex h-full min-h-[60px] w-full cursor-pointer flex-col items-start justify-center px-3 py-2 text-left transition-colors ${
                         isSelectedRoom
-                          ? "bg-plan-selected text-on-primary"
+                          ? "bg-primary text-on-primary"
                           : "bg-surface text-ink hover:bg-primary-soft"
                       }`}
                     >
@@ -112,12 +110,25 @@ export function RoomBookingCalendar({
 
                   {cells.map((cell, index) => {
                     const { slot, booking } = cell;
-                    const slotRange = `${displayTime(slot.start)} - ${displayTime(slot.end)}`;
                     const breakClass = sksBreakBorder(slot);
 
                     if (booking) {
+                      // One card per booking: later slots of the same booking are covered by the first cell's colSpan.
+                      if (index > 0 && cells[index - 1].booking === booking) return null;
+                      let span = 1;
+                      while (cells[index + span]?.booking === booking) span += 1;
+                      const lastSlot = cells[index + span - 1].slot;
+                      const range = `${displayTime(slot.start)} - ${displayTime(lastSlot.end)}`;
+                      const slotLabel = span > 1 ? `slot ${slot.slot}-${lastSlot.slot}` : `slot ${slot.slot}`;
+                      const openDetail = () =>
+                        onInspectBooking ? onInspectBooking({ room, booking, slot }) : onInspect(room);
+
+                      let title: string;
+                      let meta: string;
+                      let detail: string | null = null;
+                      let status: string;
                       if (booking.isLecture) {
-                        const meta = resolveClassCardMeta({
+                        const classMeta = resolveClassCardMeta({
                           startTimeWib: slot.start,
                           courseCode: booking.courseCode,
                           courseName: lectureCourseName(booking),
@@ -125,89 +136,43 @@ export function RoomBookingCalendar({
                           sessionNumber: booking.sessionNumber,
                           classTimeStatus: booking.classTimeStatus,
                         });
-                        const openDetail = () =>
-                          onInspectBooking
-                            ? onInspectBooking({ room, booking, slot })
-                            : onInspect(room);
-                        return (
-                          <td
-                            key={slot.slot}
-                            className={`border-r border-b border-border bg-surface p-1.5 align-stretch last:border-r-0 ${breakClass}`}
-                          >
-                            <div
-                              title={`${room.code}: ${meta.courseCode} ${meta.courseName} (${slotRange} WIB)`}
-                              className="flex h-full w-full flex-col justify-between gap-1.5 rounded-md border border-warning/35 border-l-[3px] border-l-warning-strong bg-surface p-2 text-left text-ink"
-                            >
-                              <div className="flex items-center justify-between gap-1">
-                                <span className="truncate text-[10px] font-semibold tracking-wide text-muted tabular-nums">
-                                  {meta.courseCode}
-                                </span>
-                                <span
-                                  className={`shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${
-                                    meta.classTimeStatus === "Malam"
-                                      ? "border border-border bg-page text-ink"
-                                      : "bg-primary-soft text-primary"
-                                  }`}
-                                >
-                                  {meta.classTimeStatus}
-                                </span>
-                              </div>
-                              <span className="line-clamp-2 text-xs font-semibold leading-snug text-ink">
-                                {meta.courseName}
-                              </span>
-                              <div className="flex flex-wrap items-center gap-1">
-                                <span className="inline-block max-w-full truncate rounded-sm border border-border bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink">
-                                  {meta.classGroup}
-                                </span>
-                                <span className="shrink-0 rounded-sm bg-warning-soft px-1.5 py-0.5 text-[10px] font-medium text-ink">
-                                  Sesi {meta.sessionNumber}
-                                </span>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={openDetail}
-                                aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${meta.courseName}. Detil`}
-                                className={DETAIL_BUTTON_CLASS}
-                              >
-                                Detil
-                              </button>
-                            </div>
-                          </td>
-                        );
+                        title = classMeta.courseName;
+                        meta = `${classMeta.courseCode} · ${classMeta.classGroup}`;
+                        detail = `Sesi ${classMeta.sessionNumber} · ${classMeta.classTimeStatus}`;
+                        status = "jadwal kuliah";
+                      } else {
+                        title = booking.bookerName || booking.label || "Dipesan";
+                        meta = booking.purpose ? `Dipesan · ${booking.purpose}` : "Dipesan";
+                        status = "dipesan";
                       }
 
-                      const title = booking.bookerName || booking.label || "Dipesan";
-                      const openDetail = () =>
-                        onInspectBooking
-                          ? onInspectBooking({ room, booking, slot })
-                          : onInspect(room);
                       return (
                         <td
                           key={slot.slot}
-                          className={`border-r border-b border-border bg-danger-soft/35 p-1.5 align-stretch last:border-r-0 ${breakClass}`}
+                          colSpan={span}
+                          className={`border-r border-b border-border bg-page p-1.5 align-stretch last:border-r-0 ${breakClass}`}
                         >
                           <div
-                            title={`${room.code}: ${title} (${slotRange} WIB)`}
-                            className="flex h-full w-full flex-col justify-between gap-1.5 rounded-md border border-danger/35 border-l-[3px] border-l-danger-strong bg-surface p-2 text-left text-ink"
+                            title={`${room.code}: ${title} (${range} WIB)`}
+                            className={`flex h-full min-h-24 w-full gap-4 rounded-md border p-2.5 text-left text-ink ${
+                              span > 1 ? "items-center justify-between" : "flex-col justify-between gap-2"
+                            } ${booking.isLecture ? "border-schedule bg-schedule-soft" : "border-booked bg-booked-soft"}`}
                           >
-                            <div className="flex w-full flex-col items-start gap-1">
-                              <span className="inline-flex rounded-sm bg-danger-soft px-1.5 py-0.5 text-[10px] font-medium text-danger">
-                                Dipesan
-                              </span>
-                              <span className="line-clamp-2 text-xs font-semibold leading-snug text-ink">
-                                {title}
-                              </span>
-                              {booking.purpose && (
-                                <span className="line-clamp-2 text-[10px] leading-tight text-muted">
-                                  {booking.purpose}
-                                </span>
-                              )}
+                            {/* On a card wider than the view, the text sticks beside the room column and Detil to the
+                                right edge of the view, so both stay in sight while the calendar scrolls. */}
+                            <div className="sticky left-30 flex min-w-0 max-w-md flex-col gap-0.5">
+                              <span className="line-clamp-2 text-xs font-semibold leading-snug">{title}</span>
+                              <span className="line-clamp-1 text-[11px] leading-tight text-ink/75 tabular-nums">{meta}</span>
+                              {detail && <span className="line-clamp-1 text-[11px] leading-tight text-ink/75">{detail}</span>}
+                              <span className="text-[11px] leading-tight text-ink/75 tabular-nums">{range}</span>
                             </div>
                             <button
                               type="button"
                               onClick={openDetail}
-                              aria-label={`${room.code} slot ${slot.slot} (${slotRange} WIB) terpakai: ${title}. Detil`}
-                              className={DETAIL_BUTTON_CLASS}
+                              aria-label={`${room.code} ${slotLabel} (${range} WIB) ${status}: ${title}. Detil`}
+                              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-surface px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
+                                span > 1 ? "sticky right-3" : "self-end"
+                              }`}
                             >
                               Detil
                             </button>
@@ -216,6 +181,7 @@ export function RoomBookingCalendar({
                       );
                     }
 
+                    const slotRange = `${displayTime(slot.start)} - ${displayTime(slot.end)}`;
                     const isPickedCell = roomSelections.some((selection) =>
                       slotInChosenRange(slot, selection.startTime, selection.endTime),
                     );
@@ -235,7 +201,7 @@ export function RoomBookingCalendar({
                           aria-label={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} slot ${slot.slot} (${slotRange} WIB)`}
                           className={`group flex h-full min-h-14 w-full cursor-pointer flex-col items-center justify-center rounded-md border px-1.5 py-1 text-center transition-colors ${
                             isPickedCell
-                              ? "border-plan-selected bg-plan-selected text-on-primary"
+                              ? "border-primary bg-primary text-on-primary"
                               : "border-transparent text-muted hover:border-dashed hover:border-primary/60 hover:bg-primary-soft hover:text-primary focus-visible:border-dashed focus-visible:border-primary focus-visible:bg-primary-soft focus-visible:text-primary"
                           }`}
                         >

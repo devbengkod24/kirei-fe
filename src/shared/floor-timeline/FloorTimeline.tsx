@@ -41,8 +41,8 @@ const END_PAD_PX = 36;
 const ROW_HEIGHT_PX = 128;
 
 const LEGEND = [
-  { label: "Jadwal Siadin", className: "border-warning/40 border-l-[3px] border-l-warning-strong bg-warning-soft" },
-  { label: "Reservasi", className: "border-primary/30 border-l-[3px] border-l-primary bg-primary-soft" },
+  { label: "Jadwal Siadin", className: "border-warning/40 bg-warning-soft" },
+  { label: "Reservasi", className: "border-primary/30 bg-primary-soft" },
 ];
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -206,7 +206,7 @@ export function FloorTimeline({
                             data-timeline-card
                             title={`${meta.courseCode} · ${meta.courseName} (${range} WIB) - ${lecturerName}`}
                             style={{ left, width }}
-                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-warning/30 border-l-[3px] border-l-warning-strong bg-warning-soft/80 px-2.5 py-1.5 text-left ${
+                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-warning/30 bg-warning-soft/80 px-2.5 py-1.5 text-left ${
                               active ? activeRing : ""
                             }`}
                           >
@@ -271,7 +271,7 @@ export function FloorTimeline({
                             data-timeline-card
                             title={`${reservation.bookerName} (${range} WIB) - ${reservation.purpose}`}
                             style={{ left, width }}
-                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-primary/25 border-l-[3px] border-l-primary bg-primary-soft px-2.5 py-1.5 text-left ${
+                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-primary/25 bg-primary-soft px-2.5 py-1.5 text-left ${
                               active ? activeRing : ""
                             }`}
                           >

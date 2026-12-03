@@ -53,6 +53,13 @@
   --color-stat-teal: #0f766e;
   --color-stat-teal-soft: rgb(27 167 148 / 0.15);
 
+  /* room booking calendar cards: Electric Azure for class schedules, Sunset Orange for bookings.
+     Cards use the soft fill (each color at 15% on white) with a border in the full color; black text 18:1. */
+  --color-schedule: #0080ff;
+  --color-schedule-soft: #d9ecff;
+  --color-booked: #ff7700;
+  --color-booked-soft: #ffebd9;
+
   --color-neutral-soft: rgb(222 223 225 / 0.5);
   --color-chip: #eaeaea;
 
