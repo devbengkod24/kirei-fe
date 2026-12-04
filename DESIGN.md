@@ -1,0 +1,480 @@
+---
+version: alpha
+name: KIREI
+description: Sistem reservasi ruangan, kendaraan, dan GOR kampus Universitas Dian Nuswantoro.
+
+colors:
+  primary: "#1e3a8a"
+  primary-hover: "#1e40af"
+  primary-soft: "#f0f5fe"
+  on-primary: "#ffffff"
+  primary-tint: "#e2ecff"
+  primary-tint-border: "#b7cfff"
+  page: "#f7f9fa"
+  surface: "#ffffff"
+  border: "#dedfe1"
+  border-focus: "#3c82f6"
+  ink: "#000000"
+  muted: "#5f6368"
+  danger: "#8e1b2a"
+  danger-strong: "#8e1b2a"
+  danger-soft: "rgb(142 27 42 / 0.15)"
+  info: "#3c82f6"
+  info-soft: "rgb(60 130 246 / 0.15)"
+  success: "#037a3f"
+  success-strong: "#037a3f"
+  success-soft: "rgb(3 122 63 / 0.12)"
+  warning: "#e06902"
+  warning-strong: "#e06902"
+  warning-soft: "rgb(224 105 2 / 0.15)"
+  stat-accent: "#1462e8"
+  stat-accent-soft: "#70acf8"
+  stat-teal: "#0f766e"
+  stat-teal-soft: "rgb(27 167 148 / 0.15)"
+  schedule: "#0080ff"
+  schedule-soft: "#d9ecff"
+  booked: "#ff7700"
+  booked-soft: "#ffebd9"
+  neutral-soft: "rgb(222 223 225 / 0.5)"
+  chip: "#eaeaea"
+  plan-available: "#d9d9d9"
+  plan-selected: "#2563eb"
+  plan-booked: "#8e1b2a"
+  plan-filtered: "#c4c7cc"
+  calendar-past: "#dedfe1"
+  hero-start: "rgb(30 50 105 / 0.85)"
+  hero-end: "rgb(15 14 127 / 0.85)"
+
+typography:
+  display:
+    fontFamily: Poppins
+    fontSize: 48px
+    fontWeight: 700
+    lineHeight: 1.25
+  headline-lg:
+    fontFamily: Poppins
+    fontSize: 30px
+    fontWeight: 600
+    lineHeight: 38px
+  headline-md:
+    fontFamily: Poppins
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 28px
+  title:
+    fontFamily: Poppins
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 24px
+  body-md:
+    fontFamily: Poppins
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+  body-sm:
+    fontFamily: Poppins
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+  label-lg:
+    fontFamily: Poppins
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 20px
+  label-md:
+    fontFamily: Poppins
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 20px
+  label-sm:
+    fontFamily: Poppins
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 16px
+  micro:
+    fontFamily: Poppins
+    fontSize: 10px
+    fontWeight: 500
+    lineHeight: 14px
+  stat-value:
+    fontFamily: Poppins
+    fontSize: 32px
+    fontWeight: 600
+    lineHeight: 25px
+  brand-name:
+    fontFamily: Inter
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 24px
+  brand-tagline:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 14px
+
+rounded:
+  sm: 4px
+  inner: 6px
+  md: 8px
+  lg: 10px
+  xl: 14px
+  full: 9999px
+
+spacing:
+  "2xs": 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 20px
+  "2xl": 24px
+  touch-target: 44px
+  header-height: 69px
+  sidebar-width: 250px
+  drawer-width: 288px
+
+motion:
+  state-change:
+    duration: 150ms
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  hover-lift:
+    duration: 300ms
+    timingFunction: ease-out
+  landing-reveal:
+    duration: 800ms
+    timingFunction: ease-out
+
+components:
+  page:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    padding: 16px
+    height: "{spacing.touch-target}"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "{colors.on-primary}"
+  button-danger:
+    backgroundColor: "{colors.danger-strong}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.md}"
+    height: "{spacing.touch-target}"
+  button-danger-hover:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.on-primary}"
+  button-outline:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    height: "{spacing.touch-target}"
+  button-outline-hover:
+    backgroundColor: "{colors.page}"
+  button-primary-outline:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+  button-primary-outline-hover:
+    backgroundColor: "{colors.primary-soft}"
+  button-primary-outline-active:
+    backgroundColor: "{colors.primary-tint}"
+  button-success-outline:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.success}"
+  button-success-outline-hover:
+    backgroundColor: "{colors.success-soft}"
+  button-danger-outline:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.danger-strong}"
+  button-danger-outline-hover:
+    backgroundColor: "{colors.danger-soft}"
+  badge-primary:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.sm}"
+  badge-danger:
+    backgroundColor: "{colors.danger-soft}"
+    textColor: "{colors.danger}"
+    rounded: "{rounded.sm}"
+  badge-success:
+    backgroundColor: "{colors.success-soft}"
+    textColor: "{colors.success}"
+    rounded: "{rounded.sm}"
+  badge-warning:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning}"
+    rounded: "{rounded.sm}"
+  badge-neutral:
+    backgroundColor: "{colors.neutral-soft}"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.sm}"
+  status-pill:
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    width: 96px
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 12px
+    height: "{spacing.touch-target}"
+  input-disabled:
+    backgroundColor: "{colors.page}"
+  chip-radio:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    height: "{spacing.touch-target}"
+  chip-radio-selected:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary}"
+  nav-item:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    height: "{spacing.touch-target}"
+  nav-item-hover:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary}"
+  nav-item-active:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+  segmented-item-active:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.inner}"
+    height: "{spacing.touch-target}"
+  modal:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xl}"
+    width: 464px
+  popover:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.xl}"
+    width: 310px
+  stat-tile-accent:
+    backgroundColor: "{colors.stat-accent-soft}"
+    textColor: "{colors.stat-accent}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.sm}"
+  stat-tile-teal:
+    backgroundColor: "{colors.stat-teal-soft}"
+    textColor: "{colors.stat-teal}"
+    rounded: "{rounded.md}"
+  stat-tile-orange:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning}"
+    rounded: "{rounded.md}"
+  booking-card-lecture:
+    backgroundColor: "{colors.schedule-soft}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+  booking-card-booked:
+    backgroundColor: "{colors.booked-soft}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+  plan-room-available:
+    backgroundColor: "{colors.plan-available}"
+    textColor: "{colors.ink}"
+  plan-room-selected:
+    backgroundColor: "{colors.plan-selected}"
+    textColor: "{colors.on-primary}"
+  plan-room-booked:
+    backgroundColor: "{colors.plan-booked}"
+    textColor: "{colors.on-primary}"
+---
+
+# KIREI Design System
+
+## Overview
+
+KIREI adalah aplikasi reservasi fasilitas kampus Udinus: ruangan, GOR, dan kendaraan. Penggunanya dosen, organisasi (Ormawa/UKM), operator, admin fakultas, dan admin universitas. Ada dua wajah antarmuka:
+
+- **Aplikasi (setelah login):** alat kerja yang padat dan tenang. Latar abu sangat muda, kartu putih berbingkai tipis, satu warna biru tua untuk aksi dan posisi aktif. Informasi (jadwal, status, kode ruangan) lebih penting daripada dekorasi.
+- **Publik (landing dan login):** lebih lapang dan ekspresif, dengan foto kampus, overlay biru, heading besar, bayangan, dan animasi masuk.
+
+Gaya ekspresif halaman publik tidak dibawa ke halaman aplikasi.
+
+Sumber nilai: `src/styles/tokens.css` (dari Figma "KIREI - RESERVASI" halaman V3) dan komponen di `src/components/`. Jika dokumen ini berbeda dengan `tokens.css`, `tokens.css` yang benar dan dokumen ini diperbarui.
+
+## Colors
+
+### Inti
+
+- **primary** `#1e3a8a`: biru tua. Tombol utama, menu aktif, label field, heading beraksen. `primary-hover` untuk hover.
+- **primary-soft** `#f0f5fe`: hover netral, pilihan terpilih, avatar tanpa foto.
+- **primary-tint** dan **primary-tint-border**: drop zone, time picker, state active tombol primary-outline.
+- **page** / **surface**: latar halaman / kartu, header, sidebar, dialog.
+- **border** `#dedfe1`: satu-satunya garis pemisah. **border-focus** `#3c82f6` khusus outline fokus.
+- **ink** / **muted**: teks utama / teks sekunder.
+
+### Status
+
+`danger`, `success`, `warning`, dan `info` punya pasangan `-soft` transparan untuk latar badge. Varian `-strong` dipakai untuk isi tombol dan garis; saat ini nilainya sama dengan warna dasarnya.
+
+### Warna domain (jangan dipakai di luar konteksnya)
+
+- **Kalender ruangan:** `schedule` (biru) untuk jadwal kuliah, `booked` (oranye) untuk reservasi. Isi memakai `-soft`, bingkai memakai warna penuh, teks `ink`.
+- **Denah lantai:** `plan-available`, `plan-selected`, `plan-booked`, `plan-filtered`. Sel kalender yang sudah lewat: `calendar-past`.
+- **Stat tile dashboard:** satu hue per metrik (`stat-accent`, `stat-teal`, `warning`).
+- **Overlay login:** gradien `hero-start` ke `hero-end`, atas ke bawah.
+
+### Kontras (WCAG AA, teks normal 4.5:1)
+
+Pasangan inti lolos: putih di `primary` 10.4:1, `muted` di `surface` 6.1:1, `primary` di `primary-soft` 9.5:1, `danger` di `danger-soft` 6.9:1. `success` di `success-soft` lolos tipis (4.6:1).
+
+**Belum lolos** (nilai dicatat apa adanya dari kode; rasio dihitung di atas putih):
+
+| Pasangan | Rasio | Dipakai di |
+|---|---|---|
+| `stat-accent` di `stat-accent-soft` | 2.3:1 | stat tile accent |
+| `warning` di `warning-soft` | 2.8:1 | badge warning, stat tile orange |
+| `info` di `info-soft` | 3.1:1 | pasangan info |
+| `warning` di `surface` | 3.4:1 | teks warning |
+
+Komentar di kepala `tokens.css` menyebut warna pengganti yang lolos AA (mis. warning `#b03a0a`), tetapi nilai token di bawahnya berbeda. Jangan menambah pemakaian pasangan di tabel untuk teks kecil sampai ini diputuskan.
+
+**Catatan linter** (`npx @google/design.md lint DESIGN.md`): linter tidak memperhitungkan transparansi warna `-soft`, sehingga badge danger, success, warning serta stat tile teal dan orange dilaporkan 1.0:1 atau 1.8:1. Rasio sebenarnya di atas putih: danger 6.9:1, success 4.6:1, teal 4.7:1 (lolos), warning 2.8:1 (tidak lolos). Peringatan untuk token `motion` muncul karena versi linter yang terbit belum mengenali kunci itu, walau spesifikasi mencantumkannya.
+
+Jangan menyampaikan status hanya dengan warna: sertakan teks (label badge, legenda kalender).
+
+## Typography
+
+- **Poppins** (`font-sans`) untuk seluruh UI, bobot 400, 500, 600. Italic tersedia.
+- **Inter** (`font-brand`) hanya untuk nama brand dan nama hari di kalender.
+
+Skala aplikasi kecil dan padat: `body-sm` 12px dan `body-md` 14px adalah teks harian, `label-sm` 11px untuk badge, error field, dan label caps. `micro` 10px hanya untuk grid yang sangat padat; jangan dipakai untuk teks yang harus dibaca agar bisa bertindak.
+
+- Hierarki dibangun dari bobot (500/600) lebih dulu, baru ukuran.
+- Label field: 12px `primary`. Label ringkasan/detail: 11px uppercase `primary` dengan tracking lebar.
+- Tabel: 12px dengan tracking lebar; header 600.
+- Angka yang dibandingkan secara vertikal (jam, slot) memakai `tabular-nums`.
+- `display` hanya untuk landing dan login (30px di mobile, 36px di tablet, 48px di desktop). Bobot 700 di landing dimuat lewat sintesis browser untuk Poppins karena font hanya memuat sampai 600.
+
+## Layout
+
+Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px untuk padding dialog, 24px untuk gutter desktop dan padding sel tepi tabel.
+
+**Shell aplikasi**
+
+- Desktop (mulai `md`, 768px): sidebar tetap 250px di kiri, header sticky 69px, konten fleksibel.
+- Di bawah `md`: sidebar menjadi drawer 288px (maksimum 85vw) dengan backdrop `ink` 40%.
+- Padding konten: 16px horizontal (24px dari `md`), 20px atas, 24px bawah.
+- Header berisi breadcrumb satu baris yang bisa digeser; judul halaman ada sebagai `h1` khusus pembaca layar.
+
+**Responsif:** mobile-first. `sm` dan `lg` adalah breakpoint utama; `xl` untuk grid kartu lebar. Dialog selalu menyisakan 16px di tiap sisi. Tabel dan kalender yang lebar menggulir di dalam wadahnya, dengan kolom ruangan dan aksi dibuat sticky.
+
+**Halaman publik:** kontainer `max-w-7xl` (FAQ `max-w-4xl`), hero setinggi layar, judul seksi di tengah dengan jarak bawah 48px (64px dari `lg`).
+
+**Target sentuh:** minimum 44px untuk tombol, input, item navigasi, dan tombol ikon. Pengecualian hanya di dalam grid padat (mis. tombol "Detil" 32px, dengan seluruh kartu ikut bisa diklik).
+
+## Elevation & Depth
+
+Halaman aplikasi **datar**. Hierarki dibentuk oleh bingkai 1px `border` dan beda `surface` terhadap `page`, bukan bayangan. `Card` tidak punya bayangan.
+
+Bayangan hanya untuk lapisan yang mengambang:
+
+- `shadow-sm`: bar checkout sticky.
+- `shadow-lg`: popover dan toast.
+- Dialog: tanpa bayangan khusus, dipisahkan backdrop `ink` 40%.
+- `shadow-xl` / `shadow-2xl`: terutama halaman publik.
+
+Urutan z: header 20, popover 30, drawer dan toast 50. Dialog memakai top layer native.
+
+## Shapes
+
+- `sm` 4px: badge kecil, penanda halaman.
+- `inner` 6px: segmen di dalam segmented picker, tombol dialog hasil, select per halaman.
+- `md` 8px: **default** untuk tombol, input, kartu, item menu, kartu kalender.
+- `lg` 10px: dialog dan bar mengambang.
+- `xl` 14px: popover, CTA hero.
+- `full`: avatar dan indikator bulat.
+
+Radius lebih besar (`rounded-3xl`, `rounded-4xl`) hanya di landing dan kartu login. Elemen anak memakai radius lebih kecil daripada induknya. Hindari garis aksen di sisi kiri kartu; bedakan dengan isi soft dan bingkai penuh.
+
+## Motion & Micro-interaction
+
+- **Aplikasi:** hanya perubahan state (`transition-colors`, 150ms), rotasi chevron submenu, dan `brightness` saat hover kartu kalender.
+- **Landing:** Framer Motion, fade dan geser saat masuk (800ms, jeda bertahap 200ms), reveal sekali saat masuk viewport, CTA naik 2px saat hover (300ms).
+- `prefers-reduced-motion` dihormati secara global di `globals.css`; animasi Framer Motion di landing diatur lewat `MotionConfig`.
+- Jangan menambah animasi masuk pada halaman aplikasi, tabel, atau dashboard.
+
+## Voice & Content Strategy
+
+- Teks UI berbahasa **Indonesia**; kode berbahasa Inggris. Pengguna disapa **"Anda"**.
+- Lugas: sebutkan apa yang terjadi dan langkah berikutnya.
+- **Judul** dialog hasil memakai Title Case ("Surat Gagal Diunggah", "Pengaduan Terkirim"). Kalimat isi memakai sentence case.
+- **Tombol:** kata kerja pendek ("Terapkan", "Detil", "Pilih", "Batalkan"). "Detil" adalah ejaan yang dipakai produk.
+- **Empty state:** "Belum ada ..." bila data memang belum ada, "Tidak ada ... yang cocok dengan filter" bila tersaring. Tambahkan apa yang akan mengisinya atau apa yang bisa dilakukan. Contoh: "Belum ada laporan. Laporan dari peminjam akan muncul di sini."
+- **Loading:** "Memuat ..." dibacakan pembaca layar lewat `PageSkeleton`.
+- **Error:** "Gagal [aksi]. Coba lagi."
+- **Waktu** selalu WIB, diformat lewat `src/lib/date.ts`: "Rabu, 18 Nov 2026", "18 November 2026", "09.30 - 10.20 WIB" (jam memakai titik), "25 Feb 13.45 WIB".
+- Pemisah metadata sebaris: " · ".
+- **Brand di UI:** nama dan tagline diambil dari `src/config/site.ts` (saat ini "Bengkel Koding", "Coworking Space"). Jangan menulisnya langsung di komponen.
+
+## Components
+
+Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain. Gunakan ulang sebelum membuat baru.
+
+| Kebutuhan | Komponen | Catatan |
+|---|---|---|
+| Tombol | `ui/Button.tsx` | Varian: primary, danger, outline, primary-outline, success-outline, danger-outline. Disabled: opacity 50% |
+| Badge status | `ui/Badge.tsx` | `size="md"` adalah pill status di tabel (lebar minimum 96px) |
+| Kartu | `ui/Card.tsx` | Bingkai 1px, tanpa padding bawaan |
+| Dialog | `ui/Modal.tsx` | `<dialog>` native. Lebar: default 464px, medium 640px, wide 896px. Footer rata kanan |
+| Hasil aksi | `feedback/ResultDialog.tsx` | Sukses atau gagal, satu tombol, lebar 348px |
+| Notifikasi | `ui/Toast.tsx` | Kanan bawah, hilang setelah 4 detik, `role="status"` |
+| Popover | `ui/Popover.tsx`, `ui/FilterPopoverButton.tsx` | Tutup dengan Escape atau klik luar |
+| Field | `form/Field.tsx` | `INPUT_CLASS`, `SelectInput`, label plain atau caps, error di bawah input |
+| Filter halaman | `form/FilterField.tsx` | Label kiri, kontrol kanan, satu bingkai |
+| Pilihan | `form/ChoiceGroups.tsx` | `RadioRow`, `ChipRadios`, `CheckboxGrid` |
+| Navigasi | `layout/Shell.tsx`, `ui/Breadcrumb.tsx`, `ui/SegmentedNav.tsx` | Segmented picker menyimpan pilihan di URL |
+| Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role |
+| Paginasi | `ui/Pagination.tsx`, `ui/LinkPagination.tsx` | Opsi 5, 10, 20 per halaman |
+| Lainnya | `ui/Avatar.tsx`, `ui/MaskIcon.tsx`, `ui/MenuButton.tsx`, `charts/LineChart.tsx`, `brand/AppBrand.tsx` | |
+| State halaman | `feedback/PageSkeleton.tsx`, `feedback/RouteError.tsx`, `feedback/ComingSoon.tsx` | |
+
+**Interaksi**
+
+- Fokus: outline 2px `border-focus`, offset 2px (global).
+- Input: hover memberi bingkai `primary` 50%, fokus bingkai `primary`, `aria-invalid` bingkai `danger-strong`.
+- Hover netral: latar `primary-soft`. Active: latar `border`.
+- Ikon: SVG di `public/icons/`; tombol ikon wajib punya `aria-label` berbahasa Indonesia.
+
+## Do's and Don'ts
+
+**Lakukan**
+
+- Pakai utility dari token (`bg-primary`, `text-muted`, `rounded-md`).
+- Pakai komponen di `src/components/` dan konstanta kelas bersama.
+- Jaga target sentuh 44px dan fokus yang terlihat.
+- Sediakan state loading, kosong, dan error untuk setiap daftar.
+- Tambah token baru di `tokens.css`, lalu catat di dokumen ini.
+
+**Jangan**
+
+- Menulis hex atau nilai radius langsung di komponen. Pengecualian yang ada: HTML cetak di `ReportQrDialog.tsx`.
+- Memberi bayangan pada kartu aplikasi.
+- Memakai warna kalender, denah, atau stat tile untuk keperluan lain.
+- Memakai Inter di luar brand dan nama hari kalender.
+- Membawa gradien, radius besar, atau animasi landing ke halaman aplikasi.
+- Memasang garis aksen dekoratif di sisi kiri kartu.
+- Memakai teks `warning` atau `info` kecil di latar soft sebelum kontrasnya diperbaiki.

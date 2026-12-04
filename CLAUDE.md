@@ -1,3 +1,8 @@
+## Design system
+
+Sebelum membuat atau mengubah UI (halaman, komponen, warna, copy), baca `DESIGN.md`.
+Nilai token mengikuti `src/styles/tokens.css`; kalau token berubah, perbarui `DESIGN.md`.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

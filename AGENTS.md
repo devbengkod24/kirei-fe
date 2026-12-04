@@ -83,6 +83,11 @@ Detail lengkap dan contoh: `docs/architecture.md`.
 - Folder: `kebab-case`. Komponen: `PascalCase.tsx`. Hook: `useXxx.ts`.
 - Satu komponen utama per file.
 
+## Design system
+
+Sebelum membuat atau mengubah UI (halaman, komponen, warna, copy), baca `DESIGN.md`.
+Nilai token mengikuti `src/styles/tokens.css`; kalau token berubah, perbarui `DESIGN.md`.
+
 ## Keputusan yang sudah diambil (jangan diusulkan ulang)
 
 - KIREI khusus Udinus, bukan SaaS multi-kampus. Satu domain, satu login, zona waktu WIB.
