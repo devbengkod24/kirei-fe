@@ -15,7 +15,7 @@ import { CreateReservationPanel } from "./CreateReservationPanel";
 import { FloorTimeline } from "@/shared/floor-timeline/FloorTimeline";
 import type { OperatorFloorData } from "./getOperatorFloor";
 import { toStoredOperatorBooking } from "./operatorReservations";
-import { CLOSE_TIME, defaultStartHour, FILTER_START_HOURS, hourFrom, toggleRoom } from "@/shared/floor-timeline/slots";
+import { CLOSE_TIME, FILTER_START_HOURS, hourFrom, OPEN_TIME, toggleRoom } from "@/shared/floor-timeline/slots";
 import { TimelineDetailPopover } from "@/shared/floor-timeline/TimelineDetailPopover";
 import { itemKey, type TimelineItem } from "@/shared/floor-timeline/timelineDetail";
 
@@ -52,8 +52,8 @@ function FloorAvailability({ data }: { data: OperatorFloorData }) {
   const { floor, canCreate } = data;
   const dateKey = toWibDateKey(data.now);
   const [now, setNow] = useState(() => new Date(data.now));
-  // Only the start is a filter; the timeline always runs to closing time.
-  const [from, setFrom] = useState(() => defaultStartHour(new Date(data.now)));
+  // Only the start is a filter; the timeline always starts at 07.00 WIB and runs to closing time.
+  const [from, setFrom] = useState(OPEN_TIME);
   const [created, setCreated] = useState(data.reservations);
   // Demo store: approved requests and Reservasi Internal made in this browser for today on this floor.
   const store = useMockReservations();

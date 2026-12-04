@@ -1,14 +1,17 @@
 // TODO: match these shapes to the Laravel OpenAPI spec once the facility endpoints exist.
 
+import type { ClassSessionNumber, ClassTimeStatus } from "./schedule";
+
 export type RoomCategory = "kelas" | "lab" | "meeting" | "auditorium" | "galeri";
+
+export type BuildingKind = "gedung" | "gor";
 
 export interface FloorPlanRoom {
   id: string;
   /** e.g. "H.5.1" */
   code: string;
   category: RoomCategory;
-  photoUrl: string | null;
-  /** Seats, set by admin fakultas in Kelola Denah; null until filled in. */
+  /** Seats, set by admin gedung in Kelola Denah; null until filled in. */
   capacity: number | null;
   /** Position and size on the floor plan, in the floor's plan units. */
   x: number;
@@ -29,9 +32,15 @@ export interface Floor {
 export interface Building {
   id: string;
   name: string;
-  /** null for university buildings */
+  /** "gedung" for classroom/office buildings, "gor" for sports halls. Defaults to "gedung". */
+  kind?: BuildingKind;
+  /** null for university buildings and GOR */
   fakultasId: string | null;
   fakultasName: string | null;
+  /** True when all rooms inside are locked to Admin Universitas (BIUM), e.g. Gedung E. */
+  lockedToUniversity?: boolean;
+  /** Whether borrowers can reserve units in this building/GOR. Defaults to true. */
+  isActive?: boolean;
   floors: Floor[];
 }
 
@@ -56,6 +65,24 @@ export interface UnitBooking {
   endsAt: string;
   /** Why the unit is taken, when it is not an ordinary reservation, e.g. a lecture from the schedule. */
   label?: string;
+  /** Optional structured class metadata for Siadin / uploaded lecture schedules. */
+  courseCode?: string;
+  courseName?: string;
+  classGroup?: string;
+  lecturerName?: string;
+  sessionNumber?: ClassSessionNumber;
+  classTimeStatus?: ClassTimeStatus;
+  sksCount?: number;
+  fakultasName?: string;
+  studyProgram?: string;
+  /** Lecturer's NIDN, when known. */
+  lecturerId?: string;
+  lecturerPhone?: string;
+  /** Lecture schedule id, distinct from the class code. */
+  scheduleId?: string;
+  /** Optional reservation metadata when occupied by a non-lecture reservation. */
+  bookerName?: string;
+  purpose?: string;
 }
 
 /**

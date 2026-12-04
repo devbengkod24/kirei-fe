@@ -30,13 +30,14 @@ const DOSEN: [string, string, string, string, boolean][] = [
   ["dr. Fajar Nugroho, Sp.PD.", "fajar.nugroho@dsn.dinus.ac.id", "19760830", "fk", false],
 ];
 
-// Admin gedung (role admin_fakultas). Buildings from mocks/facilities.ts; a building may have more than one admin.
-// Admin gedung and operator accounts have no personal name; they are named after their place.
-const ADMIN_GEDUNG: [string, string, string, boolean][] = [
-  ["Admin Gedung H", "admin.fik@dinus.ac.id", "gedung-h", true],
-  ["Admin Gedung H", "admin2.gedungh@dinus.ac.id", "gedung-h", true],
-  ["Admin Gedung E", "admin.gedunge@dinus.ac.id", "gedung-e", true],
-  ["Admin Gedung Rektorat", "admin.rektorat@dinus.ac.id", "gedung-rektorat", false],
+// Admin gedung (role admin_gedung). Buildings/GOR from mocks/facilities.ts; accounts can oversee one or more.
+const ADMIN_GEDUNG: [string, string, string[], boolean][] = [
+  ["Admin Gedung H", "admin.fik@dinus.ac.id", ["gedung-h"], true],
+  ["Admin GOR Udinus", "admin.gor@dinus.ac.id", ["gor-udinus"], true],
+  ["Admin Gedung D", "admin.gedungd@dinus.ac.id", ["gedung-d"], true],
+  ["Admin Gedung I", "admin.gedungi@dinus.ac.id", ["gedung-i"], true],
+  ["Admin Gedung H & Gedung D", "admin2.gedungh@dinus.ac.id", ["gedung-h", "gedung-d"], true],
+  ["Admin Gedung Rektorat", "admin.rektorat@dinus.ac.id", ["gedung-rektorat"], false],
 ];
 
 // Floors from mocks/facilities.ts; each operator looks after one floor.
@@ -65,13 +66,13 @@ export const MOCK_MANAGED_USERS: ManagedUser[] = [
     fakultasId,
     isActive,
   })),
-  ...ADMIN_GEDUNG.map(([name, email, buildingId, isActive], index): ManagedUser => ({
+  ...ADMIN_GEDUNG.map(([name, email, buildingIds, isActive], index): ManagedUser => ({
     id: `admin-gedung-${index + 1}`,
-    role: "admin_fakultas",
+    role: "admin_gedung",
     name,
     email,
     fakultasId: null,
-    buildingId,
+    buildingIds,
     isActive,
   })),
   ...OPERATORS.map(([name, email, buildingId, floorId, isActive], index): ManagedUser => ({

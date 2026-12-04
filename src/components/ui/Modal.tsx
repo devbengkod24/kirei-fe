@@ -7,6 +7,8 @@ export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** Short tag beside the title, e.g. a code. Part of the dialog's accessible name. */
+  titleAside?: React.ReactNode;
   children: React.ReactNode;
   /** Buttons row under the content, right-aligned. */
   footer?: React.ReactNode;
@@ -25,7 +27,7 @@ const WIDTH = {
  * Controlled modal on the native <dialog>: focus stays inside, Escape closes it, and the
  * opener gets focus back on close. Clicking the backdrop closes it too.
  */
-export function Modal({ open, onClose, title, children, footer, size = "default", className = "" }: ModalProps) {
+export function Modal({ open, onClose, title, titleAside, children, footer, size = "default", className = "" }: ModalProps) {
   const ref = useModalDialog(open, onClose);
   const titleId = useId();
 
@@ -40,8 +42,9 @@ export function Modal({ open, onClose, title, children, footer, size = "default"
     >
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-start justify-between gap-2 border-b border-border pb-3">
-          <h2 id={titleId} className="pt-2 text-xl font-semibold">
+          <h2 id={titleId} className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-2 text-xl font-semibold">
             {title}
+            {titleAside}
           </h2>
           <button
             type="button"

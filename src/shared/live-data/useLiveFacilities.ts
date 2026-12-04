@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useLiveData } from "@/hooks/useLiveData";
 import { toWibDateKey, wibToIso } from "@/lib/date";
 import { lecturerScheduleBookings } from "@/shared/reservation-form/lecturerScheduleBookings";
+import { deriveClassTimeStatus, deriveSessionNumber } from "@/shared/room-grid/scheduleMeta";
 import type { Building, Floor, UnitBooking } from "@/types/facility";
 import type { ClassSchedule, LecturerSchedule } from "@/types/schedule";
 import { buildingsSchema, lecturerSchedulesSchema, LIVE_NAMES } from "./liveSchemas";
@@ -13,10 +14,19 @@ export function useStoredBuildings(): Building[] | null {
   return useLiveData(LIVE_NAMES.buildings, buildingsSchema).value;
 }
 
-/** The server's buildings, each replaced by its saved version when Kelola Denah has one. */
+/** Replaces server buildings with saved edits AND appends newly created buildings/GOR from Kelola Gedung. */
+export function mergeStoredBuildings(base: Building[], stored: Building[] | null): Building[] {
+  if (!stored) return base;
+  const baseIds = new Set(base.map((building) => building.id));
+  const updated = base.map((building) => stored.find((item) => item.id === building.id) ?? building);
+  const added = stored.filter((item) => !baseIds.has(item.id));
+  return [...updated, ...added];
+}
+
+/** The server's buildings, each replaced by its saved version when Kelola Denah or Kelola Gedung has one. */
 export function useLiveBuildings(base: Building[]): Building[] {
   const stored = useStoredBuildings();
-  return useMemo(() => (stored ? base.map((building) => stored.find((item) => item.id === building.id) ?? building) : base), [base, stored]);
+  return useMemo(() => mergeStoredBuildings(base, stored), [base, stored]);
 }
 
 /** The server's floor, replaced by its saved version when Kelola Denah has one. */
@@ -56,9 +66,12 @@ export function lecturesOnDay(schedules: LecturerSchedule[], roomCodes: string[]
             unitName: entry.roomCode,
             startsAt: wibToIso(dateKey, entry.startTime),
             endsAt: wibToIso(dateKey, entry.endTime),
+            courseCode: entry.courseCode,
             courseName: entry.courseName,
             lecturerName: entry.lecturerName,
             classGroup: entry.classGroup,
+            sessionNumber: entry.sessionNumber ?? deriveSessionNumber(entry.startTime),
+            classTimeStatus: entry.classTimeStatus ?? deriveClassTimeStatus(entry.startTime),
             sksSlot: entry.sksSlot,
             sksCount: entry.sksCount,
           })),

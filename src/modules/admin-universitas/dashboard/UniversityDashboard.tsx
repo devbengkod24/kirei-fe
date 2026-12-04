@@ -1,13 +1,13 @@
+import { ReservationTrendCard } from "@/shared/admin-dashboard/ReservationTrendCard";
 import type { STAT_TONES } from "@/shared/admin-dashboard/StatTile";
 import { TodayReservationsCard } from "@/shared/admin-dashboard/TodayReservationsCard";
+import { TypeSummaryCard } from "@/shared/admin-dashboard/TypeSummaryCard";
 import { UserActivityCard } from "@/shared/admin-dashboard/UserActivityCard";
 import { FakultasFilter } from "@/shared/fakultas-filter/FakultasFilter";
 import type { Fakultas } from "@/types/fakultas";
 import type { ReservationType } from "@/types/reservation";
 import { reservationsRoute } from "../routes";
 import type { UniversityDashboardData } from "./getUniversityDashboard";
-import { ReservationTrendCard } from "./ReservationTrendCard";
-import { TypeSummaryCard } from "./TypeSummaryCard";
 
 const TONE: Record<ReservationType, keyof typeof STAT_TONES> = {
   ruangan: "accent",

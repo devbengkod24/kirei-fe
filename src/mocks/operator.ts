@@ -1,4 +1,5 @@
 import { toWibDateKey } from "@/lib/date";
+import { deriveClassTimeStatus, deriveSessionNumber } from "@/shared/room-grid/scheduleMeta";
 import type { ReservationRecord } from "@/types/reservation";
 import type { ClassSchedule } from "@/types/schedule";
 import { wibDateTime } from "./time";
@@ -34,20 +35,33 @@ export function buildOperatorReservationsMock(now: Date): ReservationRecord[] {
 /** Sample Siadin class schedule for today. Course and lecturer names are placeholders until the API exists. */
 export function buildClassSchedulesMock(now: Date): ClassSchedule[] {
   const todayKey = toWibDateKey(now);
-  const meeting = (id: string, roomCode: string, start: string, end: string, courseName: string, lecturerName: string): ClassSchedule => ({
+  const meeting = (
+    id: string,
+    roomCode: string,
+    start: string,
+    end: string,
+    courseCode: string,
+    courseName: string,
+    lecturerName: string,
+    classGroup: string,
+  ): ClassSchedule => ({
     id,
     unitName: roomCode,
     startsAt: new Date(wibDateTime(todayKey, 0, start)).toISOString(),
     endsAt: new Date(wibDateTime(todayKey, 0, end)).toISOString(),
+    courseCode,
     courseName,
     lecturerName,
+    classGroup,
+    sessionNumber: deriveSessionNumber(start),
+    classTimeStatus: deriveClassTimeStatus(start),
   });
 
   return [
-    meeting("sia-1", "H.5.1", "07:30", "08:30", "Pemrograman Web", "Ir. Budi Santoso, M.T."),
-    meeting("sia-2", "H.5.1", "10:30", "12:00", "Basis Data", "Dr. Maria Lestari, M.Pd."),
-    meeting("sia-3", "H.5.1", "15:30", "17:10", "Jaringan Komputer", "Dr. Siti Nurhaliza, M.A."),
-    meeting("sia-4", "H.5.2", "07:00", "09:30", "Struktur Data", "Dr. Hendra Gunawan, S.Kom"),
-    meeting("sia-5", "H.5.3", "13:00", "14:40", "Sistem Operasi", "Prof. Dr. Aris Marjuni, S.Si., M.Kom."),
+    meeting("sia-1", "H.5.1", "07:30", "08:30", "A11.54303", "Pemrograman Web", "Ir. Budi Santoso, M.T.", "A11.4301"),
+    meeting("sia-2", "H.5.1", "10:30", "12:00", "A11.54301", "Basis Data", "Dr. Maria Lestari, M.Pd.", "A11.4302"),
+    meeting("sia-3", "H.5.1", "15:30", "17:10", "A11.54302", "Jaringan Komputer", "Dr. Siti Nurhaliza, M.A.", "A11.4303"),
+    meeting("sia-4", "H.5.2", "07:00", "09:30", "A11.54201", "Struktur Data", "Dr. Hendra Gunawan, S.Kom", "A11.4201"),
+    meeting("sia-5", "H.5.3", "13:00", "14:40", "A11.54305", "Sistem Operasi", "Prof. Dr. Aris Marjuni, S.Si., M.Kom.", "A11.4305"),
   ];
 }

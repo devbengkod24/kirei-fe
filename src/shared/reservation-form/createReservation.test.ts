@@ -5,15 +5,16 @@ import { toMockReservation, toRoomReservationRequest, toSportsHallReservationReq
 const BUS: Vehicle = { id: "vehicle-bus", name: "Bus Udinus", capacity: 40, unitCount: 2, isActive: true };
 
 describe("reservation requests", () => {
-  it("approves internal bookings immediately when approved=true", () => {
+  it("approves internal bookings immediately when approved=true and uses BE #9 batch shape for single time range", () => {
     const request = toRoomReservationRequest(
       {
         buildingId: "gedung-h",
         floorId: "gedung-h-5",
         date: "2026-10-20",
-        startTime: "08:00",
-        endTime: "10:00",
-        roomId: "room-h-5-1",
+        selections: [
+          { roomId: "room-h-5-1", startTime: "08:00", endTime: "10:00" },
+          { roomId: "room-h-5-2", startTime: "08:00", endTime: "10:00" },
+        ],
         phone: "",
         purpose: "Rapat pimpinan universitas",
         letter: null,
@@ -22,14 +23,47 @@ describe("reservation requests", () => {
       true,
     );
     expect(request.status).toBe("disetujui");
+    expect(request.room_ids).toEqual(["room-h-5-1", "room-h-5-2"]);
+    expect("slots" in request).toBe(false);
 
     const owner = { id: "usr-univ", name: "Sekretariat", email: "univ@example.test", detail: "Sekretariat Universitas" };
     const stored = toMockReservation(
       request,
-      { owner, unitName: "H.5.1", buildingName: "Gedung H", purpose: "Rapat pimpinan universitas", approved: true },
+      {
+        owner,
+        unitName: "H.5.1, H.5.2",
+        buildingName: "Gedung H",
+        slots: [
+          { roomName: "H.5.1", startsAt: "2026-10-20T01:00:00.000Z", endsAt: "2026-10-20T03:00:00.000Z" },
+          { roomName: "H.5.2", startsAt: "2026-10-20T01:00:00.000Z", endsAt: "2026-10-20T03:00:00.000Z" },
+        ],
+        purpose: "Rapat pimpinan universitas",
+        approved: true,
+      },
       new Date(0),
     );
     expect(stored.status).toBe("disetujui");
+    expect(stored.slots).toHaveLength(2);
+  });
+
+  it("includes slots payload and envelope range when selections span different times", () => {
+    const request = toRoomReservationRequest({
+      buildingId: "gedung-h",
+      floorId: "gedung-h-5",
+      date: "2026-10-20",
+      selections: [
+        { roomId: "room-h-5-1", startTime: "07:00", endTime: "08:40" },
+        { roomId: "room-h-5-2", startTime: "13:20", endTime: "15:00" },
+      ],
+      phone: "081234567890",
+      purpose: "Pelatihan divisi",
+      letter: null,
+      intent: "submit",
+    });
+    expect(request.room_ids).toEqual(["room-h-5-1", "room-h-5-2"]);
+    expect(request.starts_at).toBe("2026-10-20T00:00:00.000Z");
+    expect(request.ends_at).toBe("2026-10-20T08:00:00.000Z");
+    expect(request).toHaveProperty("slots");
   });
   it("sends a vehicle trip as whole WIB days, ending at midnight after the last day", () => {
     const request = toVehicleReservationRequest(

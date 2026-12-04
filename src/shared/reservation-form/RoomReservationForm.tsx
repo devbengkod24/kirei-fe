@@ -1,14 +1,15 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { SelectInput } from "@/components/form/Field";
 import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
+import { Avatar } from "@/components/ui/Avatar";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MaskIcon } from "@/components/ui/MaskIcon";
-import { ROOM_CLOSE_TIME, ROOM_OPEN_TIME } from "@/config/reservation";
+import { Modal } from "@/components/ui/Modal";
 import {
   addDaysToKey,
   formatDateLongWIB,
@@ -16,32 +17,26 @@ import {
   toWibDateKey,
   wibToIso,
 } from "@/lib/date";
-import type {
-  Building,
-  FloorPlanRoom,
-  RoomCategory,
-  UnitBooking,
-} from "@/types/facility";
+import { lectureCourseName, resolveClassCardMeta } from "@/shared/room-grid/scheduleMeta";
+import type { Building, FloorPlanRoom, UnitBooking } from "@/types/facility";
+import type { ReservationSlot } from "@/types/reservation";
 import { BOOKING_MODES, type BookingMode } from "./bookingMode";
 import {
   crossFacultyApprover,
   defaultSchedule,
+  rangesOverlap,
   roomBookingsOnDay,
-  roomStatus,
   toIsoRange,
 } from "./availability";
 import { toRoomReservationRequest } from "./createReservation";
-import { ROOM_CATEGORY_LABEL, ROOM_STATUS_LABEL } from "./labels";
-import { LetterPanel, ReviewButton } from "./LetterPanel";
-import { PanelHeading } from "./PanelHeading";
 import { ReservationSteps, STEPS_BY_TYPE } from "./ReservationSteps";
 import {
   ReservationSubmitDialog,
   type ReservationLinks,
 } from "./ReservationSubmitDialog";
-import { RoomBookingCalendar } from "./RoomBookingCalendar";
-import { RoomPreview } from "./RoomPreview";
-import { TimeWheel } from "./TimeWheel";
+import { RoomBookingCalendar, type RoomSlotInspection } from "./RoomBookingCalendar";
+import { toggleRoomSlotSelection, type RoomSksCell } from "./roomCalendarSegments";
+import { RoomCheckoutBar } from "./RoomCheckoutBar";
 import {
   ROOM_RESERVATION_FIELD_MAP,
   SCHEDULE_FIELDS,
@@ -58,6 +53,7 @@ import {
   SummaryWhen,
 } from "./summaryParts";
 import { useReservationSubmit } from "./useReservationSubmit";
+import { isRoomBuilding } from "@/shared/facilities/buildingKind";
 import { useLiveBuildings, useLiveLectureBookings } from "@/shared/live-data/useLiveFacilities";
 import { heldBookings, type ReservationOwner } from "@/shared/reservation-store/reservationStore";
 import { useMockReservations } from "@/shared/reservation-store/useMockReservations";
@@ -77,23 +73,17 @@ export interface RoomReservationFormProps {
   mode?: BookingMode;
   /** Lets admin_universitas pick a booked room to override it; the revoke flow (`override_bium`) is not built yet. */
   canUseBookedSlot?: boolean;
-  /** Reservation rules shown under the floor plan, from the API. */
+  /** Reservation rules shown via the info modal trigger in the checkout bar. */
   rules?: string[];
   purposePlaceholder?: string;
   links: ReservationLinks;
   /**
-   * Internal mode only: height classes that make the form fill the screen below the page header,
+   * Height classes that make the form fill the desktop viewport below the page header,
    * so the page itself does not scroll (the calendar scrolls inside).
    */
   fitClassName?: string;
 }
 
-const CATEGORIES = Object.keys(ROOM_CATEGORY_LABEL) as RoomCategory[];
-
-const FIELD_ROW =
-  "flex min-h-11 items-center gap-2 rounded-md border border-border px-2.5";
-const SELECT =
-  "min-h-11 w-full min-w-0 appearance-none rounded-sm bg-primary-soft py-1 pr-7 pl-2 text-center text-[11px] font-medium text-primary hover:bg-primary-tint lg:min-h-8";
 const ERROR = "text-[11px] text-danger";
 
 function firstFloorId(building: Building | undefined) {
@@ -113,11 +103,15 @@ export function RoomReservationForm({
   links,
   fitClassName = "lg:h-[calc(100dvh-7.25rem)]",
 }: RoomReservationFormProps) {
+  void canUseBookedSlot;
   const { askPhone, withLetter, withDraft, needsApproval, requesterLabel, submittedText, minDaysAhead } =
     BOOKING_MODES[mode];
-  const compact = mode === "internal";
-  // "Empty" data mode: floor plans saved in Kelola Denah and uploaded lecture schedules live in this browser.
-  const buildings = useLiveBuildings(serverBuildings);
+  // "Empty" data mode: floor plans saved in Kelola Denah and buildings added in Kelola Gedung live in this browser.
+  const allLiveBuildings = useLiveBuildings(serverBuildings);
+  const buildings = useMemo(
+    () => allLiveBuildings.filter((item) => isRoomBuilding(item) && item.isActive !== false && item.floors.length > 0),
+    [allLiveBuildings],
+  );
   const lectureBookings = useLiveLectureBookings(buildings, now);
   const schema = useMemo(
     () => createRoomReservationSchema(undefined, mode),
@@ -128,8 +122,8 @@ export function RoomReservationForm({
     return {
       buildingId: building?.id ?? "",
       floorId: firstFloorId(building),
-      ...defaultSchedule(new Date(now), minDaysAhead),
-      roomId: "",
+      date: defaultSchedule(new Date(now), minDaysAhead).date,
+      selections: [],
       phone: "",
       purpose: "",
       letter: null,
@@ -145,33 +139,43 @@ export function RoomReservationForm({
   const { register, setValue, control, formState } = form;
   const { errors } = formState;
 
-  const [buildingId, floorId, date, startTime, endTime, roomId, letter] =
-    useWatch({
-      control,
-      name: [
-        "buildingId",
-        "floorId",
-        "date",
-        "startTime",
-        "endTime",
-        "roomId",
-        "letter",
-      ],
-    });
-  const [category, setCategory] = useState<RoomCategory | null>(null);
+  const [buildingId, floorId, date, watchedSelections] = useWatch({
+    control,
+    name: ["buildingId", "floorId", "date", "selections"],
+  });
+  const selections = useMemo(() => watchedSelections ?? [], [watchedSelections]);
+
+  const [selectionNotice, setSelectionNotice] = useState<string | null>(null);
+  const [inspectedRoomId, setInspectedRoomId] = useState<string | null>(null);
+  const [inspectedSlot, setInspectedSlot] = useState<RoomSlotInspection | null>(null);
+
   const flow = useReservationSubmit(form, {
     defaults,
     toRequest: toRoomReservationRequest,
     fieldMap: ROOM_RESERVATION_FIELD_MAP,
-    onReset: () => setCategory(null),
+    onReset: () => {
+      setSelectionNotice(null);
+      setInspectedRoomId(null);
+      setInspectedSlot(null);
+    },
     toDraft: (values) => {
       const chosen = buildings.find((b) => b.id === values.buildingId);
+      const floorRooms = chosen?.floors.find((f) => f.id === values.floorId)?.rooms ?? [];
+      const codesById = new Map(floorRooms.map((room) => [room.id, room.code]));
+      const slots: ReservationSlot[] = values.selections.map((item) => ({
+        roomName: codesById.get(item.roomId) ?? item.roomId,
+        startsAt: wibToIso(values.date, item.startTime),
+        endsAt: wibToIso(values.date, item.endTime),
+      }));
+      const distinctRooms = [...new Set(slots.map((slot) => slot.roomName))];
+      const isCrossFaculty = Boolean(chosen && chosen.fakultasId !== null && chosen.fakultasId !== requester.fakultasId);
       return {
-        unitName:
-          chosen?.floors.find((f) => f.id === values.floorId)?.rooms.find((room) => room.id === values.roomId)?.code ??
-          values.roomId,
+        unitName: distinctRooms.join(", "),
         buildingName: chosen?.name,
+        slots,
         purpose: values.purpose,
+        borrowerFakultasId: requester.fakultasId,
+        isCrossFaculty,
       };
     },
     owner,
@@ -181,7 +185,6 @@ export function RoomReservationForm({
   const todayKey = toWibDateKey(new Date(now));
   const building = buildings.find((b) => b.id === buildingId);
   const floor = building?.floors.find((f) => f.id === floorId);
-  const range = toIsoRange(date, startTime, endTime);
 
   // Requests sent in this browser (demo store) take their room too, until kirei-api serves availability.
   const store = useMockReservations();
@@ -192,64 +195,65 @@ export function RoomReservationForm({
     return [...serverBookings, ...lectureBookings, ...heldBookings(store, "ruangan", roomIds)];
   }, [serverBookings, lectureBookings, store, buildings]);
 
-  const statuses = new Map(
-    (floor?.rooms ?? []).map((room) => [
-      room.id,
-      roomStatus(room, {
-        bookings,
-        startsAt: range?.startsAt ?? null,
-        endsAt: range?.endsAt ?? null,
-        category,
-        selectedRoomId: roomId,
-        canUseBookedSlot,
-      }),
-    ]),
-  );
-
-  // Drop the chosen room once a new date, time, or filter makes it unavailable. Not after sending:
-  // the sent request now holds the room, and the result dialog still needs it.
-  const selectionLost = Boolean(roomId) && !flow.result && !statuses.get(roomId)?.selectable;
+  // Drop conflicting selections if bookings update while the form is open.
   useEffect(() => {
-    if (selectionLost) setValue("roomId", "");
-  }, [selectionLost, setValue]);
+    if (flow.result || !/^\d{4}-\d{2}-\d{2}$/.test(date) || selections.length === 0) return;
+    const valid = selections.filter((item) => {
+      const range = toIsoRange(date, item.startTime, item.endTime);
+      if (!range) return false;
+      return !bookings.some(
+        (booking) => booking.unitId === item.roomId && rangesOverlap(booking.startsAt, booking.endsAt, range.startsAt, range.endsAt),
+      );
+    });
+    if (valid.length !== selections.length) {
+      setValue("selections", valid, { shouldValidate: Boolean(errors.selections) });
+    }
+  }, [bookings, date, selections, flow.result, setValue, errors.selections]);
 
-  const selectedRoom = floor?.rooms.find((room) => room.id === roomId) ?? null;
   const approver =
     building && needsApproval
       ? crossFacultyApprover(requester.fakultasId, building)
       : null;
 
-  // Reason panel for a room that cannot be picked; it closes once that room becomes pickable again.
-  const [inspectedRoomId, setInspectedRoomId] = useState<string | null>(null);
-  const inspectedCandidate =
-    floor?.rooms.find((room) => room.id === inspectedRoomId) ?? null;
-  const inspectedStatus = inspectedCandidate
-    ? statuses.get(inspectedCandidate.id)?.status
-    : undefined;
-  const inspectedRoom =
-    inspectedCandidate && !statuses.get(inspectedCandidate.id)?.selectable
-      ? inspectedCandidate
-      : null;
+  const inspectedRoom = floor?.rooms.find((room) => room.id === inspectedRoomId) ?? null;
   const inspectedBookings = inspectedRoom
     ? roomBookingsOnDay(inspectedRoom.id, bookings, date)
     : [];
 
-  const selectRoom = (room: FloorPlanRoom) => {
+  const clearSelections = () => {
+    setValue("selections", []);
+    setSelectionNotice(null);
     setInspectedRoomId(null);
-    setValue("roomId", room.id === roomId ? "" : room.id, {
-      shouldValidate: Boolean(errors.roomId),
-    });
+    setInspectedSlot(null);
   };
 
-  const pickRoomGap = (room: FloorPlanRoom, nextStart: string, nextEnd: string) => {
+  const handleToggleSlot = (room: FloorPlanRoom, cells: readonly RoomSksCell[], slotIndex: number) => {
     setInspectedRoomId(null);
-    if (nextStart !== startTime) {
-      setValue("startTime", nextStart, { shouldValidate: Boolean(errors.startTime) });
+    const next = toggleRoomSlotSelection(selections, room.id, cells, slotIndex);
+    if (next.error) {
+      setSelectionNotice(next.error);
+      return;
     }
-    if (nextEnd !== endTime) {
-      setValue("endTime", nextEnd, { shouldValidate: Boolean(errors.endTime) });
-    }
-    setValue("roomId", room.id, { shouldValidate: Boolean(errors.roomId) });
+    setSelectionNotice(null);
+    setValue("selections", next.selections, { shouldValidate: Boolean(errors.selections) });
+  };
+
+  const handleClearRoom = (room: FloorPlanRoom) => {
+    setSelectionNotice(null);
+    setValue(
+      "selections",
+      selections.filter((item) => item.roomId !== room.id),
+      { shouldValidate: Boolean(errors.selections) },
+    );
+  };
+
+  const handleRemoveChip = (index: number) => {
+    setSelectionNotice(null);
+    setValue(
+      "selections",
+      selections.filter((_, idx) => idx !== index),
+      { shouldValidate: Boolean(errors.selections) },
+    );
   };
 
   if (buildings.length === 0) {
@@ -268,10 +272,10 @@ export function RoomReservationForm({
   const buildingField = register("buildingId", {
     onChange: (event) => {
       setValue("floorId", firstFloorId(buildings.find((b) => b.id === event.target.value)));
-      setValue("roomId", "");
+      clearSelections();
     },
   });
-  const floorField = register("floorId", { onChange: () => setValue("roomId", "") });
+  const floorField = register("floorId", { onChange: clearSelections });
   const buildingOptions = buildings.map((option) => (
     <option key={option.id} value={option.id}>
       {option.name}
@@ -283,64 +287,21 @@ export function RoomReservationForm({
     </option>
   ));
 
-  const buildingSelect = (
-    <div className="relative flex-1">
-      <select id="reservation-building" className={SELECT} {...buildingField}>
-        {buildingOptions}
-      </select>
-      <Image
-        src="/icons/caret-down.svg"
-        alt=""
-        width={16}
-        height={16}
-        className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2"
-      />
-    </div>
-  );
-
-  const floorSelect = (
-    <div className="relative flex-1">
-      <select id="reservation-floor" className={SELECT} {...floorField}>
-        {floorOptions}
-      </select>
-      <Image
-        src="/icons/caret-down.svg"
-        alt=""
-        width={16}
-        height={16}
-        className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2"
-      />
-    </div>
-  );
-
   const dateInputProps = {
     id: "reservation-date",
     type: "date",
     min: addDaysToKey(todayKey, minDaysAhead),
     "aria-invalid": errors.date ? true : undefined,
-    ...register("date"),
+    ...register("date", { onChange: clearSelections }),
   } as const;
 
-  const categoryFilter = (
-    <div role="group" aria-label="Filter jenis ruangan" className="flex flex-wrap gap-2">
-      {CATEGORIES.map((option) => {
-        const active = option === category;
-        return (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={active}
-            onClick={() => setCategory(active ? null : option)}
-            className={`min-h-11 cursor-pointer rounded-inner px-2.5 text-[11px] font-medium tracking-wide sm:min-h-8 ${
-              active ? "bg-primary-soft text-primary" : "bg-chip text-muted hover:bg-border"
-            }`}
-          >
-            {ROOM_CATEGORY_LABEL[option]}
-          </button>
-        );
-      })}
-    </div>
-  );
+  const roomById = new Map((floor?.rooms ?? []).map((room) => [room.id, room]));
+  const chips = selections.map((item) => ({
+    key: `${item.roomId}-${item.startTime}-${item.endTime}`,
+    roomCode: roomById.get(item.roomId)?.code ?? item.roomId,
+    startTime: item.startTime,
+    endTime: item.endTime,
+  }));
 
   const calendar =
     floor && floor.rooms.length > 0 ? (
@@ -348,15 +309,16 @@ export function RoomReservationForm({
         rooms={floor.rooms}
         bookings={bookings}
         dateKey={date}
-        startTime={startTime}
-        endTime={endTime}
-        statuses={statuses}
-        selectedRoomId={roomId}
-        onSelectRoom={selectRoom}
-        onPickGap={pickRoomGap}
+        selections={selections}
+        onToggleSlot={handleToggleSlot}
+        onClearRoom={handleClearRoom}
         onInspect={(room) => setInspectedRoomId(room.id === inspectedRoomId ? null : room.id)}
-        fill={compact}
-        showHint={!compact}
+        onInspectBooking={(detail) => {
+          setInspectedRoomId(null);
+          setInspectedSlot(detail);
+        }}
+        fill
+        showHint={false}
       />
     ) : (
       <p className="flex min-h-48 flex-1 items-center justify-center rounded-lg border border-border px-6 text-center text-xs text-muted">
@@ -364,11 +326,11 @@ export function RoomReservationForm({
       </p>
     );
 
-  const inspectedPanel = inspectedRoom && inspectedStatus && (
+  const inspectedPanel = inspectedRoom && (
     <div aria-live="polite" className="flex flex-col gap-1 rounded-md border border-border bg-page p-2.5 text-[11px]">
       <p className="flex items-start justify-between gap-2">
         <span className="font-semibold">
-          {inspectedRoom.code}: {ROOM_STATUS_LABEL[inspectedStatus]}
+          Jadwal {inspectedRoom.code}
         </span>
         <button
           type="button"
@@ -378,62 +340,39 @@ export function RoomReservationForm({
           Tutup
         </button>
       </p>
-      {inspectedStatus === "filtered" ? (
-        <p>
-          Ruangan ini {ROOM_CATEGORY_LABEL[inspectedRoom.category]}, bukan {category ? ROOM_CATEGORY_LABEL[category] : ""}.
-          Ganti filter jenis ruangan untuk memilihnya.
+      {inspectedBookings.length > 0 ? (
+        <p className="text-muted">
+          Terpakai pada {formatDateLongWIB(wibToIso(date, "12:00"))}:{" "}
+          {inspectedBookings
+            .map(
+              (booking) =>
+                `${formatTimeSpanWIB(booking.startsAt, booking.endsAt)} WIB${booking.label ? ` (${booking.label})` : ""}`,
+            )
+            .join(", ")}
+          .
         </p>
       ) : (
-        <>
-          <p>
-            Sudah dipesan pada jam yang Anda pilih ({startTime.replace(":", ".")} - {endTime.replace(":", ".")} WIB). Pilih
-            jam lain atau ruangan lain.
-          </p>
-          {inspectedBookings.length > 0 && (
-            <p className="text-muted">
-              Terpakai pada {formatDateLongWIB(wibToIso(date, "12:00"))}:{" "}
-              {inspectedBookings
-                .map(
-                  (booking) =>
-                    `${formatTimeSpanWIB(booking.startsAt, booking.endsAt)} WIB${booking.label ? ` (${booking.label})` : ""}`,
-                )
-                .join(", ")}
-              .
-            </p>
-          )}
-        </>
+        <p className="text-muted">
+          Semua slot pada {formatDateLongWIB(wibToIso(date, "12:00"))} masih tersedia untuk ruangan ini.
+        </p>
       )}
     </div>
   );
 
-  const roomError = errors.roomId && (
-    <p role="alert" className={ERROR}>
-      {errors.roomId.message}
-    </p>
-  );
-
-  const rulesSection = rules.length > 0 && (
-    <section aria-labelledby="reservation-rules-title" className="flex flex-col gap-2 rounded-md bg-primary-soft p-3">
-      <h2 id="reservation-rules-title" className="flex items-center gap-2 text-sm font-semibold tracking-wide">
-        <Image src="/icons/admin/rules.svg" alt="" width={20} height={20} />
-        Peraturan Reservasi
-      </h2>
-      <ol className="list-decimal pl-5 text-[11px] leading-[17px]">
-        {rules.map((rule) => (
-          <li key={rule}>{rule}</li>
-        ))}
-      </ol>
-    </section>
-  );
-
   const openReview = () => void flow.openSummary([...SCHEDULE_FIELDS]);
 
-  const submitDialog = building && selectedRoom && (
+  const distinctRoomCodes = [...new Set(chips.map((chip) => chip.roomCode))];
+  const dialogSubject =
+    chips.length === 1
+      ? `Reservasi ${chips[0].roomCode}`
+      : `Reservasi ${distinctRoomCodes.join(", ")} (${chips.length} slot)`;
+
+  const submitDialog = building && chips.length > 0 && (
     <ReservationSubmitDialog
       open={flow.dialogOpen}
       onClose={flow.close}
       title="Detail Pemesanan"
-      subject={`Reservasi ${selectedRoom.code}`}
+      subject={dialogSubject}
       approver={approver}
       submitting={formState.isSubmitting}
       onSubmit={flow.submit}
@@ -464,15 +403,33 @@ export function RoomReservationForm({
           <FieldError id="reservation-phone-error" message={errors.phone?.message} />
         </div>
       )}
-      <SummaryWhen
-        date={formatDateLongWIB(wibToIso(date, startTime))}
-        startTime={startTime}
-        endTime={endTime}
-        places={[
-          { iconSrc: "/icons/building-solid.svg", iconWidth: 13, iconHeight: 15, label: building.name },
-          { iconSrc: "/icons/classroom.svg", label: selectedRoom.code },
-        ]}
-      />
+      {chips.length === 1 ? (
+        <SummaryWhen
+          date={formatDateLongWIB(wibToIso(date, chips[0].startTime))}
+          startTime={chips[0].startTime}
+          endTime={chips[0].endTime}
+          places={[
+            { iconSrc: "/icons/building-solid.svg", iconWidth: 13, iconHeight: 15, label: building.name },
+            { iconSrc: "/icons/classroom.svg", label: chips[0].roomCode },
+          ]}
+        />
+      ) : (
+        <div className="flex flex-col gap-1.5">
+          <p className={SUMMARY_LABEL}>Daftar Slot Dipilih ({chips.length} slot)</p>
+          <div className="flex flex-col gap-1.5 rounded-md border border-border bg-page p-2.5 text-xs">
+            <p className="font-medium text-ink">
+              {building.name} · {formatDateLongWIB(wibToIso(date, "12:00"))}
+            </p>
+            <ul className="flex flex-col gap-1 pl-4 text-ink">
+              {chips.map((chip) => (
+                <li key={chip.key} className="list-disc tabular-nums">
+                  {chip.roomCode} · {chip.startTime.replace(":", ".")} - {chip.endTime.replace(":", ".")} WIB
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
       <div className="flex flex-col gap-1">
         <label htmlFor="reservation-purpose" className={SUMMARY_LABEL}>
           Keperluan<RequiredMark />
@@ -491,208 +448,200 @@ export function RoomReservationForm({
     </ReservationSubmitDialog>
   );
 
-  if (compact) {
-    // Reservasi Internal: filters on top, calendar and the chosen room side by side, sized to the screen.
-    // The time comes from the slot picked on the calendar, so there is no time picker.
-    return (
-      <FormProvider {...form}>
-        <form noValidate onSubmit={(event) => event.preventDefault()} className={`flex flex-col gap-3 ${fitClassName}`}>
-          <Card as="section" aria-label="Lokasi dan tanggal" className="flex flex-wrap items-center gap-2 p-3">
-            {/* Admin gedung manages one building, so there is nothing to pick; admin universitas picks one. */}
-            {buildings.length > 1 && (
-              <FilterField label="Lokasi :" htmlFor="reservation-building">
-                <SelectInput id="reservation-building" className={FILTER_SELECT_CLASS} {...buildingField}>
-                  {buildingOptions}
-                </SelectInput>
-              </FilterField>
-            )}
-            <FilterField label="Lantai" htmlFor="reservation-floor">
-              <SelectInput id="reservation-floor" className={FILTER_SELECT_CLASS} {...floorField}>
-                {floorOptions}
-              </SelectInput>
-            </FilterField>
-            <FilterField label="Tanggal" htmlFor="reservation-date">
-              <input {...dateInputProps} className={FILTER_INPUT_CLASS} />
-            </FilterField>
-            <ReviewButton onReview={openReview} className="sm:ml-auto sm:w-auto sm:px-6" />
-            {errors.date && <p className={`${ERROR} w-full`}>{errors.date.message}</p>}
-          </Card>
+  const baseSteps = buildings.length > 1 ? STEPS_BY_TYPE.ruangan.slice(0, 2) : STEPS_BY_TYPE.ruanganInternal;
+  const steps = withLetter ? [...baseSteps, STEPS_BY_TYPE.ruangan[2]] : baseSteps;
 
-          <div className="flex min-h-0 flex-1 flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <Card className="flex min-h-0 flex-col gap-3 p-3">
-              <ReservationSteps steps={STEPS_BY_TYPE.ruanganInternal} />
-              {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
-                <p className="flex items-center gap-1.5 px-1 text-xs font-semibold">
-                  <MaskIcon src="/icons/calendar-outline.svg" size={14} className="text-muted" />
-                  <time dateTime={date}>{formatDateLongWIB(wibToIso(date, "12:00"))}</time>
-                </p>
-              )}
-              {calendar}
-              {inspectedPanel}
-              {roomError}
-              {(errors.startTime || errors.endTime) && (
-                <p role="alert" className={ERROR}>
-                  {errors.startTime?.message ?? errors.endTime?.message}
-                </p>
-              )}
-            </Card>
-
-            <Card as="section" aria-label="Ruangan dipilih" className="flex min-h-0 flex-col gap-3 overflow-y-auto p-3">
-              <RoomPreview room={selectedRoom} approver={approver} />
-              <p className="text-xs">
-                <span className="font-semibold">Waktu: </span>
-                {selectedRoom
-                  ? `${startTime.replace(":", ".")} - ${endTime.replace(":", ".")} WIB`
-                  : "pilih slot kosong pada kalender"}
-              </p>
-              {rulesSection}
-            </Card>
-          </div>
-
-          {submitDialog}
-        </form>
-      </FormProvider>
-    );
-  }
-
+  // Full-width room reservation layout: top filters, full-width SKS calendar, and sticky checkout bar.
   return (
     <FormProvider {...form}>
-      <form
-        noValidate
-        onSubmit={(event) => event.preventDefault()}
-        className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start"
-      >
-        <Card className="order-2 flex flex-col gap-3 p-3 lg:order-none lg:col-start-1 lg:row-start-1">
-          <ReservationSteps steps={withLetter ? STEPS_BY_TYPE.ruangan : STEPS_BY_TYPE.ruangan.slice(0, 3)} />
-          <hr className="border-border" />
-
-          {categoryFilter}
-
-          <div className="flex flex-col gap-3">
-            {calendar}
-            {inspectedPanel}
-            {roomError}
-            <RoomPreview room={selectedRoom} approver={approver} />
-          </div>
-
-          {rulesSection}
+      <form noValidate onSubmit={(event) => event.preventDefault()} className={`flex flex-col gap-3 ${fitClassName}`}>
+        <Card as="section" aria-label="Lokasi dan tanggal" className="flex flex-wrap items-center gap-2 p-3">
+          {/* Admin gedung manages one building, so there is nothing to pick; multi-building roles pick one. */}
+          {buildings.length > 1 && (
+            <FilterField label="Lokasi :" htmlFor="reservation-building">
+              <SelectInput id="reservation-building" className={FILTER_SELECT_CLASS} {...buildingField}>
+                {buildingOptions}
+              </SelectInput>
+            </FilterField>
+          )}
+          <FilterField label="Lantai" htmlFor="reservation-floor">
+            <SelectInput id="reservation-floor" className={FILTER_SELECT_CLASS} {...floorField}>
+              {floorOptions}
+            </SelectInput>
+          </FilterField>
+          <FilterField label="Tanggal" htmlFor="reservation-date">
+            <input {...dateInputProps} className={FILTER_INPUT_CLASS} />
+          </FilterField>
+          {minDaysAhead > 0 && (
+            <p className="w-full text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>
+          )}
+          {errors.date && <p className={`${ERROR} w-full`}>{errors.date.message}</p>}
         </Card>
 
-        <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-2">
-          <Card as="section" aria-labelledby="panel-location" className="order-1 flex flex-col gap-3 p-3 lg:order-none">
-            <PanelHeading id="panel-location" iconSrc="/icons/building-solid.svg" iconWidth={13} iconHeight={15}>
-              Gedung &amp; Lantai
-            </PanelHeading>
-            <div className={FIELD_ROW}>
-              <label htmlFor="reservation-building" className="shrink-0 text-xs">
-                Lokasi<RequiredMark /> :
-              </label>
-              {buildingSelect}
-            </div>
-            <div className={FIELD_ROW}>
-              <label htmlFor="reservation-floor" className="shrink-0 text-xs">
-                Lantai<RequiredMark />
-              </label>
-              {floorSelect}
-            </div>
-            {building?.fakultasName && <p className="text-[11px] text-muted">Milik {building.fakultasName}</p>}
-          </Card>
-
-          <Card as="section" aria-labelledby="panel-date" className="order-1 flex flex-col gap-2 p-3 lg:order-none">
-            <PanelHeading id="panel-date" iconSrc="/icons/calendar-outline.svg">
-              <label htmlFor="reservation-date">
-                Tanggal Reservasi<RequiredMark />
-              </label>
-            </PanelHeading>
-            <input
-              {...dateInputProps}
-              className="min-h-11 w-full rounded-md border border-border px-2 text-xs aria-invalid:border-danger-strong"
-            />
-            {minDaysAhead > 0 && <p className="text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>}
-            {errors.date && <p className={ERROR}>{errors.date.message}</p>}
-          </Card>
-
-          <Card as="section" aria-labelledby="panel-time" className="order-1 flex flex-col gap-3 p-3 lg:order-none">
-            <PanelHeading id="panel-time" iconSrc="/icons/clock-outline.svg">
-              Pemilihan Jam Reservasi
-            </PanelHeading>
-            <div className="flex items-center gap-2 rounded-md border border-border p-2">
-              <span className="text-xs">Pukul :</span>
-              <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
-                <label htmlFor="reservation-start" className="text-[9px] font-semibold tracking-wide text-plan-selected">
-                  Mulai<RequiredMark />
-                </label>
-                <Controller
-                  control={control}
-                  name="startTime"
-                  render={({ field }) => (
-                    <TimeWheel
-                      id="reservation-start"
-                      label="mulai"
-                      value={field.value}
-                      onChange={(next) => {
-                        field.onChange(next);
-                        if (formState.touchedFields.endTime) void form.trigger("endTime");
-                      }}
-                      onBlur={field.onBlur}
-                      invalid={Boolean(errors.startTime)}
-                      min={ROOM_OPEN_TIME}
-                      max={ROOM_CLOSE_TIME}
-                    />
-                  )}
-                />
-              </div>
-              <span aria-hidden="true" className="pt-4 text-xs">
-                -
-              </span>
-              <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
-                <label htmlFor="reservation-end" className="text-[9px] font-semibold tracking-wide text-plan-selected">
-                  Selesai<RequiredMark />
-                </label>
-                <Controller
-                  control={control}
-                  name="endTime"
-                  render={({ field }) => (
-                    <TimeWheel
-                      id="reservation-end"
-                      label="selesai"
-                      value={field.value}
-                      onChange={(next) => {
-                        field.onChange(next);
-                        if (formState.touchedFields.startTime) void form.trigger("startTime");
-                      }}
-                      onBlur={field.onBlur}
-                      invalid={Boolean(errors.endTime)}
-                      min={ROOM_OPEN_TIME}
-                      max={ROOM_CLOSE_TIME}
-                    />
-                  )}
-                />
-              </div>
-            </div>
-            <p className="text-[11px] text-muted">
-              Ruangan bisa dipesan pukul {ROOM_OPEN_TIME.replace(":", ".")} sampai {ROOM_CLOSE_TIME.replace(":", ".")} WIB.
+        <Card className="flex min-h-0 flex-1 flex-col gap-3 p-3">
+          <ReservationSteps steps={steps} />
+          {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
+            <p className="flex items-center gap-1.5 px-1 text-xs font-semibold">
+              <MaskIcon src="/icons/calendar-outline.svg" size={14} className="text-muted" />
+              <time dateTime={date}>{formatDateLongWIB(wibToIso(date, "12:00"))}</time>
             </p>
-            {(errors.startTime || errors.endTime) && (
-              <p className={ERROR}>{errors.startTime?.message ?? errors.endTime?.message}</p>
-            )}
-          </Card>
-
-          {withLetter ? (
-            <LetterPanel
-              className="order-3 lg:order-none"
-              file={letter ?? null}
-              onChange={(file) => setValue("letter", file, { shouldValidate: true })}
-              error={errors.letter?.message}
-              onReview={openReview}
-            />
-          ) : (
-            <ReviewButton className="order-3 lg:order-none" onReview={openReview} />
           )}
-        </div>
+          {calendar}
+          {inspectedPanel}
+        </Card>
+
+        <RoomCheckoutBar
+          chips={chips}
+          onRemove={handleRemoveChip}
+          onReview={openReview}
+          rules={rules}
+          error={selectionNotice ?? errors.selections?.message}
+          approver={approver}
+        />
 
         {submitDialog}
       </form>
+      {inspectedSlot && (() => {
+        const { room, booking, slot } = inspectedSlot;
+        const bookingRange = `${formatTimeSpanWIB(booking.startsAt, booking.endsAt)} WIB`;
+        const dateLabel = /^\d{4}-\d{2}-\d{2}$/.test(date) ? formatDateLongWIB(wibToIso(date, "12:00")) : date;
+        if (booking.isLecture) {
+          const meta = resolveClassCardMeta({
+            startTimeWib: slot.start,
+            courseCode: booking.courseCode,
+            courseName: lectureCourseName(booking),
+            classGroup: booking.classGroup,
+            sessionNumber: booking.sessionNumber,
+            classTimeStatus: booking.classTimeStatus,
+          });
+          const programLine = [booking.fakultasName, booking.studyProgram].filter(Boolean).join(" · ");
+          return (
+            <Modal
+              open
+              onClose={() => setInspectedSlot(null)}
+              title="Detail Jadwal"
+              titleAside={
+                booking.scheduleId ? (
+                  <span className="rounded-md bg-schedule-soft px-2 py-0.5 text-xs font-semibold text-ink tabular-nums">
+                    <span className="sr-only">ID jadwal </span>
+                    {booking.scheduleId}
+                  </span>
+                ) : undefined
+              }
+              footer={
+                <Button variant="primary" onClick={() => setInspectedSlot(null)}>
+                  Tutup
+                </Button>
+              }
+            >
+              <div className="flex flex-col gap-4 text-ink">
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-schedule-soft text-ink">
+                    <MaskIcon src="/icons/classroom.svg" size={22} />
+                  </span>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <p className="text-xs font-medium text-muted tabular-nums">{meta.courseCode}</p>
+                    <h3 className="text-base font-semibold leading-snug text-balance">{meta.courseName}</h3>
+                    <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
+                      {booking.sksCount ? (
+                        <span className="rounded-full border border-schedule bg-schedule-soft px-2 py-0.5">{booking.sksCount} SKS</span>
+                      ) : null}
+                      <span className="rounded-full border border-border px-2 py-0.5 tabular-nums">Kelas {meta.classGroup}</span>
+                    </div>
+                    {programLine && <p className="text-xs text-muted">{programLine}</p>}
+                  </div>
+                </div>
+
+                {booking.lecturerName && (
+                  <section aria-label="Dosen 1" className="flex flex-col gap-2 border-t border-border pt-4">
+                    <h4 className="text-xs font-semibold text-muted">Dosen 1</h4>
+                    <div className="flex items-center gap-3">
+                      <Avatar name={booking.lecturerName.replace(/^((Prof|Dr|Ir)\.\s*)+/, "")} size={40} />
+                      <div className="flex min-w-0 flex-col">
+                        <p className="text-sm font-medium">{booking.lecturerName}</p>
+                        {booking.lecturerPhone && (
+                          <a
+                            href={`tel:${booking.lecturerPhone}`}
+                            className="w-fit text-xs text-primary tabular-nums underline-offset-2 hover:underline"
+                          >
+                            {booking.lecturerPhone}
+                          </a>
+                        )}
+                        {booking.lecturerId && <p className="text-xs text-muted tabular-nums">NIDN {booking.lecturerId}</p>}
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                <section aria-label={`Sesi ${meta.sessionNumber}`} className="flex flex-col gap-2 border-t border-border pt-4">
+                  <h4 className="text-xs font-semibold text-muted">
+                    Sesi {meta.sessionNumber} · {meta.classTimeStatus}
+                  </h4>
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                      <p className="text-sm font-medium">{dateLabel}</p>
+                      <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">
+                        <MaskIcon src="/icons/clock-outline.svg" size={12} className="text-primary" />
+                        {bookingRange}
+                      </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                      <MaskIcon src="/icons/room.svg" size={12} />
+                      {room.code}
+                    </span>
+                  </div>
+                </section>
+              </div>
+            </Modal>
+          );
+        }
+
+        const bookingTitle = booking.bookerName || booking.label || "Dipesan";
+        return (
+          <Modal
+            open
+            onClose={() => setInspectedSlot(null)}
+            title="Detail Pemesanan"
+            footer={
+              <Button variant="primary" onClick={() => setInspectedSlot(null)}>
+                Tutup
+              </Button>
+            }
+          >
+            <div className="flex flex-col gap-4 text-ink">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-booked-soft text-ink">
+                  <MaskIcon src="/icons/calendar-outline.svg" size={22} />
+                </span>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className="text-base font-semibold leading-snug text-balance">{bookingTitle}</h3>
+                  <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
+                    <span className="rounded-full border border-booked bg-booked-soft px-2 py-0.5">Sudah dipesan</span>
+                  </div>
+                  {booking.purpose && <p className="text-xs text-muted">{booking.purpose}</p>}
+                </div>
+              </div>
+
+              <section aria-label="Waktu pemakaian" className="flex flex-col gap-2 border-t border-border pt-4">
+                <h4 className="text-xs font-semibold text-muted">Waktu pemakaian</h4>
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <p className="text-sm font-medium">{dateLabel}</p>
+                    <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">
+                      <MaskIcon src="/icons/clock-outline.svg" size={12} className="text-primary" />
+                      {bookingRange}
+                    </p>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                    <MaskIcon src="/icons/room.svg" size={12} />
+                    {room.code}
+                  </span>
+                </div>
+              </section>
+            </div>
+          </Modal>
+        );
+      })()}
     </FormProvider>
   );
 }

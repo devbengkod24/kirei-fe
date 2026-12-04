@@ -11,6 +11,9 @@ import { getDataMode } from "@/lib/data-mode/getDataMode";
 import { getMockLecturerSchedules } from "@/mocks/lecturerSchedules";
 import { buildFacilityRequestsMock } from "@/mocks/reservations";
 import { toWibDateKey } from "@/lib/date";
+import { MOCK_FAKULTAS } from "@/mocks/fakultas";
+import { matchesAdminScope, type AdminScope } from "@/shared/admin-scope";
+import { isGorBuilding, isRoomBuilding } from "@/shared/facilities/buildingKind";
 import type { Building, SportsHall, UnitBooking, Vehicle } from "@/types/facility";
 import { lecturerScheduleBookings } from "./lecturerScheduleBookings";
 import { vehicleBookings, type VehicleBooking } from "./vehicleAvailability";
@@ -25,21 +28,27 @@ export interface RoomReservationOptions {
 
 export interface SportsHallReservationOptions {
   hall: SportsHall;
+  halls: SportsHall[];
   bookings: UnitBooking[];
   now: string;
 }
 
+export function toSportsHall(building: Pick<Building, "id" | "name">): SportsHall {
+  return { ...MOCK_SPORTS_HALL, id: building.id, name: building.name };
+}
+
 /**
- * Buildings, bookings, and rules for the room form. Borrowers see every building; an admin
- * fakultas passes `{ fakultasId }` to see only the faculty's buildings (Laravel enforces it).
+ * Buildings, bookings, and rules for the room form. Borrowers see every active classroom building;
+ * an admin gedung passes `AdminScope` to see only assigned buildings (Laravel enforces it).
  */
-export async function getRoomReservationOptions(scope?: { fakultasId: string | null }): Promise<RoomReservationOptions> {
+export async function getRoomReservationOptions(scope?: AdminScope): Promise<RoomReservationOptions> {
   await connection();
   const now = new Date();
   // TODO: replace with the orval clients for buildings/floor plans, room availability, and rules (no-store).
   // Availability should become a query per date once TanStack Query is set up, instead of a week of bookings.
-  const buildings = scope ? MOCK_BUILDINGS.filter((building) => building.fakultasId === scope.fakultasId) : MOCK_BUILDINGS;
-  // The lecture schedule uploaded by each admin fakultas blocks its rooms for the whole semester.
+  const roomBuildings = MOCK_BUILDINGS.filter((building) => isRoomBuilding(building) && building.isActive !== false);
+  const buildings = scope ? roomBuildings.filter((building) => matchesAdminScope(building, scope)) : roomBuildings;
+  // The lecture schedule uploaded by each admin gedung blocks its rooms for the whole semester.
   const lectures = lecturerScheduleBookings(getMockLecturerSchedules(), MOCK_BUILDINGS, toWibDateKey(now));
   // The "empty" data mode has no sample bookings or lectures; the form adds what was made in the browser.
   const seeded = (await getDataMode()) === "sample";
@@ -51,12 +60,26 @@ export async function getRoomReservationOptions(scope?: { fakultasId: string | n
   };
 }
 
-export async function getSportsHallReservationOptions(): Promise<SportsHallReservationOptions> {
+export async function getSportsHallReservationOptions(scope?: AdminScope): Promise<SportsHallReservationOptions> {
   await connection();
   const now = new Date();
-  // TODO: replace with the orval clients for the GOR and its bookings (no-store).
+  // TODO: replace with the orval clients for the GOR list and its bookings (no-store).
   const seeded = (await getDataMode()) === "sample";
-  return { hall: MOCK_SPORTS_HALL, bookings: seeded ? buildSportsHallBookingsMock(now) : [], now: now.toISOString() };
+  const matchedGors = MOCK_BUILDINGS.filter(
+    (building) => isGorBuilding(building) && building.isActive !== false && (!scope || matchesAdminScope(building, scope)),
+  );
+  const halls = matchedGors.length > 0 ? matchedGors.map(toSportsHall) : [MOCK_SPORTS_HALL];
+  return {
+    hall: halls[0],
+    halls,
+    bookings: seeded ? buildSportsHallBookingsMock(now) : [],
+    now: now.toISOString(),
+  };
+}
+
+export function facultyNameForId(fakultasId: string | null): string | null {
+  if (!fakultasId) return null;
+  return MOCK_FAKULTAS.find((item) => item.id === fakultasId)?.name ?? null;
 }
 
 export interface VehicleReservationOptions {

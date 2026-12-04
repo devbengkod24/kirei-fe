@@ -2,7 +2,7 @@ import type { LaravelValidationError } from "@/lib/api/form-errors";
 import { wibToIso } from "@/lib/date";
 import { addMockReservation, type MockReservation, type ReservationOwner } from "@/shared/reservation-store/reservationStore";
 import type { Vehicle } from "@/types/facility";
-import type { ReservationType, TripKind, VehicleTrip } from "@/types/reservation";
+import type { ReservationSlot, ReservationType, TripKind, VehicleTrip } from "@/types/reservation";
 import type {
   ReservationIntent,
   RoomReservationValues,
@@ -24,12 +24,38 @@ const status = (intent: ReservationIntent, approved = false) =>
   intent === "draft" ? "draft" : approved ? "disetujui" : "menunggu_persetujuan";
 
 export function toRoomReservationRequest(values: RoomReservationValues, approved = false) {
+  const isoSlots = values.selections.map((selection) => ({
+    room_id: selection.roomId,
+    starts_at: wibToIso(values.date, selection.startTime),
+    ends_at: wibToIso(values.date, selection.endTime),
+  }));
+  const roomIds = [...new Set(values.selections.map((selection) => selection.roomId))];
+  const first = values.selections[0];
+  const singleRange =
+    first !== undefined &&
+    values.selections.every(
+      (selection) => selection.startTime === first.startTime && selection.endTime === first.endTime,
+    );
+  const startsAt = isoSlots.reduce(
+    (earliest, slot) => (slot.starts_at < earliest ? slot.starts_at : earliest),
+    isoSlots[0]?.starts_at ?? "",
+  );
+  const endsAt = isoSlots.reduce(
+    (latest, slot) => (slot.ends_at > latest ? slot.ends_at : latest),
+    isoSlots[0]?.ends_at ?? "",
+  );
+
+  // Use BE #9 batch contract (`room_ids` + single time range) when all rooms share one time window;
+  // TODO: kirei-api: sesuaikan kontrak multi-slot (`slots`) setelah kesepakatan BE.
   return {
     type: "ruangan" as const,
     building_id: values.buildingId,
-    room_id: values.roomId,
-    starts_at: wibToIso(values.date, values.startTime),
-    ends_at: wibToIso(values.date, values.endTime),
+    floor_id: values.floorId,
+    room_ids: roomIds,
+    ...(roomIds.length === 1 && singleRange ? { room_id: roomIds[0] } : {}),
+    starts_at: startsAt,
+    ends_at: endsAt,
+    ...(singleRange ? {} : { slots: isoSlots }),
     phone: values.phone,
     purpose: values.purpose,
     status: status(values.intent, approved),
@@ -91,8 +117,14 @@ export interface ReservationListing {
   purpose: string;
   /** Rooms only; GOR and vehicles fall back to their unit name. */
   buildingName?: string;
+  /** Multi-room / multi-slot room bookings inside one request. */
+  slots?: ReservationSlot[];
   /** A booking that needs no approval (Reservasi Internal) is stored as approved right away. */
   approved?: boolean;
+  /** Borrower's home faculty metadata for cross-faculty visibility. */
+  borrowerFakultasId?: string | null;
+  borrowerFakultasName?: string | null;
+  isCrossFaculty?: boolean;
 }
 
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
@@ -144,6 +176,10 @@ export function toMockReservation(request: ReservationRequest, listing: Reservat
     ...(request.type === "gor" && activity ? { activity } : {}),
     rejectionReason: null,
     hardCopySubmitted: false,
+    ...(listing.slots?.length ? { slots: listing.slots } : {}),
+    ...(listing.borrowerFakultasId !== undefined ? { borrowerFakultasId: listing.borrowerFakultasId } : {}),
+    ...(listing.borrowerFakultasName ? { borrowerFakultasName: listing.borrowerFakultasName } : {}),
+    ...(listing.isCrossFaculty !== undefined ? { isCrossFaculty: listing.isCrossFaculty } : {}),
     ownerId: listing.owner.id,
     ownerEmail: listing.owner.email,
     createdAt: now.toISOString(),

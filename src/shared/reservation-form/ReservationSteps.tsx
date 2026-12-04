@@ -14,11 +14,10 @@ const UPLOAD = { label: "Upload berkas", icon: "/icons/sticky-note.svg", size: 1
 export const STEPS_BY_TYPE = {
   ruangan: [
     { label: "Pilih lokasi & tanggal", ...DATE },
-    { label: "Pilih waktu reservasi", ...TIME },
-    { label: "Pilih ruangan yang tersedia pada kalender", icon: "/icons/classroom.svg", size: 19 },
+    { label: "Klik slot kosong pada kalender untuk memilih ruangan dan jam", icon: "/icons/classroom.svg", size: 19 },
     UPLOAD,
   ],
-  // Reservasi Internal: the time comes from the slot picked on the calendar, so there is no time step.
+  // Single-building room reservation (Admin Gedung): building is fixed, so only floor & date are picked.
   ruanganInternal: [
     { label: "Pilih lantai & tanggal", ...DATE },
     { label: "Klik slot kosong pada kalender untuk memilih ruangan dan jam", icon: "/icons/classroom.svg", size: 19 },

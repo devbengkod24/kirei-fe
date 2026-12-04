@@ -5,6 +5,7 @@ import type { FieldPath, FieldValues, UseFormReturn } from "react-hook-form";
 import { applyFormErrors } from "@/lib/api/form-errors";
 import { saveDraft, type DraftDetails } from "@/shared/reservation-draft/draftStorage";
 import type { ReservationOwner } from "@/shared/reservation-store/reservationStore";
+import type { ReservationSlot } from "@/types/reservation";
 import { createReservation } from "./createReservation";
 import type { ReservationIntent } from "./schema";
 
@@ -19,7 +20,14 @@ export interface UseReservationSubmitOptions<TInput extends FieldValues, TOutput
    * What the draft list shows for a saved draft (drafts are kept in this browser only), and how a
    * sent request is listed for the admin in the demo store.
    */
-  toDraft?: (values: TOutput) => Pick<DraftDetails, "unitName" | "purpose" | "buildingName">;
+  toDraft?: (
+    values: TOutput,
+  ) => Pick<DraftDetails, "unitName" | "purpose" | "buildingName"> & {
+    slots?: ReservationSlot[];
+    borrowerFakultasId?: string | null;
+    borrowerFakultasName?: string | null;
+    isCrossFaculty?: boolean;
+  };
   /** The signed-in user; a sent request is then kept in the demo store. */
   owner?: ReservationOwner;
   /** True for a booking that needs no approval (Reservasi Internal): it is stored as approved. */

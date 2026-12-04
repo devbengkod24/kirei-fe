@@ -1,9 +1,9 @@
-import type { AdminScope } from "@/shared/admin-scope";
+import { ALL_ADMIN_SCOPE, type AdminScope } from "@/shared/admin-scope";
 import { getReservationCandidates, type ReservationTab } from "@/shared/reservation-management/getReservationRequests";
 import { ReservationManagement } from "@/shared/reservation-management/ReservationManagement";
 import type { Fakultas } from "@/types/fakultas";
 import type { ReservationType } from "@/types/reservation";
-import { ADMIN_UNIVERSITAS_ROUTES, reservationsRoute } from "../routes";
+import { ADMIN_UNIVERSITAS_ROUTES } from "../routes";
 import { TypeTabs } from "../TypeTabs";
 import { getStaff } from "@/shared/staff/getStaff";
 
@@ -16,7 +16,7 @@ export interface UniversityReservationsProps {
 
 /** Kelola Reservasi for one type. */
 export async function UniversityReservations({ tipe, tab }: UniversityReservationsProps) {
-  const candidates = await getReservationCandidates({ fakultasId: null }, tipe);
+  const candidates = await getReservationCandidates(ALL_ADMIN_SCOPE, tipe);
   const tabs = <TypeTabs basePath={ADMIN_UNIVERSITAS_ROUTES.reservations} />;
 
   if (tipe !== "kendaraan") {
@@ -24,7 +24,6 @@ export async function UniversityReservations({ tipe, tab }: UniversityReservatio
       <ReservationManagement
         tipe={tipe}
         tab={tab}
-        links={{ persetujuan: reservationsRoute(tipe, "persetujuan"), riwayat: reservationsRoute(tipe, "riwayat") }}
         {...candidates}
         heading={null}
         leading={tabs}
@@ -37,7 +36,6 @@ export async function UniversityReservations({ tipe, tab }: UniversityReservatio
     <ReservationManagement
       tipe={tipe}
       tab={tab}
-      links={{ persetujuan: reservationsRoute(tipe, "persetujuan"), riwayat: reservationsRoute(tipe, "riwayat") }}
       {...candidates}
       heading={null}
       leading={tabs}

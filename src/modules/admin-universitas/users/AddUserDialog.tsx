@@ -6,10 +6,12 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { Field, INPUT_CLASS, SelectInput } from "@/components/form/Field";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { isRoomBuilding } from "@/shared/facilities/buildingKind";
 import { PasswordField } from "@/shared/profile/PasswordField";
 import type { Fakultas } from "@/types/fakultas";
 import type { Building } from "@/types/facility";
 import type { ManagedRole, ManagedUser } from "@/types/managedUser";
+import { BuildingAccessChecklist } from "./BuildingAccessChecklist";
 import { createUserSchema, type NewUserInput, type NewUserValues } from "./userSchema";
 import { USER_TABS } from "./userTabs";
 
@@ -19,13 +21,23 @@ export interface AddUserDialogProps {
   existing: ManagedUser[];
   /** For dosen. */
   fakultasOptions: Fakultas[];
-  /** For admin gedung, who manage one building, and operators, who look after one floor of it. */
+  /** For admin gedung (multi-building/GOR access) and operators (one floor in a classroom building). */
   buildings: Building[];
   onClose: () => void;
   onAdd: (values: NewUserValues) => void;
 }
 
-const DEFAULTS: NewUserInput = { name: "", email: "", fakultas: "", npp: "", buildingId: "", floorId: "", password: "", confirmation: "" };
+const DEFAULTS: NewUserInput = {
+  name: "",
+  email: "",
+  fakultas: "",
+  npp: "",
+  buildingIds: [],
+  buildingId: "",
+  floorId: "",
+  password: "",
+  confirmation: "",
+};
 
 export function AddUserDialog({ role, existing, fakultasOptions, buildings, onClose, onAdd }: AddUserDialogProps) {
   const schema = useMemo(() => createUserSchema(role, existing, buildings), [role, existing, buildings]);
@@ -33,7 +45,11 @@ export function AddUserDialog({ role, existing, fakultasOptions, buildings, onCl
   const { errors } = form.formState;
   const buildingId = useWatch({ control: form.control, name: "buildingId" });
   const tab = USER_TABS[role];
-  const floors = buildings.find((building) => building.id === buildingId)?.floors ?? [];
+  const operatorBuildings = useMemo(
+    () => buildings.filter((building) => isRoomBuilding(building) && building.floors.length > 0),
+    [buildings],
+  );
+  const floors = operatorBuildings.find((building) => building.id === buildingId)?.floors ?? [];
 
   const described = (field: keyof NewUserInput) =>
     errors[field] ? { "aria-invalid": true, "aria-describedby": `add-user-${field}-error` } : {};
@@ -62,18 +78,18 @@ export function AddUserDialog({ role, existing, fakultasOptions, buildings, onCl
           </Field>
         )}
         {tab.fields.building && (
-          <Field label="Gedung" htmlFor="add-user-buildingId" error={errors.buildingId?.message}>
-            <SelectInput id="add-user-buildingId" {...form.register("buildingId")} {...described("buildingId")}>
-              <option value="" disabled>
-                Pilih gedung
-              </option>
-              {buildings.map((building) => (
-                <option key={building.id} value={building.id}>
-                  {building.name}
-                </option>
-              ))}
-            </SelectInput>
-          </Field>
+          <Controller
+            control={form.control}
+            name="buildingIds"
+            render={({ field }) => (
+              <BuildingAccessChecklist
+                buildings={buildings}
+                selectedIds={field.value}
+                onChange={field.onChange}
+                error={errors.buildingIds?.message}
+              />
+            )}
+          />
         )}
         <Field label="Email" htmlFor="add-user-email" error={errors.email?.message}>
           <input
@@ -120,7 +136,7 @@ export function AddUserDialog({ role, existing, fakultasOptions, buildings, onCl
                 <option value="" disabled>
                   Pilih gedung
                 </option>
-                {buildings.map((building) => (
+                {operatorBuildings.map((building) => (
                   <option key={building.id} value={building.id}>
                     {building.name}
                   </option>

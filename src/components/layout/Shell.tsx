@@ -2,20 +2,40 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Breadcrumb, type BreadcrumbItem } from "@/components/ui/Breadcrumb";
+import { MaskIcon } from "@/components/ui/MaskIcon";
+
+export interface NavSubItem {
+  href: string;
+  label: string;
+  /** RegExp source; when set it replaces prefix matching. */
+  activePattern?: string;
+}
 
 export interface NavItem {
   href: string;
   label: string;
   icon: React.ReactNode;
+  /** RegExp source; when set it replaces prefix matching. */
+  activePattern?: string;
+  children?: NavSubItem[];
+}
+
+export interface NavGroup {
+  /** Optional heading shown above the group. */
+  label?: string;
+  items: NavItem[];
 }
 
 export interface ShellProps {
   brand: React.ReactNode;
-  /** Each group is separated by a divider line. */
-  navGroups: NavItem[][];
+  /** Each group is separated by a divider line and optional domain heading. */
+  navGroups: NavGroup[];
   sidebarFooter?: React.ReactNode;
   headerEnd?: React.ReactNode;
+  /** Breadcrumb labels for sub-pages that have no menu entry, keyed by the URL segment after the menu href. */
+  segmentLabels?: Record<string, string>;
   children: React.ReactNode;
 }
 
@@ -23,50 +43,163 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function matches(pathname: string, item: { href: string; activePattern?: string }) {
+  if (item.activePattern) return new RegExp(item.activePattern).test(pathname);
+  return isActive(pathname, item.href);
+}
+
+/** Header trail: first menu item (home) › menu › sub-menu or sub-page. */
+function breadcrumbTrail(items: NavItem[], pathname: string, segmentLabels: Record<string, string>): BreadcrumbItem[] {
+  const parent = items.find((item) => item.children?.some((child) => matches(pathname, child)) || matches(pathname, item));
+  if (!parent) return [];
+
+  const home = items[0];
+  const trail: BreadcrumbItem[] = parent === home ? [] : [{ label: home.label, href: home.href }];
+  trail.push({ label: parent.label, href: parent.href });
+
+  const child = parent.children?.find((entry) => matches(pathname, entry));
+  const segment = pathname.startsWith(`${parent.href}/`) ? pathname.slice(parent.href.length + 1) : "";
+  if (child) trail.push({ label: child.label });
+  else if (segmentLabels[segment]) trail.push({ label: segmentLabels[segment] });
+
+  return trail;
+}
+
 function NavList({
   groups,
   pathname,
+  openOverrides,
+  onToggleItem,
   onNavigate,
 }: {
-  groups: NavItem[][];
+  groups: NavGroup[];
   pathname: string;
+  openOverrides: Record<string, boolean>;
+  onToggleItem: (href: string, currentlyOpen: boolean) => void;
   onNavigate?: () => void;
 }) {
+  const headingIdPrefix = useId();
+
   return (
     <>
-      {groups.map((group, index) => (
-        <ul key={index} className={`flex flex-col ${index > 0 ? "mx-4 mt-2 border-t border-border pt-2" : ""}`}>
-          {group.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <li key={item.href} className={`py-0.5 ${index > 0 ? "" : "px-4"}`}>
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex min-h-11 items-center gap-2 rounded-md px-4 text-sm transition-colors ${
-                    active ? "bg-primary text-on-primary" : "text-ink hover:bg-primary-soft hover:text-primary"
-                  }`}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      ))}
+      {groups.map((group, index) => {
+        const headingId = group.label ? `${headingIdPrefix}-group-${index}` : undefined;
+        return (
+          <div
+            key={group.label ?? index}
+            className={index > 0 ? "mx-4 mt-3 border-t border-border pt-3" : "mx-4"}
+          >
+            {group.label && (
+              <p
+                id={headingId}
+                className="px-4 pb-1 text-[11px] font-semibold tracking-wide text-muted uppercase"
+              >
+                {group.label}
+              </p>
+            )}
+            <ul aria-labelledby={headingId} className="flex flex-col">
+              {group.items.map((item, itemIndex) => {
+                const hasChildren = Boolean(item.children && item.children.length > 0);
+                const childActive = Boolean(item.children?.some((child) => matches(pathname, child)));
+                const parentActive = !childActive && matches(pathname, item);
+                const isRouteInside = childActive || matches(pathname, item);
+                const isOpen = hasChildren ? (openOverrides[item.href] ?? isRouteInside) : false;
+                const subMenuId = `${headingIdPrefix}-submenu-${index}-${itemIndex}`;
+                const parentClass = parentActive
+                  ? "bg-primary text-on-primary"
+                  : childActive
+                    ? "bg-primary-soft text-primary font-medium"
+                    : "text-ink hover:bg-primary-soft hover:text-primary";
+
+                return (
+                  <li key={item.href} className="py-0.5">
+                    {hasChildren ? (
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={subMenuId}
+                        onClick={() => onToggleItem(item.href, isOpen)}
+                        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-4 text-left text-sm transition-colors ${parentClass}`}
+                      >
+                        <span className="flex items-center gap-2">
+                          {item.icon}
+                          <span>{item.label}</span>
+                        </span>
+                        <MaskIcon
+                          src="/icons/chevron-down-small.svg"
+                          size={16}
+                          className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={parentActive ? "page" : undefined}
+                        className={`flex min-h-11 items-center gap-2 rounded-md px-4 text-sm transition-colors ${parentClass}`}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </Link>
+                    )}
+                    {hasChildren && isOpen && item.children && (
+                      <ul id={subMenuId} className="mt-0.5 ml-6 flex flex-col gap-0.5 border-l border-border pl-2">
+                        {item.children.map((child) => {
+                          const subActive = matches(pathname, child);
+                          return (
+                            <li key={child.href}>
+                              <Link
+                                href={child.href}
+                                onClick={onNavigate}
+                                aria-current={subActive ? "page" : undefined}
+                                className={`flex min-h-11 items-center rounded-md px-3 text-sm transition-colors ${
+                                  subActive
+                                    ? "bg-primary text-on-primary"
+                                    : "text-ink hover:bg-primary-soft hover:text-primary"
+                                }`}
+                              >
+                                <span>{child.label}</span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </>
   );
 }
 
-export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: ShellProps) {
+export function Shell({ brand, navGroups, sidebarFooter, headerEnd, segmentLabels = {}, children }: ShellProps) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [userOverride, setUserOverride] = useState<{ pathname: string; open: Record<string, boolean> }>({
+    pathname,
+    open: {},
+  });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const pageTitle = navGroups.flat().find((item) => isActive(pathname, item.href))?.label ?? "";
+  const openOverrides = userOverride.pathname === pathname ? userOverride.open : {};
+  const toggleItem = (href: string, currentlyOpen: boolean) => {
+    setUserOverride({
+      pathname,
+      open: { ...openOverrides, [href]: !currentlyOpen },
+    });
+  };
+
+  const allItems = navGroups.flatMap((group) => group.items);
+  const pageTitle =
+    allItems.flatMap((item) => item.children ?? []).find((child) => matches(pathname, child))?.label ??
+    allItems.find((item) => matches(pathname, item))?.label ??
+    "";
+  const trail = breadcrumbTrail(allItems, pathname, segmentLabels);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -98,7 +231,7 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
         <div className="flex flex-col gap-10 overflow-y-auto py-5">
           <div className="py-2 pr-2 pl-6">{brand}</div>
           <nav aria-label="Menu utama">
-            <NavList groups={navGroups} pathname={pathname} />
+            <NavList groups={navGroups} pathname={pathname} openOverrides={openOverrides} onToggleItem={toggleItem} />
           </nav>
         </div>
         {sidebarFooter && <div className="px-4">{sidebarFooter}</div>}
@@ -124,7 +257,13 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
                 </button>
               </div>
               <nav aria-label="Menu utama">
-                <NavList groups={navGroups} pathname={pathname} onNavigate={closeDrawer} />
+                <NavList
+                  groups={navGroups}
+                  pathname={pathname}
+                  openOverrides={openOverrides}
+                  onToggleItem={toggleItem}
+                  onNavigate={closeDrawer}
+                />
               </nav>
             </div>
             {sidebarFooter && <div className="px-4">{sidebarFooter}</div>}
@@ -147,7 +286,11 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, children }: 
                 <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <h1 className="truncate text-xs leading-6 font-medium text-primary">{pageTitle}</h1>
+            <h1 className="sr-only">{pageTitle}</h1>
+            {/* One line only: it scrolls sideways when long, and small screens drop the home crumb. */}
+            <div className="min-w-0 overflow-x-auto whitespace-nowrap [&_ol]:flex-nowrap max-sm:[&_li:first-child:nth-last-child(n+3)]:hidden max-sm:[&_li:first-child:nth-last-child(n+3)+li>svg]:hidden">
+              {trail.length > 0 && <Breadcrumb items={trail} />}
+            </div>
           </div>
           {headerEnd}
         </header>

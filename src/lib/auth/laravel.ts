@@ -94,8 +94,12 @@ const userSchema = z.object({
   id: z.union([z.string(), z.number()]).transform(String),
   name: z.string(),
   email: z.string(),
-  role: z.enum(["organisasi", "dosen", "admin_fakultas", "admin_universitas", "operator"]),
+  // TODO: kirei-api: drop "admin_fakultas" fallback once kirei-be migrates role enum to "admin_gedung".
+  role: z
+    .enum(["organisasi", "dosen", "admin_gedung", "admin_fakultas", "admin_universitas", "operator"])
+    .transform((role) => (role === "admin_fakultas" ? "admin_gedung" : role)),
   faculty_id: z.union([z.string(), z.number()]).nullish().transform((value) => (value == null ? null : String(value))),
+  building_ids: z.array(z.union([z.string(), z.number()]).transform(String)).nullish(),
   avatar_url: z.string().nullish(),
 });
 
@@ -104,8 +108,13 @@ export function parseApiUser(body: unknown): CurrentUser | null {
   const data = typeof body === "object" && body !== null && "data" in body ? (body as { data: unknown }).data : body;
   const parsed = userSchema.safeParse(data);
   if (!parsed.success) return null;
-  const { faculty_id, avatar_url, ...user } = parsed.data;
-  return { ...user, fakultasId: faculty_id, ...(avatar_url ? { avatarUrl: avatar_url } : {}) };
+  const { faculty_id, building_ids, avatar_url, ...user } = parsed.data;
+  return {
+    ...user,
+    fakultasId: faculty_id,
+    ...(building_ids ? { buildingIds: building_ids } : {}),
+    ...(avatar_url ? { avatarUrl: avatar_url } : {}),
+  };
 }
 
 /** Who the Sanctum session belongs to, or null when there is no session or Laravel cannot be reached. */

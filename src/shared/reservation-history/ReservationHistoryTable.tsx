@@ -7,6 +7,7 @@ import type { ReservationRecord, ReservationType } from "@/types/reservation";
 import { ReservationStatusBadge } from "@/shared/reservation/ReservationStatusBadge";
 import { RESERVATION_TYPE_LABEL, RESERVATION_UNIT_LABEL } from "@/shared/reservation/reservationTypes";
 import { tripText } from "@/shared/reservation/vehicleTrip";
+import { hasDriverInfo } from "./ActiveReservationCard";
 import { ExportHistoryButtons } from "./ExportHistoryButtons";
 import { exportColumnsForType, mapHistoryRecordToRow } from "./historyExport";
 import { HISTORY_PARAMS, PER_PAGE_OPTIONS } from "./query";

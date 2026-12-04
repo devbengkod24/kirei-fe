@@ -24,7 +24,7 @@ describe("parseSetCookie", () => {
 describe("parseApiUser", () => {
   const user = { id: 7, name: "Budi", email: "budi@dinus.ac.id", role: "operator", faculty_id: 3 };
 
-  it("reads the ApiResponse envelope and maps faculty_id to fakultasId", () => {
+  it("reads the ApiResponse envelope and maps faculty_id and building_ids", () => {
     expect(parseApiUser({ success: true, message: "ok", data: user, errors: null })).toEqual({
       id: "7",
       name: "Budi",
@@ -32,6 +32,22 @@ describe("parseApiUser", () => {
       role: "operator",
       fakultasId: "3",
     });
+
+    expect(
+      parseApiUser({
+        data: { ...user, role: "admin_gedung", faculty_id: null, building_ids: ["gedung-h", "gor-udinus"] },
+      }),
+    ).toEqual({
+      id: "7",
+      name: "Budi",
+      email: "budi@dinus.ac.id",
+      role: "admin_gedung",
+      fakultasId: null,
+      buildingIds: ["gedung-h", "gor-udinus"],
+    });
+
+    // Backward-compatible normalization until kirei-be updates its role enum.
+    expect(parseApiUser({ data: { ...user, role: "admin_fakultas" } })?.role).toBe("admin_gedung");
   });
 
   it("accepts a bare user and a missing faculty", () => {

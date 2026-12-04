@@ -35,6 +35,17 @@ export function ActiveReservationCard({ reservation }: { reservation: Reservatio
             {/* Vehicles are booked by whole days, so only the dates are shown. */}
             {reservation.type === "kendaraan" ? (
               formatDayRangeWIB(reservation.startsAt, reservation.endsAt)
+            ) : reservation.slots && reservation.slots.length > 1 ? (
+              <>
+                {formatDateLongWIB(reservation.startsAt)}
+                <ul className="mt-0.5 flex flex-col gap-0.5 text-[11px] text-muted tabular-nums">
+                  {reservation.slots.map((slot) => (
+                    <li key={`${slot.roomName}-${slot.startsAt}-${slot.endsAt}`}>
+                      {slot.roomName} ({formatTimeRangeWIB(slot.startsAt, slot.endsAt)})
+                    </li>
+                  ))}
+                </ul>
+              </>
             ) : (
               <>
                 {formatDateLongWIB(reservation.startsAt)}

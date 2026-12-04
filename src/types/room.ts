@@ -3,8 +3,12 @@ export type RoomType = "ruang_kelas" | "lab" | "meeting_room" | "auditorium" | "
 export interface Building {
   id: string;
   name: string;
+  kind?: "gedung" | "gor";
   /** null for university buildings */
   fakultasId: string | null;
+  /** True when every room in this building is locked to Admin Universitas (BIUM). */
+  lockedToUniversity?: boolean;
+  isActive?: boolean;
   floors: number[];
 }
 
@@ -24,7 +28,6 @@ export interface Room {
   buildingId: string;
   floor: number;
   isActive: boolean;
-  photoUrl: string | null;
   /** null until the room is placed on the floor plan */
   plan: PlanRect | null;
   /** Who manages the room. Missing means the default: see `roomManagedBy`. */

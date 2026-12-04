@@ -2,12 +2,10 @@ import { toWibDateKey } from "@/lib/date";
 import type { Building, FloorPlanRoom, SportsHall, UnitBooking, Vehicle } from "@/types/facility";
 import { wibDateTime } from "./time";
 
-const SAMPLE_PHOTO = "/images/sample-room.jpg";
-
 const SAMPLE_CAPACITY: Record<FloorPlanRoom["category"], number> = { kelas: 40, lab: 35, meeting: 16, auditorium: 150, galeri: 30 };
 
 function room(code: string, category: FloorPlanRoom["category"], x: number, y: number, width: number, height: number) {
-  return { id: `room-${code}`, code, category, photoUrl: category === "kelas" ? SAMPLE_PHOTO : null, capacity: SAMPLE_CAPACITY[category], x, y, width, height };
+  return { id: `room-${code}`, code, category, capacity: SAMPLE_CAPACITY[category], x, y, width, height };
 }
 
 // Floor plans after the Figma V3 "buat pesan" frames, laid on the Kelola Denah grid: 25 plan units
@@ -18,8 +16,10 @@ export const MOCK_BUILDINGS: Building[] = [
   {
     id: "gedung-h",
     name: "Gedung H",
+    kind: "gedung",
     fakultasId: "fik",
     fakultasName: "Fakultas Ilmu Komputer",
+    isActive: true,
     floors: [
       {
         id: "gedung-h-5",
@@ -44,6 +44,17 @@ export const MOCK_BUILDINGS: Building[] = [
         ],
       },
       {
+        id: "gedung-h-6",
+        number: 6,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [
+          room("H.6.1", "meeting", 25, 25, 125, 100),
+          room("H.6.2", "meeting", 150, 25, 125, 100),
+          room("H.6.3", "galeri", 25, 150, 250, 125),
+        ],
+      },
+      {
         id: "gedung-h-7",
         number: 7,
         planWidth: 450,
@@ -59,10 +70,62 @@ export const MOCK_BUILDINGS: Building[] = [
     ],
   },
   {
+    id: "gedung-d",
+    name: "Gedung D",
+    kind: "gedung",
+    fakultasId: "ft",
+    fakultasName: "Fakultas Teknik",
+    isActive: true,
+    floors: [
+      {
+        id: "gedung-d-2",
+        number: 2,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("D.2.1", "kelas", 25, 25, 125, 75), room("D.2.2", "lab", 175, 25, 150, 75)],
+      },
+      {
+        id: "gedung-d-3",
+        number: 3,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("D.3.1", "meeting", 25, 25, 150, 100)],
+      },
+    ],
+  },
+  {
+    id: "gedung-i",
+    name: "Gedung I",
+    kind: "gedung",
+    fakultasId: "fib",
+    fakultasName: "Fakultas Ilmu Budaya",
+    isActive: true,
+    floors: [
+      {
+        id: "gedung-i-2",
+        number: 2,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("I.2.1", "kelas", 25, 25, 125, 75), room("I.2.2", "kelas", 175, 25, 125, 75)],
+      },
+      {
+        id: "gedung-i-3",
+        number: 3,
+        planWidth: 450,
+        planHeight: 300,
+        rooms: [room("I.3.1", "meeting", 25, 25, 150, 100)],
+      },
+    ],
+  },
+  {
     id: "gedung-e",
     name: "Gedung E",
-    fakultasId: "feb",
-    fakultasName: "Fakultas Ekonomi dan Bisnis",
+    kind: "gedung",
+    // Seluruh Gedung E dikunci dan dikelola langsung oleh Admin Universitas (BIUM).
+    fakultasId: null,
+    fakultasName: null,
+    lockedToUniversity: true,
+    isActive: true,
     floors: [
       {
         id: "gedung-e-2",
@@ -82,8 +145,10 @@ export const MOCK_BUILDINGS: Building[] = [
   {
     id: "gedung-rektorat",
     name: "Gedung Rektorat",
+    kind: "gedung",
     fakultasId: null,
     fakultasName: null,
+    isActive: true,
     floors: [
       {
         id: "gedung-rektorat-1",
@@ -94,24 +159,52 @@ export const MOCK_BUILDINGS: Building[] = [
       },
     ],
   },
+  {
+    id: "gor-udinus",
+    name: "GOR Udinus",
+    kind: "gor",
+    fakultasId: null,
+    fakultasName: null,
+    isActive: true,
+    floors: [],
+  },
+  {
+    id: "gor-satria",
+    name: "GOR Satria",
+    kind: "gor",
+    fakultasId: null,
+    fakultasName: null,
+    isActive: true,
+    floors: [],
+  },
 ];
 
 /** Bookings over the next days so the plan shows some taken rooms. */
 export function buildRoomBookingsMock(now: Date): UnitBooking[] {
   const todayKey = toWibDateKey(now);
-  const booking = (code: string, days: number, start: string, end: string): UnitBooking => ({
+  const booking = (
+    code: string,
+    days: number,
+    start: string,
+    end: string,
+    bookerName: string,
+    purpose: string,
+  ): UnitBooking => ({
     unitId: `room-${code}`,
     startsAt: new Date(wibDateTime(todayKey, days, start)).toISOString(),
     endsAt: new Date(wibDateTime(todayKey, days, end)).toISOString(),
+    label: bookerName,
+    bookerName,
+    purpose,
   });
 
   return [0, 1, 2, 3, 4, 5, 6].flatMap((days) => [
-    booking("H.5.2", days, "07:00", "21:00"),
-    booking("H.5.11", days, "07:00", "21:00"),
-    booking("H.5.9", days, "08:00", "12:00"),
-    booking("H.5.9", days, "13:00", "17:00"),
-    booking("H.7", days, "09:00", "11:00"),
-    booking("E.2.2", days, "10:00", "15:00"),
+    booking("H.5.2", days, "07:00", "21:00", "Pemeliharaan Lab H.5.2", "Pemeliharaan perangkat komputer rutin"),
+    booking("H.5.11", days, "07:00", "21:00", "Agenda Jurusan TI", "Sesi praktikum terjadwal"),
+    booking("H.5.9", days, "08:00", "12:00", "HMTI Udinus", "Workshop pengembangan web"),
+    booking("H.5.9", days, "13:00", "17:00", "Doscom", "Pelatihan Linux dan DevOps"),
+    booking("H.7", days, "09:00", "11:00", "BEM FIK", "Seminar orientasi mahasiswa"),
+    booking("E.2.2", days, "10:00", "15:00", "BIUM Udinus", "Rapat koordinasi akademik"),
   ]);
 }
 
@@ -131,24 +224,28 @@ export const MOCK_SPORTS_HALL: SportsHall = {
   activities: ["Badminton", "Futsal", "Basket", "Voli"],
 };
 
-/** GOR bookings over the next two weeks; tomorrow is fully booked to show a day with no free slot. */
+/** GOR bookings over the next two weeks; tomorrow is fully booked on GOR Udinus to show a day with no free slot. */
 export function buildSportsHallBookingsMock(now: Date): UnitBooking[] {
   const todayKey = toWibDateKey(now);
-  const booking = (days: number, start: string, end: string): UnitBooking => ({
-    unitId: MOCK_SPORTS_HALL.id,
+  const booking = (unitId: string, days: number, start: string, end: string): UnitBooking => ({
+    unitId,
     startsAt: new Date(wibDateTime(todayKey, days, start)).toISOString(),
     endsAt: new Date(wibDateTime(todayKey, days, end)).toISOString(),
   });
 
   return [
-    booking(1, "07:00", "20:00"),
-    ...[0, 2, 3, 4, 5, 6, 8, 10, 12].flatMap((days) => [booking(days, "08:00", "09:00"), booking(days, "16:00", "18:00")]),
+    booking(MOCK_SPORTS_HALL.id, 1, "07:00", "20:00"),
+    ...[0, 2, 3, 4, 5, 6, 8, 10, 12].flatMap((days) => [
+      booking(MOCK_SPORTS_HALL.id, days, "08:00", "09:00"),
+      booking(MOCK_SPORTS_HALL.id, days, "16:00", "18:00"),
+    ]),
+    ...[0, 2, 4, 6].map((days) => booking("gor-satria", days, "10:00", "12:00")),
   ];
 }
 
 export const MOCK_VEHICLES: Vehicle[] = [
-  { id: "vehicle-hiace", name: "Toyota Hiace", capacity: 15, unitCount: 3, isActive: true, minPassengers: 8 },
-  { id: "vehicle-bus", name: "Bus Udinus", capacity: 40, unitCount: 2, isActive: true, minPassengers: 25 },
   { id: "vehicle-innova", name: "Toyota Innova", capacity: 7, unitCount: 4, isActive: true, minPassengers: 4 },
+  { id: "vehicle-hiace", name: "Toyota Hiace", capacity: 15, unitCount: 3, isActive: true, minPassengers: 8 },
   { id: "vehicle-elf", name: "Isuzu Elf", capacity: 19, unitCount: 1, isActive: false, minPassengers: 10 },
+  { id: "vehicle-bus", name: "Bus Udinus", capacity: 40, unitCount: 2, isActive: true, minPassengers: 25 },
 ];

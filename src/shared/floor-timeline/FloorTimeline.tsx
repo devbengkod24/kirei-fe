@@ -1,6 +1,8 @@
 "use client";
 
 import { RoomColumnLabel, RoomLabel } from "@/shared/room-grid/RoomGridHeaders";
+import { RoomGridLegend } from "@/shared/room-grid/RoomGridLegend";
+import { resolveClassCardMeta } from "@/shared/room-grid/scheduleMeta";
 import type { TimeSlot } from "@/shared/reservation-form/sportsHallSlots";
 import type { FloorPlanRoom } from "@/types/facility";
 import type { ReservationRecord } from "@/types/reservation";
@@ -36,11 +38,11 @@ export interface FloorTimelineProps {
 const PX_PER_MINUTE = 2.4;
 const ROOM_COL_PX = 88;
 const END_PAD_PX = 36;
-const ROW_HEIGHT_PX = 76;
+const ROW_HEIGHT_PX = 128;
 
 const LEGEND = [
-  { label: "Jadwal Siadin", className: "border-warning/40 border-l-[3px] border-l-warning-strong bg-warning-soft" },
-  { label: "Reservasi", className: "border-primary/30 border-l-[3px] border-l-primary bg-primary-soft" },
+  { label: "Jadwal Siadin", className: "border-warning/40 bg-warning-soft" },
+  { label: "Reservasi", className: "border-primary/30 bg-primary-soft" },
 ];
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -84,24 +86,16 @@ export function FloorTimeline({
 
   const openPopover = (item: TimelineItem) => (event: React.MouseEvent<HTMLButtonElement>) => {
     const container = event.currentTarget.closest<HTMLElement>("[data-timeline-scroller]");
-    if (container) onOpen(item, event.currentTarget, container);
+    const anchor = event.currentTarget.closest<HTMLElement>("[data-timeline-card]") ?? event.currentTarget;
+    if (container) onOpen(item, anchor, container);
   };
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4">
-        <ul aria-label="Keterangan warna" className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
-          {LEGEND.map((item) => (
-            <li key={item.label} className="flex items-center gap-2">
-              <span aria-hidden="true" className={`size-3 rounded-sm border ${item.className}`} />
-              {item.label}
-            </li>
-          ))}
-        </ul>
-        {onCreate && (
-          <p className="text-[11px] text-muted">Klik area kosong di baris kelas untuk membuat reservasi.</p>
-        )}
-      </div>
+      <RoomGridLegend
+        items={LEGEND}
+        hint={onCreate ? "Klik area kosong di baris kelas untuk membuat reservasi." : undefined}
+      />
 
       <div
         data-timeline-scroller
@@ -193,39 +187,76 @@ export function FloorTimeline({
                       const activeRing = "ring-2 ring-primary ring-offset-1";
 
                       if (segment.kind === "siadin") {
-                        const { courseName, lecturerName, classGroup } = segment.schedule;
+                        const { courseCode, courseName, lecturerName, classGroup, sessionNumber, classTimeStatus } =
+                          segment.schedule;
                         const item: TimelineItem = { kind: "siadin", schedule: segment.schedule };
                         const active = itemKey(item) === activeKey;
-                        const meta = classGroup ? `${lecturerName} · ${classGroup}` : lecturerName;
+                        const meta = resolveClassCardMeta({
+                          startTimeWib: segment.start,
+                          courseCode,
+                          courseName,
+                          classGroup,
+                          sessionNumber,
+                          classTimeStatus,
+                        });
 
                         return (
-                          <button
+                          <div
                             key={`siadin-${segment.schedule.id}`}
-                            type="button"
-                            onClick={openPopover(item)}
-                            aria-haspopup="dialog"
-                            aria-expanded={active}
-                            aria-label={`${room.code}, Jadwal Siadin ${range} WIB: ${courseName}, ${meta}. Lihat detail`}
-                            title={`${courseName} (${range} WIB) - ${meta}`}
+                            data-timeline-card
+                            title={`${meta.courseCode} · ${meta.courseName} (${range} WIB) - ${lecturerName}`}
                             style={{ left, width }}
-                            className={`absolute inset-y-1.5 z-10 flex cursor-pointer flex-col justify-center overflow-hidden rounded-md border border-warning/30 border-l-[3px] border-l-warning-strong bg-warning-soft/80 px-2.5 py-1 text-left transition-colors hover:bg-warning-soft ${
+                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-warning/30 bg-warning-soft/80 px-2.5 py-1.5 text-left ${
                               active ? activeRing : ""
                             }`}
                           >
-                            <span className="truncate text-xs font-semibold leading-tight text-ink">
-                              {courseName}
-                            </span>
-                            {showTime && (
-                              <span className="truncate text-[11px] leading-tight text-muted tabular-nums">
-                                {range} WIB
+                            <div className="flex min-w-0 flex-col gap-0.5">
+                              <div className="flex items-center justify-between gap-1">
+                                <span className="truncate text-[10px] font-semibold tracking-wide text-muted">
+                                  {meta.courseCode}
+                                </span>
+                                <span
+                                  className={`shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-medium ${
+                                    meta.classTimeStatus === "Malam"
+                                      ? "border border-border bg-surface text-ink"
+                                      : "bg-primary-soft text-primary"
+                                  }`}
+                                >
+                                  {meta.classTimeStatus}
+                                </span>
+                              </div>
+                              <span className="truncate text-xs font-semibold leading-tight text-ink">
+                                {meta.courseName}
                               </span>
-                            )}
-                            {showDetail && (
-                              <span className="truncate text-[11px] leading-tight text-muted">
-                                {meta}
-                              </span>
-                            )}
-                          </button>
+                              <div className="flex items-center gap-1 overflow-hidden">
+                                <span className="truncate rounded-sm border border-border bg-surface px-1.5 py-0.5 text-[10px] font-medium text-ink">
+                                  {meta.classGroup}
+                                </span>
+                                <span className="shrink-0 rounded-sm bg-surface/90 px-1.5 py-0.5 text-[10px] font-medium text-ink">
+                                  Sesi {meta.sessionNumber}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between gap-1 pt-0.5">
+                              {showTime ? (
+                                <span className="truncate text-[11px] leading-tight text-muted tabular-nums">
+                                  {range} WIB
+                                </span>
+                              ) : (
+                                <span />
+                              )}
+                              <button
+                                type="button"
+                                onClick={openPopover(item)}
+                                aria-haspopup="dialog"
+                                aria-expanded={active}
+                                aria-label={`${room.code}, Jadwal Siadin ${range} WIB: ${meta.courseCode}, ${meta.courseName}, ${meta.classGroup}, Sesi ${meta.sessionNumber}, ${meta.classTimeStatus}. Detil`}
+                                className="inline-flex min-h-7 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-primary/30 bg-surface px-2 py-0.5 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                              >
+                                Detil
+                              </button>
+                            </div>
+                          </div>
                         );
                       }
 
@@ -235,33 +266,45 @@ export function FloorTimeline({
                         const active = itemKey(item) === activeKey;
 
                         return (
-                          <button
+                          <div
                             key={`reservasi-${reservation.id}`}
-                            type="button"
-                            onClick={openPopover(item)}
-                            aria-haspopup="dialog"
-                            aria-expanded={active}
-                            aria-label={`${room.code}, reservasi ${range} WIB oleh ${reservation.bookerName}. Lihat detail`}
+                            data-timeline-card
                             title={`${reservation.bookerName} (${range} WIB) - ${reservation.purpose}`}
                             style={{ left, width }}
-                            className={`absolute inset-y-1.5 z-10 flex cursor-pointer flex-col justify-center overflow-hidden rounded-md border border-primary/25 border-l-[3px] border-l-primary bg-primary-soft px-2.5 py-1 text-left transition-colors hover:bg-primary-tint ${
+                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-primary/25 bg-primary-soft px-2.5 py-1.5 text-left ${
                               active ? activeRing : ""
                             }`}
                           >
-                            <span className="truncate text-xs font-semibold leading-tight text-ink">
-                              {reservation.bookerName}
-                            </span>
-                            {showTime && (
-                              <span className="truncate text-[11px] leading-tight text-muted tabular-nums">
-                                {range} WIB
+                            <div className="flex min-w-0 flex-col gap-0.5">
+                              <span className="truncate text-xs font-semibold leading-tight text-ink">
+                                {reservation.bookerName}
                               </span>
-                            )}
-                            {showDetail && (
-                              <span className="truncate text-[11px] leading-tight text-muted">
-                                {reservation.purpose}
-                              </span>
-                            )}
-                          </button>
+                              {showDetail && (
+                                <span className="truncate text-[11px] leading-tight text-muted">
+                                  {reservation.purpose}
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex items-center justify-between gap-1 pt-0.5">
+                              {showTime ? (
+                                <span className="truncate text-[11px] leading-tight text-muted tabular-nums">
+                                  {range} WIB
+                                </span>
+                              ) : (
+                                <span />
+                              )}
+                              <button
+                                type="button"
+                                onClick={openPopover(item)}
+                                aria-haspopup="dialog"
+                                aria-expanded={active}
+                                aria-label={`${room.code}, reservasi ${range} WIB oleh ${reservation.bookerName}. Detil`}
+                                className="inline-flex min-h-7 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-primary/30 bg-surface px-2 py-0.5 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                              >
+                                Detil
+                              </button>
+                            </div>
+                          </div>
                         );
                       }
 

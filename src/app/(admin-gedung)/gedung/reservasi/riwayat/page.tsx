@@ -1,14 +1,35 @@
 import type { Metadata } from "next";
+import { SegmentedNav } from "@/components/ui/SegmentedNav";
 import { requireRole } from "@/lib/auth/requireRole";
-import { RESERVATION_TAB_LINKS } from "@/modules/admin-gedung/reservation-tabs";
+import { resolveAdminGedungFacilityView } from "@/modules/admin-gedung/reservationScope";
+import { ADMIN_GEDUNG_ROUTES } from "@/modules/admin-gedung/routes";
 import { getReservationCandidates } from "@/shared/reservation-management/getReservationRequests";
 import { ReservationManagement } from "@/shared/reservation-management/ReservationManagement";
 
 export const metadata: Metadata = { title: "Riwayat Reservasi" };
 
-export default async function Page() {
-  const user = await requireRole(["admin_fakultas"]);
-  const candidates = await getReservationCandidates({ fakultasId: user.fakultasId });
+export default async function Page({ searchParams }: PageProps<"/gedung/reservasi/riwayat">) {
+  const user = await requireRole(["admin_gedung"]);
+  const raw = await searchParams;
+  const { scope, tipe, hasSwitcher } = await resolveAdminGedungFacilityView(user, raw.tipe);
+  const candidates = await getReservationCandidates(scope, tipe);
 
-  return <ReservationManagement tipe="ruangan" tab="riwayat" links={RESERVATION_TAB_LINKS} {...candidates} />;
+  return (
+    <ReservationManagement
+      tipe={tipe}
+      tab="riwayat"
+      leading={
+        hasSwitcher ? (
+          <SegmentedNav
+            label="Pilih fasilitas"
+            items={[
+              { href: `${ADMIN_GEDUNG_ROUTES.reservationHistory}?tipe=ruangan`, label: "Ruangan", active: tipe === "ruangan" },
+              { href: `${ADMIN_GEDUNG_ROUTES.reservationHistory}?tipe=gor`, label: "GOR", active: tipe === "gor" },
+            ]}
+          />
+        ) : undefined
+      }
+      {...candidates}
+    />
+  );
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
@@ -47,6 +48,10 @@ export interface ReservationTableProps {
    * the Sopir and Uang cards, and the vehicle report lists the drivers.
    */
   staff?: Staff[];
+  /** Controls placed on the left of the header row above the card, e.g. Ruangan / Kendaraan / GOR tabs. */
+  headerLeading?: React.ReactNode;
+  /** Additional controls placed on the right of the header row above the card, e.g. a faculty filter. */
+  headerToolbar?: React.ReactNode;
 }
 
 const TH = `${TABLE_HEAD_CELL} text-left`;
@@ -66,7 +71,16 @@ const EMPTY_TEXT: Record<ReservationTab, string> = {
 };
 
 /** Reservations table for both tabs: approval actions on "persetujuan", status on "riwayat". */
-export function ReservationTable({ tipe, tab, reservations: seeded, roomCodes, buildingNames, staff }: ReservationTableProps) {
+export function ReservationTable({
+  tipe,
+  tab,
+  reservations: seeded,
+  roomCodes,
+  buildingNames,
+  staff,
+  headerLeading,
+  headerToolbar,
+}: ReservationTableProps) {
   const store = useMockReservations();
   // Decisions and hard copy flags this browser could not store still apply until the page reloads.
   const [unsaved, setUnsaved] = useState<Record<string, MockDecision>>({});
@@ -189,31 +203,46 @@ export function ReservationTable({ tipe, tab, reservations: seeded, roomCodes, b
   const renderActions = (reservation: ReservationRequest) =>
     isApproval ? renderApprovalActions(reservation) : renderHistoryAction(reservation);
 
-  return (
-    <Card className="flex flex-col gap-6 p-4">
-      {/* Read out to screen readers only; the row leaving the list shows the result. */}
-      <p role="status" className="sr-only">
-        {notice}
-      </p>
+  const exportActions =
+    !isApproval && reservations.length > 0 ? (
+      <div className="flex flex-wrap items-center gap-2">
+        <ExportHistoryButtons
+          tipe={tipe}
+          title={`Riwayat Reservasi ${RESERVATION_TYPE_LABEL[tipe]}`}
+          columns={exportColumnsForType(tipe)}
+          rows={reservations.map((reservation) => mapAdminRequestToRow(reservation, tipe))}
+          dateItems={reservations}
+        />
+        {vehicleCrew && (
+          <Button variant="primary-outline" onClick={exportReport}>
+            Ekspor Laporan
+          </Button>
+        )}
+      </div>
+    ) : null;
 
-      {!isApproval && reservations.length > 0 && (
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <ExportHistoryButtons
-            tipe={tipe}
-            title={`Riwayat Reservasi ${RESERVATION_TYPE_LABEL[tipe]}`}
-            columns={exportColumnsForType(tipe)}
-            rows={reservations.map((reservation) => mapAdminRequestToRow(reservation, tipe))}
-            dateItems={reservations}
-          />
-          {vehicleCrew && (
-            <Button variant="primary-outline" onClick={exportReport}>
-              Ekspor Laporan
-            </Button>
+  const hasHeader = Boolean(headerLeading || headerToolbar || exportActions);
+
+  return (
+    <div className="flex flex-col gap-4">
+      {hasHeader && (
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          {headerLeading}
+          {(exportActions || headerToolbar) && (
+            <div className="flex flex-wrap items-center gap-2 sm:justify-end lg:ml-auto">
+              {headerToolbar}
+              {exportActions}
+            </div>
           )}
         </div>
       )}
+      <Card className="flex flex-col gap-6 p-4">
+        {/* Read out to screen readers only; the row leaving the list shows the result. */}
+        <p role="status" className="sr-only">
+          {notice}
+        </p>
 
-      {reservations.length === 0 ? (
+        {reservations.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted">{EMPTY_TEXT[tab]}</p>
       ) : (
         <>
@@ -240,7 +269,18 @@ export function ReservationTable({ tipe, tab, reservations: seeded, roomCodes, b
               {paging.items.map((reservation) => (
                 <tr key={reservation.id} className={TABLE_ROW}>
                   <td className={`${TD} whitespace-nowrap`}>{reservationDateShort(reservation)}</td>
-                  <td className={TD}>{reservation.borrowerName}</td>
+                  <td className={TD}>
+                    <div className="flex flex-col gap-1">
+                      <span>{reservation.borrowerName}</span>
+                      {reservation.isCrossFaculty && (
+                        <div>
+                          <Badge tone="warning" size="sm">
+                            {reservation.borrowerFakultasName ? `Lintas Fakultas (${reservation.borrowerFakultasName})` : "Lintas Fakultas"}
+                          </Badge>
+                        </div>
+                      )}
+                    </div>
+                  </td>
                   {columns.map((column) => (
                     <td key={column.header} className={column.nowrap ? `${TD} whitespace-nowrap` : TD}>
                       {column.cell(reservation)}
@@ -298,7 +338,14 @@ export function ReservationTable({ tipe, tab, reservations: seeded, roomCodes, b
               )}
               <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
                 <dt className="text-primary">Pemesan</dt>
-                <dd className="break-words">{reservation.borrowerName}</dd>
+                <dd className="flex flex-wrap items-center gap-1.5 break-words">
+                  <span>{reservation.borrowerName}</span>
+                  {reservation.isCrossFaculty && (
+                    <Badge tone="warning" size="sm">
+                      Lintas Fakultas
+                    </Badge>
+                  )}
+                </dd>
                 {columns.map((column) => (
                   <div key={column.header} className="contents">
                     <dt className="text-primary">{column.header}</dt>
@@ -369,6 +416,7 @@ export function ReservationTable({ tipe, tab, reservations: seeded, roomCodes, b
           }}
         />
       )}
-    </Card>
+      </Card>
+    </div>
   );
 }

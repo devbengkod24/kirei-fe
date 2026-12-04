@@ -45,4 +45,19 @@ describe("createReservation with the demo store", () => {
     await createReservation(request("menunggu_persetujuan"), { ...listing, approved: false });
     expect(parseState(window.localStorage.getItem(MOCK_RESERVATIONS_KEY)).created[0].status).toBe("menunggu_persetujuan");
   });
+
+  it("keeps multi-slot room bookings inside one stored reservation", async () => {
+    const slots = [
+      { roomName: "H.5.1", startsAt: "2026-11-20T00:00:00.000Z", endsAt: "2026-11-20T01:40:00.000Z" },
+      { roomName: "H.5.2", startsAt: "2026-11-20T02:00:00.000Z", endsAt: "2026-11-20T03:40:00.000Z" },
+    ];
+    await createReservation(request("menunggu_persetujuan"), {
+      ...listing,
+      unitName: "H.5.1, H.5.2",
+      slots,
+    });
+    const state = parseState(window.localStorage.getItem(MOCK_RESERVATIONS_KEY));
+    expect(state.created).toHaveLength(1);
+    expect(state.created[0].slots).toEqual(slots);
+  });
 });

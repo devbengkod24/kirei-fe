@@ -1,4 +1,5 @@
 import { toWibDateKey, wibToIso } from "@/lib/date";
+import { deriveClassTimeStatus, deriveSessionNumber } from "@/shared/room-grid/scheduleMeta";
 import type { Building, UnitBooking } from "@/types/facility";
 import type { LecturerSchedule } from "@/types/schedule";
 
@@ -22,11 +23,11 @@ export function lecturerScheduleBookings(
   const bookings: UnitBooking[] = [];
 
   for (const schedule of schedules) {
+    const facultyBuildings = buildings.filter((building) => building.fakultasId === schedule.fakultasId);
     const roomIds = new Map(
-      buildings
-        .filter((building) => building.fakultasId === schedule.fakultasId)
-        .flatMap((building) => building.floors.flatMap((floor) => floor.rooms.map((room) => [room.code, room.id] as const))),
+      facultyBuildings.flatMap((building) => building.floors.flatMap((floor) => floor.rooms.map((room) => [room.code, room.id] as const))),
     );
+    const fakultasName = facultyBuildings.find((building) => building.fakultasName)?.fakultasName ?? undefined;
     // "YYYY-MM-DD" strings compare in calendar order
     let dateKey = schedule.semester.startDate > fromDateKey ? schedule.semester.startDate : fromDateKey;
 
@@ -40,6 +41,18 @@ export function lecturerScheduleBookings(
           startsAt: wibToIso(dateKey, entry.startTime),
           endsAt: wibToIso(dateKey, entry.endTime),
           label: `jadwal kuliah ${entry.courseName}`,
+          courseCode: entry.courseCode,
+          courseName: entry.courseName,
+          classGroup: entry.classGroup,
+          lecturerName: entry.lecturerName,
+          sessionNumber: entry.sessionNumber ?? deriveSessionNumber(entry.startTime),
+          classTimeStatus: entry.classTimeStatus ?? deriveClassTimeStatus(entry.startTime),
+          sksCount: entry.sksCount,
+          fakultasName,
+          studyProgram: entry.studyProgram,
+          lecturerId: entry.lecturerId,
+          lecturerPhone: entry.lecturerPhone,
+          scheduleId: entry.scheduleId,
         });
       }
       dateKey = toWibDateKey(Date.parse(wibToIso(dateKey, "12:00")) + DAY_MS);

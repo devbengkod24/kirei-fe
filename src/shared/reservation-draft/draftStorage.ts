@@ -25,6 +25,7 @@ const storedDraftSchema = z.object({
   unitName: z.string(),
   /** Rooms only: the building, so the admin sees it once the draft is sent. */
   buildingName: z.string().optional(),
+  slots: z.array(z.object({ roomName: z.string(), startsAt: z.string(), endsAt: z.string() })).optional(),
   purpose: z.string(),
   /** ISO 8601 (UTC) */
   savedAt: z.string(),

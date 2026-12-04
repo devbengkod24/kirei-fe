@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
 import { Pagination } from "@/components/ui/Pagination";
-import { Popover } from "@/components/ui/Popover";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { usePagination } from "@/hooks/usePagination";
 import { formatRelativeDayWIB, formatTimeWIB } from "@/lib/date";
@@ -23,9 +23,6 @@ export interface UserReportListProps {
   /** ISO time the list was loaded, so "Hari ini" matches the server's day. */
   loadedAt: string;
 }
-
-export const FILTER_BUTTON =
-  "flex min-h-11 items-center gap-1 rounded-md bg-primary px-4 text-xs font-medium text-on-primary hover:bg-primary-hover";
 
 const TH = `${TABLE_HEAD_CELL} text-left`;
 const TD = TABLE_CELL;
@@ -65,22 +62,11 @@ export function UserReportList({ reports: serverReports, loadedAt }: UserReportL
           <Button variant="primary-outline" onClick={() => setShowingQr(true)}>
             Generate QR Pengaduan
           </Button>
-          <Popover
+          <FilterPopoverButton
             open={filterOpen}
             onOpenChange={setFilterOpen}
             label="Filter laporan"
-            triggerClassName={FILTER_BUTTON}
-            trigger={
-              <>
-                <Image src="/icons/admin/filter.svg" alt="" width={14} height={14} />
-                Filter{filtered && <span className="sr-only"> (aktif)</span>}
-                {filtered && (
-                  <span aria-hidden="true" className="ml-1 rounded-sm bg-surface px-1 text-[10px] text-primary">
-                    aktif
-                  </span>
-                )}
-              </>
-            }
+            active={filtered}
           >
             <ReportFilterForm
               value={filter}
@@ -90,7 +76,7 @@ export function UserReportList({ reports: serverReports, loadedAt }: UserReportL
                 setFilterOpen(false);
               }}
             />
-          </Popover>
+          </FilterPopoverButton>
         </div>
       </div>
 

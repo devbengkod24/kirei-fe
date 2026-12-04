@@ -1,5 +1,5 @@
 /** Accounts admin universitas manages in Kelola Pengguna. Values follow the API roles. */
-export type ManagedRole = "organisasi" | "dosen" | "admin_fakultas" | "operator";
+export type ManagedRole = "organisasi" | "dosen" | "admin_gedung" | "operator";
 
 /** Where an operator works: one floor in one building. */
 export interface FloorAssignment {
@@ -17,8 +17,8 @@ export interface ManagedUser {
   fakultasId: string | null;
   /** Dosen only: the staff number. */
   npp?: string;
-  /** Admin gedung (`admin_fakultas`) only: the building it manages. */
-  buildingId?: string;
+  /** Admin gedung (`admin_gedung`) only: the building and/or GOR ids this account manages. */
+  buildingIds?: string[];
   /** Operator only. */
   floor?: FloorAssignment;
   /** An inactive account cannot sign in. This is an admin decision, not a penalty. */

@@ -124,19 +124,19 @@ Semua URL berawalan `/gedung`. Halamannya ditulis di `shared/` karena Admin Univ
 
 ```
 src/app/(admin-gedung)/layout.tsx            → AdminGedungShell (menu + avatar dalam Suspense)
-src/app/(admin-gedung)/gedung/*/page.tsx   → requireRole(["admin_fakultas"]) lalu loader shared dengan scope { fakultasId }
+src/app/(admin-gedung)/gedung/*/page.tsx   → requireRole(["admin_gedung"]) lalu loader shared dengan adminScopeForUser(user)
 src/app/(admin-gedung)/gedung/*/loading.tsx→ satu loading per halaman (cacheComponents butuh Suspense per segmen)
-src/modules/admin-gedung/                    → routes.ts, nav.ts, shell, link tab reservasi
-src/modules/admin-gedung/lecturer-schedule/  → Kelola Jadwal: timeline jadwal per lantai, dialog Import Jadwal (pilihan PDF atau CSV; PDF dibaca server) dengan parser CSV (lib/csv.ts + Zod per baris), server action simpan
+src/modules/admin-gedung/                    → routes.ts, nav.ts, shell, reservationScope.ts
+src/modules/admin-gedung/lecturer-schedule/  → Kelola Jadwal: timeline jadwal per lantai, dialog Import Jadwal (PDF atau CSV SKS)
 src/shared/floor-timeline/                     → timeline ruangan ala editor video (FloorTimeline, slots, kartu detail), dipakai operator dan Kelola Jadwal
 src/shared/layout/RoleShell.tsx                → shell + menu ikon, dipakai semua role
-src/shared/admin-dashboard/                    → dashboard admin (stat, grafik mingguan, reservasi hari ini, laporan)
-src/shared/rooms/                              → Kelola Ruangan + dialog edit (termasuk foto ruangan, roomPhoto.ts)
-src/shared/reservation-form/                   → Reservasi Internal memakai RoomReservationForm yang sama dengan peminjam (mode="internal", scope fakultas); mode diatur di bookingMode.ts
-src/shared/reservation-management/             → Kelola Reservasi: tab Persetujuan/Riwayat sebagai URL, prop tipe
+src/shared/admin-dashboard/                    → komponen dashboard bersama (TypeSummaryCard, ReservationTrendCard, IncomingRequestsCard, TodayReservationsCard, UserActivityCard, LatestReportsCard)
+src/shared/rooms/                              → Kelola Ruangan + dialog tambah/edit ruangan (termasuk penguncian BIUM Gedung E)
+src/shared/reservation-form/                   → Reservasi Internal memakai form yang sama dengan peminjam (mode="internal", scope gedung/GOR)
+src/shared/reservation-management/             → Kelola Reservasi: tab Persetujuan/Riwayat sebagai URL, prop tipe, badge Lintas Fakultas
 src/shared/reports/, src/shared/announcements/ → daftar + filter (logika filter murni, ada tes)
 src/shared/profile/                            → profil + ubah kata sandi
-src/shared/admin-scope.ts                      → tipe AdminScope { fakultasId } yang dikirim ke loader
+src/shared/admin-scope.ts                      → tipe AdminScope { buildingIds, fakultasId } dan helper adminScopeForUser / matchesAdminScope
 ```
 
 ### Admin Universitas
@@ -144,11 +144,12 @@ src/shared/admin-scope.ts                      → tipe AdminScope { fakultasId 
 Semua URL berawalan `/admin`. Satu sidebar; fitur yang sama untuk ruangan, kendaraan, dan GOR memilih tipe lewat tab di atas halaman (`TypeTabs`, dipasang di `layout.tsx` fitur itu). Tipe dibawa di segmen `[tipe]`.
 
 ```
-src/app/(admin-universitas)/layout.tsx              → AdminUniversitasShell (requireRole di avatar, seperti admin fakultas)
+src/app/(admin-universitas)/layout.tsx              → AdminUniversitasShell (requireRole di avatar, seperti admin gedung)
 src/app/(admin-universitas)/admin/**/[tipe]/page.tsx → generateStaticParams = reservationTypeParams, tipe dibaca parseReservationTypeParam (404 bila tidak dikenal)
+src/app/(admin-universitas)/admin/gedung/page.tsx   → Kelola Gedung (/admin/gedung) untuk CRUD gedung dan GOR baru
 src/app/(admin-universitas)/admin/{reservasi-internal,reservasi}/layout.tsx → TypeTabs di atas halaman
-src/modules/admin-universitas/                      → routes.ts (pembuat URL per tipe), nav.ts, shell, TypeTabs
-src/modules/admin-universitas/dashboard/            → dashboard gabungan: ringkasan per tipe, grafik dengan pilihan tipe, reservasi hari ini berkolom Tipe
+src/modules/admin-universitas/                      → routes.ts, nav.ts, shell, TypeTabs, buildings/, users/, staff/, vehicles/, dashboard/
+src/modules/admin-universitas/dashboard/            → dashboard gabungan memakai komponen TypeSummaryCard & ReservationTrendCard dari shared/admin-dashboard/
 src/shared/fakultas-filter/                         → FakultasFilter (?fakultas= di URL), fakultasScopeFromSearchParams, getFakultasOptions
 src/shared/reservation/reservationTypeParam.ts      → helper segmen [tipe]
 ```

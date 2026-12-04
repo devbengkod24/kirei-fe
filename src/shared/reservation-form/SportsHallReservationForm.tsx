@@ -4,12 +4,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { SelectInput } from "@/components/form/Field";
+import { FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
 import { Card } from "@/components/ui/Card";
 import {
   SPORTS_HALL_BOOKING_DAYS,
   SPORTS_HALL_MAX_MINUTES,
 } from "@/config/reservation";
 import { addDaysToKey, formatDateLongWIB, toWibDateKey, wibToIso } from "@/lib/date";
+import { isGorBuilding } from "@/shared/facilities/buildingKind";
+import { useStoredBuildings } from "@/shared/live-data/useLiveFacilities";
 import type { SportsHall, UnitBooking } from "@/types/facility";
 import { toSportsHallReservationRequest } from "./createReservation";
 import { BOOKING_MODES, type BookingMode } from "./bookingMode";
@@ -42,10 +46,14 @@ import { useMockReservations } from "@/shared/reservation-store/useMockReservati
 
 export interface SportsHallReservationFormProps {
   hall: SportsHall;
+  /** Optional list of selectable GOR units; when >1 is offered, renders a GOR picker. */
+  halls?: SportsHall[];
+  /** Unscoped forms merge newly added GOR facilities saved in Kelola Gedung live browser storage. */
+  allowLiveHalls?: boolean;
   bookings: UnitBooking[];
   /** ISO 8601 server time */
   now: string;
-  requester: { name: string };
+  requester: { name: string; fakultasId?: string | null };
   /**
    * The signed-in user. When set, a sent request is kept in the demo store: waiting for approval,
    * or approved right away in a mode that needs none (Reservasi Internal).
@@ -80,11 +88,11 @@ const LEGEND = [
 ] as const;
 
 const ERROR = "text-[11px] text-danger";
-const WEEK_ARROW =
-  "flex size-9 shrink-0 items-center justify-center rounded-md hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent";
 
 export function SportsHallReservationForm({
   hall,
+  halls: serverHalls,
+  allowLiveHalls = false,
   bookings: serverBookings,
   now,
   requester,
@@ -93,6 +101,29 @@ export function SportsHallReservationForm({
   links,
 }: SportsHallReservationFormProps) {
   const { withLetter, withDraft, needsApproval, requesterLabel, submittedText, minDaysAhead } = BOOKING_MODES[mode];
+  const storedBuildings = useStoredBuildings();
+  const availableHalls = useMemo(() => {
+    const base = serverHalls && serverHalls.length > 0 ? serverHalls : [hall];
+    if (!allowLiveHalls || !storedBuildings) return base;
+    const baseIds = new Set(base.map((item) => item.id));
+    const storedById = new Map(storedBuildings.map((item) => [item.id, item]));
+    const updatedBase = base
+      .filter((item) => storedById.get(item.id)?.isActive !== false)
+      .map((item) => {
+        const live = storedById.get(item.id);
+        return live ? { ...item, name: live.name } : item;
+      });
+    const template = base[0] ?? hall;
+    const addedGors: SportsHall[] = storedBuildings
+      .filter((item) => isGorBuilding(item) && item.isActive !== false && !baseIds.has(item.id))
+      .map((item) => ({ ...template, id: item.id, name: item.name }));
+    const merged = [...updatedBase, ...addedGors];
+    return merged.length > 0 ? merged : base;
+  }, [serverHalls, hall, allowLiveHalls, storedBuildings]);
+
+  const [selectedHallId, setSelectedHallId] = useState<string>(() => availableHalls[0]?.id ?? hall.id);
+  const activeHall = availableHalls.find((item) => item.id === selectedHallId) ?? availableHalls[0] ?? hall;
+
   const nowDate = useMemo(() => new Date(now), [now]);
   const todayKey = toWibDateKey(nowDate);
   // Ormawa and UKM skip today and tomorrow; the last bookable day stays the same for everyone.
@@ -101,13 +132,18 @@ export function SportsHallReservationForm({
     () => upcomingDays(firstKey, SPORTS_HALL_BOOKING_DAYS - minDaysAhead),
     [firstKey, minDaysAhead],
   );
+  const daysPerWeek = 7;
+  const totalWeeks = Math.max(1, Math.ceil(days.length / daysPerWeek));
+  const [weekIndex, setWeekIndex] = useState(0);
+  const activeWeekIndex = Math.min(weekIndex, totalWeeks - 1);
+  const visibleDays = days.slice(activeWeekIndex * daysPerWeek, (activeWeekIndex + 1) * daysPerWeek);
   const slots = useMemo(
-    () => buildSlots(hall.openTime, hall.closeTime, hall.slotMinutes),
-    [hall],
+    () => buildSlots(activeHall.openTime, activeHall.closeTime, activeHall.slotMinutes),
+    [activeHall],
   );
   const maxSlots = Math.max(
     1,
-    Math.floor(SPORTS_HALL_MAX_MINUTES / hall.slotMinutes),
+    Math.floor(SPORTS_HALL_MAX_MINUTES / activeHall.slotMinutes),
   );
 
   const schema = useMemo(
@@ -119,12 +155,12 @@ export function SportsHallReservationForm({
       date: firstKey,
       startTime: "",
       endTime: "",
-      activity: hall.activities[0] ?? "",
+      activity: activeHall.activities[0] ?? "",
       notes: "",
       letter: null,
       intent: "submit",
     }),
-    [firstKey, hall.activities],
+    [firstKey, activeHall.activities],
   );
 
   const form = useForm<
@@ -144,30 +180,30 @@ export function SportsHallReservationForm({
   });
 
   const [selection, setSelection] = useState<SlotSelection | null>(null);
-  const [week, setWeek] = useState(0);
-  const lastWeek = Math.max(0, Math.ceil(days.length / 7) - 1);
-  const weekDays = days.slice(week * 7, week * 7 + 7);
   const flow = useReservationSubmit(form, {
     defaults,
-    toRequest: (values) => toSportsHallReservationRequest(values, hall.id),
+    toRequest: (values) => toSportsHallReservationRequest(values, activeHall.id),
     fieldMap: SPORTS_HALL_RESERVATION_FIELD_MAP,
-    onReset: () => {
-      setSelection(null);
-      setWeek(0);
-    },
+    onReset: () => setSelection(null),
     toDraft: (values) => ({
-      unitName: hall.name,
+      unitName: activeHall.name,
+      buildingName: activeHall.name,
       purpose: values.notes ? `${values.activity}: ${values.notes}` : values.activity,
+      borrowerFakultasId: requester.fakultasId ?? null,
+      isCrossFaculty: requester.fakultasId != null,
     }),
     owner,
     approvedOnSubmit: !needsApproval,
   });
 
-  // Requests sent in this browser (demo store) take their slots too, until kirei-api serves availability.
+  // Requests sent in this browser (demo store) take their slots on this specific GOR too.
   const store = useMockReservations();
   const bookings = useMemo(
-    () => [...serverBookings, ...heldBookings(store, "gor", new Map([[hall.name, hall.id]]))],
-    [serverBookings, store, hall.name, hall.id],
+    () => [
+      ...serverBookings.filter((item) => item.unitId === activeHall.id),
+      ...heldBookings(store, "gor", new Map([[activeHall.name, activeHall.id]])),
+    ],
+    [serverBookings, store, activeHall.name, activeHall.id],
   );
   const statuses = slots.map((slot) =>
     slotStatus(date, slot, bookings, nowDate),
@@ -181,6 +217,15 @@ export function SportsHallReservationForm({
     };
     setValue("startTime", next ? slots[next.from].start : "", validate);
     setValue("endTime", next ? slots[next.to].end : "", validate);
+  };
+
+  const chooseHall = (nextHallId: string) => {
+    setSelectedHallId(nextHallId);
+    applySelection(null);
+    const nextHall = availableHalls.find((item) => item.id === nextHallId);
+    if (nextHall && !nextHall.activities.includes(activity)) {
+      setValue("activity", nextHall.activities[0] ?? "");
+    }
   };
 
   const chooseDay = (dateKey: string) => {
@@ -199,27 +244,49 @@ export function SportsHallReservationForm({
         className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start"
       >
         <Card className="flex flex-col gap-3 p-3 lg:col-start-1 lg:row-start-1">
-          <ReservationSteps
-            steps={
-              withLetter ? STEPS_BY_TYPE.gor : STEPS_BY_TYPE.gor.slice(0, 3)
-            }
-          />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <ReservationSteps
+              steps={
+                withLetter ? STEPS_BY_TYPE.gor : STEPS_BY_TYPE.gor.slice(0, 3)
+              }
+            />
+            {availableHalls.length > 1 ? (
+              <FilterField label="Lokasi GOR :" htmlFor="reservation-gor">
+                <SelectInput
+                  id="reservation-gor"
+                  value={activeHall.id}
+                  onChange={(event) => chooseHall(event.target.value)}
+                  className={`${FILTER_SELECT_CLASS} cursor-pointer`}
+                >
+                  {availableHalls.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </SelectInput>
+              </FilterField>
+            ) : (
+              <span className="rounded-md bg-page px-2.5 py-1 text-xs font-medium text-muted">{activeHall.name}</span>
+            )}
+          </div>
           <hr className="border-border" />
 
           <fieldset>
             <legend className="sr-only">Tanggal reservasi</legend>
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 lg:px-8">
               <button
                 type="button"
-                onClick={() => setWeek(week - 1)}
-                disabled={week === 0}
                 aria-label="Minggu sebelumnya"
-                className={WEEK_ARROW}
+                disabled={activeWeekIndex === 0}
+                onClick={() => setWeekIndex((current) => Math.max(0, current - 1))}
+                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <Image src="/icons/page-prev.svg" alt="" width={20} height={20} />
+                <span aria-hidden="true" className="text-lg font-bold leading-none">
+                  &lsaquo;
+                </span>
               </button>
-              <div className="grid flex-1 grid-cols-7 sm:gap-2 lg:px-8">
-                {weekDays.map((day) => {
+              <div className="grid min-w-0 flex-1 grid-cols-7 gap-1 sm:gap-2">
+                {visibleDays.map((day) => {
                   const active = day.dateKey === date;
                   return (
                     <button
@@ -230,7 +297,7 @@ export function SportsHallReservationForm({
                         wibToIso(day.dateKey, "12:00"),
                       )}
                       onClick={() => chooseDay(day.dateKey)}
-                      className={`flex min-h-16 flex-col items-center justify-center rounded-md py-2 ${
+                      className={`flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-md py-2 ${
                         active
                           ? "bg-primary text-on-primary"
                           : "text-ink hover:bg-primary-soft"
@@ -241,7 +308,7 @@ export function SportsHallReservationForm({
                       >
                         {day.weekday}
                       </span>
-                      <span className="text-xl leading-7 font-extrabold">
+                      <span className="text-base leading-7 font-extrabold sm:text-xl">
                         {day.day}
                       </span>
                     </button>
@@ -250,12 +317,16 @@ export function SportsHallReservationForm({
               </div>
               <button
                 type="button"
-                onClick={() => setWeek(week + 1)}
-                disabled={week === lastWeek}
                 aria-label="Minggu berikutnya"
-                className={WEEK_ARROW}
+                disabled={activeWeekIndex >= totalWeeks - 1}
+                onClick={() =>
+                  setWeekIndex((current) => Math.min(totalWeeks - 1, current + 1))
+                }
+                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <Image src="/icons/page-next.svg" alt="" width={20} height={20} />
+                <span aria-hidden="true" className="text-lg font-bold leading-none">
+                  &rsaquo;
+                </span>
               </button>
             </div>
           </fieldset>
@@ -384,7 +455,7 @@ export function SportsHallReservationForm({
                   className="min-h-11 w-full min-w-0 appearance-none rounded-sm bg-primary-soft py-1 pr-7 pl-2 text-center text-[11px] font-medium text-primary hover:bg-primary-tint lg:min-h-8"
                   {...register("activity")}
                 >
-                  {hall.activities.map((option) => (
+                  {activeHall.activities.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
@@ -453,7 +524,7 @@ export function SportsHallReservationForm({
             open={flow.dialogOpen}
             onClose={flow.close}
             title="Detail Pemesanan"
-            subject={`Reservasi ${hall.name}`}
+            subject={`Reservasi ${activeHall.name}`}
             approver={null}
             submitting={formState.isSubmitting}
             onSubmit={flow.submit}
@@ -474,7 +545,7 @@ export function SportsHallReservationForm({
                   iconSrc: "/icons/building-solid.svg",
                   iconWidth: 13,
                   iconHeight: 15,
-                  label: hall.name,
+                  label: activeHall.name,
                 },
               ]}
             />

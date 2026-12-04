@@ -5,28 +5,27 @@ import { Field, INPUT_CLASS, SelectInput } from "@/components/form/Field";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import type { Building, Room, RoomManagedBy, RoomType } from "@/types/room";
-import { managedByLabel, ROOM_TYPE_LABEL, roomManagedBy } from "./room-labels";
-import { RoomPhotoField, RoomStatusField } from "./RoomFormFields";
-import type { RoomPhotoChange } from "./roomPhoto";
+import { isUniversityLockedBuilding, managedByLabel, ROOM_TYPE_LABEL, roomManagedBy } from "./room-labels";
+import { RoomStatusField } from "./RoomFormFields";
 
 export interface EditRoomDialogProps {
   room: Room;
   buildings: Building[];
-  /** Admin universitas only: shows "Dikelola oleh" and lets it be changed. Admin gedung does not see it. */
+  /** Admin universitas only: shows "Dikelola oleh" and lets it be changed (except BIUM-locked Gedung E). */
   canChangeManager: boolean;
   /** Codes of the other rooms, to reject duplicates before the API does. */
   takenCodes: string[];
   onClose: () => void;
-  onSave: (room: Room, photo: RoomPhotoChange) => void;
+  onSave: (room: Room) => void;
 }
 
 /** Mounted only while open, so the form always starts from the selected room. */
 export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, onClose, onSave }: EditRoomDialogProps) {
   const [draft, setDraft] = useState(room);
   const [error, setError] = useState<string>();
-  const [photo, setPhoto] = useState<RoomPhotoChange>({ kind: "keep" });
 
   const draftBuilding = buildings.find((building) => building.id === draft.buildingId);
+  const lockedToUniversity = isUniversityLockedBuilding(draftBuilding);
   const managedBy = roomManagedBy(draft, draftBuilding);
 
   const submit = (event: React.FormEvent) => {
@@ -34,9 +33,8 @@ export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, 
     const code = draft.code.trim();
     if (!code) return setError("Nama ruangan wajib diisi.");
     if (takenCodes.includes(code)) return setError(`Ruangan ${code} sudah ada.`);
-    // TODO: PATCH the room through the orval client (multipart when the photo changes) and map 422
-    // errors with lib/api/form-errors.
-    onSave({ ...draft, code }, photo);
+    // TODO: PATCH the room through the orval client and map 422 errors with lib/api/form-errors.
+    onSave({ ...draft, code, ...(lockedToUniversity ? { managedBy: "universitas" } : {}) });
   };
 
   return (
@@ -56,7 +54,6 @@ export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, 
       }
     >
       <form id="edit-room-form" onSubmit={submit} noValidate className="flex flex-col gap-3">
-        <RoomPhotoField savedUrl={room.photoUrl} photo={photo} onChange={setPhoto} alt={`Foto ${draft.code}`} />
         <Field label="Nama Ruangan" htmlFor="room-code" error={error}>
           <input
             id="room-code"
@@ -95,18 +92,27 @@ export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, 
           </Field>
         </div>
         <p className="-mt-2 text-[11px] text-muted">Gedung tidak bisa diubah.</p>
-        {canChangeManager && (
-          <Field label="Dikelola oleh" htmlFor="room-manager">
-            <SelectInput
-              id="room-manager"
-              value={managedBy}
-              onChange={(event) => setDraft({ ...draft, managedBy: event.target.value as RoomManagedBy })}
-            >
-              <option value="gedung">{managedByLabel("gedung", draftBuilding?.name ?? "gedung")}</option>
-              <option value="universitas">{managedByLabel("universitas", "")}</option>
-            </SelectInput>
-          </Field>
-        )}
+        {canChangeManager &&
+          (lockedToUniversity ? (
+            <div className="flex flex-col gap-1 rounded-md border border-border bg-page p-3">
+              <p className="text-xs font-medium text-primary">Dikelola oleh</p>
+              <p className="text-sm font-medium">{managedByLabel("universitas", draftBuilding?.name ?? "", true)}</p>
+              <p className="text-[11px] text-muted">
+                Seluruh ruangan di {draftBuilding?.name ?? "gedung ini"} dikunci untuk dikelola oleh Admin Universitas (BIUM).
+              </p>
+            </div>
+          ) : (
+            <Field label="Dikelola oleh" htmlFor="room-manager">
+              <SelectInput
+                id="room-manager"
+                value={managedBy}
+                onChange={(event) => setDraft({ ...draft, managedBy: event.target.value as RoomManagedBy })}
+              >
+                <option value="gedung">{managedByLabel("gedung", draftBuilding?.name ?? "gedung")}</option>
+                <option value="universitas">{managedByLabel("universitas", "")}</option>
+              </SelectInput>
+            </Field>
+          ))}
         <RoomStatusField isActive={draft.isActive} onChange={(isActive) => setDraft({ ...draft, isActive })} />
       </form>
     </Modal>

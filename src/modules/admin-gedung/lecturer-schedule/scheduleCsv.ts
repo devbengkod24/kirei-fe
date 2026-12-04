@@ -187,9 +187,12 @@ export const lecturerScheduleInputSchema = z.object({
         startTime: z.string().regex(TIME),
         endTime: z.string().regex(TIME),
         roomCode: z.string().min(1),
+        courseCode: z.string().min(1).max(64).optional(),
         courseName: z.string().min(1).max(255),
         lecturerName: z.string().min(1).max(255),
         classGroup: z.string().min(1).max(100),
+        sessionNumber: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+        classTimeStatus: z.enum(["Pagi", "Malam"]).optional(),
       }),
     )
     .min(1)

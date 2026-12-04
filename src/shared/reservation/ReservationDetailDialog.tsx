@@ -106,7 +106,7 @@ export function ReservationDetailDialog({
                   <Image src="/icons/admin/detail-arrow.svg" alt="sampai" width={18} height={18} />
                   {formatTimeWIB(reservation.endsAt)} WIB
                 </span>
-                {reservation.type === "ruangan" && (
+                {reservation.type === "ruangan" && (!reservation.slots || reservation.slots.length <= 1) && (
                   <span className="flex items-center gap-3 text-[11px]">
                     <span className="flex items-center gap-1">
                       <Image src="/icons/admin/detail-building.svg" alt="Gedung" width={13} height={15} />
@@ -119,6 +119,21 @@ export function ReservationDetailDialog({
                   </span>
                 )}
               </span>
+              {reservation.type === "ruangan" && reservation.slots && reservation.slots.length > 1 && (
+                <div className="mt-1 flex flex-col gap-1 rounded-md border border-border bg-page p-2">
+                  <span className="flex items-center gap-1 text-[11px] font-medium text-ink">
+                    <Image src="/icons/admin/detail-building.svg" alt="Gedung" width={13} height={15} />
+                    {reservation.buildingName} ({reservation.slots.length} slot)
+                  </span>
+                  <ul className="flex flex-col gap-0.5 pl-4 text-[11px] text-ink">
+                    {reservation.slots.map((slot) => (
+                      <li key={`${slot.roomName}-${slot.startsAt}-${slot.endsAt}`} className="list-disc tabular-nums">
+                        {slot.roomName} · {formatTimeWIB(slot.startsAt)} - {formatTimeWIB(slot.endsAt)} WIB
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </>
           )}
         </dd>

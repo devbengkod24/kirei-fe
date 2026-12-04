@@ -4,20 +4,21 @@ import { useState } from "react";
 import { Field, INPUT_CLASS, SelectInput } from "@/components/form/Field";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import type { Building, Room, RoomType } from "@/types/room";
-import { ROOM_TYPE_LABEL } from "./room-labels";
-import { RoomPhotoField, RoomStatusField } from "./RoomFormFields";
-import type { RoomPhotoChange } from "./roomPhoto";
+import type { Building, Room, RoomManagedBy, RoomType } from "@/types/room";
+import { isUniversityLockedBuilding, managedByLabel, ROOM_TYPE_LABEL, roomManagedBy } from "./room-labels";
+import { RoomStatusField } from "./RoomFormFields";
 
 export interface AddRoomDialogProps {
   /** The building picked in the Lokasi filter; the new room goes there. */
   building: Building;
   /** Floor picked in the filter, used as the starting value. */
   initialFloor: number;
+  /** Admin universitas only: allows picking "Dikelola oleh" for new rooms (locked for BIUM buildings). */
+  canChangeManager?: boolean;
   /** Codes of every room, to reject duplicates before the API does. */
   takenCodes: string[];
   onClose: () => void;
-  onSave: (room: Room, photo: RoomPhotoChange) => void;
+  onSave: (room: Room) => void;
 }
 
 interface Errors {
@@ -25,13 +26,25 @@ interface Errors {
   type?: string;
 }
 
-/** Tambah Ruangan for admin gedung. Mounted only while open, so the form starts empty each time. */
-export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onSave }: AddRoomDialogProps) {
+/** Tambah Ruangan per lantai. Mounted only while open, so the form starts empty each time. */
+export function AddRoomDialog({
+  building,
+  initialFloor,
+  canChangeManager = false,
+  takenCodes,
+  onClose,
+  onSave,
+}: AddRoomDialogProps) {
+  const lockedToUniversity = isUniversityLockedBuilding(building);
   const [code, setCode] = useState("");
   const [type, setType] = useState<RoomType | "">("");
-  const [floor, setFloor] = useState(initialFloor);
+  const [floor, setFloor] = useState(() =>
+    building.floors.includes(initialFloor) ? initialFloor : (building.floors[0] ?? 1),
+  );
+  const [managedBy, setManagedBy] = useState<RoomManagedBy>(() =>
+    roomManagedBy({ managedBy: undefined }, building),
+  );
   const [isActive, setIsActive] = useState(true);
-  const [photo, setPhoto] = useState<RoomPhotoChange>({ kind: "keep" });
   const [errors, setErrors] = useState<Errors>({});
 
   const submit = (event: React.FormEvent) => {
@@ -42,9 +55,20 @@ export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onS
     else if (takenCodes.includes(trimmed)) next.code = `Ruangan ${trimmed} sudah ada.`;
     if (!type) next.type = "Pilih tipe ruangan.";
     if (next.code || next.type || !type) return setErrors(next);
-    // TODO: POST the room through the orval client (multipart with the photo); map 422 with lib/api/form-errors.
+    // TODO: POST the room through the orval client; map 422 with lib/api/form-errors.
     // TODO: align RoomType with the API (kelas, lab, meeting, auditorium, gor).
-    onSave({ id: crypto.randomUUID(), code: trimmed, type, buildingId: building.id, floor, isActive, photoUrl: null, plan: null }, photo);
+    onSave({
+      id: crypto.randomUUID(),
+      code: trimmed,
+      type,
+      buildingId: building.id,
+      floor,
+      isActive,
+      plan: null,
+      ...(canChangeManager || lockedToUniversity
+        ? { managedBy: lockedToUniversity ? "universitas" : managedBy }
+        : {}),
+    });
   };
 
   return (
@@ -64,7 +88,6 @@ export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onS
       }
     >
       <form id="add-room-form" onSubmit={submit} noValidate className="flex flex-col gap-3">
-        <RoomPhotoField savedUrl={null} photo={photo} onChange={setPhoto} alt={`Foto ${code.trim() || "ruangan baru"}`} />
         <Field label="Nama Ruangan" htmlFor="new-room-code" error={errors.code}>
           <input
             id="new-room-code"
@@ -115,6 +138,27 @@ export function AddRoomDialog({ building, initialFloor, takenCodes, onClose, onS
             </SelectInput>
           </Field>
         </div>
+        {canChangeManager &&
+          (lockedToUniversity ? (
+            <div className="flex flex-col gap-1 rounded-md border border-border bg-page p-3">
+              <p className="text-xs font-medium text-primary">Dikelola oleh</p>
+              <p className="text-sm font-medium">{managedByLabel("universitas", building.name, true)}</p>
+              <p className="text-[11px] text-muted">
+                Seluruh ruangan di {building.name} dikunci untuk dikelola oleh Admin Universitas (BIUM).
+              </p>
+            </div>
+          ) : (
+            <Field label="Dikelola oleh" htmlFor="new-room-manager">
+              <SelectInput
+                id="new-room-manager"
+                value={managedBy}
+                onChange={(event) => setManagedBy(event.target.value as RoomManagedBy)}
+              >
+                <option value="gedung">{managedByLabel("gedung", building.name)}</option>
+                <option value="universitas">{managedByLabel("universitas", "")}</option>
+              </SelectInput>
+            </Field>
+          ))}
         <RoomStatusField isActive={isActive} onChange={setIsActive} />
       </form>
     </Modal>

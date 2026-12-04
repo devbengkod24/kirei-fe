@@ -21,12 +21,24 @@ export function roomTitle(room: Pick<Room, "type" | "code">) {
   return `${ROOM_TYPE_PREFIX[room.type]} ${room.code}`;
 }
 
-/** Rooms in a faculty building start with that building's admin; rooms in a university building with admin universitas. */
-export function roomManagedBy(room: Pick<Room, "managedBy">, building: Pick<Building, "fakultasId"> | undefined): RoomManagedBy {
+export function isUniversityLockedBuilding(building: Pick<Building, "lockedToUniversity"> | undefined): boolean {
+  return Boolean(building?.lockedToUniversity);
+}
+
+/**
+ * BIUM-locked buildings (Gedung E) are always managed by Admin Universitas; otherwise rooms
+ * default to the building's admin in faculty buildings and Admin Universitas in campus buildings.
+ */
+export function roomManagedBy(
+  room: Pick<Room, "managedBy">,
+  building: Pick<Building, "fakultasId" | "lockedToUniversity"> | undefined,
+): RoomManagedBy {
+  if (building?.lockedToUniversity) return "universitas";
   return room.managedBy ?? (building?.fakultasId ? "gedung" : "universitas");
 }
 
-/** e.g. "Admin Gedung H" or "Admin Universitas". */
-export function managedByLabel(managedBy: RoomManagedBy, buildingName: string) {
-  return managedBy === "gedung" ? `Admin ${buildingName}` : "Admin Universitas";
+/** e.g. "Admin Gedung H", "Admin Universitas", or "Admin Universitas (BIUM)". */
+export function managedByLabel(managedBy: RoomManagedBy, buildingName: string, lockedToUniversity = false) {
+  if (managedBy === "gedung") return `Admin ${buildingName}`;
+  return lockedToUniversity ? "Admin Universitas (BIUM)" : "Admin Universitas";
 }

@@ -94,4 +94,11 @@ export function vehicleOptions(
     .sort((a, b) => rank(a) - rank(b) || passengerSeats(b.vehicle) - passengerSeats(a.vehicle));
 }
 
+/** Orders vehicle cards strictly from smallest capacity to largest capacity. */
+export function sortVehicleOptionsByCapacity(options: VehicleOption[]): VehicleOption[] {
+  return [...options].sort(
+    (a, b) => a.vehicle.capacity - b.vehicle.capacity || a.vehicle.name.localeCompare(b.vehicle.name),
+  );
+}
+
 const rank = (option: VehicleOption) => (option.reason ? 3 : option.belowMin ? 2 : option.fits ? 0 : 1);
