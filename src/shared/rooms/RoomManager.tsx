@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { INPUT_CLASS, SelectInput } from "@/components/form/Field";
+import { SelectInput } from "@/components/form/Field";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { FilterPopoverButton, TOOLBAR_BUTTON_CLASS } from "@/components/ui/FilterPopoverButton";
+import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
+import { ListToolbar, TOOLBAR_ACTION_CLASS } from "@/components/ui/ListToolbar";
 import { MaskIcon } from "@/components/ui/MaskIcon";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
@@ -279,30 +280,23 @@ export function RoomManager({
           <h2 id="rooms-title" className="text-base font-semibold tracking-[0.05em]">
             Kelola Ruangan
           </h2>
-          {/* Mobile first: the search takes its own row; Filter stays last so its popover opens inside the card's right edge. */}
-          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
-            <label htmlFor={searchId} className="sr-only">
-              Cari kode ruangan
-            </label>
-            <input
-              id={searchId}
-              type="search"
-              value={filters.query}
-              onChange={(event) => updateFilters({ query: event.target.value })}
-              placeholder="Cari kode ruangan"
-              className={`${INPUT_CLASS} w-full sm:w-56`}
-            />
-            <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
-              {canAddHere && (
-                <button
-                  type="button"
-                  onClick={() => setAdding(true)}
-                  className={`${TOOLBAR_BUTTON_CLASS} flex-1 justify-center whitespace-nowrap sm:flex-none`}
-                >
+          <ListToolbar
+            search={{
+              id: searchId,
+              label: "Cari kode ruangan",
+              value: filters.query,
+              placeholder: "Cari kode ruangan",
+              onChange: (query) => updateFilters({ query }),
+            }}
+            actions={
+              canAddHere && (
+                <button type="button" onClick={() => setAdding(true)} className={TOOLBAR_ACTION_CLASS}>
                   <Image src="/icons/admin/plus.svg" alt="" width={14} height={14} />
                   Tambah Ruangan
                 </button>
-              )}
+              )
+            }
+            filter={
               <FilterPopoverButton
                 open={filterOpen}
                 onOpenChange={setFilterOpen}
@@ -318,8 +312,8 @@ export function RoomManager({
                   }}
                 />
               </FilterPopoverButton>
-            </div>
-          </div>
+            }
+          />
         </div>
 
         {canChangeManager && building?.lockedToUniversity && (

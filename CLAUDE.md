@@ -7,8 +7,8 @@ Nilai token mengikuti `src/styles/tokens.css`; kalau token berubah, perbarui `DE
 
 Setiap UI ditulis mobile-first: kelas tanpa prefix untuk layar 375px, lalu `sm:`/`lg:` menambah tata letak lebar. Jangan merancang untuk desktop lalu "menyusutkan".
 - Tidak boleh ada konten yang terpotong atau scroll horizontal di 375px. Yang lebar (tabel, kalender) menggulir di dalam wadahnya sendiri.
-- Toolbar yang tidak muat satu baris dipecah: input pencarian satu baris penuh, tombol di baris berikutnya. Jangan biarkan input terhimpit sampai placeholder-nya terpotong.
-- Popover dan dropdown harus muat di layar. `Popover` menempel ke kanan pemicunya (`right-0`), jadi pemicunya ditaruh paling kanan barisnya di mobile.
+- Toolbar yang tidak muat satu baris dipecah: pencarian + Filter di baris pertama, tombol aksi di baris berikutnya (pakai `ListToolbar`). Jangan biarkan input terhimpit sampai placeholder-nya terpotong; perpendek placeholder bila perlu.
+- Popover dan dropdown harus muat di layar. `Popover` menempel ke kanan pemicunya (`right-0`), jadi di mobile pemicunya harus berada di tepi kanan barisnya (Filter di ujung baris pencarian).
 - Target sentuh minimal 44px (`min-h-11`).
 - Setelah mengubah UI yang terlihat di browser, cek di 375px (preset mobile) selain desktop, termasuk saat popover/dialog terbuka.
 

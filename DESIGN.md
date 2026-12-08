@@ -383,7 +383,8 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 **Responsif:** mobile-first. Kelas tanpa prefix untuk 375px; `sm` dan `lg` adalah breakpoint utama; `xl` untuk grid kartu lebar. Dialog selalu menyisakan 16px di tiap sisi. Tabel dan kalender yang lebar menggulir di dalam wadahnya, dengan kolom ruangan dan aksi dibuat sticky; tabel daftar diganti daftar `dl` di bawah `lg`.
 
 - Di 375px tidak boleh ada konten terpotong atau scroll horizontal di level halaman.
-- Toolbar kepala kartu: di mobile, pencarian `w-full` di barisnya sendiri, lalu tombol aksi (aksi utama `flex-1`) dengan tombol Filter paling kanan; dari `sm` semuanya satu baris.
+- Toolbar kepala kartu (`ListToolbar`): di mobile, pencarian dan Filter berbagi baris pertama (Filter di tepi kanan), lalu tombol aksi di baris berikutnya, rata kanan supaya menu seperti Unduh Laporan tidak keluar layar; dari `lg` urutannya pencarian, Filter, aksi (aksi utama paling kanan) dalam satu baris bila muat, dan tetap membungkus rata kanan bila tidak. Kelola Reservasi (Persetujuan dan Riwayat, semua role) memakai toolbar yang sama di atas tabelnya: cari pemesan/ruangan/keperluan, Filter berisi Hard Copy + Pemesan di Persetujuan atau Status + Pemesan di Riwayat (kendaraan tanpa Pemesan), dan Unduh Laporan mengikuti hasil filter.
+- Dua gaya filter saja: halaman kalender/jadwal (Buat Reservasi, Reservasi Internal, Kelola Jadwal) memakai kotak `FilterField` yang selalu terlihat karena gedung/lantai/tanggal wajib dipilih; halaman daftar/tabel memakai pencarian + tombol Filter karena filternya opsional.
 - `Popover` membuka ke kiri dari tepi kanan pemicunya (`right-0`, lebar `min(310px, 100vw - 2rem)`), jadi pemicunya harus berada di tepi kanan wadah di mobile.
 - Target sentuh minimal 44px.
 
@@ -452,7 +453,7 @@ Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain.
 | Filter halaman | `form/FilterField.tsx` | Label kiri, kontrol kanan, satu bingkai |
 | Pilihan | `form/ChoiceGroups.tsx` | `RadioRow`, `ChipRadios`, `CheckboxGrid` |
 | Navigasi | `layout/Shell.tsx`, `ui/Breadcrumb.tsx`, `ui/SegmentedNav.tsx` | Segmented picker menyimpan pilihan di URL |
-| Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role. Pola halaman daftar mengikuti Riwayat Reservasi (`ReservationHistoryTable`): judul kartu di kiri; di kanan pencarian, tombol Filter (`FilterPopoverButton`, draf dengan Reset/Terapkan) dan aksi utama (`TOOLBAR_BUTTON_CLASS`) dalam satu baris, sel berisi teks biasa, kolom Status dan Aksi rata tengah, pagination menempel di bawah kartu, dan di bawah `lg` diganti daftar `dl` |
+| Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role. Pola halaman daftar mengikuti Riwayat Reservasi (`ReservationHistoryTable`): judul kartu di kiri; di kanan `ui/ListToolbar.tsx` (pencarian, `FilterPopoverButton` tepat di sebelahnya, lalu aksi dengan aksi utama `TOOLBAR_ACTION_CLASS` ber-ikon plus paling kanan; isi popover `form/ChoiceFilterForm.tsx` atau form khusus seperti `RoomFilterForm`), sel berisi teks biasa, kolom Status dan Aksi rata tengah, pagination menempel di bawah kartu, dan di bawah `lg` diganti daftar `dl` |
 | Paginasi | `ui/Pagination.tsx`, `ui/LinkPagination.tsx` | Opsi 5, 10, 20 per halaman |
 | Lainnya | `ui/Avatar.tsx`, `ui/MaskIcon.tsx`, `ui/MenuButton.tsx`, `charts/LineChart.tsx`, `brand/AppBrand.tsx` | |
 | State halaman | `feedback/PageSkeleton.tsx`, `feedback/RouteError.tsx`, `feedback/ComingSoon.tsx` | |
