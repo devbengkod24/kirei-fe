@@ -58,13 +58,6 @@ export function todaysReservations(requests: ReservationRequest[], todayKey: str
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
 }
 
-/** Borrowers with a request that starts in the month of `todayKey`. */
-export function activeBorrowers(requests: ReservationRequest[], todayKey: string): number {
-  return new Set(
-    requests.filter((request) => toWibDateKey(request.startsAt).slice(0, 7) === todayKey.slice(0, 7)).map((request) => request.borrowerName),
-  ).size;
-}
-
 export interface OwnReservationFigures {
   totalReservations: number;
   todayReservation: ReservationSummary | null;

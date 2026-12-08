@@ -1,11 +1,11 @@
 import { connection } from "next/server";
 import { getDataMode } from "@/lib/data-mode/getDataMode";
 import { toWibDateKey } from "@/lib/date";
-import { MOCK_UNIVERSITY_USER_ACTIVITY, MOCK_WEEKLY_TREND_BY_TYPE } from "@/mocks/admin-dashboard";
+import { MOCK_WEEKLY_TREND_BY_TYPE } from "@/mocks/admin-dashboard";
 import { MOCK_BUILDINGS, MOCK_VEHICLES } from "@/mocks/facilities";
 import { buildFacilityRequestsMock, buildReservationsMock } from "@/mocks/reservations";
 import { mockRoomsInScope } from "@/mocks/rooms";
-import { BORROWER_ACCOUNTS, liveDashboardScope, type LiveDashboardScope } from "@/shared/admin-dashboard/getAdminDashboard";
+import { liveDashboardScope, type LiveDashboardScope } from "@/shared/admin-dashboard/getAdminDashboard";
 import type { WeeklyCounts } from "@/shared/admin-dashboard/ReservationTrendCard";
 import type { TypeSummary } from "@/shared/admin-dashboard/TypeSummaryCard";
 import type { AdminScope } from "@/shared/admin-scope";
@@ -21,7 +21,6 @@ export interface UniversityDashboardData {
   /** Requests of every type waiting for a decision, soonest first. */
   pendingRequests: ReservationRequest[];
   todayReservations: ReservationRequest[];
-  userActivity: { activeUsers: number; totalUsers: number };
   live?: LiveDashboardScope;
 }
 
@@ -79,7 +78,6 @@ export async function getUniversityDashboard(scope: AdminScope): Promise<Univers
       .filter((request) => request.status === "menunggu_persetujuan")
       .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
     todayReservations: requests.filter(isToday).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
-    userActivity: seeded ? MOCK_UNIVERSITY_USER_ACTIVITY : { activeUsers: 0, totalUsers: BORROWER_ACCOUNTS },
     ...(seeded ? {} : { live: liveDashboardScope(scope, now) }),
   };
 }

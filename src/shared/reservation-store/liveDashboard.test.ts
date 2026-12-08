@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeBorrowers, ownReservationFigures, roomRequestsInScope, runsOnDay, todaysReservations, weeklyCounts } from "./liveDashboard";
+import { ownReservationFigures, roomRequestsInScope, runsOnDay, todaysReservations, weeklyCounts } from "./liveDashboard";
 import type { MockReservation, MockReservationState } from "./reservationStore";
 
 const TODAY = "2026-11-16";
@@ -68,10 +68,6 @@ describe("live dashboard figures", () => {
 
   it("puts this month's outcomes in their week", () => {
     expect(weeklyCounts(roomRequestsInScope(STATE, FIK), TODAY)).toEqual({ succeeded: [0, 0, 1, 0], cancelled: [1, 0, 0, 0] });
-  });
-
-  it("counts borrowers with a request this month", () => {
-    expect(activeBorrowers(roomRequestsInScope(STATE, FIK), TODAY)).toBe(2);
   });
 
   it("gives a borrower their own totals and today's reservation", () => {

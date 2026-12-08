@@ -3,7 +3,6 @@ import { ReservationTrendCard } from "@/shared/admin-dashboard/ReservationTrendC
 import type { STAT_TONES } from "@/shared/admin-dashboard/StatTile";
 import { TodayReservationsCard } from "@/shared/admin-dashboard/TodayReservationsCard";
 import { TypeSummaryCard } from "@/shared/admin-dashboard/TypeSummaryCard";
-import { UserActivityCard } from "@/shared/admin-dashboard/UserActivityCard";
 import { FakultasFilter } from "@/shared/fakultas-filter/FakultasFilter";
 import type { Fakultas } from "@/types/fakultas";
 import { RESERVATION_TYPES, type ReservationRequest, type ReservationType } from "@/types/reservation";
@@ -47,7 +46,7 @@ export function UniversityDashboard({ data, fakultasOptions, fakultas }: Univers
         <FakultasFilter options={fakultasOptions} value={fakultas?.id ?? null} />
       </div>
 
-      {/* One grid so every card edge lines up: daily work across the full width first, the monthly figures side by side last. */}
+      {/* One grid so every card edge lines up: the figures on top, then daily work, then the monthly chart. */}
       <div className="grid gap-2 xl:grid-cols-3">
         <div className="grid gap-2 sm:grid-cols-3 xl:col-span-3">
           {data.summaries.map((summary) => (
@@ -85,15 +84,9 @@ export function UniversityDashboard({ data, fakultasOptions, fakultas }: Univers
           labels={data.weeklyTrend.labels}
           byType={data.weeklyTrend.byType}
           fakultasLabel={fakultas?.shortName ?? null}
-          className="min-w-0 xl:col-span-2"
+          className="min-w-0 xl:col-span-3"
         />
 
-        <UserActivityCard
-          activeUsers={data.userActivity.activeUsers}
-          totalUsers={data.userActivity.totalUsers}
-          description="Pengguna yang memesan ruangan, GOR, atau kendaraan bulan ini"
-          className="min-w-0"
-        />
       </div>
     </div>
   );

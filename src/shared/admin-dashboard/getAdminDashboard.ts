@@ -5,7 +5,6 @@ import { MOCK_BUILDINGS } from "@/mocks/facilities";
 import { buildReportsMock } from "@/mocks/reports";
 import { buildFacilityRequestsMock, buildReservationsMock } from "@/mocks/reservations";
 import { mockRoomsInScope } from "@/mocks/rooms";
-import { MOCK_ACCOUNTS } from "@/mocks/user";
 import { matchesAdminScope, type AdminScope } from "@/shared/admin-scope";
 import { isGorBuilding, isRoomBuilding } from "@/shared/facilities/buildingKind";
 import { runsOnDay, type LiveRoomScope } from "@/shared/reservation-store/liveDashboard";
@@ -14,9 +13,6 @@ import type { ReservationRequest, ReservationType } from "@/types/reservation";
 import type { Room } from "@/types/room";
 import type { DashboardUnit } from "./freeUnits";
 import type { TypeSummary } from "./TypeSummaryCard";
-
-/** Demo accounts that can book: the "total pengguna" of the "empty" data mode. */
-export const BORROWER_ACCOUNTS = MOCK_ACCOUNTS.filter((user) => user.role === "organisasi" || user.role === "dosen").length;
 
 /** Set in the "empty" data mode: the dashboard then counts the requests made in the browser. */
 export interface LiveDashboardScope {

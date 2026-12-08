@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { toWibDateKey } from "@/lib/date";
-import { activeBorrowers, roomRequestsInScope, todaysReservations, weeklyCounts } from "@/shared/reservation-store/liveDashboard";
+import { roomRequestsInScope, todaysReservations, weeklyCounts } from "@/shared/reservation-store/liveDashboard";
 import { mergeAdminRequests } from "@/shared/reservation-store/reservationStore";
 import { useMockReservations } from "@/shared/reservation-store/useMockReservations";
 import type { ReservationRequest, ReservationType } from "@/types/reservation";
@@ -44,7 +44,6 @@ export function LiveUniversityDashboard({ data, ...rest }: UniversityDashboardPr
         .filter((request) => request.status === "menunggu_persetujuan")
         .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
       todayReservations: todaysReservations(all, todayKey),
-      userActivity: { ...data.userActivity, activeUsers: Math.min(activeBorrowers(all, todayKey), data.userActivity.totalUsers) },
     };
   }, [data, live, store]);
 
