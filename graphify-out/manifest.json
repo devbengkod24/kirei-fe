@@ -1590,9 +1590,9 @@
     "semantic_hash": ""
   },
   "src/shared/rooms/RoomManager.tsx": {
-    "mtime": 1796355918.0912762,
-    "seen": 1796697214.7905788,
-    "ast_hash": "34c47da00d367bb378bfe215149db8e0",
+    "mtime": 1796698661.6114793,
+    "seen": 1796698756.5204568,
+    "ast_hash": "2213da15ea577ac2ef49f322ea53d288",
     "semantic_hash": ""
   },
   "src/shared/rooms/getRooms.ts": {
@@ -2046,9 +2046,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796355917.941212,
-    "seen": 1796697214.7945747,
-    "ast_hash": "f0046e87a9e84b3a6109c3d70ee7921f",
+    "mtime": 1796698677.7024455,
+    "seen": 1796698756.5864902,
+    "ast_hash": "c8c8ff837a749a8b512660e8ccf20e65",
     "semantic_hash": ""
   },
   "README.md": {
@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "src/shared/rooms/RoomManager.test.tsx": {
-    "mtime": 1796355918.0902767,
-    "seen": 1796697214.7905788,
-    "ast_hash": "8d7db9f0d8021382d2fbb165682e8098",
+    "mtime": 1796698562.352671,
+    "seen": 1796698626.8892982,
+    "ast_hash": "c1ad61bcfd4bec352de11a71d6c96ab6",
     "semantic_hash": ""
   },
   "public/icons/nav/manage-vehicles.svg": {
@@ -7266,9 +7266,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796697071.5814283,
-    "seen": 1796697214.7945747,
-    "ast_hash": "e067a622b5b83ace6ff6808b7f7f1b1f",
+    "mtime": 1796698677.703446,
+    "seen": 1796698756.5864902,
+    "ast_hash": "5b9c463257eb886e0232a836f28d3085",
     "semantic_hash": ""
   },
   ".agents/skills/design-taste-frontend/assets/components/fx-photo/meeting-room.jpg": {
@@ -13929,6 +13929,24 @@
     "mtime": 1796355918.0272772,
     "seen": 1796697214.800573,
     "ast_hash": "c12c4a143b43a072925e7f6f9aa3aa0a",
+    "semantic_hash": ""
+  },
+  "src/shared/rooms/roomFilters.test.ts": {
+    "mtime": 1796698006.725905,
+    "seen": 1796698262.0851917,
+    "ast_hash": "2e2a769fb6bb0ccbe34bac174068b678",
+    "semantic_hash": ""
+  },
+  "src/shared/rooms/roomFilters.ts": {
+    "mtime": 1796697937.6942046,
+    "seen": 1796698262.0851917,
+    "ast_hash": "c2d962ef8764a3fe2accaf738803c6fe",
+    "semantic_hash": ""
+  },
+  "src/shared/rooms/RoomFilterForm.tsx": {
+    "mtime": 1796698466.957676,
+    "seen": 1796698626.8892982,
+    "ast_hash": "33e1449805ebb0ce0b4fb6dfc60aa44b",
     "semantic_hash": ""
   }
 }

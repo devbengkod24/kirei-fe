@@ -380,7 +380,12 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 - Padding konten: 16px horizontal (24px dari `md`), 20px atas, 24px bawah.
 - Header berisi breadcrumb satu baris yang bisa digeser; judul halaman ada sebagai `h1` khusus pembaca layar.
 
-**Responsif:** mobile-first. `sm` dan `lg` adalah breakpoint utama; `xl` untuk grid kartu lebar. Dialog selalu menyisakan 16px di tiap sisi. Tabel dan kalender yang lebar menggulir di dalam wadahnya, dengan kolom ruangan dan aksi dibuat sticky.
+**Responsif:** mobile-first. Kelas tanpa prefix untuk 375px; `sm` dan `lg` adalah breakpoint utama; `xl` untuk grid kartu lebar. Dialog selalu menyisakan 16px di tiap sisi. Tabel dan kalender yang lebar menggulir di dalam wadahnya, dengan kolom ruangan dan aksi dibuat sticky; tabel daftar diganti daftar `dl` di bawah `lg`.
+
+- Di 375px tidak boleh ada konten terpotong atau scroll horizontal di level halaman.
+- Toolbar kepala kartu: di mobile, pencarian `w-full` di barisnya sendiri, lalu tombol aksi (aksi utama `flex-1`) dengan tombol Filter paling kanan; dari `sm` semuanya satu baris.
+- `Popover` membuka ke kiri dari tepi kanan pemicunya (`right-0`, lebar `min(310px, 100vw - 2rem)`), jadi pemicunya harus berada di tepi kanan wadah di mobile.
+- Target sentuh minimal 44px.
 
 **Halaman publik:** kontainer `max-w-7xl` (FAQ `max-w-4xl`), hero setinggi layar, judul seksi di tengah dengan jarak bawah 48px (64px dari `lg`).
 
@@ -447,7 +452,7 @@ Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain.
 | Filter halaman | `form/FilterField.tsx` | Label kiri, kontrol kanan, satu bingkai |
 | Pilihan | `form/ChoiceGroups.tsx` | `RadioRow`, `ChipRadios`, `CheckboxGrid` |
 | Navigasi | `layout/Shell.tsx`, `ui/Breadcrumb.tsx`, `ui/SegmentedNav.tsx` | Segmented picker menyimpan pilihan di URL |
-| Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role |
+| Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role. Pola halaman daftar mengikuti Riwayat Reservasi (`ReservationHistoryTable`): judul kartu di kiri; di kanan pencarian, tombol Filter (`FilterPopoverButton`, draf dengan Reset/Terapkan) dan aksi utama (`TOOLBAR_BUTTON_CLASS`) dalam satu baris, sel berisi teks biasa, kolom Status dan Aksi rata tengah, pagination menempel di bawah kartu, dan di bawah `lg` diganti daftar `dl` |
 | Paginasi | `ui/Pagination.tsx`, `ui/LinkPagination.tsx` | Opsi 5, 10, 20 per halaman |
 | Lainnya | `ui/Avatar.tsx`, `ui/MaskIcon.tsx`, `ui/MenuButton.tsx`, `charts/LineChart.tsx`, `brand/AppBrand.tsx` | |
 | State halaman | `feedback/PageSkeleton.tsx`, `feedback/RouteError.tsx`, `feedback/ComingSoon.tsx` | |
