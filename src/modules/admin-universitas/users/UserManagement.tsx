@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
+import { Toast } from "@/components/ui/Toast";
 import { useLiveState } from "@/hooks/useLiveData";
 import { usePagination } from "@/hooks/usePagination";
 import { isGorBuilding } from "@/shared/facilities/buildingKind";
@@ -108,6 +109,7 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
 
   return (
     <div className="flex flex-col gap-4">
+      <Toast message={notice} onDismiss={() => setNotice("")} />
       <UserTabsNav active={role} />
 
       <Card as="section" aria-labelledby="users-title" className="flex flex-col gap-4 p-4">
@@ -133,10 +135,6 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
             <Button onClick={() => setAdding(true)}>+ {label}</Button>
           </div>
         </div>
-
-        <p role="status" className={notice ? "text-sm text-success" : "sr-only"}>
-          {notice}
-        </p>
 
         {visible.length === 0 ? (
           <p className="py-12 text-center text-sm text-muted">

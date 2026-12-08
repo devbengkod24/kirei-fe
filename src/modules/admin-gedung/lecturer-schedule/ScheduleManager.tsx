@@ -5,6 +5,7 @@ import { SelectInput } from "@/components/form/Field";
 import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
 import { Card } from "@/components/ui/Card";
 import { MaskIcon } from "@/components/ui/MaskIcon";
+import { Toast } from "@/components/ui/Toast";
 import { useLiveData } from "@/hooks/useLiveData";
 import { formatDateLongWIB, toWibDateKey, wibToIso } from "@/lib/date";
 import { TimelineDetailPopover } from "@/shared/floor-timeline/TimelineDetailPopover";
@@ -99,6 +100,7 @@ export function ScheduleManager({ fakultasId, building: serverBuilding, schedule
 
   return (
     <div className="flex flex-col gap-3">
+      <Toast message={notice} onDismiss={() => setNotice("")} />
       <Card as="section" aria-labelledby="schedule-filter-title" className="flex flex-col gap-2 p-3">
         <h2 id="schedule-filter-title" className="sr-only">
           Filter jadwal
@@ -170,10 +172,6 @@ export function ScheduleManager({ fakultasId, building: serverBuilding, schedule
             <time dateTime={dateKey}>{dayText(dateKey)}</time>
           </p>
         </div>
-
-        <p role="status" className={notice ? "px-4 text-xs text-success" : "sr-only"}>
-          {notice}
-        </p>
 
         {rooms.length > 0 ? (
           <SksScheduleMatrix

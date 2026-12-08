@@ -56,6 +56,9 @@ describe("BuildingManagement", () => {
     await waitFor(() => expect(screen.getAllByText("Gedung K").length).toBeGreaterThan(0));
     expect(screen.getAllByText("4 lantai (1, 2, 3, 4)").length).toBeGreaterThan(0);
     expect(screen.getByRole("status").textContent).toContain("Gedung K (Gedung) ditambahkan");
+    expect(screen.getByRole("status").closest("section")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 
   it("adds a new GOR facility", async () => {
@@ -70,5 +73,21 @@ describe("BuildingManagement", () => {
 
     await waitFor(() => expect(screen.getAllByText("GOR Futsal Selatan").length).toBeGreaterThan(0));
     expect(screen.getByRole("status").textContent).toContain("GOR Futsal Selatan (GOR) ditambahkan");
+    expect(screen.getByRole("status").closest("section")).toBeNull();
+    expect(screen.getByRole("button", { name: "Tutup notifikasi" })).toBeTruthy();
+  });
+
+  it("shows a dismissible Toast when editing an existing building", async () => {
+    render(<BuildingManagement buildings={MOCK_BUILDINGS} admins={ADMINS} fakultasOptions={MOCK_FAKULTAS} />);
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Edit Gedung I" })[0]);
+    const dialog = screen.getByRole("dialog", { name: "Edit Gedung I" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Simpan Perubahan" }));
+
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Data Gedung I berhasil diperbarui."));
+    expect(screen.getByRole("status").closest("section")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    expect(screen.getByRole("status").textContent).toBe("");
+    expect(screen.queryByRole("button", { name: "Tutup notifikasi" })).toBeNull();
   });
 });

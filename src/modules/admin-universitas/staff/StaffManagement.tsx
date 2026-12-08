@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
+import { Toast } from "@/components/ui/Toast";
 import { usePagination } from "@/hooks/usePagination";
 import { useStaff } from "@/shared/staff/useStaff";
 import type { Staff } from "@/types/staff";
@@ -68,6 +69,7 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      <Toast message={notice} onDismiss={() => setNotice("")} />
       <UserTabsNav active="staf" />
       <Card as="section" aria-labelledby="staff-title" className="flex flex-col gap-4 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -92,10 +94,6 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
             <Button onClick={() => setEditing(null)}>+ Tambah Staf</Button>
           </div>
         </div>
-
-        <p role="status" className={notice ? "text-sm text-success" : "sr-only"}>
-          {notice}
-        </p>
 
         {visible.length === 0 ? (
           <p className="py-12 text-center text-sm text-muted">

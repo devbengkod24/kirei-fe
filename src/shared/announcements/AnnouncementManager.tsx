@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { FilterPopoverButton, TOOLBAR_BUTTON_CLASS } from "@/components/ui/FilterPopoverButton";
 import { Pagination } from "@/components/ui/Pagination";
+import { Toast } from "@/components/ui/Toast";
 import { useLiveState } from "@/hooks/useLiveData";
 import { usePagination } from "@/hooks/usePagination";
 import { formatRelativeDayWIB, formatTimeWIB } from "@/lib/date";
@@ -44,7 +45,9 @@ export function AnnouncementManager({ announcements: initial, loadedAt, canManag
   const authors = [...new Set(announcements.map((announcement) => announcement.authorName))];
 
   return (
-    <Card as="section" aria-labelledby="announcements-title" className="flex flex-col gap-6 p-6">
+    <>
+      <Toast message={notice} onDismiss={() => setNotice("")} />
+      <Card as="section" aria-labelledby="announcements-title" className="flex flex-col gap-6 p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="announcements-title" className="text-base font-semibold tracking-[0.05em]">
           Pengumuman
@@ -74,10 +77,6 @@ export function AnnouncementManager({ announcements: initial, loadedAt, canManag
           )}
         </div>
       </div>
-
-      <p role="status" className={notice ? "-mt-3 text-sm text-success" : "sr-only"}>
-        {notice}
-      </p>
 
       {visible.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-12 text-center">
@@ -144,6 +143,7 @@ export function AnnouncementManager({ announcements: initial, loadedAt, canManag
           }}
         />
       )}
-    </Card>
+      </Card>
+    </>
   );
 }

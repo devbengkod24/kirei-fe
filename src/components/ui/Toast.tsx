@@ -31,16 +31,16 @@ export function Toast({ message, onDismiss, durationMs = 4000 }: ToastProps) {
       <div
         className={
           message
-            ? "pointer-events-auto flex max-w-sm items-center gap-3 rounded-md border border-border bg-surface py-2 pr-2 pl-4 shadow-lg"
+            ? "pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-md border border-border bg-surface py-2 pr-2 pl-4 shadow-lg sm:w-auto"
             : "sr-only"
         }
       >
         {message && (
-          <span aria-hidden="true" className="text-success">
+          <span aria-hidden="true" className="shrink-0 text-success">
             ✓
           </span>
         )}
-        <p role="status" className="min-w-0 flex-1 text-sm text-ink">
+        <p role="status" className="min-w-0 flex-1 break-words text-sm text-ink">
           {message}
         </p>
         {message && (
@@ -48,7 +48,7 @@ export function Toast({ message, onDismiss, durationMs = 4000 }: ToastProps) {
             type="button"
             onClick={onDismiss}
             aria-label="Tutup notifikasi"
-            className="flex size-11 shrink-0 items-center justify-center rounded-md text-muted hover:bg-page hover:text-ink"
+            className="flex size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-page hover:text-ink"
           >
             <span aria-hidden="true">×</span>
           </button>

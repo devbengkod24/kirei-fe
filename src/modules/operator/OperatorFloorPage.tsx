@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SelectInput } from "@/components/form/Field";
 import { Card } from "@/components/ui/Card";
 import { MaskIcon } from "@/components/ui/MaskIcon";
+import { Toast } from "@/components/ui/Toast";
 import { readBrowserDataMode } from "@/lib/data-mode/dataMode";
 import { formatDateLongWIB, formatTimeRangeWIB, toWibDateKey } from "@/lib/date";
 import { lecturesOnDay, useLiveFloor, useLiveLecturerSchedules } from "@/shared/live-data/useLiveFacilities";
@@ -107,6 +108,7 @@ function FloorAvailability({ data }: { data: OperatorFloorData }) {
 
   return (
     <div className="flex flex-col gap-3">
+      <Toast message={notice} onDismiss={() => setNotice("")} />
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <h1 className="text-xs font-medium text-primary">
           Ketersediaan {data.buildingName} lantai {floor.number}
@@ -192,10 +194,6 @@ function FloorAvailability({ data }: { data: OperatorFloorData }) {
                 </span>
               </fieldset>
             </div>
-
-            <p role="status" className={notice ? "px-4 text-xs text-success" : "sr-only"}>
-              {notice}
-            </p>
 
             <FloorTimeline
               rooms={visibleRooms}

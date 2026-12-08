@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
+import { Toast } from "@/components/ui/Toast";
 import { usePagination } from "@/hooks/usePagination";
 import { formatTimeWIB, toWibDateKey } from "@/lib/date";
 import { HardCopyBadge } from "@/shared/reservation/HardCopyBadge";
@@ -225,6 +226,7 @@ export function ReservationTable({
 
   return (
     <div className="flex flex-col gap-4">
+      <Toast message={notice} onDismiss={() => setNotice("")} />
       {hasHeader && (
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {headerLeading}
@@ -237,11 +239,6 @@ export function ReservationTable({
         </div>
       )}
       <Card className="flex flex-col gap-6 p-4">
-        {/* Read out to screen readers only; the row leaving the list shows the result. */}
-        <p role="status" className="sr-only">
-          {notice}
-        </p>
-
         {reservations.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted">{EMPTY_TEXT[tab]}</p>
       ) : (

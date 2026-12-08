@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
+import { Toast } from "@/components/ui/Toast";
 import { usePagination } from "@/hooks/usePagination";
 import { toWibDateKey } from "@/lib/date";
 import { tripRange, unitsHeld, vehicleBookings, type VehicleBooking } from "@/shared/reservation-form/vehicleAvailability";
@@ -90,7 +91,9 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
   };
 
   return (
-    <Card as="section" aria-labelledby="vehicles-title" className="flex flex-col gap-4 p-4">
+    <>
+      <Toast message={notice} onDismiss={() => setNotice("")} />
+      <Card as="section" aria-labelledby="vehicles-title" className="flex flex-col gap-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="vehicles-title" className="text-base font-semibold">
           Jenis Kendaraan
@@ -113,10 +116,6 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
           <Button onClick={() => setEditing(null)}>+ Tambah Kendaraan</Button>
         </div>
       </div>
-
-      <p role="status" className={notice ? "text-sm text-success" : "sr-only"}>
-        {notice}
-      </p>
 
       {visible.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted">
@@ -181,6 +180,7 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
       {editing !== undefined && (
         <VehicleDialog vehicle={editing} existing={vehicles} inUse={editing ? inUse(editing) : 0} onClose={() => setEditing(undefined)} onSave={save} />
       )}
-    </Card>
+      </Card>
+    </>
   );
 }
