@@ -1,7 +1,6 @@
 import { connection } from "next/server";
 import { getDataMode } from "@/lib/data-mode/getDataMode";
 import { toWibDateKey } from "@/lib/date";
-import { MOCK_USER_ACTIVITY, MOCK_WEEKLY_TREND, MOCK_WEEKLY_TREND_BY_TYPE } from "@/mocks/admin-dashboard";
 import { MOCK_BUILDINGS } from "@/mocks/facilities";
 import { buildReportsMock } from "@/mocks/reports";
 import { buildFacilityRequestsMock, buildReservationsMock } from "@/mocks/reservations";
@@ -12,13 +11,10 @@ import { isGorBuilding, isRoomBuilding } from "@/shared/facilities/buildingKind"
 import type { LiveRoomScope } from "@/shared/reservation-store/liveDashboard";
 import type { UserReport } from "@/types/report";
 import type { ReservationRequest, ReservationType } from "@/types/reservation";
-import type { WeeklyCounts } from "./ReservationTrendCard";
 import type { TypeSummary } from "./TypeSummaryCard";
 
 /** Demo accounts that can book: the "total pengguna" of the "empty" data mode. */
 export const BORROWER_ACCOUNTS = MOCK_ACCOUNTS.filter((user) => user.role === "organisasi" || user.role === "dosen").length;
-
-const NO_TREND: WeeklyCounts = { succeeded: [0, 0, 0, 0], cancelled: [0, 0, 0, 0] };
 
 /** Set in the "empty" data mode: the dashboard then counts the requests made in the browser. */
 export interface LiveDashboardScope {
@@ -58,8 +54,6 @@ export interface AdminDashboardData {
   todayReservations: ReservationRequest[];
   checkedInToday: number;
   activeRooms: number;
-  weeklyTrend: { labels: string[]; byType: Record<ReservationType, WeeklyCounts> };
-  userActivity: { activeUsers: number; totalUsers: number };
   latestReports: UserReport[];
   live?: LiveDashboardScope;
 }
@@ -107,11 +101,6 @@ export async function getAdminDashboard(scope: AdminScope): Promise<AdminDashboa
       todayReservations: [],
       checkedInToday: 0,
       activeRooms,
-      weeklyTrend: {
-        labels: MOCK_WEEKLY_TREND.labels,
-        byType: { ruangan: NO_TREND, gor: NO_TREND, kendaraan: NO_TREND },
-      },
-      userActivity: { activeUsers: 0, totalUsers: BORROWER_ACCOUNTS },
       latestReports: [],
       live: liveDashboardScope(scope, now),
     };
@@ -151,15 +140,6 @@ export async function getAdminDashboard(scope: AdminScope): Promise<AdminDashboa
     todayReservations,
     checkedInToday: todayReservations.filter((req) => req.status === "selesai").length,
     activeRooms,
-    weeklyTrend: {
-      labels: MOCK_WEEKLY_TREND_BY_TYPE.labels,
-      byType: {
-        ruangan: roomBuildings.length > 0 ? MOCK_WEEKLY_TREND : NO_TREND,
-        gor: gorBuildings.length > 0 ? MOCK_WEEKLY_TREND_BY_TYPE.gor : NO_TREND,
-        kendaraan: NO_TREND,
-      },
-    },
-    userActivity: MOCK_USER_ACTIVITY,
     latestReports: buildReportsMock(now)
       .filter((report) => report.roomCode === null || roomCodes.has(report.roomCode))
       .slice(0, 4),

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { toWibDateKey } from "@/lib/date";
 import { useLiveReports } from "@/shared/reports/liveReports";
-import { activeBorrowers, roomRequestsInScope, todaysReservations, weeklyCounts } from "@/shared/reservation-store/liveDashboard";
+import { roomRequestsInScope, todaysReservations } from "@/shared/reservation-store/liveDashboard";
 import { mergeAdminRequests } from "@/shared/reservation-store/reservationStore";
 import { useMockReservations } from "@/shared/reservation-store/useMockReservations";
 import type { ReservationRequest, ReservationType } from "@/types/reservation";
@@ -44,15 +44,6 @@ export function LiveAdminDashboard({ data, links }: AdminDashboardProps) {
       crossFacultyPendingCount: pendingRequests.filter((request) => request.isCrossFaculty).length,
       todayReservations,
       checkedInToday: todayReservations.filter((reservation) => reservation.status === "selesai").length,
-      weeklyTrend: {
-        labels: data.weeklyTrend.labels,
-        byType: {
-          ruangan: weeklyCounts(byType.ruangan, todayKey),
-          gor: weeklyCounts(byType.gor, todayKey),
-          kendaraan: weeklyCounts([], todayKey),
-        },
-      },
-      userActivity: { ...data.userActivity, activeUsers: Math.min(activeBorrowers(all, todayKey), data.userActivity.totalUsers) },
       latestReports: reports.slice(0, LATEST_REPORTS),
     };
   }, [data, live, store, reports]);
