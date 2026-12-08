@@ -5316,9 +5316,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/buildings/BuildingManagement.tsx": {
-    "mtime": 1796699367.079435,
-    "seen": 1796699540.507064,
-    "ast_hash": "f14163c24230201133f7c5dbcd02db9e",
+    "mtime": 1796699637.515808,
+    "seen": 1796699679.0317035,
+    "ast_hash": "b2d43b62f7e1431e51d56814578e0a62",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/buildings/buildingSchema.test.ts": {

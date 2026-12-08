@@ -6,11 +6,12 @@ export interface UserActivityCardProps {
   totalUsers: number;
   /** e.g. "Pengguna yang memesan ruangan bulan ini" */
   description: string;
+  className?: string;
 }
 
-export function UserActivityCard({ activeUsers, totalUsers, description }: UserActivityCardProps) {
+export function UserActivityCard({ activeUsers, totalUsers, description, className = "" }: UserActivityCardProps) {
   return (
-    <Card as="section" aria-labelledby="user-activity-title" className="flex flex-col gap-4 p-3">
+    <Card as="section" aria-labelledby="user-activity-title" className={`flex flex-col gap-4 p-3 ${className}`}>
       <div>
         <h2 id="user-activity-title" className="text-sm font-medium">
           Distribusi Pengguna

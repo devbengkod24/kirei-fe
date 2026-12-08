@@ -40,6 +40,9 @@ export function LiveUniversityDashboard({ data, ...rest }: UniversityDashboardPr
           kendaraan: weeklyCounts(byType.kendaraan, todayKey),
         },
       },
+      pendingRequests: all
+        .filter((request) => request.status === "menunggu_persetujuan")
+        .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
       todayReservations: todaysReservations(all, todayKey),
       userActivity: { ...data.userActivity, activeUsers: Math.min(activeBorrowers(all, todayKey), data.userActivity.totalUsers) },
     };

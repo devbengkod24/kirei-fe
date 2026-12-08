@@ -8,7 +8,7 @@ import { mockRoomsInScope } from "@/mocks/rooms";
 import { MOCK_ACCOUNTS } from "@/mocks/user";
 import { matchesAdminScope, type AdminScope } from "@/shared/admin-scope";
 import { isGorBuilding, isRoomBuilding } from "@/shared/facilities/buildingKind";
-import type { LiveRoomScope } from "@/shared/reservation-store/liveDashboard";
+import { runsOnDay, type LiveRoomScope } from "@/shared/reservation-store/liveDashboard";
 import type { UserReport } from "@/types/report";
 import type { ReservationRequest, ReservationType } from "@/types/reservation";
 import type { Room } from "@/types/room";
@@ -130,7 +130,7 @@ export async function getAdminDashboard(scope: AdminScope): Promise<AdminDashboa
   const allRequests = [...roomRequests, ...gorRequests];
 
   const isToday = (req: ReservationRequest) =>
-    toWibDateKey(req.startsAt) === todayKey && (req.status === "disetujui" || req.status === "selesai");
+    runsOnDay(req, todayKey) && (req.status === "disetujui" || req.status === "selesai");
 
   const pendingRequests = allRequests
     .filter((req) => req.status === "menunggu_persetujuan")

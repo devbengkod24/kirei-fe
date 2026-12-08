@@ -22,6 +22,7 @@ export interface ReservationTrendCardProps {
   fakultasLabel?: string | null;
   /** Building/GOR scope description for building admins, e.g. "Gedung H" or "GOR Udinus". */
   scopeLabel?: string | null;
+  className?: string;
 }
 
 const sum = (rows: number[][]) => rows[0].map((_, index) => rows.reduce((total, row) => total + row[index], 0));
@@ -35,6 +36,7 @@ export function ReservationTrendCard({
   types = [...RESERVATION_TYPES],
   fakultasLabel = null,
   scopeLabel = null,
+  className = "",
 }: ReservationTrendCardProps) {
   const initialView: TrendView = types.length === 1 ? types[0] : "semua";
   const [view, setView] = useState<TrendView>(initialView);
@@ -54,7 +56,7 @@ export function ReservationTrendCard({
   const buildingNote = scopeLabel ? ` · ${scopeLabel}` : "";
 
   return (
-    <Card as="section" aria-labelledby="reservation-trend-title" className="flex flex-col gap-2 p-3">
+    <Card as="section" aria-labelledby="reservation-trend-title" className={`flex flex-col gap-2 p-3 ${className}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 id="reservation-trend-title" className="text-sm font-medium">
