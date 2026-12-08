@@ -17,7 +17,6 @@ export default async function Page() {
       links={{
         pending: ADMIN_GEDUNG_ROUTES.reservationApprovals,
         reservations: ADMIN_GEDUNG_ROUTES.reservationHistory,
-        internalReservation: ADMIN_GEDUNG_ROUTES.internalReservation,
         reports: ADMIN_GEDUNG_ROUTES.reports,
       }}
     />

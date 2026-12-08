@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReservationType } from "@/types/reservation";
 import type { AdminDashboardData } from "./getAdminDashboard";
 import { IncomingRequestsCard } from "./IncomingRequestsCard";
@@ -12,7 +11,6 @@ import { UserActivityCard } from "./UserActivityCard";
 export interface AdminDashboardLinks {
   pending: string;
   reservations: string;
-  internalReservation: string;
   reports: string;
 }
 
@@ -39,29 +37,12 @@ export function AdminDashboard({ data, links }: AdminDashboardProps) {
       : data.managedTypes.includes("gor")
         ? "GOR"
         : "ruangan";
-  const pendingTotal = data.pendingRequests.length;
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-xs text-muted">
-          Cakupan kelola: <span className="font-medium text-ink">{data.scopeLabel}</span>. Permohonan peminjam &amp; lintas fakultas masuk ke Kelola Reservasi.
-        </p>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href={links.internalReservation}
-            className="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-primary hover:bg-primary-soft"
-          >
-            Reservasi Internal
-          </Link>
-          <Link
-            href={links.pending}
-            className="inline-flex min-h-11 items-center rounded-md border border-primary bg-primary-soft px-3 text-xs font-medium text-primary transition-colors hover:bg-primary hover:text-on-primary"
-          >
-            Kelola Reservasi ({pendingTotal})
-          </Link>
-        </div>
-      </div>
+      <p className="text-xs text-muted">
+        Cakupan kelola: <span className="font-medium text-ink">{data.scopeLabel}</span>. Permohonan peminjam &amp; lintas fakultas masuk ke Kelola Reservasi.
+      </p>
 
       <div className="grid gap-2 xl:grid-cols-[750fr_384fr]">
         <div className="flex min-w-0 flex-col gap-2">
