@@ -1,11 +1,25 @@
-import Image from "next/image";
+import { MaskIcon } from "@/components/ui/MaskIcon";
 
-/** Soft background and text color pairs of the dashboard stat tiles. */
+/**
+ * The hue of one metric. It only colors the small icon chip: the tile itself is a white card like the
+ * others, and its figures and labels are ink and muted text, so they stay readable whatever the hue.
+ */
 export const STAT_TONES = {
-  accent: "bg-stat-accent-soft text-stat-accent",
+  accent: "bg-stat-accent/10 text-stat-accent",
   teal: "bg-stat-teal-soft text-stat-teal",
   orange: "bg-warning-soft text-warning",
 } as const;
+
+/** White, thin-bordered, like every other dashboard card. */
+export const STAT_CARD = "rounded-md border border-border bg-surface p-3";
+
+export function StatIcon({ src, tone }: { src: string; tone: keyof typeof STAT_TONES }) {
+  return (
+    <span className={`flex size-8 shrink-0 items-center justify-center rounded-md ${STAT_TONES[tone]}`}>
+      <MaskIcon src={src} size={16} />
+    </span>
+  );
+}
 
 export interface StatTileProps {
   label: string;
@@ -16,12 +30,12 @@ export interface StatTileProps {
 
 export function StatTile({ label, value, iconSrc, tone }: StatTileProps) {
   return (
-    <dl className={`flex flex-col gap-2 rounded-md p-2 ${STAT_TONES[tone]}`}>
-      <dt className="flex items-center gap-1 p-1 text-xs font-medium">
-        <Image src={iconSrc} alt="" width={18} height={18} />
+    <dl className={`flex flex-col gap-3 ${STAT_CARD}`}>
+      <dt className="flex items-center gap-2 text-sm font-medium text-ink">
+        <StatIcon src={iconSrc} tone={tone} />
         {label}
       </dt>
-      <dd className="px-6 text-[32px] leading-[25px] font-semibold">{value}</dd>
+      <dd className="text-[32px] leading-none font-semibold text-ink">{value}</dd>
     </dl>
   );
 }

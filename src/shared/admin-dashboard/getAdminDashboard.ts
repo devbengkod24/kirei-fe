@@ -11,6 +11,8 @@ import { isGorBuilding, isRoomBuilding } from "@/shared/facilities/buildingKind"
 import type { LiveRoomScope } from "@/shared/reservation-store/liveDashboard";
 import type { UserReport } from "@/types/report";
 import type { ReservationRequest, ReservationType } from "@/types/reservation";
+import type { Room } from "@/types/room";
+import type { DashboardUnit } from "./freeUnits";
 import type { TypeSummary } from "./TypeSummaryCard";
 
 /** Demo accounts that can book: the "total pengguna" of the "empty" data mode. */
@@ -49,11 +51,17 @@ export interface AdminDashboardData {
   scopeLabel: string;
   managedTypes: ReservationType[];
   summaries: TypeSummary[];
-  crossFacultyPendingCount: number;
   pendingRequests: ReservationRequest[];
   todayReservations: ReservationRequest[];
   checkedInToday: number;
   activeRooms: number;
+  /** Rooms in scope as the server has them; the page adds what Kelola Ruangan changed in this browser. */
+  rooms: Room[];
+  /** Buildings in scope, so rooms added in Kelola Ruangan are only counted for this admin's buildings. */
+  buildingIds: string[];
+  gorUnits: DashboardUnit[];
+  /** ISO 8601 server time, so the first render agrees on what "Kosong sekarang" counts. */
+  now: string;
   latestReports: UserReport[];
   live?: LiveDashboardScope;
 }
@@ -78,6 +86,12 @@ export async function getAdminDashboard(scope: AdminScope): Promise<AdminDashboa
   const roomCodes = new Set(rooms.map((room) => room.code));
   const gorNames = new Set(gorBuildings.map((building) => building.name));
   const scopeLabel = scopedBuildings.map((building) => building.name).join(", ") || "Belum ada gedung";
+  const unitData = {
+    rooms,
+    buildingIds: scopedBuildings.map((building) => building.id),
+    gorUnits: gorBuildings.map((building) => ({ name: building.name, isActive: building.isActive !== false })),
+    now: now.toISOString(),
+  };
 
   const unitCounts: Record<ReservationType, { active: number; total: number }> = {
     ruangan: { active: activeRooms, total: rooms.length },
@@ -96,11 +110,11 @@ export async function getAdminDashboard(scope: AdminScope): Promise<AdminDashboa
         activeUnits: unitCounts[type].active,
         totalUnits: unitCounts[type].total,
       })),
-      crossFacultyPendingCount: 0,
       pendingRequests: [],
       todayReservations: [],
       checkedInToday: 0,
       activeRooms,
+      ...unitData,
       latestReports: [],
       live: liveDashboardScope(scope, now),
     };
@@ -135,11 +149,11 @@ export async function getAdminDashboard(scope: AdminScope): Promise<AdminDashboa
       activeUnits: unitCounts[type].active,
       totalUnits: unitCounts[type].total,
     })),
-    crossFacultyPendingCount: pendingRequests.filter((req) => req.isCrossFaculty).length,
     pendingRequests,
     todayReservations,
     checkedInToday: todayReservations.filter((req) => req.status === "selesai").length,
     activeRooms,
+    ...unitData,
     latestReports: buildReportsMock(now)
       .filter((report) => report.roomCode === null || roomCodes.has(report.roomCode))
       .slice(0, 4),

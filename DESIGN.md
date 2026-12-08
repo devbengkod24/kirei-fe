@@ -267,18 +267,9 @@ components:
     rounded: "{rounded.xl}"
     padding: "{spacing.xl}"
     width: 310px
-  stat-tile-accent:
-    backgroundColor: "{colors.stat-accent-soft}"
-    textColor: "{colors.stat-accent}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.sm}"
-  stat-tile-teal:
-    backgroundColor: "{colors.stat-teal-soft}"
-    textColor: "{colors.stat-teal}"
-    rounded: "{rounded.md}"
-  stat-tile-orange:
-    backgroundColor: "{colors.warning-soft}"
-    textColor: "{colors.warning}"
+  stat-tile:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.md}"
   booking-card-lecture:
     backgroundColor: "{colors.schedule-soft}"
@@ -334,7 +325,7 @@ Sumber nilai: `src/styles/tokens.css` (dari Figma "KIREI - RESERVASI" halaman V3
 - **Kalender ruangan:** `schedule` (biru) untuk jadwal kuliah, `booked` (oranye) untuk reservasi. Isi memakai `-soft`, bingkai memakai warna penuh, teks `ink`.
 - **Denah lantai:** `plan-available`, `plan-selected`, `plan-booked`, `plan-filtered`.
 - **Log Reservasi dashboard:** tanggal yang ada reservasinya (lewat maupun mendatang) memakai `primary-soft` dengan teks `primary`; hari ini ditandai titik.
-- **Stat tile dashboard:** satu hue per metrik (`stat-accent`, `stat-teal`, `warning`).
+- **Stat tile dashboard:** kartu putih berbingkai tipis seperti kartu lain; angka `ink`, label `muted`. Hue per metrik (`stat-accent`, `stat-teal`, `warning`) hanya mewarnai chip ikon kecil di kiri judul, tidak pernah teks atau latar kartu.
 - **Overlay login:** gradien `hero-start` ke `hero-end`, atas ke bawah.
 
 ### Kontras (WCAG AA, teks normal 4.5:1)
@@ -345,14 +336,13 @@ Pasangan inti lolos: putih di `primary` 10.4:1, `muted` di `surface` 6.1:1, `pri
 
 | Pasangan | Rasio | Dipakai di |
 |---|---|---|
-| `stat-accent` di `stat-accent-soft` | 2.3:1 | stat tile accent |
-| `warning` di `warning-soft` | 2.8:1 | badge warning, stat tile orange |
+| `warning` di `warning-soft` | 2.8:1 | badge warning |
 | `info` di `info-soft` | 3.1:1 | pasangan info |
 | `warning` di `surface` | 3.4:1 | teks warning |
 
 Komentar di kepala `tokens.css` menyebut warna pengganti yang lolos AA (mis. warning `#b03a0a`), tetapi nilai token di bawahnya berbeda. Jangan menambah pemakaian pasangan di tabel untuk teks kecil sampai ini diputuskan.
 
-**Catatan linter** (`npx @google/design.md lint DESIGN.md`): linter tidak memperhitungkan transparansi warna `-soft`, sehingga badge danger, success, warning serta stat tile teal dan orange dilaporkan 1.0:1 atau 1.8:1. Rasio sebenarnya di atas putih: danger 6.9:1, success 4.6:1, teal 4.7:1 (lolos), warning 2.8:1 (tidak lolos). Peringatan untuk token `motion` muncul karena versi linter yang terbit belum mengenali kunci itu, walau spesifikasi mencantumkannya.
+**Catatan linter** (`npx @google/design.md lint DESIGN.md`): linter tidak memperhitungkan transparansi warna `-soft`, sehingga badge danger, success, dan warning dilaporkan 1.0:1 atau 1.8:1. Rasio sebenarnya di atas putih: danger 6.9:1, success 4.6:1, warning 2.8:1 (tidak lolos). Peringatan untuk token `motion` muncul karena versi linter yang terbit belum mengenali kunci itu, walau spesifikasi mencantumkannya.
 
 Jangan menyampaikan status hanya dengan warna: sertakan teks (label badge, legenda kalender).
 
