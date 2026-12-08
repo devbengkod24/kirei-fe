@@ -456,6 +456,7 @@ export function RoomReservationForm({
     <FormProvider {...form}>
       <form noValidate onSubmit={(event) => event.preventDefault()} className={`flex flex-col gap-3 ${fitClassName}`}>
         <Card as="section" aria-label="Lokasi dan tanggal" className="flex flex-wrap items-center gap-2 p-3">
+          <ReservationSteps steps={steps} className="mb-1 w-full" />
           {/* Admin gedung manages one building, so there is nothing to pick; multi-building roles pick one. */}
           {buildings.length > 1 && (
             <FilterField label="Lokasi :" htmlFor="reservation-building">
@@ -479,7 +480,6 @@ export function RoomReservationForm({
         </Card>
 
         <Card className="flex min-h-0 flex-1 flex-col gap-3 p-3">
-          <ReservationSteps steps={steps} />
           {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
             <p className="flex items-center gap-1.5 px-1 text-xs font-semibold">
               <MaskIcon src="/icons/calendar-outline.svg" size={14} className="text-muted" />

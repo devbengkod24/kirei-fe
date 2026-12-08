@@ -13,16 +13,17 @@ describe("buildMonthGrid", () => {
     expect(weeks[4].map((cell) => cell.day)).toEqual([27, 28, 29, 30, 1, 2, 3]);
   });
 
-  it("marks today and splits reservations into past and upcoming", () => {
+  it("marks today and every reserved day, past or upcoming", () => {
     const weeks = buildMonthGrid(april, "2026-04-28", ["2026-04-18", "2026-04-28", "2026-04-29", "2026-05-01"]);
     const cells = weeks.flat();
     const byKey = (key: string) => cells.find((cell) => cell.dateKey === key)!;
 
-    expect(byKey("2026-04-18").marker).toBe("past");
-    expect(byKey("2026-04-28")).toMatchObject({ isToday: true, marker: "upcoming" });
-    expect(byKey("2026-04-29").marker).toBe("upcoming");
+    expect(byKey("2026-04-18").reserved).toBe(true);
+    expect(byKey("2026-04-28")).toMatchObject({ isToday: true, reserved: true });
+    expect(byKey("2026-04-29").reserved).toBe(true);
+    expect(byKey("2026-04-20").reserved).toBe(false);
     // days outside the shown month are never marked
-    expect(byKey("2026-05-01").marker).toBeNull();
+    expect(byKey("2026-05-01").reserved).toBe(false);
   });
 
   it("uses six weeks when the month needs it", () => {

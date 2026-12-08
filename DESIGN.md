@@ -41,7 +41,6 @@ colors:
   plan-selected: "#2563eb"
   plan-booked: "#8e1b2a"
   plan-filtered: "#c4c7cc"
-  calendar-past: "#dedfe1"
   hero-start: "rgb(30 50 105 / 0.85)"
   hero-end: "rgb(15 14 127 / 0.85)"
 
@@ -333,7 +332,8 @@ Sumber nilai: `src/styles/tokens.css` (dari Figma "KIREI - RESERVASI" halaman V3
 ### Warna domain (jangan dipakai di luar konteksnya)
 
 - **Kalender ruangan:** `schedule` (biru) untuk jadwal kuliah, `booked` (oranye) untuk reservasi. Isi memakai `-soft`, bingkai memakai warna penuh, teks `ink`.
-- **Denah lantai:** `plan-available`, `plan-selected`, `plan-booked`, `plan-filtered`. Sel kalender yang sudah lewat: `calendar-past`.
+- **Denah lantai:** `plan-available`, `plan-selected`, `plan-booked`, `plan-filtered`.
+- **Log Reservasi dashboard:** tanggal yang ada reservasinya (lewat maupun mendatang) memakai `primary-soft` dengan teks `primary`; hari ini ditandai titik.
 - **Stat tile dashboard:** satu hue per metrik (`stat-accent`, `stat-teal`, `warning`).
 - **Overlay login:** gradien `hero-start` ke `hero-end`, atas ke bawah.
 

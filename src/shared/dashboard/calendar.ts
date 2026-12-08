@@ -1,12 +1,11 @@
-export type CalendarMarker = "past" | "upcoming" | null;
-
 export interface CalendarCell {
   /** "2026-10-30" */
   dateKey: string;
   day: number;
   inMonth: boolean;
   isToday: boolean;
-  marker: CalendarMarker;
+  /** the user has a reservation on this day (past or upcoming); never set outside the shown month */
+  reserved: boolean;
 }
 
 export interface MonthRef {
@@ -37,11 +36,13 @@ export function buildMonthGrid(month: MonthRef, todayKey: string, reservationKey
       const date = new Date(Date.UTC(month.year, month.monthIndex, 1 - leading + week * 7 + weekday));
       const dateKey = keyOf(date);
       const inMonth = date.getUTCMonth() === month.monthIndex;
-      let marker: CalendarMarker = null;
-      if (inMonth && reserved.has(dateKey)) {
-        marker = dateKey < todayKey ? "past" : "upcoming";
-      }
-      cells.push({ dateKey, day: date.getUTCDate(), inMonth, isToday: dateKey === todayKey, marker });
+      cells.push({
+        dateKey,
+        day: date.getUTCDate(),
+        inMonth,
+        isToday: dateKey === todayKey,
+        reserved: inMonth && reserved.has(dateKey),
+      });
     }
     weeks.push(cells);
   }
