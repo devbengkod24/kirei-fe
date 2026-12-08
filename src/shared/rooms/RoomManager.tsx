@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
 import { ListToolbar, TOOLBAR_ACTION_CLASS } from "@/components/ui/ListToolbar";
-import { MaskIcon } from "@/components/ui/MaskIcon";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { Toast } from "@/components/ui/Toast";
@@ -233,10 +232,9 @@ export function RoomManager({
       type="button"
       onClick={() => setEditingId(room.id)}
       aria-label={`Edit ${room.code}`}
-      className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-primary transition-colors hover:bg-primary-soft"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
     >
-      <MaskIcon src="/icons/admin/edit-room.svg" size={14} />
-      Edit
+      <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
     </button>
   );
 
@@ -415,7 +413,9 @@ export function RoomManager({
                     <td className={`${TD} text-center`}>
                       <StatusBadge isActive={room.isActive} />
                     </td>
-                    <td className={`${TD} text-center`}>{editButton(room)}</td>
+                    <td className={TD}>
+                      <div className="flex justify-center">{editButton(room)}</div>
+                    </td>
                   </tr>
                 ))}
               </tbody>

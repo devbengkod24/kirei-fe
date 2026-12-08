@@ -33,9 +33,13 @@ export function ReservationManagement({
   heading = "Kelola Reservasi",
   staff,
 }: ReservationManagementProps) {
+  const title = heading ? <h2 className="text-base font-semibold">{heading}</h2> : null;
+  // Without type tabs the heading shares the toolbar row, so that row has no empty left half.
+  const headerLeading = leading ?? title;
+
   return (
     <div className="flex flex-col gap-4">
-      {heading && <h2 className="text-base font-semibold">{heading}</h2>}
+      {leading && title}
       <ReservationTable
         key={tab}
         tipe={tipe}
@@ -44,7 +48,7 @@ export function ReservationManagement({
         roomCodes={roomCodes}
         buildingNames={buildingNames}
         staff={staff}
-        headerLeading={leading}
+        headerLeading={headerLeading}
         headerToolbar={toolbar}
       />
     </div>
