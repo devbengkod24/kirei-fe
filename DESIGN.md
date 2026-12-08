@@ -443,6 +443,7 @@ Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain.
 | Filter halaman | `form/FilterField.tsx` | Label kiri, kontrol kanan, satu bingkai |
 | Pilihan | `form/ChoiceGroups.tsx` | `RadioRow`, `ChipRadios`, `CheckboxGrid` |
 | Navigasi | `layout/Shell.tsx`, `ui/Breadcrumb.tsx`, `ui/SegmentedNav.tsx` | Segmented picker menyimpan pilihan di URL |
+| Switch tipe di kartu dashboard | `shared/admin-dashboard/TypeViewSwitch.tsx` | Tampilan segmented picker, tetapi pilihannya lokal di kartu: Semua + satu per tipe. Dipakai grafik Distribusi Reservasi serta kartu Permohonan dan Hari Ini Admin Universitas; tab satu tipe menyembunyikan kolom Tipe dan mengarahkan "Lihat/Tinjau semua" ke halaman tipe itu |
 | Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role. Pola halaman daftar mengikuti Riwayat Reservasi (`ReservationHistoryTable`): judul kartu di kiri; di kanan `ui/ListToolbar.tsx` (pencarian, `FilterPopoverButton` tepat di sebelahnya, lalu aksi dengan aksi utama `TOOLBAR_ACTION_CLASS` ber-ikon plus paling kanan; isi popover `form/ChoiceFilterForm.tsx` atau form khusus seperti `RoomFilterForm`), sel berisi teks biasa, kolom Status dan Aksi rata tengah, pagination menempel di bawah kartu, dan di bawah `lg` diganti daftar `dl` |
 | Paginasi | `ui/Pagination.tsx`, `ui/LinkPagination.tsx` | Opsi 5, 10, 20 per halaman |
 | Lainnya | `ui/Avatar.tsx`, `ui/MaskIcon.tsx`, `ui/MenuButton.tsx`, `charts/LineChart.tsx`, `brand/AppBrand.tsx` | |

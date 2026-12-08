@@ -5,13 +5,12 @@ import { LineChart } from "@/components/charts/LineChart";
 import { Card } from "@/components/ui/Card";
 import { RESERVATION_TYPE_LABEL } from "@/shared/reservation/reservationTypes";
 import { RESERVATION_TYPES, type ReservationType } from "@/types/reservation";
+import { TypeViewSwitch, type TypeView } from "./TypeViewSwitch";
 
 export interface WeeklyCounts {
   succeeded: number[];
   cancelled: number[];
 }
-
-type TrendView = ReservationType | "semua";
 
 export interface ReservationTrendCardProps {
   labels: string[];
@@ -38,10 +37,9 @@ export function ReservationTrendCard({
   scopeLabel = null,
   className = "",
 }: ReservationTrendCardProps) {
-  const initialView: TrendView = types.length === 1 ? types[0] : "semua";
-  const [view, setView] = useState<TrendView>(initialView);
+  const initialView: TypeView = types.length === 1 ? types[0] : "semua";
+  const [view, setView] = useState<TypeView>(initialView);
   const effectiveView = types.length === 1 ? types[0] : view;
-  const views: TrendView[] = types.length > 1 ? ["semua", ...types] : types;
 
   const counts =
     effectiveView === "semua"
@@ -68,29 +66,8 @@ export function ReservationTrendCard({
             {buildingNote}
           </p>
         </div>
-        {views.length > 1 && (
-          <fieldset>
-            <legend className="sr-only">Tampilkan grafik untuk</legend>
-            <div className="flex flex-wrap gap-1">
-              {views.map((option) => (
-                <label
-                  key={option}
-                  className={`flex min-h-11 cursor-pointer items-center rounded-md px-3 text-xs has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
-                    effectiveView === option ? "bg-primary-soft font-semibold text-primary" : "bg-page text-ink hover:bg-primary-soft"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="trend-view"
-                    checked={effectiveView === option}
-                    onChange={() => setView(option)}
-                    className="sr-only"
-                  />
-                  {option === "semua" ? "Semua" : RESERVATION_TYPE_LABEL[option]}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+        {types.length > 1 && (
+          <TypeViewSwitch name="trend-view" label="Tampilkan grafik untuk" types={types} value={effectiveView} onChange={setView} />
         )}
       </div>
       <LineChart

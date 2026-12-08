@@ -11,13 +11,16 @@ import { reservationsRoute } from "../routes";
 import type { UniversityDashboardData } from "./getUniversityDashboard";
 
 /**
- * There is no page that lists every type at once, so "see all" opens the type with the most rows
- * in the card; ties, and an empty card, go to rooms.
+ * There is no page that lists every type at once, so under Semua "see all" opens the type with the
+ * most rows in the card; ties, and an empty card, go to rooms. A picked type links to its own page.
  */
 function busiestType(requests: ReservationRequest[]): ReservationType {
   const count = (type: ReservationType) => requests.filter((request) => request.type === type).length;
   return RESERVATION_TYPES.reduce((best, type) => (count(type) > count(best) ? type : best));
 }
+
+const routesByType = (tab: "persetujuan" | "riwayat") =>
+  Object.fromEntries(RESERVATION_TYPES.map((type) => [type, reservationsRoute(type, tab)])) as Record<ReservationType, string>;
 
 const TONE: Record<ReservationType, keyof typeof STAT_TONES> = {
   ruangan: "accent",
@@ -35,6 +38,8 @@ export interface UniversityDashboardProps {
 /** One dashboard for rooms, GOR, and vehicles. The faculty filter narrows only the room figures. */
 export function UniversityDashboard({ data, fakultasOptions, fakultas }: UniversityDashboardProps) {
   const scopeLabel = (type: ReservationType) => (type === "ruangan" ? (fakultas?.shortName ?? "Semua fakultas") : "Universitas");
+  // The faculty filter narrows only the rooms, so under Semua the lists say why GOR and vehicle rows stay.
+  const listNote = fakultas ? `Ruangan: ${fakultas.shortName} · GOR & kendaraan: semua` : undefined;
 
   return (
     <div className="flex flex-col gap-2">
@@ -59,14 +64,20 @@ export function UniversityDashboard({ data, fakultasOptions, fakultas }: Univers
         <IncomingRequestsCard
           requests={data.pendingRequests}
           allHref={reservationsRoute(busiestType(data.pendingRequests), "persetujuan")}
+          hrefByType={routesByType("persetujuan")}
+          types={RESERVATION_TYPES}
           showType
+          note={listNote}
           className="min-w-0 xl:col-span-3"
         />
 
         <TodayReservationsCard
           reservations={data.todayReservations}
           allHref={reservationsRoute(busiestType(data.todayReservations), "riwayat")}
+          hrefByType={routesByType("riwayat")}
+          types={RESERVATION_TYPES}
           showType
+          note={listNote}
           className="min-w-0 xl:col-span-3"
         />
 

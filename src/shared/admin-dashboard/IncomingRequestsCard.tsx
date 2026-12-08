@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
@@ -7,13 +9,20 @@ import { formatDateShortWIB, formatTimeWIB } from "@/lib/date";
 import { isWholeDayType } from "@/shared/reservation/reservationTime";
 import { RESERVATION_TYPE_LABEL } from "@/shared/reservation/reservationTypes";
 import { vehicleText } from "@/shared/reservation/vehicleTrip";
-import type { ReservationRequest } from "@/types/reservation";
+import type { ReservationRequest, ReservationType } from "@/types/reservation";
+import { rowsOfView, TypeViewSwitch, useTypeView } from "./TypeViewSwitch";
 
 export interface IncomingRequestsCardProps {
   requests: ReservationRequest[];
   allHref: string;
   /** Adds a Tipe column, for a dashboard that mixes rooms, GOR, and vehicles. */
   showType?: boolean;
+  /** With two or more types, a switch narrows the card to one type; the Tipe column then shows only under Semua. */
+  types?: readonly ReservationType[];
+  /** Where the "see all" link goes while one type is picked; `allHref` serves Semua. */
+  hrefByType?: Partial<Record<ReservationType, string>>;
+  /** One line under the title saying what the rows cover, e.g. when a filter narrows only some types. */
+  note?: string;
   className?: string;
 }
 
@@ -23,9 +32,12 @@ const MAX_ROWS = 4;
 const unitText = (request: ReservationRequest) => request.roomName || vehicleText(request.trip) || "-";
 
 /** Pending reservation requests in scope, highlighting cross-faculty borrowers for owner approval. */
-export function IncomingRequestsCard({ requests, allHref, showType = false, className = "" }: IncomingRequestsCardProps) {
-  const shown = requests.slice(0, MAX_ROWS);
-  const unitLabel = showType ? "Unit" : "Ruangan / Unit";
+export function IncomingRequestsCard({ requests, allHref, showType = false, types, hrefByType, note, className = "" }: IncomingRequestsCardProps) {
+  const { view, setView, switchable } = useTypeView(types);
+  const rows = rowsOfView(requests, view).slice(0, MAX_ROWS);
+  const withType = switchable ? view === "semua" : showType;
+  const unitLabel = view === "ruangan" ? "Ruangan" : withType || switchable ? "Unit" : "Ruangan / Unit";
+  const href = (view !== "semua" && hrefByType?.[view]) || allHref;
 
   return (
     <Card as="section" aria-labelledby="incoming-requests-title" className={`flex flex-col gap-3 p-3 ${className}`}>
@@ -37,15 +49,19 @@ export function IncomingRequestsCard({ requests, allHref, showType = false, clas
           </h2>
         </div>
         <Link
-          href={allHref}
+          href={href}
           className="-my-3 inline-flex min-h-11 items-center gap-1.5 text-[11px] text-primary underline-offset-4 hover:underline"
         >
           Tinjau semua
           <Image src="/icons/chevron-right-all.svg" alt="" width={4} height={6} />
         </Link>
       </div>
+      {switchable && types && (
+        <TypeViewSwitch name="incoming-view" label="Tampilkan permohonan untuk" types={types} value={view} onChange={setView} />
+      )}
+      {note && view === "semua" && <p className="-mt-1 text-xs text-muted">{note}</p>}
 
-      {shown.length === 0 ? (
+      {rows.length === 0 ? (
         <p className="py-6 text-center text-xs text-muted">Tidak ada permohonan reservasi yang menunggu persetujuan.</p>
       ) : (
         <>
@@ -56,14 +72,14 @@ export function IncomingRequestsCard({ requests, allHref, showType = false, clas
               <thead>
                 <tr className={TABLE_ROW}>
                   <th scope="col" className={`${TABLE_HEAD_CELL} text-left`}>Pemesan</th>
-                  {showType && <th scope="col" className={`${TABLE_HEAD_CELL} text-left`}>Tipe</th>}
+                  {withType && <th scope="col" className={`${TABLE_HEAD_CELL} text-left`}>Tipe</th>}
                   <th scope="col" className={`${TABLE_HEAD_CELL} text-left`}>{unitLabel}</th>
                   <th scope="col" className={`${TABLE_HEAD_CELL} text-left`}>Jadwal</th>
                   <th scope="col" className={`${TABLE_HEAD_CELL} text-left`}>Keperluan</th>
                 </tr>
               </thead>
               <tbody>
-                {shown.map((request) => (
+                {rows.map((request) => (
                   <tr key={request.id} className={`${TABLE_ROW} last:border-b-0`}>
                     <td className={TABLE_CELL}>
                       <div className="flex flex-col gap-1">
@@ -79,7 +95,7 @@ export function IncomingRequestsCard({ requests, allHref, showType = false, clas
                         )}
                       </div>
                     </td>
-                    {showType && <td className={`${TABLE_CELL} whitespace-nowrap`}>{RESERVATION_TYPE_LABEL[request.type]}</td>}
+                    {withType && <td className={`${TABLE_CELL} whitespace-nowrap`}>{RESERVATION_TYPE_LABEL[request.type]}</td>}
                     <td className={`${TABLE_CELL} whitespace-nowrap`}>{unitText(request)}</td>
                     <td className={`${TABLE_CELL} whitespace-nowrap`}>
                       {formatDateShortWIB(request.startsAt)}
@@ -95,7 +111,7 @@ export function IncomingRequestsCard({ requests, allHref, showType = false, clas
           </div>
 
           <ul className="flex flex-col sm:hidden">
-            {shown.map((request) => (
+            {rows.map((request) => (
               <li key={request.id} className="border-b border-border py-3 first:pt-0 last:border-b-0">
                 <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                   <span className="min-w-0 text-sm font-medium break-words">{request.borrowerName}</span>
@@ -106,7 +122,7 @@ export function IncomingRequestsCard({ requests, allHref, showType = false, clas
                   )}
                 </div>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-                  {showType && (
+                  {withType && (
                     <>
                       <dt className="text-primary">Tipe</dt>
                       <dd>{RESERVATION_TYPE_LABEL[request.type]}</dd>
