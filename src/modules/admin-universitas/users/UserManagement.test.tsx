@@ -64,6 +64,10 @@ describe("UserManagement (Admin Gedung tab)", () => {
 
     await waitFor(() => expect(screen.getAllByText(/admin\.d\.gor/i).length).toBeGreaterThan(0));
     expect(screen.getByRole("status").textContent).toContain("Admin Gedung D & GOR Udinus ditambahkan");
+    expect(screen.getByRole("status").closest("section")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    expect(screen.getByRole("status").textContent).toBe("");
+    expect(screen.queryByRole("button", { name: "Tutup notifikasi" })).toBeNull();
   });
 
   it("updates building access in UserDetailDialog", async () => {
@@ -83,5 +87,8 @@ describe("UserManagement (Admin Gedung tab)", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Gedung I"));
+    expect(screen.getByRole("status").closest("section")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 });

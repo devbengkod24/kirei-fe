@@ -10,6 +10,7 @@ import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
 import { ListToolbar } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
+import { Toast } from "@/components/ui/Toast";
 import { usePagination } from "@/hooks/usePagination";
 import { formatTimeWIB, toWibDateKey } from "@/lib/date";
 import { HardCopyBadge } from "@/shared/reservation/HardCopyBadge";
@@ -240,6 +241,7 @@ export function ReservationTable({
 
   return (
     <div className="flex flex-col gap-4">
+      <Toast message={notice} onDismiss={() => setNotice("")} />
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         {headerLeading}
         <div className="lg:ml-auto">
@@ -286,11 +288,6 @@ export function ReservationTable({
         </div>
       </div>
       <Card className="flex flex-col gap-6 p-4">
-        {/* Read out to screen readers only; the row leaving the list shows the result. */}
-        <p role="status" className="sr-only">
-          {notice}
-        </p>
-
         {shown.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted">{reservations.length === 0 ? EMPTY_TEXT[tab] : NO_MATCH_TEXT}</p>
       ) : (

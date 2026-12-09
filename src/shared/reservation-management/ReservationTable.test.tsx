@@ -219,6 +219,9 @@ describe("ReservationTable with the demo store", () => {
     fireEvent.click(within(screen.getByRole("table")).getByRole("button", { name: `Setujui reservasi ${TRIP.borrowerName}` }));
     fireEvent.click(within(screen.getByRole("dialog", { name: "Setujui Reservasi" })).getByRole("button", { name: "Setujui reservasi" }));
     expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe(`Reservasi ${TRIP.borrowerName} disetujui.`);
+    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    expect(screen.getByRole("status").textContent).toBe("");
     cleanup();
 
     render(<ReservationTable tipe="kendaraan" tab="riwayat" reservations={[TRIP]} roomCodes={null} />);
@@ -237,6 +240,19 @@ describe("ReservationTable with the demo store", () => {
     expect(within(screen.getByRole("table")).getByText("Ditolak")).toBeTruthy();
     fireEvent.click(within(screen.getByRole("table")).getByRole("button", { name: `Lihat detail reservasi ${TRIP.borrowerName}` }));
     expect(within(screen.getByRole("dialog", { name: "Detail Reservasi" })).getByText("Kendaraan sudah terpakai.")).toBeTruthy();
+  });
+
+  it("shows a dismissible Toast when rejecting a reservation", () => {
+    render(<ReservationTable tipe="kendaraan" tab="persetujuan" reservations={[TRIP]} roomCodes={null} />);
+    fireEvent.click(within(screen.getByRole("table")).getByRole("button", { name: `Tolak reservasi ${TRIP.borrowerName}` }));
+    const dialog = screen.getByRole("dialog", { name: "Tolak Reservasi" });
+    fireEvent.change(within(dialog).getByLabelText("Alasan penolakan"), { target: { value: "Kendaraan sudah terpakai." } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Tolak reservasi" }));
+
+    expect(screen.getByRole("status").textContent).toBe(`Reservasi ${TRIP.borrowerName} ditolak. Alasan dikirim ke pemesan.`);
+    fireEvent.click(screen.getByRole("button", { name: "Tutup notifikasi" }));
+    expect(screen.getByRole("status").textContent).toBe("");
+    expect(screen.queryByRole("button", { name: "Tutup notifikasi" })).toBeNull();
   });
 });
 

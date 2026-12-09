@@ -9,6 +9,7 @@ import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
 import { ListToolbar, TOOLBAR_ACTION_CLASS } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
+import { Toast } from "@/components/ui/Toast";
 import { useLiveState } from "@/hooks/useLiveData";
 import { usePagination } from "@/hooks/usePagination";
 import { buildingKindOf } from "@/shared/facilities/buildingKind";
@@ -182,7 +183,9 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
         : "Belum ada lantai";
 
   return (
-    <Card as="section" aria-labelledby="buildings-title" className="flex flex-col gap-4 p-4">
+    <>
+      <Toast message={notice} onDismiss={() => setNotice("")} />
+      <Card as="section" aria-labelledby="buildings-title" className="flex flex-col gap-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="buildings-title" className="text-base font-semibold">
           Daftar Gedung dan GOR
@@ -226,10 +229,6 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
           }
         />
       </div>
-
-      <p role="status" className={notice ? "text-sm text-success" : "sr-only"}>
-        {notice}
-      </p>
 
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted">
@@ -321,6 +320,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
           onSave={save}
         />
       )}
-    </Card>
+      </Card>
+    </>
   );
 }
