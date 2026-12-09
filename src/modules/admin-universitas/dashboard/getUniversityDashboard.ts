@@ -1,15 +1,16 @@
 import { connection } from "next/server";
 import { getDataMode } from "@/lib/data-mode/getDataMode";
 import { toWibDateKey } from "@/lib/date";
-import { MOCK_UNIVERSITY_USER_ACTIVITY, MOCK_WEEKLY_TREND_BY_TYPE } from "@/mocks/admin-dashboard";
+import { MOCK_WEEKLY_TREND_BY_TYPE } from "@/mocks/admin-dashboard";
 import { MOCK_BUILDINGS, MOCK_VEHICLES } from "@/mocks/facilities";
 import { buildFacilityRequestsMock, buildReservationsMock } from "@/mocks/reservations";
 import { mockRoomsInScope } from "@/mocks/rooms";
-import { BORROWER_ACCOUNTS, liveDashboardScope, type LiveDashboardScope } from "@/shared/admin-dashboard/getAdminDashboard";
+import { liveDashboardScope, type LiveDashboardScope } from "@/shared/admin-dashboard/getAdminDashboard";
 import type { WeeklyCounts } from "@/shared/admin-dashboard/ReservationTrendCard";
 import type { TypeSummary } from "@/shared/admin-dashboard/TypeSummaryCard";
 import type { AdminScope } from "@/shared/admin-scope";
 import { isGorBuilding } from "@/shared/facilities/buildingKind";
+import { runsOnDay } from "@/shared/reservation-store/liveDashboard";
 import { RESERVATION_TYPES, type ReservationRequest, type ReservationType } from "@/types/reservation";
 
 export type { TypeSummary, WeeklyCounts };
@@ -17,8 +18,9 @@ export type { TypeSummary, WeeklyCounts };
 export interface UniversityDashboardData {
   summaries: TypeSummary[];
   weeklyTrend: { labels: string[]; byType: Record<ReservationType, WeeklyCounts> };
+  /** Requests of every type waiting for a decision, soonest first. */
+  pendingRequests: ReservationRequest[];
   todayReservations: ReservationRequest[];
-  userActivity: { activeUsers: number; totalUsers: number };
   live?: LiveDashboardScope;
 }
 
@@ -42,7 +44,7 @@ export async function getUniversityDashboard(scope: AdminScope): Promise<Univers
   const noTrend = { succeeded: [0, 0, 0, 0], cancelled: [0, 0, 0, 0] };
   const ofType = (type: ReservationType) => requests.filter((request) => request.type === type);
   const isToday = (request: ReservationRequest) =>
-    toWibDateKey(request.startsAt) === todayKey && (request.status === "disetujui" || request.status === "selesai");
+    runsOnDay(request, todayKey) && (request.status === "disetujui" || request.status === "selesai");
 
   const units: Record<ReservationType, { active: number; total: number }> = {
     ruangan: { active: rooms.filter((room) => room.isActive).length, total: rooms.length },
@@ -72,8 +74,10 @@ export async function getUniversityDashboard(scope: AdminScope): Promise<Univers
         kendaraan: seeded ? MOCK_WEEKLY_TREND_BY_TYPE.kendaraan : noTrend,
       },
     },
+    pendingRequests: requests
+      .filter((request) => request.status === "menunggu_persetujuan")
+      .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
     todayReservations: requests.filter(isToday).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt)),
-    userActivity: seeded ? MOCK_UNIVERSITY_USER_ACTIVITY : { activeUsers: 0, totalUsers: BORROWER_ACCOUNTS },
     ...(seeded ? {} : { live: liveDashboardScope(scope, now) }),
   };
 }

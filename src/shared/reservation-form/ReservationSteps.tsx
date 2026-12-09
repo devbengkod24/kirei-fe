@@ -31,9 +31,12 @@ export const STEPS_BY_TYPE = {
 } satisfies Record<string, ReservationStep[]>;
 
 /** Static guide above the schedule; the steps themselves are the fields on the page. */
-export function ReservationSteps({ steps }: { steps: ReservationStep[] }) {
+export function ReservationSteps({ steps, className = "" }: { steps: ReservationStep[]; className?: string }) {
   return (
-    <section aria-labelledby="reservation-steps-title" className="flex flex-col gap-1 rounded-md bg-primary-soft p-3">
+    <section
+      aria-labelledby="reservation-steps-title"
+      className={`flex flex-col gap-1 rounded-md bg-primary-soft p-3 ${className}`}
+    >
       <div className="flex items-center gap-2">
         <Image src="/icons/reservation-steps.svg" alt="" width={20} height={20} />
         <h2 id="reservation-steps-title" className="text-sm font-semibold tracking-wide">

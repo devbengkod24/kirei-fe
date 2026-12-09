@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import { INPUT_CLASS } from "@/components/form/Field";
+import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
+import { ListToolbar, TOOLBAR_ACTION_CLASS } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { Toast } from "@/components/ui/Toast";
@@ -32,6 +33,19 @@ export interface UserManagementProps {
 
 const TH = `${TABLE_HEAD_CELL} text-left`;
 const TD = TABLE_CELL;
+
+const FILTER_GROUPS: ChoiceFilterGroup<"status">[] = [
+  {
+    key: "status",
+    legend: "Status",
+    options: [
+      { value: "semua", label: "Semua" },
+      { value: "aktif", label: "Aktif" },
+      { value: "nonaktif", label: "Tidak aktif" },
+    ],
+  },
+];
+const DEFAULT_FILTER = { status: "semua" };
 
 /** Long addresses may only wrap before the "@", never in the middle of a name or domain. */
 function Email({ address }: { address: string }) {
@@ -70,7 +84,11 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
     () => new Map(buildings.map((building) => [building.id, building.name])),
     [buildings],
   );
-  const visible = searchUsers(users, query, buildingNameById);
+  const [filter, setFilter] = useState(DEFAULT_FILTER);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const visible = searchUsers(users, query, buildingNameById).filter(
+    (user) => filter.status === "semua" || user.isActive === (filter.status === "aktif"),
+  );
   const paging = usePagination(visible, 10);
   const { label, fields } = USER_TABS[role];
 
@@ -117,28 +135,51 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
           <h2 id="users-title" className="text-base font-semibold">
             {label}
           </h2>
-          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-            <label htmlFor={searchId} className="sr-only">
-              Cari {label.toLowerCase()}
-            </label>
-            <input
-              id={searchId}
-              type="search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
+          <ListToolbar
+            search={{
+              id: searchId,
+              label: `Cari ${label.toLowerCase()}`,
+              value: query,
+              placeholder: fields.npp ? "Cari nama, email, NPP" : fields.name ? "Cari nama atau email" : "Cari gedung, GOR, email",
+              onChange: (value) => {
+                setQuery(value);
                 paging.setPage(1);
-              }}
-              placeholder={fields.npp ? "Cari nama, email, atau NPP" : fields.name ? "Cari nama atau email" : "Cari gedung, GOR, atau email"}
-              className={`${INPUT_CLASS} min-w-0 flex-1 sm:w-64`}
-            />
-            <Button onClick={() => setAdding(true)}>+ {label}</Button>
-          </div>
+              },
+            }}
+            actions={
+              <button type="button" onClick={() => setAdding(true)} className={TOOLBAR_ACTION_CLASS}>
+                <Image src="/icons/admin/plus.svg" alt="" width={14} height={14} />
+                Tambah {label}
+              </button>
+            }
+            filter={
+              <FilterPopoverButton
+                open={filterOpen}
+                onOpenChange={setFilterOpen}
+                label={`Filter ${label.toLowerCase()}`}
+                active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+              >
+                <ChoiceFilterForm
+                  name="user-filter"
+                  groups={FILTER_GROUPS}
+                  value={filter}
+                  defaults={DEFAULT_FILTER}
+                  onApply={(next) => {
+                    setFilter(next);
+                    paging.setPage(1);
+                    setFilterOpen(false);
+                  }}
+                />
+              </FilterPopoverButton>
+            }
+          />
         </div>
 
         {visible.length === 0 ? (
           <p className="py-12 text-center text-sm text-muted">
-            {users.length === 0 ? `Belum ada akun ${label.toLowerCase()}.` : `Tidak ada ${label.toLowerCase()} yang cocok dengan "${query.trim()}".`}
+            {users.length === 0 ? `Belum ada akun ${label.toLowerCase()}.` : query.trim()
+              ? `Tidak ada ${label.toLowerCase()} yang cocok dengan "${query.trim()}".`
+              : `Tidak ada ${label.toLowerCase()} yang cocok dengan filter.`}
           </p>
         ) : (
           <>
@@ -277,6 +318,7 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
             // TODO: POST the account (with its password) through the orval client; the password never enters state.
             setUsers([user, ...users]);
             setQuery("");
+            setFilter(DEFAULT_FILTER);
             paging.setPage(1);
             setNotice(`Akun ${user.name} ditambahkan. Pemilik akun bisa masuk dengan ${user.email} dan kata sandi yang Anda buat.`);
             setAdding(false);

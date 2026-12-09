@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { INPUT_CLASS, SelectInput } from "@/components/form/Field";
+import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
+import { ListToolbar, TOOLBAR_ACTION_CLASS } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { Toast } from "@/components/ui/Toast";
@@ -17,9 +17,7 @@ import { buildingsSchema, LIVE_NAMES } from "@/shared/live-data/liveSchemas";
 import type { Building, BuildingKind } from "@/types/facility";
 import type { Fakultas } from "@/types/fakultas";
 import type { ManagedUser } from "@/types/managedUser";
-import { ADMIN_UNIVERSITAS_ROUTES } from "../routes";
 import { managedUsersSchema } from "../users/userSchema";
-import { USER_TAB_PARAM } from "../users/userTabs";
 import { BuildingDialog } from "./BuildingDialog";
 import { formatFloorNumbers, searchBuildings, toManagedBuilding, type BuildingValues } from "./buildingSchema";
 
@@ -31,6 +29,28 @@ export interface BuildingManagementProps {
 
 const TH = `${TABLE_HEAD_CELL} text-left`;
 const TD = TABLE_CELL;
+
+const FILTER_GROUPS: ChoiceFilterGroup<"kind" | "status">[] = [
+  {
+    key: "kind",
+    legend: "Jenis",
+    options: [
+      { value: "semua", label: "Semua" },
+      { value: "gedung", label: "Gedung" },
+      { value: "gor", label: "GOR" },
+    ],
+  },
+  {
+    key: "status",
+    legend: "Status",
+    options: [
+      { value: "semua", label: "Semua" },
+      { value: "aktif", label: "Aktif" },
+      { value: "nonaktif", label: "Tidak aktif" },
+    ],
+  },
+];
+const DEFAULT_FILTER = { kind: "semua", status: "semua" };
 
 function KindBadge({ kind, size = "md" }: { kind: BuildingKind; size?: "sm" | "md" }) {
   return (
@@ -53,11 +73,11 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
   const [buildings, setBuildings] = useLiveState(LIVE_NAMES.buildings, buildingsSchema, initial);
   const [admins] = useLiveState("users-admin_gedung", managedUsersSchema, initialAdmins);
   const [query, setQuery] = useState("");
-  const [kindFilter, setKindFilter] = useState<"semua" | BuildingKind>("semua");
+  const [filter, setFilter] = useState(DEFAULT_FILTER);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [editing, setEditing] = useState<Building | null | undefined>(undefined);
   const [notice, setNotice] = useState("");
   const searchId = useId();
-  const filterId = useId();
 
   const adminsByBuildingId = useMemo(() => {
     const map = new Map<string, ManagedUser[]>();
@@ -85,10 +105,13 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
   }, [buildings, adminsByBuildingId]);
 
   const filtered = useMemo(() => {
-    const byKind =
-      kindFilter === "semua" ? buildings : buildings.filter((building) => buildingKindOf(building) === kindFilter);
-    return searchBuildings(byKind, query, adminTextByBuildingId);
-  }, [buildings, kindFilter, query, adminTextByBuildingId]);
+    const matching = buildings.filter(
+      (building) =>
+        (filter.kind === "semua" || buildingKindOf(building) === filter.kind) &&
+        (filter.status === "semua" || (building.isActive ?? true) === (filter.status === "aktif")),
+    );
+    return searchBuildings(matching, query, adminTextByBuildingId);
+  }, [buildings, filter, query, adminTextByBuildingId]);
 
   const paging = usePagination(filtered, 10);
 
@@ -117,7 +140,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
       const created = toManagedBuilding(values, null, fakultasOptions, id);
       setBuildings([created, ...buildings]);
       setQuery("");
-      setKindFilter("semua");
+      setFilter(DEFAULT_FILTER);
       paging.setPage(1);
       setNotice(
         `${created.name} (${created.kind === "gor" ? "GOR" : "Gedung"}) ditambahkan. Tugaskan admin pengelola di Kelola Pengguna bila diperlukan.`,
@@ -164,53 +187,47 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
       <Toast message={notice} onDismiss={() => setNotice("")} />
       <Card as="section" aria-labelledby="buildings-title" className="flex flex-col gap-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <h2 id="buildings-title" className="text-base font-semibold">
-            Daftar Gedung dan GOR
-          </h2>
-          <p className="text-xs text-muted">
-            Tambahkan gedung kuliah, gedung bersama, atau GOR baru, lalu kelola hak aksesnya di Kelola Pengguna.
-          </p>
-        </div>
-        <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-2 xl:w-auto">
-          <label htmlFor={filterId} className="sr-only">
-            Filter jenis fasilitas
-          </label>
-          <SelectInput
-            id={filterId}
-            value={kindFilter}
-            onChange={(event) => {
-              setKindFilter(event.target.value as "semua" | BuildingKind);
+        <h2 id="buildings-title" className="text-base font-semibold">
+          Daftar Gedung dan GOR
+        </h2>
+        <ListToolbar
+          search={{
+            id: searchId,
+            label: "Cari gedung atau GOR",
+            value: query,
+            placeholder: "Cari gedung, GOR, admin",
+            onChange: (value) => {
+              setQuery(value);
               paging.setPage(1);
-            }}
-            className="min-h-11 w-full rounded-md border border-border bg-surface px-3 text-sm sm:w-40"
-          >
-            <option value="semua">Semua jenis</option>
-            <option value="gedung">Gedung</option>
-            <option value="gor">GOR</option>
-          </SelectInput>
-          <label htmlFor={searchId} className="sr-only">
-            Cari gedung atau GOR
-          </label>
-          <input
-            id={searchId}
-            type="search"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              paging.setPage(1);
-            }}
-            placeholder="Cari nama gedung, GOR, atau admin"
-            className={`${INPUT_CLASS} min-w-0 flex-1 sm:w-64`}
-          />
-          <Link
-            href={`${ADMIN_UNIVERSITAS_ROUTES.users}?${USER_TAB_PARAM}=admin_gedung`}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-primary bg-surface px-4 text-sm font-medium text-primary transition-colors hover:bg-primary-soft"
-          >
-            Atur Admin Gedung
-          </Link>
-          <Button onClick={() => setEditing(null)}>+ Tambah Gedung / GOR</Button>
-        </div>
+            },
+          }}
+          actions={
+            <button type="button" onClick={() => setEditing(null)} className={TOOLBAR_ACTION_CLASS}>
+              <Image src="/icons/admin/plus.svg" alt="" width={14} height={14} />
+              Tambah Gedung / GOR
+            </button>
+          }
+          filter={
+            <FilterPopoverButton
+              open={filterOpen}
+              onOpenChange={setFilterOpen}
+              label="Filter gedung"
+              active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+            >
+              <ChoiceFilterForm
+                name="building-filter"
+                groups={FILTER_GROUPS}
+                value={filter}
+                defaults={DEFAULT_FILTER}
+                onApply={(next) => {
+                  setFilter(next);
+                  paging.setPage(1);
+                  setFilterOpen(false);
+                }}
+              />
+            </FilterPopoverButton>
+          }
+        />
       </div>
 
       {filtered.length === 0 ? (

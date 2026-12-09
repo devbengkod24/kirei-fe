@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { ChoiceFilterForm, isDefaultChoiceFilter } from "@/components/form/ChoiceFilterForm";
+import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
+import { ListToolbar } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { Toast } from "@/components/ui/Toast";
@@ -29,6 +32,12 @@ import { useStaff } from "@/shared/staff/useStaff";
 import type { ReservationRequest, ReservationType } from "@/types/reservation";
 import type { Staff } from "@/types/staff";
 import { requestsForTab, type ReservationTab } from "./requestTabs";
+import {
+  DEFAULT_RESERVATION_FILTER,
+  filterReservations,
+  reservationFilterGroups,
+  type ReservationFilterValue,
+} from "./reservationFilters";
 import { ApproveReservationDialog } from "./ApproveReservationDialog";
 import { RejectReservationDialog } from "./RejectReservationDialog";
 import { TYPE_COLUMNS } from "./typeColumns";
@@ -71,6 +80,8 @@ const EMPTY_TEXT: Record<ReservationTab, string> = {
   riwayat: "Belum ada reservasi yang disetujui, selesai, atau ditolak.",
 };
 
+const NO_MATCH_TEXT = "Tidak ada reservasi yang cocok dengan pencarian atau filter.";
+
 /** Reservations table for both tabs: approval actions on "persetujuan", status on "riwayat". */
 export function ReservationTable({
   tipe,
@@ -108,7 +119,13 @@ export function ReservationTable({
   const [approving, setApproving] = useState<ReservationRequest | null>(null);
   const [rejecting, setRejecting] = useState<ReservationRequest | null>(null);
   const [notice, setNotice] = useState("");
-  const paging = usePagination(reservations, 10);
+  const searchId = useId();
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<ReservationFilterValue>(DEFAULT_RESERVATION_FILTER);
+  const [filterOpen, setFilterOpen] = useState(false);
+  // What the table, the pages and the exports show: the tab's rows narrowed by the search and the filter.
+  const shown = useMemo(() => filterReservations(reservations, query, filter), [reservations, query, filter]);
+  const paging = usePagination(shown, 10);
   const isApproval = tab === "persetujuan";
   // Vehicles are booked by whole days: the date column shows the range and there is no time column.
   const wholeDays = isWholeDayType(tipe);
@@ -129,15 +146,15 @@ export function ReservationTable({
   const exportReport = () => {
     const csv =
       tipe === "kendaraan"
-        ? vehicleHistoryCsv(reservations, store.assignments ?? {}, vehicleCrew ?? [])
-        : facilityHistoryCsv(tipe, reservations);
+        ? vehicleHistoryCsv(shown, store.assignments ?? {}, vehicleCrew ?? [])
+        : facilityHistoryCsv(tipe, shown);
     const label = RESERVATION_TYPE_LABEL[tipe].toLowerCase();
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     link.download = `riwayat-${label}-${toWibDateKey(new Date())}.csv`;
     link.click();
     URL.revokeObjectURL(link.href);
-    setNotice(`Laporan ${reservations.length} reservasi ${label} diunduh.`);
+    setNotice(`Laporan ${shown.length} reservasi ${label} diunduh.`);
   };
 
   // Vehicle history shows who drives instead of the rejection reason; the reason stays in the detail.
@@ -205,42 +222,74 @@ export function ReservationTable({
     isApproval ? renderApprovalActions(reservation) : renderHistoryAction(reservation);
 
   const exportActions =
-    !isApproval && reservations.length > 0 ? (
-      <div className="flex flex-wrap items-center gap-2">
+    !isApproval && shown.length > 0 ? (
+      <>
         <ExportHistoryButtons
           tipe={tipe}
           title={`Riwayat Reservasi ${RESERVATION_TYPE_LABEL[tipe]}`}
           columns={exportColumnsForType(tipe)}
-          rows={reservations.map((reservation) => mapAdminRequestToRow(reservation, tipe))}
-          dateItems={reservations}
+          rows={shown.map((reservation) => mapAdminRequestToRow(reservation, tipe))}
+          dateItems={shown}
         />
         {vehicleCrew && (
           <Button variant="primary-outline" onClick={exportReport}>
             Ekspor Laporan
           </Button>
         )}
-      </div>
+      </>
     ) : null;
-
-  const hasHeader = Boolean(headerLeading || headerToolbar || exportActions);
 
   return (
     <div className="flex flex-col gap-4">
       <Toast message={notice} onDismiss={() => setNotice("")} />
-      {hasHeader && (
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {headerLeading}
-          {(exportActions || headerToolbar) && (
-            <div className="flex flex-wrap items-center gap-2 sm:justify-end lg:ml-auto">
-              {headerToolbar}
-              {exportActions}
-            </div>
-          )}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        {headerLeading}
+        <div className="lg:ml-auto">
+          <ListToolbar
+            search={{
+              id: searchId,
+              label: "Cari reservasi",
+              value: query,
+              placeholder: "Cari pemesan, keperluan",
+              onChange: (value) => {
+                setQuery(value);
+                paging.setPage(1);
+              },
+            }}
+            filter={
+              <FilterPopoverButton
+                open={filterOpen}
+                onOpenChange={setFilterOpen}
+                label="Filter reservasi"
+                active={!isDefaultChoiceFilter(filter, DEFAULT_RESERVATION_FILTER)}
+              >
+                <ChoiceFilterForm
+                  name="reservation-filter"
+                  groups={reservationFilterGroups(tipe, tab)}
+                  value={filter}
+                  defaults={DEFAULT_RESERVATION_FILTER}
+                  onApply={(next) => {
+                    setFilter(next);
+                    paging.setPage(1);
+                    setFilterOpen(false);
+                  }}
+                />
+              </FilterPopoverButton>
+            }
+            actions={
+              headerToolbar || exportActions ? (
+                <>
+                  {headerToolbar}
+                  {exportActions}
+                </>
+              ) : undefined
+            }
+          />
         </div>
-      )}
+      </div>
       <Card className="flex flex-col gap-6 p-4">
-        {reservations.length === 0 ? (
-        <p className="py-12 text-center text-sm text-muted">{EMPTY_TEXT[tab]}</p>
+        {shown.length === 0 ? (
+        <p className="py-12 text-center text-sm text-muted">{reservations.length === 0 ? EMPTY_TEXT[tab] : NO_MATCH_TEXT}</p>
       ) : (
         <>
         {/* The wide layout scrolls sideways rather than push the page wider. */}

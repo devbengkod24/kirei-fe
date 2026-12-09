@@ -26,7 +26,7 @@ export interface NavGroupConfig {
 }
 
 export interface RoleShellProps {
-  /** Each group is separated by a divider line and optional domain heading. */
+  /** Each group is set apart by spacing and an optional domain heading. */
   nav: NavGroupConfig[];
   headerEnd: React.ReactNode;
   children: React.ReactNode;

@@ -18,15 +18,7 @@ const ROOMS: Room[] = [
 ];
 
 const TWO_ROOMS: Room[] = [
-  {
-    id: "room-h-5-1",
-    code: "H.5.1",
-    type: "ruang_kelas",
-    buildingId: "gedung-h",
-    floor: 5,
-    isActive: true,
-    plan: null,
-  },
+  ...ROOMS,
   {
     id: "room-h-5-2",
     code: "H.5.2",
@@ -50,34 +42,107 @@ beforeAll(() => {
 
 afterEach(cleanup);
 
-function openAddDialog() {
-  fireEvent.click(screen.getByRole("button", { name: "Tambah Ruangan" }));
+// jsdom ignores the responsive classes, so both the desktop table and the mobile list render: query the table.
+const table = () => within(screen.getByRole("table"));
+const rowOf = (code: string) => within(table().getByRole("rowheader", { name: code }).closest("tr")!);
+const columns = () => table().getAllByRole("columnheader").map((cell) => cell.textContent);
+
+interface FilterChoice {
+  gedung?: string;
+  lantai?: string;
+  tipe?: string;
+  status?: string;
+}
+
+function openFilter() {
+  fireEvent.click(screen.getByRole("button", { name: /^Filter/ }));
+  return within(screen.getByRole("dialog", { name: "Filter ruangan" }));
+}
+
+/** Picks the choices in the Filter popover and applies them. */
+function applyFilter(choice: FilterChoice) {
+  const popover = openFilter();
+  if (choice.gedung) fireEvent.change(popover.getByLabelText("Gedung"), { target: { value: choice.gedung } });
+  const groups: [keyof FilterChoice, string][] = [["lantai", "Lantai"], ["tipe", "Tipe"], ["status", "Status"]];
+  for (const [key, legend] of groups) {
+    const label = choice[key];
+    if (label) fireEvent.click(within(popover.getByRole("group", { name: legend })).getByRole("radio", { name: label }));
+  }
+  fireEvent.click(popover.getByRole("button", { name: "Terapkan" }));
+}
+
+/** The applied choice of one filter group, read from a freshly opened popover. */
+function appliedFilter(legend: string) {
+  const popover = openFilter();
+  const checked = within(popover.getByRole("group", { name: legend }))
+    .getAllByRole("radio")
+    .find((radio) => (radio as HTMLInputElement).checked);
+  const label = checked?.closest("label")?.textContent;
+  fireEvent.click(popover.getByRole("button", { name: "Terapkan" }));
+  return label;
+}
+
+function openAddDialog(name = "Tambah Ruangan") {
+  fireEvent.click(screen.getByRole("button", { name }));
   return screen.getByRole("dialog", { name: "Tambah Ruangan" });
 }
 
-describe("RoomManager", () => {
-  it("shows room details without a per-room QR button", () => {
-    render(<RoomManager buildings={BUILDINGS} rooms={ROOMS} canChangeManager={false} canAddRoom />);
+function openEditDialog(code: string) {
+  fireEvent.click(rowOf(code).getByRole("button", { name: `Edit ${code}` }));
+  return screen.getByRole("dialog", { name: "Edit Ruangan" });
+}
 
-    expect(screen.getByRole("heading", { name: "Kelas H.5.1" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /QR/i })).toBeNull();
+describe("RoomManager", () => {
+  it("lists rooms in a table for admin gedung, without manager or pick columns", () => {
+    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager={false} canAddRoom />);
+
+    expect(columns()).toEqual(["Kode", "Tipe", "Lantai", "Status", "Aksi"]);
+    expect(rowOf("H.5.1").getByText("Ruang Kelas")).toBeTruthy();
+    expect(rowOf("H.5.1").getByText("Aktif")).toBeTruthy();
+    expect(rowOf("H.5.2").getByText("Laboratorium")).toBeTruthy();
+    expect(rowOf("H.5.2").getByText("Tidak aktif")).toBeTruthy();
+    expect(table().queryByRole("checkbox")).toBeNull();
+    expect(screen.queryByRole("button", { name: /Pilih banyak|QR/i })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Kelola Ruangan" })).toBeTruthy();
+    // one building: nothing to pick
+    expect(openFilter().queryByLabelText("Gedung")).toBeNull();
   });
 
-  it("adds a room and selects it on its floor", async () => {
+  it("searches by code and filters by status", () => {
+    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager={false} canAddRoom />);
+
+    fireEvent.change(screen.getByLabelText("Cari kode ruangan"), { target: { value: "h.5.2" } });
+    expect(table().queryByRole("rowheader", { name: "H.5.1" })).toBeNull();
+    expect(table().getByRole("rowheader", { name: "H.5.2" })).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText("Cari kode ruangan"), { target: { value: "" } });
+    applyFilter({ status: "Aktif" });
+    expect(table().getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["H.5.1"]);
+    expect(screen.getByRole("button", { name: /^Filter/ }).textContent).toContain("aktif");
+
+    applyFilter({ tipe: "Aula / Auditorium" });
+    expect(screen.getByText("Tidak ada ruangan yang cocok dengan filter.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /\+ Tambah Ruangan/ })).toBeNull();
+  });
+
+  it("adds a room and clears the filters that would hide it", async () => {
     render(<RoomManager buildings={BUILDINGS} rooms={ROOMS} canChangeManager={false} canAddRoom />);
+    applyFilter({ lantai: "5", status: "Aktif" });
     const dialog = openAddDialog();
 
     expect(within(dialog).queryByRole("combobox", { name: "Gedung" })).toBeNull();
     expect(within(dialog).getByText("Gedung H")).toBeTruthy();
+    expect((within(dialog).getByLabelText("Lantai") as HTMLSelectElement).value).toBe("5");
     fireEvent.change(within(dialog).getByLabelText("Nama Ruangan"), { target: { value: " H.6.1 " } });
     fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "lab" } });
     fireEvent.change(within(dialog).getByLabelText("Lantai"), { target: { value: "6" } });
     fireEvent.click(within(dialog).getByRole("radio", { name: /Tidak Aktif/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
-    await waitFor(() => expect(screen.getByRole("heading", { name: "Lab H.6.1" })).toBeTruthy());
+    await waitFor(() => expect(table().getByRole("rowheader", { name: "H.6.1" })).toBeTruthy());
     expect(screen.getByRole("status").textContent).toBe("Lab H.6.1 ditambahkan.");
-    expect(screen.getByRole("button", { name: /Lab H\.6\.1/, pressed: true })).toBeTruthy();
+    expect(appliedFilter("Lantai")).toBe("6");
+    expect(appliedFilter("Status")).toBe("Semua");
     expect(screen.queryByRole("dialog", { name: "Tambah Ruangan" })).toBeNull();
   });
 
@@ -95,134 +160,85 @@ describe("RoomManager", () => {
     expect(within(dialog).getByText("Ruangan H.5.1 sudah ada.")).toBeTruthy();
   });
 
-  it("changes a room's type in the edit form", async () => {
+  it("changes a room's type in the edit form and keeps it in the table", async () => {
     render(<RoomManager buildings={BUILDINGS} rooms={ROOMS} canChangeManager={false} canAddRoom />);
-    fireEvent.change(screen.getByLabelText("Tipe"), { target: { value: "ruang_kelas" } });
-    fireEvent.click(screen.getByRole("button", { name: "Edit Kelas H.5.1" }));
-    const dialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
+    applyFilter({ tipe: "Ruang Kelas" });
+    const dialog = openEditDialog("H.5.1");
 
     fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "meeting_room" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
-    await waitFor(() => expect(screen.getByRole("heading", { name: "Meeting H.5.1" })).toBeTruthy());
-    expect(within(screen.getByRole("region", { name: "Detail ruangan" })).getByText("Meeting Room")).toBeTruthy();
-    // the type filter is reset so the edited room stays in the list
-    expect((screen.getByLabelText("Tipe") as HTMLSelectElement).value).toBe("semua");
+    await waitFor(() => expect(rowOf("H.5.1").getByText("Meeting Room")).toBeTruthy());
+    expect(screen.getByRole("status").textContent).toBe("Meeting H.5.1 disimpan.");
+    expect(appliedFilter("Tipe")).toBe("Semua");
   });
 
   it("moves a room to another floor in the edit form, but not to another building", async () => {
     render(<RoomManager buildings={BUILDINGS} rooms={ROOMS} canChangeManager={false} canAddRoom />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Kelas H.5.1" }));
-    const dialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
+    applyFilter({ lantai: "5" });
+    const dialog = openEditDialog("H.5.1");
 
     expect(within(dialog).queryByRole("combobox", { name: "Gedung" })).toBeNull();
     fireEvent.change(within(dialog).getByLabelText("Lantai"), { target: { value: "6" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
-    await waitFor(() => expect((screen.getByLabelText("Lantai") as HTMLSelectElement).value).toBe("6"));
-    expect(screen.getByRole("heading", { name: "Kelas H.5.1" })).toBeTruthy();
-    expect(within(screen.getByRole("region", { name: "Detail ruangan" })).getByText("Lantai 6")).toBeTruthy();
+    await waitFor(() => expect(rowOf("H.5.1").getByRole("cell", { name: "6" })).toBeTruthy());
+    expect(appliedFilter("Lantai")).toBe("6");
+    expect(rowOf("H.5.1").getByRole("cell", { name: "6" })).toBeTruthy();
   });
 
   it("hides Tambah Ruangan when canAddRoom is false", () => {
     render(<RoomManager buildings={BUILDINGS} rooms={ROOMS} canChangeManager canAddRoom={false} />);
 
     expect(screen.queryByRole("button", { name: "Tambah Ruangan" })).toBeNull();
-    expect(screen.getByText("Dikelola oleh :")).toBeTruthy();
   });
 
-  it("hides Dikelola oleh from admin gedung in the details and the edit form", () => {
+  it("hides the manager from admin gedung in the table and the edit form", () => {
     render(<RoomManager buildings={BUILDINGS} rooms={ROOMS} canChangeManager={false} canAddRoom />);
 
-    expect(screen.queryByText(/Dikelola oleh/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Edit Kelas H.5.1" }));
-    const dialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
+    expect(screen.queryByText(/Admin Gedung H|Dikelola oleh/)).toBeNull();
+    const dialog = openEditDialog("H.5.1");
     expect(within(dialog).queryByText(/Dikelola oleh/)).toBeNull();
+    expect(within(dialog).queryByText("Foto Ruangan")).toBeNull();
+    expect(dialog.querySelector('input[type="file"]')).toBeNull();
   });
 
-  it("omits photo UI, Pilih banyak, and Ubah gambar for admin gedung while keeping two-column room selection", () => {
-    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager={false} canAddRoom />);
-
-    expect(screen.queryByRole("button", { name: /Pilih banyak/i })).toBeNull();
-    expect(screen.queryByText("Ubah gambar")).toBeNull();
-
-    const detail = screen.getByRole("region", { name: "Detail ruangan" });
-    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
-    expect(within(detail).queryByText("Foto default")).toBeNull();
-
-    fireEvent.click(screen.getByRole("button", { name: /Lab H\.5\.2/ }));
-    expect(screen.getByRole("button", { name: /Lab H\.5\.2/, pressed: true })).toBeTruthy();
-    expect(within(detail).getByRole("heading", { name: "Lab H.5.2" })).toBeTruthy();
-    expect(within(detail).getByRole("button", { name: "Edit Lab H.5.2" })).toBeTruthy();
-    expect(within(detail).getByText("Laboratorium")).toBeTruthy();
-    expect(within(detail).getByText("Lantai 5")).toBeTruthy();
-    expect(within(detail).getByText("Gedung H")).toBeTruthy();
-    expect(within(detail).getByText("Tidak Aktif")).toBeTruthy();
-    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
-
-    const addDialog = openAddDialog();
-    expect(within(addDialog).queryByText("Foto Ruangan")).toBeNull();
-    expect(within(addDialog).queryByText(/Unggah Foto|Ganti Foto|Hapus Foto/i)).toBeNull();
-    expect(addDialog.querySelector('input[type="file"]')).toBeNull();
-    fireEvent.click(within(addDialog).getByRole("button", { name: "Kembali" }));
-
-    fireEvent.click(within(detail).getByRole("button", { name: "Edit Lab H.5.2" }));
-    const editDialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
-    expect(within(editDialog).queryByText("Foto Ruangan")).toBeNull();
-    expect(within(editDialog).queryByText(/Unggah Foto|Ganti Foto|Hapus Foto/i)).toBeNull();
-    expect(editDialog.querySelector('input[type="file"]')).toBeNull();
-  });
-
-  it("omits photo UI and Ubah gambar for admin universitas while keeping room detail, manager edit, and bulk manager selection", async () => {
+  it("lets admin universitas see and change managers, one room or several ticked at once", async () => {
     render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager canAddRoom={false} />);
 
-    const detail = screen.getByRole("region", { name: "Detail ruangan" });
-    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
-    expect(within(detail).queryByText("Foto default")).toBeNull();
-    expect(within(detail).getByText("Dikelola oleh :")).toBeTruthy();
-    expect(within(detail).getByText("Admin Gedung H")).toBeTruthy();
+    expect(columns()).toEqual(["", "Kode", "Tipe", "Lantai", "Pengelola", "Status", "Aksi"]);
+    expect(rowOf("H.5.2").getByText("Admin Gedung H")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /Lab H\.5\.2/ }));
-    expect(within(detail).getByRole("heading", { name: "Lab H.5.2" })).toBeTruthy();
-    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
-
-    fireEvent.click(within(detail).getByRole("button", { name: "Edit Lab H.5.2" }));
-    const editDialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
-    expect(within(editDialog).queryByText("Foto Ruangan")).toBeNull();
-    expect(editDialog.querySelector('input[type="file"]')).toBeNull();
-    expect(within(editDialog).getByLabelText("Dikelola oleh")).toBeTruthy();
+    const editDialog = openEditDialog("H.5.2");
     fireEvent.change(within(editDialog).getByLabelText("Dikelola oleh"), { target: { value: "universitas" } });
     fireEvent.click(within(editDialog).getByRole("button", { name: "Simpan" }));
-    await waitFor(() => expect(within(detail).getByText("Admin Universitas")).toBeTruthy());
-    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
+    await waitFor(() => expect(rowOf("H.5.2").getByText("Admin Universitas")).toBeTruthy());
 
-    fireEvent.click(screen.getByRole("button", { name: "Pilih banyak" }));
-    expect(screen.queryByText("Ubah gambar")).toBeNull();
-    expect(document.querySelector('input[type="file"]')).toBeNull();
-
-    fireEvent.click(screen.getByRole("button", { name: /Kelas H\.5\.1/ }));
+    expect(screen.queryByText(/ruangan dipilih/)).toBeNull();
+    fireEvent.click(rowOf("H.5.1").getByRole("checkbox", { name: "Pilih H.5.1" }));
+    expect(screen.getByText("1 ruangan dipilih")).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Pengelola baru"), { target: { value: "universitas" } });
     fireEvent.click(screen.getByRole("button", { name: "Ganti pengelola" }));
 
     await waitFor(() => expect(screen.getByRole("status").textContent).toBe("1 ruangan sekarang dikelola Admin Universitas."));
+    expect(rowOf("H.5.1").getByText("Admin Universitas")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Selesai memilih" }));
-    expect(within(screen.getByRole("region", { name: "Detail ruangan" })).queryByRole("img", { name: /Foto/i })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /Kelas H\.5\.1/ }));
-    expect(within(screen.getByRole("region", { name: "Detail ruangan" })).getByText("Admin Universitas")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Batal" }));
+    expect(screen.queryByText(/ruangan dipilih/)).toBeNull();
+    expect((rowOf("H.5.1").getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
   });
 
-  it("shows empty floor/type filter state without photo UI", () => {
-    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager={false} canAddRoom />);
+  it("ticks every room on the page from the header checkbox", () => {
+    render(<RoomManager buildings={BUILDINGS} rooms={TWO_ROOMS} canChangeManager canAddRoom={false} />);
+    const selectAll = table().getByRole("checkbox", { name: "Pilih semua ruangan di halaman ini" });
 
-    fireEvent.change(screen.getByLabelText("Tipe"), { target: { value: "auditorium" } });
-    expect(screen.getByText(/Tidak ada ruangan aula \/ auditorium di Gedung H lantai 5\./i)).toBeTruthy();
-    const detail = screen.getByRole("region", { name: "Detail ruangan" });
-    expect(within(detail).getByText("Pilih ruangan untuk melihat detailnya.")).toBeTruthy();
-    expect(within(detail).queryByRole("img", { name: /Foto/i })).toBeNull();
+    fireEvent.click(selectAll);
+    expect(screen.getByText("2 ruangan dipilih")).toBeTruthy();
+    fireEvent.click(selectAll);
+    expect(screen.queryByText(/ruangan dipilih/)).toBeNull();
   });
 
-  it("locks BIUM buildings (Gedung E) to Admin Universitas in detail, single edit, and bulk edit", async () => {
+  it("locks BIUM buildings (Gedung E) to Admin Universitas in the table, single edit, and bulk edit", () => {
     const biumBuildings: Building[] = [
       ...BUILDINGS,
       { id: "gedung-e", name: "Gedung E", fakultasId: null, lockedToUniversity: true, floors: [2] },
@@ -242,19 +258,18 @@ describe("RoomManager", () => {
     ];
     render(<RoomManager buildings={biumBuildings} rooms={biumRooms} canChangeManager canAddRoom={false} />);
 
-    fireEvent.change(screen.getByLabelText("Lokasi :"), { target: { value: "gedung-e" } });
-    const detail = screen.getByRole("region", { name: "Detail ruangan" });
-    expect(within(detail).getByText("Admin Universitas (BIUM)")).toBeTruthy();
-    expect(within(detail).getByText(/Seluruh ruangan di gedung ini dikelola oleh Admin Universitas \(BIUM\)/)).toBeTruthy();
+    applyFilter({ gedung: "gedung-e" });
+    expect(columns()).toEqual(["", "Kode", "Gedung", "Tipe", "Lantai", "Pengelola", "Status", "Aksi"]);
+    expect(rowOf("E.2.1").getByText("Gedung E")).toBeTruthy();
+    expect(rowOf("E.2.1").getByText("Admin Universitas (BIUM)")).toBeTruthy();
+    expect(screen.getByText("Seluruh ruangan di Gedung E dikelola oleh Admin Universitas (BIUM).")).toBeTruthy();
 
-    fireEvent.click(within(detail).getByRole("button", { name: "Edit Kelas E.2.1" }));
-    const editDialog = screen.getByRole("dialog", { name: "Edit Ruangan" });
+    const editDialog = openEditDialog("E.2.1");
     expect(within(editDialog).queryByLabelText("Dikelola oleh")).toBeNull();
     expect(within(editDialog).getByText("Admin Universitas (BIUM)")).toBeTruthy();
     fireEvent.click(within(editDialog).getByRole("button", { name: "Kembali" }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Pilih banyak" }));
-    fireEvent.click(screen.getByRole("button", { name: /Kelas E\.2\.1/ }));
+    fireEvent.click(rowOf("E.2.1").getByRole("checkbox", { name: "Pilih E.2.1" }));
     const gedungOption = screen.getByRole("option", { name: "Admin gedung" }) as HTMLOptionElement;
     expect(gedungOption.disabled).toBe(true);
   });
@@ -266,21 +281,20 @@ describe("RoomManager", () => {
     ];
     render(<RoomManager buildings={withNewBuilding} rooms={ROOMS} canChangeManager canAddRoom />);
 
-    fireEvent.change(screen.getByLabelText("Lokasi :"), { target: { value: "gedung-baru" } });
-    expect(screen.getByText(/Tidak ada ruangan di Gedung Baru lantai 1\./i)).toBeTruthy();
+    applyFilter({ gedung: "gedung-baru" });
+    expect(screen.getByText("Belum ada ruangan di Gedung Baru.")).toBeTruthy();
+    applyFilter({ lantai: "2" });
+    expect(screen.getByText("Belum ada ruangan di Gedung Baru lantai 2.")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "+ Tambah Ruangan di Lantai 1" }));
-    const dialog = screen.getByRole("dialog", { name: "Tambah Ruangan" });
-    expect((within(dialog).getByLabelText("Lantai") as HTMLSelectElement).value).toBe("1");
-
-    fireEvent.change(within(dialog).getByLabelText("Nama Ruangan"), { target: { value: "B.1.1" } });
+    const dialog = openAddDialog("+ Tambah Ruangan di Lantai 2");
+    expect((within(dialog).getByLabelText("Lantai") as HTMLSelectElement).value).toBe("2");
+    fireEvent.change(within(dialog).getByLabelText("Nama Ruangan"), { target: { value: "B.2.1" } });
     fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "meeting_room" } });
     fireEvent.change(within(dialog).getByLabelText("Dikelola oleh"), { target: { value: "universitas" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
-    expect(within(screen.getByRole("region", { name: "Daftar ruangan" })).getByRole("button", { name: /Meeting B\.1\.1/ })).toBeTruthy();
-    const detail = screen.getByRole("region", { name: "Detail ruangan" });
-    expect(within(detail).getByText("Admin Universitas")).toBeTruthy();
+    expect(rowOf("B.2.1").getByText("Meeting Room")).toBeTruthy();
+    expect(rowOf("B.2.1").getByText("Admin Universitas")).toBeTruthy();
   });
 
   it("locks manager to Admin Universitas (BIUM) when adding a room in Gedung E", () => {
@@ -289,8 +303,7 @@ describe("RoomManager", () => {
     ];
     render(<RoomManager buildings={biumBuildings} rooms={[]} canChangeManager canAddRoom />);
 
-    fireEvent.click(screen.getByRole("button", { name: "+ Tambah Ruangan di Lantai 2" }));
-    const dialog = screen.getByRole("dialog", { name: "Tambah Ruangan" });
+    const dialog = openAddDialog("+ Tambah Ruangan");
     expect(within(dialog).queryByLabelText("Dikelola oleh")).toBeNull();
     expect(within(dialog).getByText("Admin Universitas (BIUM)")).toBeTruthy();
 
@@ -298,8 +311,6 @@ describe("RoomManager", () => {
     fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "ruang_kelas" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
-    expect(within(screen.getByRole("region", { name: "Daftar ruangan" })).getByRole("button", { name: /Kelas E\.2\.9/ })).toBeTruthy();
-    const detail = screen.getByRole("region", { name: "Detail ruangan" });
-    expect(within(detail).getByText("Admin Universitas (BIUM)")).toBeTruthy();
+    expect(rowOf("E.2.9").getByText("Admin Universitas (BIUM)")).toBeTruthy();
   });
 });

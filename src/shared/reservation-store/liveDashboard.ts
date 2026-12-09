@@ -44,18 +44,18 @@ export function roomRequestsInScope(state: MockReservationState, scope: LiveRoom
   return mergeAdminRequests([], state, "ruangan", scope.roomCodes, scope.buildingNames);
 }
 
-/** Approved or finished requests that start today, soonest first. */
-export function todaysReservations(requests: ReservationRequest[], todayKey: string): ReservationRequest[] {
-  return requests
-    .filter((request) => toWibDateKey(request.startsAt) === todayKey && SUCCEEDED.has(request.status))
-    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+/** Whether the reservation runs on the WIB day `dayKey`; a multi-day vehicle trip runs on each of its days. */
+export function runsOnDay(request: Pick<ReservationRequest, "startsAt" | "endsAt">, dayKey: string): boolean {
+  // endsAt is exclusive: a trip that ends at 00:00 does not run on that day.
+  const lastDayKey = toWibDateKey(new Date(Math.max(Date.parse(request.startsAt), Date.parse(request.endsAt) - 1)));
+  return toWibDateKey(request.startsAt) <= dayKey && dayKey <= lastDayKey;
 }
 
-/** Borrowers with a request that starts in the month of `todayKey`. */
-export function activeBorrowers(requests: ReservationRequest[], todayKey: string): number {
-  return new Set(
-    requests.filter((request) => toWibDateKey(request.startsAt).slice(0, 7) === todayKey.slice(0, 7)).map((request) => request.borrowerName),
-  ).size;
+/** Approved or finished requests that run today, soonest first. */
+export function todaysReservations(requests: ReservationRequest[], todayKey: string): ReservationRequest[] {
+  return requests
+    .filter((request) => runsOnDay(request, todayKey) && SUCCEEDED.has(request.status))
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
 }
 
 export interface OwnReservationFigures {

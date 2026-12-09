@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ReservationRequest } from "@/types/reservation";
 import { ReservationManagement } from "./ReservationManagement";
@@ -58,11 +58,43 @@ describe("ReservationManagement", () => {
     const leading = screen.getByText("Pengalih Tipe");
     const downloadButton = screen.getByRole("button", { name: /Unduh Laporan/ });
     const headerRow = leading.parentElement;
+    expect(headerRow?.contains(screen.getByRole("searchbox", { name: "Cari reservasi" }))).toBe(true);
 
     expect(headerRow).toBeTruthy();
     expect(headerRow?.contains(downloadButton)).toBe(true);
     expect(headerRow?.className).toContain("lg:flex-row");
     expect(headerRow?.className).toContain("lg:items-center");
     expect(headerRow?.className).toContain("lg:justify-between");
+  });
+
+  it("narrows the approval queue with the search box and the Filter popover", () => {
+    const pending = { ...HISTORY_ROW, status: "menunggu_persetujuan" as const };
+    render(
+      <ReservationManagement
+        tipe="ruangan"
+        tab="persetujuan"
+        reservations={[
+          { ...pending, id: "a", borrowerName: "Prof. Aris", hardCopySubmitted: true },
+          { ...pending, id: "b", borrowerName: "Ir. Budi", purpose: "Praktikum" },
+        ]}
+        roomCodes={null}
+      />,
+    );
+    const table = () => within(screen.getByRole("table"));
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Cari reservasi" }), { target: { value: "praktikum" } });
+    expect(table().queryByText("Prof. Aris")).toBeNull();
+    expect(table().getByText("Ir. Budi")).toBeTruthy();
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Cari reservasi" }), { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Filter/ }));
+    const filter = within(screen.getByRole("dialog", { name: "Filter reservasi" }));
+    fireEvent.click(within(filter.getByRole("group", { name: "Hard Copy" })).getByRole("radio", { name: "Sudah" }));
+    fireEvent.click(filter.getByRole("button", { name: "Terapkan" }));
+    expect(table().getByText("Prof. Aris")).toBeTruthy();
+    expect(table().queryByText("Ir. Budi")).toBeNull();
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Cari reservasi" }), { target: { value: "budi" } });
+    expect(screen.getByText("Tidak ada reservasi yang cocok dengan pencarian atau filter.")).toBeTruthy();
   });
 });

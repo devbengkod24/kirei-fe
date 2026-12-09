@@ -20,6 +20,24 @@ beforeAll(() => {
 afterEach(cleanup);
 
 describe("UserManagement (Admin Gedung tab)", () => {
+  it("filters accounts by status from the Filter popover", () => {
+    const users = [
+      { ...ADMIN_GEDUNG_USERS[0], isActive: true },
+      { ...ADMIN_GEDUNG_USERS[1], isActive: false },
+    ];
+    render(<UserManagement role="admin_gedung" users={users} fakultasOptions={MOCK_FAKULTAS} buildings={MOCK_BUILDINGS} />);
+    const table = within(screen.getByRole("table"));
+    expect(table.getAllByRole("row")).toHaveLength(3);
+
+    fireEvent.click(screen.getByRole("button", { name: /^Filter/ }));
+    const filter = within(screen.getByRole("dialog", { name: "Filter admin gedung" }));
+    fireEvent.click(within(filter.getByRole("group", { name: "Status" })).getByRole("radio", { name: "Tidak aktif" }));
+    fireEvent.click(filter.getByRole("button", { name: "Terapkan" }));
+
+    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(2);
+    expect(within(screen.getByRole("table")).getByText(users[1].email)).toBeTruthy();
+  });
+
   it("adds an admin_gedung account with multi-building/GOR access and excludes BIUM-locked Gedung E", async () => {
     render(
       <UserManagement
@@ -30,7 +48,7 @@ describe("UserManagement (Admin Gedung tab)", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "+ Admin Gedung" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tambah Admin Gedung" }));
     const dialog = screen.getByRole("dialog", { name: "Tambah Admin Gedung" });
 
     // Gedung E is locked to BIUM, so it is excluded from the assignable checkboxes.

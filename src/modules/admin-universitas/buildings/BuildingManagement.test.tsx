@@ -30,17 +30,21 @@ describe("BuildingManagement", () => {
     expect(screen.getAllByText("GOR Udinus").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Admin Universitas (BIUM)").length).toBeGreaterThan(0);
     expect(screen.getAllByText("admin.gor@dinus.ac.id").length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "Atur Admin Gedung" }).getAttribute("href")).toBe("/admin/pengguna?tab=admin_gedung");
+    expect(screen.queryByRole("link", { name: "Atur Admin Gedung" })).toBeNull();
   });
 
   it("filters facilities by type and adds a new building using the numeric floor count stepper", async () => {
     render(<BuildingManagement buildings={MOCK_BUILDINGS} admins={ADMINS} fakultasOptions={MOCK_FAKULTAS} />);
 
-    fireEvent.change(screen.getByLabelText("Filter jenis fasilitas"), { target: { value: "gor" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Filter/ }));
+    const filter = within(screen.getByRole("dialog", { name: "Filter gedung" }));
+    fireEvent.click(within(filter.getByRole("group", { name: "Jenis" })).getByRole("radio", { name: "GOR" }));
+    fireEvent.click(filter.getByRole("button", { name: "Terapkan" }));
+    expect(screen.getByRole("button", { name: /^Filter/ }).textContent).toContain("aktif");
     expect(screen.queryAllByText("Gedung H")).toHaveLength(0);
     expect(screen.getAllByText("GOR Udinus").length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByRole("button", { name: "+ Tambah Gedung / GOR" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tambah Gedung / GOR" }));
     const dialog = screen.getByRole("dialog", { name: "Tambah Gedung / GOR" });
 
     fireEvent.change(within(dialog).getByLabelText("Nama gedung"), { target: { value: "Gedung K" } });
@@ -64,7 +68,7 @@ describe("BuildingManagement", () => {
   it("adds a new GOR facility", async () => {
     render(<BuildingManagement buildings={MOCK_BUILDINGS} admins={ADMINS} fakultasOptions={MOCK_FAKULTAS} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "+ Tambah Gedung / GOR" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tambah Gedung / GOR" }));
     const dialog = screen.getByRole("dialog", { name: "Tambah Gedung / GOR" });
 
     fireEvent.click(within(dialog).getByRole("radio", { name: /GOR/i }));

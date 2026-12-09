@@ -5,13 +5,12 @@ import { LineChart } from "@/components/charts/LineChart";
 import { Card } from "@/components/ui/Card";
 import { RESERVATION_TYPE_LABEL } from "@/shared/reservation/reservationTypes";
 import { RESERVATION_TYPES, type ReservationType } from "@/types/reservation";
+import { TypeViewSwitch, type TypeView } from "./TypeViewSwitch";
 
 export interface WeeklyCounts {
   succeeded: number[];
   cancelled: number[];
 }
-
-type TrendView = ReservationType | "semua";
 
 export interface ReservationTrendCardProps {
   labels: string[];
@@ -22,6 +21,7 @@ export interface ReservationTrendCardProps {
   fakultasLabel?: string | null;
   /** Building/GOR scope description for building admins, e.g. "Gedung H" or "GOR Udinus". */
   scopeLabel?: string | null;
+  className?: string;
 }
 
 const sum = (rows: number[][]) => rows[0].map((_, index) => rows.reduce((total, row) => total + row[index], 0));
@@ -35,11 +35,11 @@ export function ReservationTrendCard({
   types = [...RESERVATION_TYPES],
   fakultasLabel = null,
   scopeLabel = null,
+  className = "",
 }: ReservationTrendCardProps) {
-  const initialView: TrendView = types.length === 1 ? types[0] : "semua";
-  const [view, setView] = useState<TrendView>(initialView);
+  const initialView: TypeView = types.length === 1 ? types[0] : "semua";
+  const [view, setView] = useState<TypeView>(initialView);
   const effectiveView = types.length === 1 ? types[0] : view;
-  const views: TrendView[] = types.length > 1 ? ["semua", ...types] : types;
 
   const counts =
     effectiveView === "semua"
@@ -54,7 +54,7 @@ export function ReservationTrendCard({
   const buildingNote = scopeLabel ? ` · ${scopeLabel}` : "";
 
   return (
-    <Card as="section" aria-labelledby="reservation-trend-title" className="flex flex-col gap-2 p-3">
+    <Card as="section" aria-labelledby="reservation-trend-title" className={`flex flex-col gap-2 p-3 ${className}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 id="reservation-trend-title" className="text-sm font-medium">
@@ -66,29 +66,8 @@ export function ReservationTrendCard({
             {buildingNote}
           </p>
         </div>
-        {views.length > 1 && (
-          <fieldset>
-            <legend className="sr-only">Tampilkan grafik untuk</legend>
-            <div className="flex flex-wrap gap-1">
-              {views.map((option) => (
-                <label
-                  key={option}
-                  className={`flex min-h-11 cursor-pointer items-center rounded-md px-3 text-xs has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
-                    effectiveView === option ? "bg-primary-soft font-semibold text-primary" : "bg-page text-ink hover:bg-primary-soft"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="trend-view"
-                    checked={effectiveView === option}
-                    onChange={() => setView(option)}
-                    className="sr-only"
-                  />
-                  {option === "semua" ? "Semua" : RESERVATION_TYPE_LABEL[option]}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+        {types.length > 1 && (
+          <TypeViewSwitch name="trend-view" label="Tampilkan grafik untuk" types={types} value={effectiveView} onChange={setView} />
         )}
       </div>
       <LineChart

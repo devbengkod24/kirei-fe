@@ -18,7 +18,6 @@ describe("getUniversityDashboard", () => {
     expect(data.summaries.every((summary) => summary.today === 0 && summary.pending === 0)).toBe(true);
     expect(data.todayReservations).toEqual([]);
     expect(data.weeklyTrend.byType.gor.succeeded).toEqual([0, 0, 0, 0]);
-    expect(data.userActivity.activeUsers).toBe(0);
     expect(data.live?.rooms.buildingNames).toEqual(["Gedung H"]);
   });
 
