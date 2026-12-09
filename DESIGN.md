@@ -35,6 +35,7 @@ colors:
   stat-accent-soft: "#70acf8"
   stat-teal: "#0f766e"
   stat-teal-soft: "rgb(27 167 148 / 0.15)"
+  stat-yellow: "#b88a00"
   schedule: "#0080ff"
   schedule-soft: "#d9ecff"
   booked: "#ff7700"
@@ -327,10 +328,12 @@ Sumber nilai: `src/styles/tokens.css` (dari Figma "KIREI - RESERVASI" halaman V3
 
 ### Warna domain (jangan dipakai di luar konteksnya)
 
-- **Kalender ruangan:** `schedule` (biru) untuk jadwal kuliah, `booked` (oranye) untuk reservasi. Isi memakai `-soft`, bingkai memakai warna penuh, teks `ink`.
+- **Kalender ruangan:** `schedule` (biru) untuk jadwal kuliah, `booked` (oranye) untuk reservasi. Isi memakai `-soft`, bingkai memakai warna penuh, teks `ink`. Slot dan ruangan yang **dipilih** memakai `secondary-strong` dengan teks putih; hover slot kosong bergaris putus `secondary` di atas `secondary-soft`.
+- **Tahapan reservasi:** tanpa latar; nomor bulat `secondary-strong` dengan angka putih, dihubungkan panah `secondary` (ke kanan dari `sm`, ke bawah di mobile).
 - **Denah lantai:** `plan-available`, `plan-selected`, `plan-booked`, `plan-filtered`.
 - **Log Reservasi dashboard:** tanggal yang ada reservasinya (lewat maupun mendatang) memakai `primary-soft` dengan teks `primary`; hari ini ditandai titik.
-- **Stat tile dashboard:** kartu putih berbingkai tipis seperti kartu lain; angka `ink`, label `muted`. Hue per metrik (`stat-accent`, `stat-teal`, `warning`) hanya mewarnai chip ikon kecil di kiri judul, tidak pernah teks atau latar kartu.
+- **Stat tile dashboard:** soft card putih; angka `ink` di sub-kotak `page`, label `muted`. Hue per metrik hanya mewarnai ikon polos 24px di kiri judul (tanpa kotak latar), tidak pernah teks atau latar kartu: Ruangan `primary`, Kendaraan `secondary`, GOR `stat-yellow` di Admin Universitas. Kartu ringkasan Ruangan di Admin Universitas disorot: latar `primary`, teks putih, label `primary-tint`, sub-kotak putih 10%.
+- **Grafik tren reservasi:** Berhasil `primary`, Dibatalkan `secondary`.
 - **Overlay login:** gradien `hero-start` ke `hero-end`, atas ke bawah.
 
 ### Kontras (WCAG AA, teks normal 4.5:1)
@@ -381,6 +384,7 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 - Di 375px tidak boleh ada konten terpotong atau scroll horizontal di level halaman.
 - Toolbar kepala kartu (`ListToolbar`): di mobile, pencarian dan Filter berbagi baris pertama (Filter di tepi kanan), lalu tombol aksi di baris berikutnya, rata kanan supaya menu seperti Unduh Laporan tidak keluar layar; dari `lg` urutannya pencarian, Filter, aksi (aksi utama paling kanan) dalam satu baris bila muat, dan tetap membungkus rata kanan bila tidak. Kelola Reservasi (Persetujuan dan Riwayat, semua role) memakai toolbar yang sama di atas tabelnya: cari pemesan/ruangan/keperluan, Filter berisi Hard Copy + Pemesan di Persetujuan atau Status + Pemesan di Riwayat (kendaraan tanpa Pemesan), dan Unduh Laporan mengikuti hasil filter.
 - Dua gaya filter saja: halaman kalender/jadwal (Buat Reservasi, Reservasi Internal, Kelola Jadwal) memakai kotak `FilterField` yang selalu terlihat karena gedung/lantai/tanggal wajib dipilih; halaman daftar/tabel memakai pencarian + tombol Filter karena filternya opsional.
+  - `FilterField` punya dua varian. `card` (Buat Reservasi / Reservasi Internal ruangan): soft card putih sendiri di atas `page`, ikon `secondary` 18px, label `muted` 12px, nilai `ink` 14px bobot 500; tiga kotak sama lebar dalam satu baris dari `sm`, bertumpuk di mobile, di bawah kartu Tahapan Reservasi. `inset` (default, filter di dalam kartu): kotak `page` radius `xl` tanpa bingkai.
 - `Popover` membuka ke kiri dari tepi kanan pemicunya (`right-0`, lebar `min(310px, 100vw - 2rem)`), jadi pemicunya harus berada di tepi kanan wadah di mobile.
 - Target sentuh minimal 44px.
 

@@ -455,34 +455,39 @@ export function RoomReservationForm({
   return (
     <FormProvider {...form}>
       <form noValidate onSubmit={(event) => event.preventDefault()} className={`flex flex-col gap-3 ${fitClassName}`}>
-        <Card as="section" aria-label="Lokasi dan tanggal" className="flex flex-wrap items-center gap-2 p-3">
-          <ReservationSteps steps={steps} className="mb-1 w-full" />
+        <Card className="p-4">
+          <ReservationSteps steps={steps} />
+        </Card>
+
+        <section aria-label="Lokasi dan tanggal" className="flex flex-col gap-2">
+          <div className="grid gap-3 sm:auto-cols-fr sm:grid-flow-col">
           {/* Admin gedung manages one building, so there is nothing to pick; multi-building roles pick one. */}
           {buildings.length > 1 && (
-            <FilterField label="Lokasi :" htmlFor="reservation-building">
+            <FilterField label="Lokasi" htmlFor="reservation-building" icon="/icons/map-pin.svg" variant="card">
               <SelectInput id="reservation-building" className={FILTER_SELECT_CLASS} {...buildingField}>
                 {buildingOptions}
               </SelectInput>
             </FilterField>
           )}
-          <FilterField label="Lantai" htmlFor="reservation-floor">
+          <FilterField label="Lantai" htmlFor="reservation-floor" icon="/icons/stairs.svg" variant="card">
             <SelectInput id="reservation-floor" className={FILTER_SELECT_CLASS} {...floorField}>
               {floorOptions}
             </SelectInput>
           </FilterField>
-          <FilterField label="Tanggal" htmlFor="reservation-date">
+          <FilterField label="Tanggal" htmlFor="reservation-date" icon="/icons/calendar-outline.svg" variant="card">
             <input {...dateInputProps} className={FILTER_INPUT_CLASS} />
           </FilterField>
+          </div>
           {minDaysAhead > 0 && (
-            <p className="w-full text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>
+            <p className="w-full px-1 text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>
           )}
-          {errors.date && <p className={`${ERROR} w-full`}>{errors.date.message}</p>}
-        </Card>
+          {errors.date && <p className={`${ERROR} w-full px-1`}>{errors.date.message}</p>}
+        </section>
 
-        <Card className="flex min-h-0 flex-1 flex-col gap-3 p-3">
+        <Card className="flex min-h-0 flex-1 flex-col gap-3 p-4">
           {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
-            <p className="flex items-center gap-1.5 px-1 text-xs font-semibold">
-              <MaskIcon src="/icons/calendar-outline.svg" size={14} className="text-muted" />
+            <p className="flex items-center gap-2 px-1 text-[15px] leading-5 font-semibold">
+              <MaskIcon src="/icons/calendar-outline.svg" size={18} className="text-secondary" />
               <time dateTime={date}>{formatDateLongWIB(wibToIso(date, "12:00"))}</time>
             </p>
           )}

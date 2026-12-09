@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MaskIcon } from "@/components/ui/MaskIcon";
 
 export interface ReservationStep {
   label: string;
@@ -30,25 +30,34 @@ export const STEPS_BY_TYPE = {
   ],
 } satisfies Record<string, ReservationStep[]>;
 
-/** Static guide above the schedule; the steps themselves are the fields on the page. */
+/**
+ * Static guide above the schedule; the steps themselves are the fields on the page. Numbered lavender
+ * circles joined by an arrow: right from sm, down below it, where the steps stack.
+ */
 export function ReservationSteps({ steps, className = "" }: { steps: ReservationStep[]; className?: string }) {
   return (
-    <section
-      aria-labelledby="reservation-steps-title"
-      className={`flex flex-col gap-1 rounded-md bg-primary-soft p-3 ${className}`}
-    >
+    <section aria-labelledby="reservation-steps-title" className={`flex flex-col gap-2 ${className}`}>
       <div className="flex items-center gap-2">
-        <Image src="/icons/reservation-steps.svg" alt="" width={20} height={20} />
-        <h2 id="reservation-steps-title" className="text-sm font-semibold tracking-wide">
+        <MaskIcon src="/icons/reservation-steps.svg" size={20} className="text-secondary" />
+        <h2 id="reservation-steps-title" className="text-base font-semibold">
           Tahapan Reservasi
         </h2>
       </div>
-      <ol className="flex flex-col gap-x-2 gap-y-1 text-xs leading-5 sm:flex-row sm:flex-wrap sm:items-center">
+      <ol className="flex flex-col gap-1 text-sm font-medium sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2">
         {steps.map((step, index) => (
-          <li key={step.label} className="flex items-center gap-2">
-            {index > 0 && <Image src="/icons/step-arrow.svg" alt="" width={18} height={18} className="hidden sm:block" />}
-            <Image src={step.icon} alt="" width={step.size} height={step.size} />
-            <span>{step.label}</span>
+          <li key={step.label} className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-3">
+            {index > 0 && (
+              <MaskIcon src="/icons/step-arrow.svg" size={18} className="ml-0.5 rotate-90 text-secondary sm:ml-0 sm:rotate-0" />
+            )}
+            <span className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary-strong text-xs font-semibold text-on-primary"
+              >
+                {index + 1}
+              </span>
+              <span>{step.label}</span>
+            </span>
           </li>
         ))}
       </ol>

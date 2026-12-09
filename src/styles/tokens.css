@@ -60,6 +60,8 @@
   --color-stat-accent-soft: #70ACF8;
   --color-stat-teal: #0f766e;
   --color-stat-teal-soft: rgb(27 167 148 / 0.15);
+  /* GOR icon on white: deep yellow, since a bright yellow icon disappears on white (~3.1:1) */
+  --color-stat-yellow: #b88a00;
 
   /* room booking calendar cards: Electric Azure for class schedules, Sunset Orange for bookings.
      Cards use the soft fill (each color at 15% on white) with a border in the full color; black text 18:1. */

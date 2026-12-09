@@ -1,55 +1,55 @@
 # Graph Report - kirei-fe  (2026-12-09)
 
 ## Corpus Check
-- 990 files · ~2,492,950 words
+- 990 files · ~2,493,397 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 107 file(s) not represented in the graph (top: .css 85, (none) 12, .toml 5)
 
 ## Summary
-- 7464 nodes · 17919 edges · 391 communities (309 shown, 82 thin omitted)
+- 7465 nodes · 17928 edges · 401 communities (320 shown, 81 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 738 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c4c0fdf7`
+- Built from commit: `7becbd2f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - ReservationTable.tsx
-- UniversityDashboard.tsx
-- reservations.ts
+- VehicleReservationForm.tsx
+- vitest
 - sks.ts
 - Shell.tsx
 - live-browser.js
 - lib
 - PageSkeleton
 - schema.ts
-- ComplaintForm.tsx
+- toWibDateKey
 - document.md
-- Field.tsx
+- RoomManager.tsx
 - validate-findings.test.cjs
 - auth/actions.ts
 - consistency.mjs
-- ReportFilterForm.tsx
+- UserReportList.tsx
 - contrast-check.py
-- liveDashboard.ts
-- toWibDateKey
-- Generate Report
-- fontLink
+- Komponen `shared/` dan pemakainya
+- useLiveFacilities.ts
+- audit.native.md
+- LiveAdminDashboard.tsx
 - DraftCard.tsx
 - gate.mjs
-- Komponen `shared/` dan pemakainya
-- Features
+- facility.ts
+- date.ts
 - package.json
 - validate-coverage-ledger.cjs
-- UserDashboard.tsx
+- Card
 - connectSSE
 - initGlobalBar
 - getAdminDashboard.ts
 - content.ts
-- Photographs, rooms, services and people
-- react
+- PublicDamageReportForm.tsx
+- UserManagement.tsx
 - compilerOptions
 - Accessibility Code Patterns
 - types/reservation.ts
@@ -72,21 +72,21 @@
 - allowBuilds
 - (ormawa)/dashboard/loading.tsx
 - (ormawa)/reservasi/riwayat/loading.tsx
-- Modal
+- react
 - operator/routes.ts
 - What You Must Do When Invoked
 - icons.mjs
 - Group 1: Hard Gate (absolute, no exceptions)
 - Comments That Add Nothing
+- getCurrentUser.ts
 - next
-- Fakultas
 - initPageChat
 - KIREI FE
 - VehicleDialog.tsx
 - ScheduleManager.tsx
-- CurrentUserAvatar.tsx
+- requireRole.ts
 - Group 2: Purpose-Gate (technique allowed, purpose required)
-- RoomManager.test.tsx
+- TodayReservationsCard.tsx
 - effects.mjs
 - Decorative Elements
 - antislop-ui
@@ -121,23 +121,23 @@
 - rules/graphify.md
 - .agents/skills/graphify/references/extraction-spec.md
 - workflows/graphify.md
-- Data Isolation and Lifecycle Hunting
+- Impeccable Asset Producer
 - .claude/CLAUDE.md
 - .claude/skills/graphify/references/extraction-spec.md
-- vitest
+- Button
 - start
-- ReservationLogCalendar.tsx
+- browserChecks
 - copy-lint.mjs
 - print3d.js
-- RoleShell.tsx
+- MaskIcon
 - new-work.md
 - ui.js
 - resumeSession
-- Arsitektur KIREI FE
-- pengguna/page.tsx
+- 2. Struktur dan fungsi folder
+- getReservationOptions.ts
 - start.mjs
 - Resource Exhaustion and Availability Hunting
-- createReservation.ts
+- RulesSection.tsx
 - OperatorFloorPage.tsx
 - validate-findings.cjs
 - ref_node_fs
@@ -157,9 +157,9 @@
 - captureElementToBlob
 - motion.js
 - system.js
-- RouteError.tsx
+- ReservationTypePicker.tsx
 - moments/lib.js
-- Navigation
+- pengguna/page.tsx
 - Test-Driven Development (TDD)
 - createLiveBrowserSessionState
 - .eval
@@ -188,16 +188,17 @@
 - The Toolkit
 - Visual Companion Guide
 - soft-light-bars/effect.js
-- zod
+- StaffDialog.tsx
 - make-posters.mjs
 - createLiveBrowserDomHelpers
 - Protocols, RPC, and Messaging Hunting
-- PublicDamageReportForm.tsx
+- zod
 - mount
 - Session diagnosis: <session-id>
 - actOnAgentTarget
-- OrmawaShell.tsx
+- staticChecks
 - orb-sphere/effect.js
+- iOS platform
 - sections-library.md
 - scheduleAcceptCleanup
 - Code Review Reception
@@ -211,6 +212,7 @@
 - Systematic Debugging
 - Persuasion Principles for Skill Design
 - Writing Skills
+- KIREI Design System
 - fx-feature-card/component.js
 - product-render/auto.js
 - withLoop
@@ -226,8 +228,9 @@
 - mountProduct
 - 4. Place
 - Dispatching Parallel Agents
-- Impeccable Asset Producer
-- Sections for a kind of content
+- new-work-comp.md
+- optimize.md
+- block
 - mutator.test.ts
 - fill
 - reservationStore.ts
@@ -246,14 +249,15 @@
 - Defense-in-Depth Validation
 - Writing Plans
 - [Analysis Title]
+- doctor.md
 - handleRequest
 - startServer
 - Brainstorming
 - halftone-screen/effect.js
-- Footers
+- LandingHeader.tsx
 - dot-object/object.js
 - product-turntable/object.js
-- block
+- readJson
 - clarify.md
 - Generate Combined Critique Report
 - Nielsen's 10 Heuristics
@@ -272,31 +276,34 @@
 - HTTP-Protocol and Authentication Hunting
 - Verification Before Completion
 - Skill structure
-- Operate mode depth (and Read notes)
+- vehicleReport.ts
 - maybeOpenBrowser
+- LandingPage.tsx
 - Copy
 - Copy voice
 - Effects usage
 - Layout: one section per screen, equal edges, heroes, type
+- refsOf
 - Common Cognitive Load Violations
 - Supply Chain and Release Hunting
 - Shape
 - Vulnerability Hunting
 - Skill authoring best practices
 - Skill Discovery Optimization (SDO)
-- grainCSS
+- frag
 - Photo prints
 - Mount: the product at anchor scale
 - _scenes/auto.js
 - FaqPage.tsx
 - prism-dispersion/effect.js
 - Persona-Based Design Testing
+- getUserReports.ts
 - Gemini CLI Tool Mapping
 - render-graphs.js
 - stop-server.sh
 - Impeccable Finish Reviewer
 - Android platform
-- Extract Flow
+- applyFlags
 - print-globe/object.js
 - Copy tells
 - Diagrams
@@ -324,9 +331,10 @@
 - using-superpowers/SKILL.md
 - renderBranding
 - picture-develops/moment.js
+- left
 - code-reviewer.md
 - The Task Loop
-- audit.native.md
+- Extract Flow
 - anthropic-best-practices.md
 - VERIFY GREEN: Pressure Testing
 - Anti-Patterns
@@ -365,10 +373,12 @@
 - task-brief
 - find-polluter.sh
 - { color, normalizePalette, readPalette, GLSL_LIB }
+- silk-folds/effect.js
+- $impeccable foundations
 
 ## God Nodes (most connected - your core abstractions)
 1. `lib()` - 149 edges
-2. `next` - 116 edges
+2. `next` - 115 edges
 3. `react` - 90 edges
 4. `vitest` - 89 edges
 5. `toWibDateKey()` - 89 edges
@@ -393,23 +403,23 @@
 ## Import Cycles
 - None detected.
 
-## Communities (391 total, 82 thin omitted)
+## Communities (401 total, 81 thin omitted)
 
 ### Community 0 - "ReservationTable.tsx"
-Cohesion: 0.04
-Nodes (86): 1. Tabel Pemetaan Halaman dan Komponen Utama, B. Pengelola (`admin_fakultas` dan `admin_universitas`), ChoiceFilterValue, Button, ButtonProps, VARIANT_STYLES, MOCK_STAFF, ROLES (+78 more)
+Cohesion: 0.06
+Nodes (60): 1. Tabel Pemetaan Halaman dan Komponen Utama, B. Pengelola (`admin_fakultas` dan `admin_universitas`), readBrowserDataMode(), IncomingRequestsCardProps, TodayReservationsCardProps, hardCopyLabel(), isHardCopySubmitted(), HardCopyBadge() (+52 more)
 
-### Community 1 - "UniversityDashboard.tsx"
-Cohesion: 0.09
-Nodes (32): Admin Gedung (role `admin_gedung`), metadata, Page(), Page(), LineChart(), LineChartProps, LineSeries, niceMax() (+24 more)
+### Community 1 - "VehicleReservationForm.tsx"
+Cohesion: 0.07
+Nodes (52): VehicleManagementProps, CreateReservationResult, TODO: send `request` with the orval client (POST, multipart). Map 422 bodies to…, TODO: match the request keys and the status field to the OpenAPI spec., TODO: kirei-api: backend wajib memverifikasi role admin_universitas /…, TODO: kirei-api: sesuaikan kontrak multi-slot (`slots`) setelah kesepakatan BE., ReservationRequest, BUS (+44 more)
 
-### Community 2 - "reservations.ts"
-Cohesion: 0.13
-Nodes (18): BOOKER, buildReservationHistoryMock(), FACILITY_ROWS, FacilityRow, PAST_STATUSES, PAST_TRIPS, pastRecords(), PURPOSES (+10 more)
+### Community 2 - "vitest"
+Cohesion: 0.10
+Nodes (14): @testing-library/react, vitest, ADMIN_GEDUNG, DOSEN, MOCK_MANAGED_USERS, OPERATORS, ORMAWA, ADMINS (+6 more)
 
 ### Community 3 - "sks.ts"
-Cohesion: 0.07
-Nodes (40): buildSksSlots(), formatMinutes(), formatSksSlotRange(), pad(), TODO: kirei-api: sinkronkan daftar jeda istirahat ini dengan konfigurasi…, sessionForStart(), SKS_BREAKS, SKS_DURATION_MINUTES (+32 more)
+Cohesion: 0.08
+Nodes (33): buildSksSlots(), formatMinutes(), formatSksSlotRange(), pad(), TODO: kirei-api: sinkronkan daftar jeda istirahat ini dengan konfigurasi…, sessionForStart(), SKS_BREAKS, SKS_DURATION_MINUTES (+25 more)
 
 ### Community 4 - "Shell.tsx"
 Cohesion: 0.21
@@ -428,77 +438,77 @@ Cohesion: 0.10
 Nodes (21): Loading(), Loading(), Loading(), Loading(), Loading(), Loading(), Loading(), Loading() (+13 more)
 
 ### Community 8 - "schema.ts"
-Cohesion: 0.10
-Nodes (29): toIsoRange(), ALWAYS, createRoomReservationSchema(), createSportsHallReservationSchema(), createVehicleReservationSchema(), describe(), IssueSink, lastBookableDay() (+21 more)
+Cohesion: 0.09
+Nodes (33): DRAFT_LETTER_HOURS, LETTER_MAX_SIZE_MB, ORGANISATION_MIN_DAYS_AHEAD, ROOM_OPEN_TIME, SPORTS_HALL_BOOKING_DAYS, SPORTS_HALL_MAX_MINUTES, toIsoRange(), ALWAYS (+25 more)
 
-### Community 9 - "ComplaintForm.tsx"
-Cohesion: 0.06
-Nodes (44): ReportSeedRow, LatestReportsCard(), LatestReportsCardProps, ComplaintFormProps, DEFAULTS, CATEGORIES, COMPLAINT_FIELD_MAP, ComplaintInput (+36 more)
+### Community 9 - "toWibDateKey"
+Cohesion: 0.15
+Nodes (22): toWibDateKey(), ExportMenuButton(), buildDateRangePart(), downloadBlob(), ExportColumn, ExportRow, exportRowsToExcel(), exportRowsToPdf() (+14 more)
 
 ### Community 10 - "document.md"
 Cohesion: 0.08
 Nodes (23): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+15 more)
 
-### Community 11 - "Field.tsx"
-Cohesion: 0.04
-Nodes (86): Admin Universitas, @hookform/resolvers, Field(), FieldProps, INPUT_CLASS, SelectInput(), SelectInputProps, applyFormErrors() (+78 more)
+### Community 11 - "RoomManager.tsx"
+Cohesion: 0.06
+Nodes (66): Admin Gedung (role `admin_gedung`), Admin Universitas, SelectInput(), MenuButton(), ScheduleManager(), AddRoomDialog(), AddRoomDialogProps, Errors (+58 more)
 
 ### Community 12 - "validate-findings.test.cjs"
-Cohesion: 0.12
-Nodes (14): agents_skills_security_audit_report_schema, assert, errorsFor(), fs, {
+Cohesion: 0.11
+Nodes (15): agents_skills_security_audit_report_schema, LIMITS, assert, errorsFor(), fs, {
   LIMITS,
   collect,
   collectSchemaErrors,
   validateDocument,
-}, os, path, rejectMutation() (+6 more)
+}, os, path (+7 more)
 
 ### Community 13 - "auth/actions.ts"
-Cohesion: 0.08
-Nodes (54): Admin Universitas, metadata, Page(), isLaravelValidationError(), login(), LoginResult, loginWithLaravel(), logout() (+46 more)
+Cohesion: 0.07
+Nodes (53): Admin Universitas, src_app_globals, inter, metadata, poppins, metadata, Page(), SITE (+45 more)
 
 ### Community 14 - "consistency.mjs"
 Cohesion: 0.03
 Nodes (97): areaMod, argv, asJson, AUDIENCE, auditFindings(), BANNED, BUSY_EDGE, BUSY_RNG (+89 more)
 
-### Community 15 - "ReportFilterForm.tsx"
-Cohesion: 0.10
-Nodes (31): Components, Do's and Don'ts, Elevation & Depth, KIREI Design System, Motion & Micro-interaction, Overview, Shapes, Typography (+23 more)
+### Community 15 - "UserReportList.tsx"
+Cohesion: 0.11
+Nodes (35): Components, CheckboxGrid(), ChipRadios(), GroupProps, RadioRow(), isInPeriod(), shiftKey(), TIME_PERIOD_OPTIONS (+27 more)
 
 ### Community 16 - "contrast-check.py"
 Cohesion: 0.11
 Nodes (27): contrast_ratio(), linearize(), luminance(), main(), parse_hex(), parse_pairing(), parse_reference_rows(), WCAG 2.x contrast checker, home of the antislop-human contrast checker. Usage:… (+19 more)
 
-### Community 17 - "liveDashboard.ts"
-Cohesion: 0.24
-Nodes (13): LiveUniversityDashboard(), CANCELLED, HOLDS_SLOT, roomRequestsInScope(), runsOnDay(), SUCCEEDED, FIK, STATE (+5 more)
+### Community 17 - "Komponen `shared/` dan pemakainya"
+Cohesion: 0.12
+Nodes (30): Komponen `shared/` dan pemakainya, SksSlot, buildSksMatrix(), displayTime(), LEGEND, SksScheduleMatrix(), SlotCard(), ROOM_CATEGORY_SHORT (+22 more)
 
-### Community 18 - "toWibDateKey"
-Cohesion: 0.07
-Nodes (51): toWibDateKey(), buildRoomBookingsMock(), MOCK_ROOM_RULES, MOCK_SPORTS_HALL, entry(), getMockLecturerSchedules(), LECTURER_PHONES, schedules (+43 more)
+### Community 18 - "useLiveFacilities.ts"
+Cohesion: 0.09
+Nodes (37): wibToIso(), entry(), LECTURER_PHONES, schedules, buildClassSchedulesMock(), buildOperatorReservationsMock(), MOCK_OPERATOR_FLOOR, LecturerScheduleData (+29 more)
 
-### Community 19 - "Generate Report"
-Cohesion: 0.13
-Nodes (14): 1. Accessibility (A11y), 2. Performance, 3. Theming, 5. Implementation Integrity (CRITICAL), Audit Health Score, Detailed Findings by Severity, Diagnostic Scan, Executive Summary (+6 more)
+### Community 19 - "audit.native.md"
+Cohesion: 0.08
+Nodes (24): Audit Health Score, Detailed Findings by Severity, Executive Summary, Generate Report, Implementation Integrity Verdict, 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming (+16 more)
 
-### Community 20 - "fontLink"
-Cohesion: 0.24
-Nodes (11): axisOrder(), axisVal(), describe(), fontLink(), isLower(), monoOf(), opt(), pc() (+3 more)
+### Community 20 - "LiveAdminDashboard.tsx"
+Cohesion: 0.10
+Nodes (27): LiveUniversityDashboard(), AdminDashboardProps, DashboardUnit, freeUnitsNow(), now, rooms, unitsInUse(), AdminDashboardData (+19 more)
 
 ### Community 21 - "DraftCard.tsx"
 Cohesion: 0.08
-Nodes (44): Step 2b: Stage the frontmatter, react-hook-form, Loading(), Countdown, DeadlineInput, getCountdown(), NOW, useCountdown() (+36 more)
+Nodes (44): Loading(), DeadlineInput, getCountdown(), NOW, useCountdown(), formatTimeRangeWIB(), InternalReservationFormProps, cancelDraft() (+36 more)
 
 ### Community 22 - "gate.mjs"
-Cohesion: 0.04
-Nodes (73): applyFlags(), applyWaivers(), args, attrs(), base, browserChecks(), children, codeOnly() (+65 more)
+Cohesion: 0.05
+Nodes (37): args, base, children, dot, FAMILY, files, fp, gateDir (+29 more)
 
-### Community 23 - "Komponen `shared/` dan pemakainya"
-Cohesion: 0.07
-Nodes (48): Komponen `shared/` dan pemakainya, SksSlot, toWibTimeKey(), buildSksMatrix(), itemsForRoomSlot(), overlapsRange(), reservationFitsSlot(), scheduleFitsSlot() (+40 more)
+### Community 23 - "facility.ts"
+Cohesion: 0.09
+Nodes (36): CreateReservationPanelProps, crossFacultyApprover(), isRoomBooked(), rangesOverlap(), roomBookingsOnDay(), roomStatus, RoomStatusInput, base (+28 more)
 
-### Community 24 - "Features"
-Cohesion: 0.22
-Nodes (9): app-frame, bento, chapter, Features, features-2x2, product-statement, split-text-left, steps (+1 more)
+### Community 24 - "date.ts"
+Cohesion: 0.15
+Nodes (29): Step 2b: Stage the frontmatter, Typography, Countdown, DateInput, formatDateLongWIB(), formatDateShortWIB(), formatDateTimeShortWIB(), formatDateWIB() (+21 more)
 
 ### Community 25 - "package.json"
 Cohesion: 0.11
@@ -508,9 +518,9 @@ Nodes (17): name, private, version, exceljs, jsdom, jspdf, jspdf-autotable, orva
 Cohesion: 0.05
 Nodes (75): Do and don't, It always shows a picture, Light on a laptop GPU, Objects (`assets/objects/print-*`), Posters, Put one on a page, ATTEMPT_FIELDS, ATTEMPT_STATUSES (+67 more)
 
-### Community 27 - "UserDashboard.tsx"
-Cohesion: 0.12
-Nodes (21): metadata, Page(), buildAnnouncementsMock(), buildDashboardMock(), wibDateTime(), TODO: replace with the orval client for announcements (no-store, filtered by…, DashboardHero(), DashboardHeroProps (+13 more)
+### Community 27 - "Card"
+Cohesion: 0.07
+Nodes (42): BadgeProps, BadgeTone, SIZE_STYLES, TONE_STYLES, Card(), CardProps, formatRelativeDayWIB(), monthName() (+34 more)
 
 ### Community 28 - "connectSSE"
 Cohesion: 0.08
@@ -521,20 +531,20 @@ Cohesion: 0.06
 Nodes (72): actionLabel(), agentStatusText(), applyConfigureBarChrome(), barPaletteForTheme(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), brandMarkSvg() (+64 more)
 
 ### Community 30 - "getAdminDashboard.ts"
-Cohesion: 0.07
-Nodes (60): metadata, Page(), metadata, Page(), getDataMode, MOCK_WEEKLY_TREND_BY_TYPE, buildSportsHallBookingsMock(), MOCK_BUILDINGS (+52 more)
+Cohesion: 0.08
+Nodes (57): 3. Titik Integrasi Mock untuk Prototipe, metadata, Page(), metadata, Page(), metadata, Page(), metadata (+49 more)
 
 ### Community 31 - "content.ts"
-Cohesion: 0.06
-Nodes (49): framer-motion, src_app_globals, inter, metadata, poppins, metadata, Page(), SITE (+41 more)
+Cohesion: 0.14
+Nodes (17): BOOKING_WINDOW_RULE, CAMPUS_ADDRESS, FACILITY_ITEMS, FACILITY_SLIDES, FacilitySlide, FaqItem, IconItem, LETTER_RULE (+9 more)
 
-### Community 32 - "Photographs, rooms, services and people"
-Cohesion: 0.25
-Nodes (8): line-up, peek-list, people-row, photo-band, photo-pair, Photographs, rooms, services and people, rooms-list, services-list
+### Community 32 - "PublicDamageReportForm.tsx"
+Cohesion: 0.10
+Nodes (25): LaporContent(), metadata, Page(), CONTACT, TODO: replace the Figma placeholders with the real Sarpras Udinus contacts…, REPORT_PHOTO_MAX_SIZE_MB, ChannelIcon(), SarprasContactCards() (+17 more)
 
-### Community 33 - "react"
+### Community 33 - "UserManagement.tsx"
 Cohesion: 0.06
-Nodes (82): Design system, graphify, Mobile first, Layout, react, ChoiceFilterForm(), ChoiceFilterFormProps, ChoiceFilterGroup (+74 more)
+Nodes (75): Design system, graphify, Mobile first, ChoiceFilterForm(), ChoiceFilterFormProps, ChoiceFilterGroup, ChoiceFilterValue, isDefaultChoiceFilter() (+67 more)
 
 ### Community 34 - "compilerOptions"
 Cohesion: 0.11
@@ -545,8 +555,8 @@ Cohesion: 0.04
 Nodes (46): Accessibility Code Patterns, ARIA tabs, Dragging movements, Error handling, Form labels, Live regions and notifications, Modal focus trap, Pointer cursor base layer (+38 more)
 
 ### Community 36 - "types/reservation.ts"
-Cohesion: 0.04
-Nodes (106): A. Pemohon (`organisasi` dan `dosen`), @testing-library/react, metadata, Page(), BadgeProps, LinkPagination(), LinkPaginationProps, PageLink() (+98 more)
+Cohesion: 0.07
+Nodes (60): A. Pemohon (`organisasi` dan `dosen`), metadata, Page(), LinkPagination(), LinkPaginationProps, PageLink(), PerPageSelect(), PerPageSelectProps (+52 more)
 
 ### Community 37 - "modern-screenshot.umd.js"
 Cohesion: 0.06
@@ -561,8 +571,8 @@ Cohesion: 0.15
 Nodes (16): args, darkIds(), dealOnce(), draw(), fits(), HAS, here, hero (+8 more)
 
 ### Community 40 - "photo.js"
-Cohesion: 0.05
-Nodes (63): FLAT, inks(), mount(), params, mount(), params, mount(), params (+55 more)
+Cohesion: 0.06
+Nodes (60): FLAT, inks(), mount(), params, mount(), params, analyse(), analyses (+52 more)
 
 ### Community 41 - "Tone & Voice"
 Cohesion: 0.05
@@ -581,16 +591,16 @@ Cohesion: 0.08
 Nodes (25): antislop-layoutmobile, Bottom Nav That Eats Content, Breakpoint Driven by Device List, Breakpoints, Columns That Don't Collapse, Desktop-Only Layout, Fixed-Width Children, Fixed-Width Grid (+17 more)
 
 ### Community 45 - "dotted-globe/effect.js"
-Cohesion: 0.09
-Nodes (53): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+45 more)
+Cohesion: 0.08
+Nodes (56): CITIES, earthSampler(), easeInOut(), easeOut(), fib(), hueIn(), LAKES, LAND (+48 more)
 
 ### Community 46 - "reservationScope.ts"
 Cohesion: 0.12
 Nodes (20): metadata, Page(), metadata, Page(), metadata, Page(), SegmentedNav(), SegmentedNavItem (+12 more)
 
 ### Community 47 - "RoomReservationForm.tsx"
-Cohesion: 0.05
-Nodes (69): DRAFT_LETTER_HOURS, ORGANISATION_MIN_DAYS_AHEAD, addDaysToKey(), wibToIso(), DraftListProps, mergeStoredBuildings(), useLiveBuildings(), useStoredBuildings() (+61 more)
+Cohesion: 0.07
+Nodes (57): Antigravity CLI (`agy`) Tool Mapping, Task tracking, Client API (orval), CAPS_LABEL_CLASS, FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField(), FilterFieldProps (+49 more)
 
 ### Community 48 - "devDependencies"
 Cohesion: 0.13
@@ -616,9 +626,9 @@ Nodes (3): Loading(), Loading(), ReservationFormSkeleton()
 Cohesion: 0.50
 Nodes (3): allowBuilds, esbuild, unrs-resolver
 
-### Community 57 - "Modal"
-Cohesion: 0.09
-Nodes (32): qrcode, ResultDialog(), ResultDialogProps, Modal(), ModalProps, WIDTH, useModalDialog(), BuildingDialog() (+24 more)
+### Community 57 - "react"
+Cohesion: 0.12
+Nodes (20): qrcode, react, ResultDialog(), ResultDialogProps, ModalProps, WIDTH, useModalDialog(), changePassword() (+12 more)
 
 ### Community 64 - "What You Must Do When Invoked"
 Cohesion: 0.08
@@ -626,7 +636,7 @@ Nodes (24): For /graphify add and --watch, For /graphify query, For the commit h
 
 ### Community 65 - "icons.mjs"
 Cohesion: 0.08
-Nodes (55): ALIAS, argv, CACHE, checkCmd(), clean(), colours(), contentBox(), fetchCached() (+47 more)
+Nodes (54): ALIAS, argv, CACHE, checkCmd(), clean(), colours(), contentBox(), fetchCached() (+46 more)
 
 ### Community 66 - "Group 1: Hard Gate (absolute, no exceptions)"
 Cohesion: 0.10
@@ -636,13 +646,13 @@ Nodes (20): Group 1: Hard Gate (absolute, no exceptions), R-02 — Copywriting, 
 Cohesion: 0.11
 Nodes (17): antislop-code, Code Comment Checklist, Comments That Add Nothing, Decorative Emoji, Decorative Separators, Empty Labels, End Markers, How It Should Read (+9 more)
 
-### Community 69 - "next"
-Cohesion: 0.07
-Nodes (41): nextConfig, next, metadata, Page(), metadata, Page(), metadata, Page() (+33 more)
+### Community 69 - "getCurrentUser.ts"
+Cohesion: 0.16
+Nodes (20): metadata, Page(), metadata, Page(), metadata, Page(), metadata, Page() (+12 more)
 
-### Community 70 - "Fakultas"
-Cohesion: 0.11
-Nodes (27): metadata, Page(), generateMetadata(), generateStaticParams, Page(), generateStaticParams, Page(), generateMetadata() (+19 more)
+### Community 70 - "next"
+Cohesion: 0.07
+Nodes (47): nextConfig, next, metadata, Page(), metadata, Page(), generateMetadata(), generateStaticParams (+39 more)
 
 ### Community 71 - "initPageChat"
 Cohesion: 0.07
@@ -657,20 +667,20 @@ Cohesion: 0.24
 Nodes (13): toInput(), UnitInput(), VehicleDialog(), VehicleDialogProps, createVehicleSchema(), normalName(), searchVehicles(), issues() (+5 more)
 
 ### Community 74 - "ScheduleManager.tsx"
-Cohesion: 0.11
-Nodes (30): Operator, FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField(), FilterFieldProps, MaskIcon(), MaskIconProps, MenuButton() (+22 more)
+Cohesion: 0.09
+Nodes (30): Operator, useMediaQuery(), ScheduleImportFormat, IMPORT_OPTIONS, itemsForRoomSlot(), overlapsRange(), reservationFitsSlot(), scheduleFitsSlot() (+22 more)
 
-### Community 75 - "CurrentUserAvatar.tsx"
-Cohesion: 0.13
-Nodes (19): OperatorLayout(), metadata, Page(), AppBrand(), Avatar(), AvatarProps, initialsOf(), OperatorAccountBar() (+11 more)
+### Community 75 - "requireRole.ts"
+Cohesion: 0.08
+Nodes (37): AdminGedungLayout(), AdminUniversitasLayout(), OperatorLayout(), OrmawaLayout(), metadata, Page(), AppBrand(), Avatar() (+29 more)
 
 ### Community 76 - "Group 2: Purpose-Gate (technique allowed, purpose required)"
 Cohesion: 0.15
 Nodes (13): Group 2: Purpose-Gate (technique allowed, purpose required), R-01 — Color & Gradients, R-04 — Icons, R-06 — Typography, R-07 — Background, R-08 — Button Arrows, R-09 — Badges, R-10 — Glassmorphism (+5 more)
 
-### Community 77 - "RoomManager.test.tsx"
-Cohesion: 0.22
-Nodes (11): appliedFilter(), applyFilter(), BUILDINGS, columns(), FilterChoice, openEditDialog(), openFilter(), ROOMS (+3 more)
+### Community 77 - "TodayReservationsCard.tsx"
+Cohesion: 0.14
+Nodes (18): LineChart(), LineChartProps, LineSeries, niceMax(), IncomingRequestsCard(), HREFS, NOW, PENDING (+10 more)
 
 ### Community 78 - "effects.mjs"
 Cohesion: 0.07
@@ -738,7 +748,7 @@ Nodes (47): addRing(), area(), args, bb, BOX, chains(), clipLine(), clipRing() (
 
 ### Community 94 - "fx.js"
 Cohesion: 0.06
-Nodes (52): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+44 more)
+Nodes (50): BASE_UNIFORMS, CALM_SPOTS, clamp(), compose(), cssToHex(), DEFAULT_PALETTE, enforceBudget(), FOCAL (+42 more)
 
 ### Community 95 - "Delivery Gate (Mandatory)"
 Cohesion: 0.40
@@ -780,21 +790,21 @@ Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphif
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
-### Community 112 - "Data Isolation and Lifecycle Hunting"
-Cohesion: 0.20
-Nodes (9): Core discipline (include in every agent prompt for this domain), Data Isolation and Lifecycle Hunting, Deletion, revocation, and lifecycle attack classes (subagent_type: `general`), Derived-data and disclosure attack classes (subagent_type: `general`), Export, backup, restore, and migration attack classes (subagent_type: `general`), Tenant and object-isolation attack classes (subagent_type: `general`), Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+1 more)
+### Community 112 - "Impeccable Asset Producer"
+Cohesion: 0.15
+Nodes (11): Act on the receipt, Assemble and review, Plan and asset review, Plan, capture, serve, Core Rule, Decision Comps, Impeccable Asset Producer, Input Contract (+3 more)
 
-### Community 115 - "vitest"
-Cohesion: 0.06
-Nodes (44): vitest, CAPS_LABEL_CLASS, ADMIN_GEDUNG, DOSEN, MOCK_MANAGED_USERS, OPERATORS, ORMAWA, BuildingManagementProps (+36 more)
+### Community 115 - "Button"
+Cohesion: 0.05
+Nodes (68): @hookform/resolvers, react-hook-form, RouteError(), RouteErrorProps, Field(), FieldProps, INPUT_CLASS, SelectInputProps (+60 more)
 
 ### Community 116 - "start"
 Cohesion: 0.20
 Nodes (16): acquire(), finishProgram(), glslProblems(), LiveSet, onLost(), showFallback(), start(), stop() (+8 more)
 
-### Community 117 - "ReservationLogCalendar.tsx"
-Cohesion: 0.27
-Nodes (11): monthName(), buildMonthGrid(), CalendarCell, keyOf(), monthOfKey(), monthRange(), MonthRef, cellClass() (+3 more)
+### Community 117 - "browserChecks"
+Cohesion: 0.20
+Nodes (11): browserChecks(), copyChecks(), errLine(), freshProfile(), inProject(), opt(), parseJson(), profileBase() (+3 more)
 
 ### Community 118 - "copy-lint.mjs"
 Cohesion: 0.07
@@ -804,13 +814,13 @@ Nodes (46): APART, args, attrOf(), BLOCK, brandsOf(), CAST, CAST_CO, clip() (+38
 Cohesion: 0.06
 Nodes (33): EFFECT_LABEL, PAPERS, atlas, CELL, colMajor(), COMMON_PARAMS, config, cross() (+25 more)
 
-### Community 120 - "RoleShell.tsx"
-Cohesion: 0.26
-Nodes (9): AdminGedungLayout(), AdminUniversitasLayout(), AdminGedungShell(), AdminUniversitasShell(), SuspendedUserAvatar(), NavLinkConfig, NavSubLinkConfig, RoleShell() (+1 more)
+### Community 120 - "MaskIcon"
+Cohesion: 0.23
+Nodes (14): MaskIcon(), MaskIconProps, AdminDashboard(), AdminDashboardLinks, SUMMARY_TONE, LatestReportsCard(), STAT_CARD, STAT_TONES (+6 more)
 
 ### Community 121 - "new-work.md"
-Cohesion: 0.05
-Nodes (35): Craft (deprecated alias), Impeccable Documenter, Input Contract, Output Contract, Workflow, Monorepo notes, Opting out of the boot check, Step 1: Run the pass (+27 more)
+Cohesion: 0.07
+Nodes (26): Adaptation Strategies, Assess Adaptation Challenge, Implement & Verify, Orientation & foldables, Phone → Tablet (iPad / large screens), Platform → platform (iOS ↔ Android), Web → native (porting a website or web app), Craft (deprecated alias) (+18 more)
 
 ### Community 122 - "ui.js"
 Cohesion: 0.09
@@ -820,41 +830,41 @@ Nodes (42): addPause(), AGAIN, bakeDpr(), bakeDraw(), bakeOne(), bakeQueue, BASE
 Cohesion: 0.09
 Nodes (41): applySavedSessionMeta(), captureAndEmit(), checkpointPayload(), clampVariantIndex(), clearHandled(), compileShader(), elementMatchesOriginalMarkup(), enterRecoveryWaitingForAnchor() (+33 more)
 
-### Community 124 - "Arsitektur KIREI FE"
-Cohesion: 0.25
-Nodes (7): 1. Prinsip, 3. Aturan dependensi, 4. Pola utama, 5. Penamaan, 6. Urutan pembangunan yang disarankan, 7. Kapan struktur ini ditinjau ulang, Arsitektur KIREI FE
+### Community 124 - "2. Struktur dan fungsi folder"
+Cohesion: 0.13
+Nodes (14): 1. Prinsip, 2. Struktur dan fungsi folder, 3. Aturan dependensi, 4. Pola utama, 5. Penamaan, 6. Urutan pembangunan yang disarankan, 7. Kapan struktur ini ditinjau ulang, Arsitektur KIREI FE (+6 more)
 
-### Community 125 - "pengguna/page.tsx"
-Cohesion: 0.11
-Nodes (23): metadata, Page(), metadata, Page(), MOCK_OPERATOR_FLOOR, getManagedBuildings(), TODO: replace with the orval clients for buildings, admin_gedung accounts, and…, demoAccountUsers() (+15 more)
+### Community 125 - "getReservationOptions.ts"
+Cohesion: 0.07
+Nodes (41): metadata, Page(), metadata, Page(), metadata, Page(), getDataMode, buildAnnouncementsMock() (+33 more)
 
 ### Community 126 - "start.mjs"
-Cohesion: 0.06
-Nodes (33): ALIAS, allTypes, args, block(), buttonInk(), dealTypes(), DEFAULT_MONO, FONT_TAGS() (+25 more)
+Cohesion: 0.05
+Nodes (46): Product, ALIAS, allTypes, args, axisOrder(), axisVal(), block(), buttonInk() (+38 more)
 
 ### Community 127 - "Resource Exhaustion and Availability Hunting"
 Cohesion: 0.20
 Nodes (9): Computational amplification attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), Failure and recovery attack classes (subagent_type: `general`), Quota and scheduling attack classes (subagent_type: `general`), Resource accumulation attack classes (subagent_type: `general`), Resource Exhaustion and Availability Hunting, Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+1 more)
 
-### Community 128 - "createReservation.ts"
-Cohesion: 0.08
-Nodes (26): Antigravity CLI (`agy`) Tool Mapping, Task tracking, 2. Struktur dan fungsi folder, Cara memilih lokasi sebuah file, Client API (orval), Contoh: Admin Fakultas (Figma V3, section "Admin Fakultas"), Contoh: dashboard ormawa dan dosen, Di dalam `src/` (+18 more)
+### Community 128 - "RulesSection.tsx"
+Cohesion: 0.20
+Nodes (13): framer-motion, FAQ_ITEMS, RULE_TABS, SECTION_IDS, FaqAccordion(), FaqSection(), PlusIcon(), RulesSection() (+5 more)
 
 ### Community 129 - "OperatorFloorPage.tsx"
 Cohesion: 0.08
-Nodes (46): LETTER_MAX_SIZE_MB, ROOM_CLOSE_TIME, ROOM_OPEN_TIME, SPORTS_HALL_BOOKING_DAYS, SPORTS_HALL_MAX_MINUTES, readBrowserDataMode(), AssignedFloor(), displayTime() (+38 more)
+Nodes (46): ROOM_CLOSE_TIME, toWibTimeKey(), AssignedFloor(), displayTime(), EmptyState(), FloorAvailability(), OperatorFloorPage(), toStoredOperatorBooking() (+38 more)
 
 ### Community 130 - "validate-findings.cjs"
 Cohesion: 0.11
-Nodes (39): canonicalKey(), append(), encode(), codePointLength(), collect(), collectDataLimitErrors(), collectFindingSemanticErrors(), collectSchemaErrors() (+31 more)
+Nodes (38): canonicalKey(), append(), encode(), codePointLength(), collect(), collectDataLimitErrors(), collectFindingSemanticErrors(), collectSchemaErrors() (+30 more)
 
 ### Community 131 - "ref_node_fs"
 Cohesion: 0.06
 Nodes (29): DARK, deal(), FLAT_TYPES, HERE, OWN_LOUD, random(), roleOf(), strHash() (+21 more)
 
 ### Community 132 - "confirmed"
-Cohesion: 0.18
-Nodes (21): local(), Structured hunter result, Cost budget, Coverage and prior runs, Full audit planning, Run profiles and scope, confirmed(), evidence() (+13 more)
+Cohesion: 0.17
+Nodes (22): local(), trace(), Structured hunter result, Cost budget, Coverage and prior runs, Full audit planning, Run profiles and scope, confirmed() (+14 more)
 
 ### Community 133 - "moments.mjs"
 Cohesion: 0.09
@@ -885,8 +895,8 @@ Cohesion: 0.11
 Nodes (40): clamp(), cssHex(), ease(), filmicInv(), filmicJs(), fromOklab(), gam22(), groundPalette() (+32 more)
 
 ### Community 144 - "shader"
-Cohesion: 0.09
-Nodes (39): mount(), params, tones(), uniforms(), violet(), lit(), mount(), params (+31 more)
+Cohesion: 0.11
+Nodes (34): mount(), params, tones(), uniforms(), violet(), lit(), mount(), params (+26 more)
 
 ### Community 145 - "perf.mjs"
 Cohesion: 0.08
@@ -901,8 +911,8 @@ Cohesion: 0.12
 Nodes (32): argv, buildIndex(), chrome(), cmdMake(), cmdProbe(), cmdShoot(), COSTS, decodePNG() (+24 more)
 
 ### Community 148 - "impeccable/SKILL.md"
-Cohesion: 0.07
-Nodes (23): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+15 more)
+Cohesion: 0.06
+Nodes (28): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+20 more)
 
 ### Community 149 - "captureElementToBlob"
 Cohesion: 0.09
@@ -916,13 +926,17 @@ Nodes (29): boxOf(), counts(), enter(), enterSteps(), fontsIn(), hostOf(), init(
 Cohesion: 0.11
 Nodes (31): actionbar(), DAY_NAMES, DAYS, daySet(), faq(), forms(), glowOnHover(), GROUNDS (+23 more)
 
+### Community 152 - "ReservationTypePicker.tsx"
+Cohesion: 0.16
+Nodes (11): metadata, Page(), metadata, Page(), internalReservationRoute(), createReservationFor(), DRAWINGS, ReservationTypeIllustration() (+3 more)
+
 ### Community 153 - "moments/lib.js"
 Cohesion: 0.09
 Nodes (22): clamp(), ease, inCard(), phone(), reduced(), scrub(), split(), still() (+14 more)
 
-### Community 154 - "Navigation"
-Cohesion: 0.40
-Nodes (5): nav-cards, nav-centre, nav-mega, nav-split, Navigation
+### Community 154 - "pengguna/page.tsx"
+Cohesion: 0.18
+Nodes (13): metadata, Page(), MOCK_STAFF, MOCK_ACCOUNTS, demoAccountUsers(), getManagedUsers(), isManagedRole(), MANAGED_ROLES (+5 more)
 
 ### Community 155 - "Test-Driven Development (TDD)"
 Cohesion: 0.06
@@ -993,12 +1007,12 @@ Cohesion: 0.09
 Nodes (19): baseURI(), config, credit(), creditEntry(), cssHex(), GLSL_BUILTINS, GLSL_FUTURE, GLSL_KEYWORDS (+11 more)
 
 ### Community 172 - "Responsive Design"
-Cohesion: 0.06
-Nodes (32): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+24 more)
+Cohesion: 0.08
+Nodes (25): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+17 more)
 
 ### Community 173 - "getDataMode.ts"
-Cohesion: 0.27
-Nodes (10): DATA_MODE_COOKIE, DataMode, parseDataMode(), writeBrowserDataMode(), DataModeSwitch(), DataModeSwitchProps, MODES, ResetMockReservationsButton() (+2 more)
+Cohesion: 0.18
+Nodes (15): DATA_MODE_COOKIE, DataMode, parseDataMode(), writeBrowserDataMode(), QuickLogin(), QuickLoginProps, ROLE_LABEL, roleLabel() (+7 more)
 
 ### Community 174 - "color"
 Cohesion: 0.18
@@ -1036,13 +1050,13 @@ Nodes (19): Browser Events Format, Cards (visual designs), Cleaning Up, CSS Clas
 Cohesion: 0.24
 Nodes (19): alpha(), banned(), blendsClean(), companion(), darkLight(), fallback(), guard(), hueGap() (+11 more)
 
-### Community 183 - "zod"
-Cohesion: 0.11
-Nodes (28): Mode data: dengan atau tanpa data dummy, zod, LiveData, useLiveData(), clearLive(), listeners, LIVE_PREFIX, liveKey() (+20 more)
+### Community 183 - "StaffDialog.tsx"
+Cohesion: 0.19
+Nodes (16): ROLES, StaffDialog(), StaffDialogProps, toInput(), createStaffSchema(), licenseLabel(), searchStaff(), STAFF_ROLE_LABEL (+8 more)
 
 ### Community 184 - "make-posters.mjs"
-Cohesion: 0.12
-Nodes (15): args, child, guard, here, kill(), MIME, opt(), portFile (+7 more)
+Cohesion: 0.11
+Nodes (16): args, child, guard, here, kill(), MIME, opt(), portFile (+8 more)
 
 ### Community 185 - "createLiveBrowserDomHelpers"
 Cohesion: 0.16
@@ -1052,9 +1066,9 @@ Nodes (15): createLiveBrowserDomHelpers(), activeElementDeep(), cloneWithoutChro
 Cohesion: 0.20
 Nodes (9): Broker and queue isolation attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), Framing, schema, and interpretation attack classes (subagent_type: `general`), Protocols, RPC, and Messaging Hunting, Replay, ordering, and transaction attack classes (subagent_type: `general`), RPC identity and authorization attack classes (subagent_type: `general`), Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+1 more)
 
-### Community 187 - "PublicDamageReportForm.tsx"
-Cohesion: 0.10
-Nodes (25): LaporContent(), metadata, Page(), CONTACT, TODO: replace the Figma placeholders with the real Sarpras Udinus contacts…, REPORT_PHOTO_MAX_SIZE_MB, ChannelIcon(), SarprasContactCards() (+17 more)
+### Community 187 - "zod"
+Cohesion: 0.09
+Nodes (33): zod, LiveData, useLiveData(), LaravelValidationError, clearLive(), listeners, LIVE_PREFIX, liveKey() (+25 more)
 
 ### Community 188 - "mount"
 Cohesion: 0.19
@@ -1068,17 +1082,21 @@ Nodes (18): 1. Problem statement (REQUIRED), 2. Triage verdict (REQUIRED), 3. En
 Cohesion: 0.24
 Nodes (19): actOnAgentTarget(), agentTargetBusyReason(), agentTargetOverlayGone(), agentTargetTaken(), claimAgentTarget(), claimAndActOnAgentTarget(), declineAgentTargetBusy(), declineAgentTargetUnresolvable() (+11 more)
 
-### Community 191 - "OrmawaShell.tsx"
-Cohesion: 0.21
-Nodes (11): OrmawaLayout(), metadata, Page(), hasDrafts(), DOSEN_NAV, NOT_FOR_DOSEN, ORMAWA_NAV, BorrowerShell() (+3 more)
+### Community 191 - "staticChecks"
+Cohesion: 0.25
+Nodes (9): codeOnly(), has(), hashOf(), kitIndex(), kitTwin(), merge(), norm(), staticChecks() (+1 more)
 
 ### Community 192 - "orb-sphere/effect.js"
 Cohesion: 0.38
 Nodes (10): clamp(), fallback(), lc(), lin(), mount(), noLavender(), params, placeOrb() (+2 more)
 
+### Community 193 - "iOS platform"
+Cohesion: 0.22
+Nodes (9): Color & materials, Components & controls, iOS platform, Layout & structure, Motion, The iOS slop test, Touch targets, Typography (+1 more)
+
 ### Community 194 - "sections-library.md"
-Cohesion: 0.12
-Nodes (16): close-photo, close-type, close-word, Closes, comparison-table, customer-proof-row, faq, Heroes (+8 more)
+Cohesion: 0.04
+Nodes (54): app-frame, bento, booking-form, calendar-frame, chapter, close-photo, close-type, close-word (+46 more)
 
 ### Community 195 - "scheduleAcceptCleanup"
 Cohesion: 0.18
@@ -1127,6 +1145,10 @@ Nodes (15): 1. Authority, 2. Commitment, 3. Scarcity, 4. Social Proof, 5. Unity,
 ### Community 206 - "Writing Skills"
 Cohesion: 0.12
 Nodes (16): Bulletproofing Against Rationalization, Code Examples, Common Rationalizations for Skipping Testing, Directory Structure, Discovery Workflow, Flowcharts, Match the Form to the Failure, Overview (+8 more)
+
+### Community 207 - "KIREI Design System"
+Cohesion: 0.14
+Nodes (12): Do's and Don'ts, Elevation & Depth, KIREI Design System, Layout, Motion & Micro-interaction, Overview, Shapes, Voice & Content Strategy (+4 more)
 
 ### Community 208 - "fx-feature-card/component.js"
 Cohesion: 0.21
@@ -1188,13 +1210,17 @@ Nodes (13): 1. Plan in screens, 2. The deal, 3. The plans, 4. Place, 5. Visuals,
 Cohesion: 0.14
 Nodes (13): 1. Identify Independent Domains, 2. Create Focused Agent Tasks, 3. Dispatch in Parallel, 4. Review and Integrate, Agent Prompt Structure, Common Mistakes, Dispatching Parallel Agents, Overview (+5 more)
 
-### Community 223 - "Impeccable Asset Producer"
-Cohesion: 0.07
-Nodes (22): Act on the receipt, Assemble and review, Plan and asset review, Plan, capture, serve, Core Rule, Decision Comps, Impeccable Asset Producer, Input Contract (+14 more)
+### Community 223 - "new-work-comp.md"
+Cohesion: 0.14
+Nodes (11): Comp-led: the comp is a measured contract, New visual work: the comp-led build, Containment, Painted material, Region map, What varies independently, After approval: the comp becomes a spec, Generate three compositional options (+3 more)
 
-### Community 224 - "Sections for a kind of content"
-Cohesion: 0.08
-Nodes (24): booking-form, calendar-frame, client-slots, integrations-grid, menu-in-type, Sections for a kind of content, timeline-rail, visit-map (+16 more)
+### Community 224 - "optimize.md"
+Cohesion: 0.15
+Nodes (12): Animation Performance, Assess Performance Issues, Core Web Vitals Optimization, Cumulative Layout Shift (CLS < 0.1), Interaction to Next Paint (INP < 200ms), Largest Contentful Paint (LCP < 2.5s), Loading Performance, Network Optimization (+4 more)
+
+### Community 225 - "block"
+Cohesion: 0.36
+Nodes (8): allow(), block(), errorReason(), guard, killTree(), record(), save(), writeJson()
 
 ### Community 226 - "mutator.test.ts"
 Cohesion: 0.24
@@ -1205,8 +1231,8 @@ Cohesion: 0.22
 Nodes (12): FILL, init(), init(), STILL, init(), PARAMS, init(), PARAMS (+4 more)
 
 ### Community 228 - "reservationStore.ts"
-Cohesion: 0.05
-Nodes (77): Simulasi alur reservasi (mock store), 3. Titik Integrasi Mock untuk Prototipe, VehicleManagementProps, createReservation(), listing, owner, toVehicleReservationRequest(), VehicleReservationOptions (+69 more)
+Cohesion: 0.09
+Nodes (39): Simulasi alur reservasi (mock store), listing, owner, COSTS, CrewInput, crewSchema, CrewValues, money (+31 more)
 
 ### Community 229 - "line-engraving/effect.js"
 Cohesion: 0.32
@@ -1268,6 +1294,10 @@ Nodes (11): Execution Handoff, File Structure, Overview, Plan Document Header, S
 Cohesion: 0.17
 Nodes (12): Advanced: Skills with executable code, [Analysis Title], Anti-patterns to avoid, Avoid offering too many options, Avoid Windows-style paths, Conditional workflow pattern, Examples pattern, Executive summary (+4 more)
 
+### Community 244 - "doctor.md"
+Cohesion: 0.25
+Nodes (7): Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift, Step 5: Compact DESIGN.md only with consent, What this owns, and what it does not
+
 ### Community 245 - "handleRequest"
 Cohesion: 0.22
 Nodes (11): bootstrapPage(), getNewestScreen(), handleRequest(), isAuthorized(), isFullDocument(), isRegularFileInsideContentDir(), parseCookies(), pathnameOf() (+3 more)
@@ -1284,9 +1314,9 @@ Nodes (10): Brainstorming, First: What Do You Actually Know?, Look Before You As
 Cohesion: 0.38
 Nodes (10): clamp(), f1(), fallback(), inks(), layout(), lin(), mount(), params (+2 more)
 
-### Community 249 - "Footers"
-Cohesion: 0.40
-Nodes (5): footer-columns, footer-dark, footer-statement, footer-visit, Footers
+### Community 249 - "LandingHeader.tsx"
+Cohesion: 0.29
+Nodes (10): HeroSection(), LandingHeader(), SECTION_LIST, ArrowRightIcon(), CloseIcon(), IconProps, MenuIcon(), Stroke() (+2 more)
 
 ### Community 250 - "dot-object/object.js"
 Cohesion: 0.27
@@ -1296,9 +1326,9 @@ Nodes (10): cutOut(), DEFAULT_PHOTO, lin(), LUT, mount(), build(), upload(), okl
 Cohesion: 0.21
 Nodes (11): CAM, cross(), dot(), fitCamera(), FORMS, LABELS, NAMES, norm() (+3 more)
 
-### Community 252 - "block"
-Cohesion: 0.18
-Nodes (17): activeIn(), allow(), below(), block(), dotOf(), errorReason(), findProject(), guard (+9 more)
+### Community 252 - "readJson"
+Cohesion: 0.25
+Nodes (11): activeIn(), applyWaivers(), below(), dotOf(), findProject(), lastTouch(), readJson(), readLedger() (+3 more)
 
 ### Community 253 - "clarify.md"
 Cohesion: 0.18
@@ -1353,11 +1383,11 @@ Cohesion: 0.20
 Nodes (10): Cloud and Deployment Hunting, Configuration and secret lifecycle attack classes (subagent_type: `general`), Container and orchestration attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), Ingress, network, and control-plane attack classes (subagent_type: `general`), Managed storage, events, and edge attack classes (subagent_type: `general`), Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+2 more)
 
 ### Community 266 - "ATTACK-CLASSES.md"
-Cohesion: 0.14
-Nodes (6): Attack Classes, Architecture summary and companion selection, Deterministic coverage ledger, Phase 1: Map the source and plan coverage, Prior-run input, Reconnaissance
+Cohesion: 0.09
+Nodes (15): Attack Classes, Core discipline (include in every agent prompt for this domain), Data Isolation and Lifecycle Hunting, Deletion, revocation, and lifecycle attack classes (subagent_type: `general`), Derived-data and disclosure attack classes (subagent_type: `general`), Export, backup, restore, and migration attack classes (subagent_type: `general`), Tenant and object-isolation attack classes (subagent_type: `general`), Universal moves (apply across the above) (+7 more)
 
 ### Community 267 - "Desktop, Mobile, and Local IPC Hunting"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (10): Application-state and device-lifecycle attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), Deep-link, callback, and navigation attack classes (subagent_type: `general`), Desktop, Mobile, and Local IPC Hunting, Local IPC and exported-component attack classes (subagent_type: `general`), Privileged-helper and local-file attack classes (subagent_type: `general`), Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+2 more)
 
 ### Community 268 - "HTTP-Protocol and Authentication Hunting"
@@ -1372,13 +1402,17 @@ Nodes (9): Common Failures, Key Patterns, Overview, Rationalization Prevention, 
 Cohesion: 0.20
 Nodes (10): Avoid deeply nested references, Naming conventions, Pattern 1: High-level guide with references, Pattern 2: Domain-specific organization, Pattern 3: Conditional details, Progressive disclosure patterns, Skill structure, Structure longer reference files with table of contents (+2 more)
 
-### Community 271 - "Operate mode depth (and Read notes)"
+### Community 271 - "vehicleReport.ts"
 Cohesion: 0.22
-Nodes (9): Color, Components, Layout, Motion, Operate mode depth (and Read notes), Product constraints, Product permissions, The product slop test (+1 more)
+Nodes (10): cell(), FACILITY_COLUMNS, facilityHistoryCsv(), HEADERS, lastDayKey(), STAFF, trip, vehicleHistoryCsv() (+2 more)
 
 ### Community 272 - "maybeOpenBrowser"
 Cohesion: 0.22
 Nodes (9): browserLauncherForPlatform(), chmodOwnerOnly(), companionUrl(), generateToken(), initialToken(), maybeOpenBrowser(), onListen(), urlHostForHttp() (+1 more)
+
+### Community 273 - "LandingPage.tsx"
+Cohesion: 0.23
+Nodes (4): metadata, Page(), Divider(), LandingPage()
 
 ### Community 274 - "Copy"
 Cohesion: 0.22
@@ -1389,12 +1423,16 @@ Cohesion: 0.22
 Nodes (8): 1. The fact sheet, from the brief, 2. The voice card, 3. Shape from the reader's questions, 4. Draft, 5. The device budget, per page, 6. Check, Copy voice, Why model copy reads as model copy
 
 ### Community 276 - "Effects usage"
-Cohesion: 0.22
-Nodes (8): Deal the effect, never by taste, Deal the moments and the scene, Effects usage, Never, Tech budget, The gate (house rule 8), What each kind gets, Where things sit
+Cohesion: 0.20
+Nodes (9): Deal the effect, never by taste, Deal the moments and the scene, Effects usage, Motion and cost, Never, Tech budget, The gate (house rule 8), What each kind gets (+1 more)
 
 ### Community 277 - "Layout: one section per screen, equal edges, heroes, type"
 Cohesion: 0.22
 Nodes (8): 1. What the good sites do, 2. One section per screen, 3. The hero, 4. Equal edges and the grid, 5. Type, Layout: one section per screen, equal edges, heroes, type, The eleven heroes, The place hero
+
+### Community 278 - "refsOf"
+Cohesion: 0.29
+Nodes (7): attrs(), cssRefs(), jsRefs(), kindOf(), metas(), refsOf(), stripRef()
 
 ### Community 279 - "Common Cognitive Load Violations"
 Cohesion: 0.22
@@ -1420,9 +1458,9 @@ Nodes (9): Avoid time-sensitive information, Common patterns, Content guidelines
 Cohesion: 0.22
 Nodes (8): 1. Rich Description Field, 2. Keyword Coverage, 3. Descriptive Naming, 4. Token Efficiency (Critical), 5. Cross-Referencing Other Skills, Skill Discovery Optimization (SDO), SKILL.md Structure, Writing SKILL.md for Discovery
 
-### Community 285 - "grainCSS"
-Cohesion: 0.13
-Nodes (26): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+18 more)
+### Community 285 - "frag"
+Cohesion: 0.11
+Nodes (29): at(), L(), mount(), params, tones(), uniforms(), mount(), params (+21 more)
 
 ### Community 286 - "Photo prints"
 Cohesion: 0.25
@@ -1448,6 +1486,10 @@ Nodes (10): glBudget(), LiveSet, tpAdd(), hd(), layout(), mount(), params, spect
 Cohesion: 0.25
 Nodes (8): 1. Impatient Power User: "Alex", 2. Confused First-Timer: "Jordan", 3. Accessibility-Dependent User: "Sam", 4. Deliberate Stress Tester: "Riley", 5. Distracted Mobile User: "Casey", Persona-Based Design Testing, Project-Specific Personas, Selecting Personas
 
+### Community 292 - "getUserReports.ts"
+Cohesion: 0.27
+Nodes (8): metadata, Page(), metadata, Page(), buildReportsMock(), ContactPage(), getUserReports(), TODO: replace with the orval client for user reports (no-store, filtered by…
+
 ### Community 293 - "Gemini CLI Tool Mapping"
 Cohesion: 0.25
 Nodes (7): Additional Gemini CLI tools, Gemini CLI Tool Mapping, Instructions file, Parallel dispatch, Personal skills directory, Prompt filling, Subagent support
@@ -1468,17 +1510,17 @@ Nodes (6): Checks, in order, Disposition, Impeccable Finish Reviewer, Input Cont
 Cohesion: 0.25
 Nodes (8): Android platform, Color & theming, Components & motion, Layout & structure, The Android slop test, Touch targets, Typography, Verifying the build
 
-### Community 298 - "Extract Flow"
-Cohesion: 0.25
-Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+### Community 298 - "applyFlags"
+Cohesion: 0.40
+Nodes (6): applyFlags(), fileAt(), findPage(), isUrl(), kindArg(), slash()
 
 ### Community 300 - "Copy tells"
 Cohesion: 0.29
 Nodes (6): Copy tells, First generation: the old tells (mostly avoided now; still checked), Not tells (leave them alone), Over-correction: what the rules themselves produce, Second generation: the tells now, Why it happens
 
 ### Community 301 - "Diagrams"
-Cohesion: 0.12
-Nodes (15): ring(), Diagrams, Icons: one resolver, run it last, Labels plain, Motion: one cycle of 2.5 to 4 s, Pick a layout and a preset, The builder page (the tool for building one fast), When a diagram, when a UI fragment (+7 more)
+Cohesion: 0.29
+Nodes (6): Diagrams, Icons: one resolver, run it last, Labels plain, Motion: one cycle of 2.5 to 4 s, The builder page (the tool for building one fast), When a diagram, when a UI fragment
 
 ### Community 302 - "Icons"
 Cohesion: 0.29
@@ -1572,13 +1614,17 @@ Nodes (5): Platform Adaptation, Red Flags, Skill Priority, The Rule, User Instru
 Cohesion: 0.40
 Nodes (5): brandMarkup(), escapeHtmlText(), renderBranding(), waitingPage(), wrapInFrame()
 
+### Community 328 - "left"
+Cohesion: 0.20
+Nodes (10): client-slots, left(), Implement to the runtime, 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Implementation Integrity (CRITICAL) (+2 more)
+
 ### Community 330 - "The Task Loop"
 Cohesion: 0.40
 Nodes (5): 1. Take the task, 2. Work the steps, 3. The completion contract, 4. Complete the task, The Task Loop
 
-### Community 331 - "audit.native.md"
-Cohesion: 0.12
-Nodes (15): 1. Accessibility (VoiceOver / TalkBack), 2. Performance, 3. Appearance & Theming, 4. Platform Conformance (CRITICAL), 5. Adaptivity, Audit Health Score, Detailed Findings by Severity, Diagnostic Scan (+7 more)
+### Community 331 - "Extract Flow"
+Cohesion: 0.25
+Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
 
 ### Community 332 - "anthropic-best-practices.md"
 Cohesion: 0.40
@@ -1636,16 +1682,24 @@ Nodes (4): File Organization, Self-Contained Skill, Skill with Heavy Reference, 
 Cohesion: 0.50
 Nodes (4): Pattern, Reference, Skill Types, Technique
 
+### Community 399 - "silk-folds/effect.js"
+Cohesion: 0.52
+Nodes (6): cool(), mount(), params, sheenTurn(), tones(), uniforms()
+
+### Community 400 - "$impeccable foundations"
+Cohesion: 0.40
+Nodes (4): $impeccable foundations, What "done" means, With an id: fix that one item, Without an argument: the roadmap
+
 ## Knowledge Gaps
-- **2496 isolated node(s):** `crypto`, `http`, `fs`, `path`, `OPCODES` (+2491 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2921 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **82 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2497 isolated node(s):** `crypto`, `http`, `fs`, `path`, `OPCODES` (+2492 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2922 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **81 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `ReservationTable.tsx`, `UniversityDashboard.tsx`, `OperatorFloorPage.tsx`, `sks.ts`, `Shell.tsx`, `createReservation.ts`, `ref_node_fs`, `schema.ts`, `ComplaintForm.tsx`, `Field.tsx`, `auth/actions.ts`, `ReportFilterForm.tsx`, `liveDashboard.ts`, `toWibDateKey`, `DraftCard.tsx`, `Komponen `shared/` dan pemakainya`, `package.json`, `getAdminDashboard.ts`, `content.ts`, `react`, `FaqPage.tsx`, `types/reservation.ts`, `reservationScope.ts`, `RoomReservationForm.tsx`, `zod`, `Modal`, `PublicDamageReportForm.tsx`, `OrmawaShell.tsx`, `Fakultas`, `VehicleDialog.tsx`, `ScheduleManager.tsx`, `RoomManager.test.tsx`, `mutator.test.ts`, `reservationStore.ts`, `ReservationLogCalendar.tsx`?**
-  _High betweenness centrality (0.168) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `ReservationTable.tsx`, `OperatorFloorPage.tsx`, `VehicleReservationForm.tsx`, `sks.ts`, `Shell.tsx`, `ref_node_fs`, `schema.ts`, `toWibDateKey`, `RoomManager.tsx`, `auth/actions.ts`, `UserReportList.tsx`, `vehicleReport.ts`, `LandingPage.tsx`, `useLiveFacilities.ts`, `Komponen `shared/` dan pemakainya`, `LiveAdminDashboard.tsx`, `DraftCard.tsx`, `facility.ts`, `date.ts`, `package.json`, `Card`, `getAdminDashboard.ts`, `PublicDamageReportForm.tsx`, `UserManagement.tsx`, `FaqPage.tsx`, `types/reservation.ts`, `reservationScope.ts`, `RoomReservationForm.tsx`, `StaffDialog.tsx`, `react`, `zod`, `next`, `VehicleDialog.tsx`, `ScheduleManager.tsx`, `requireRole.ts`, `TodayReservationsCard.tsx`, `mutator.test.ts`, `reservationStore.ts`, `Button`?**
+  _High betweenness centrality (0.173) - this node is a cross-community bridge._
 - **Why does `own()` connect `showToast` to `createLiveBrowserDomHelpers`, `validate-coverage-ledger.cjs`, `connectSSE`?**
   _High betweenness centrality (0.125) - this node is a cross-community bridge._
 - **Why does `Put one on a page` connect `validate-coverage-ledger.cjs` to `showToast`?**
@@ -1653,8 +1707,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 51 inferred relationships involving `lib()` (e.g. with `arrive()` and `audit()`) actually correct?**
   _`lib()` has 51 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `crypto`, `http`, `fs` to the rest of the system?**
-  _2496 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2497 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ReservationTable.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.042588042588042586 - nodes in this community are weakly interconnected._
-- **Should `UniversityDashboard.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08562367864693446 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05570611261668172 - nodes in this community are weakly interconnected._
+- **Should `VehicleReservationForm.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.06768905341089371 - nodes in this community are weakly interconnected._
