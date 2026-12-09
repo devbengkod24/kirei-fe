@@ -390,11 +390,12 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 
 ## Elevation & Depth
 
-Halaman aplikasi **datar**. Hierarki dibentuk oleh bingkai 1px `border` dan beda `surface` terhadap `page`, bukan bayangan. `Card` tidak punya bayangan.
+Halaman aplikasi memakai **soft card**: `Card` putih bersudut `2xl` (18px) tanpa bingkai, dipisahkan dari `page` oleh `shadow-card`. Wadah lain yang masih ditulis manual dengan `border border-border` belum dipindahkan; ikuti `Card` untuk wadah baru.
 
 Bayangan hanya untuk lapisan yang mengambang:
 
-- `shadow-card` (`0 6px 24px` primary 6%): kartu gaya baru (soft card) yang sedang dipakai bertahap di halaman admin, dan tombol menu mobile. Kartu soft card tanpa bingkai; kartu lama tetap berbingkai tanpa bayangan sampai halamannya dipindahkan.
+- `shadow-card` (`0 6px 24px` primary 6%): `Card`, wadah segmented picker, dan tombol menu mobile.
+- `shadow-segment` (`0 2px 8px` lavender 35%): segmen aktif di segmented picker.
 - `shadow-sm`: bar checkout sticky.
 - `shadow-lg`: popover dan toast.
 - Dialog: tanpa bayangan khusus, dipisahkan backdrop `ink` 40%.
@@ -405,11 +406,12 @@ Urutan z: header 20, popover 30, drawer dan toast 50. Dialog memakai top layer n
 ## Shapes
 
 - `sm` 4px: badge kecil, penanda halaman.
-- `inner` 6px: segmen di dalam segmented picker, tombol dialog hasil, select per halaman.
-- `md` 8px: **default** untuk tombol, input, kartu, item menu, kartu kalender.
+- `inner` 6px: tombol dialog hasil, select per halaman.
+- `md` 8px: **default** untuk tombol, input, kartu kalender.
+- `lg` 10px juga untuk segmen di dalam segmented picker; wadahnya `xl`.
 - `lg` 10px: dialog dan bar mengambang.
 - `xl` 14px: popover, CTA hero, item menu sidebar.
-- `2xl` 18px: kartu soft card di halaman admin.
+- `2xl` 18px: `Card`.
 - `full`: avatar dan indikator bulat.
 
 Radius lebih besar (`rounded-3xl`, `rounded-4xl`) hanya di landing dan kartu login. Elemen anak memakai radius lebih kecil daripada induknya. Hindari garis aksen di sisi kiri kartu; bedakan dengan isi soft dan bingkai penuh.
@@ -450,7 +452,7 @@ Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain.
 | Field | `form/Field.tsx` | `INPUT_CLASS`, `SelectInput`, label plain atau caps, error di bawah input |
 | Filter halaman | `form/FilterField.tsx` | Label kiri, kontrol kanan, satu bingkai |
 | Pilihan | `form/ChoiceGroups.tsx` | `RadioRow`, `ChipRadios`, `CheckboxGrid` |
-| Navigasi | `layout/Shell.tsx`, `ui/Breadcrumb.tsx`, `ui/SegmentedNav.tsx` | Segmented picker menyimpan pilihan di URL |
+| Navigasi | `layout/Shell.tsx`, `ui/Breadcrumb.tsx`, `ui/SegmentedNav.tsx` | Segmented picker menyimpan pilihan di URL. `SegmentedNav` dan `TypeViewSwitch` sama tampilannya: wadah `surface` + `shadow-card`, segmen aktif `secondary-strong` dengan teks putih, segmen lain `muted` |
 | Switch tipe di kartu dashboard | `shared/admin-dashboard/TypeViewSwitch.tsx` | Tampilan segmented picker, tetapi pilihannya lokal di kartu: Semua + satu per tipe. Dipakai grafik Distribusi Reservasi serta kartu Permohonan dan Hari Ini Admin Universitas; tab satu tipe menyembunyikan kolom Tipe dan mengarahkan "Lihat/Tinjau semua" ke halaman tipe itu |
 | Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role. Pola halaman daftar mengikuti Riwayat Reservasi (`ReservationHistoryTable`): judul kartu di kiri; di kanan `ui/ListToolbar.tsx` (pencarian, `FilterPopoverButton` tepat di sebelahnya, lalu aksi dengan aksi utama `TOOLBAR_ACTION_CLASS` ber-ikon plus paling kanan; isi popover `form/ChoiceFilterForm.tsx` atau form khusus seperti `RoomFilterForm`), sel berisi teks biasa, kolom Status dan Aksi rata tengah, pagination menempel di bawah kartu, dan di bawah `lg` diganti daftar `dl` |
 | Paginasi | `ui/Pagination.tsx`, `ui/LinkPagination.tsx` | Opsi 5, 10, 20 per halaman |

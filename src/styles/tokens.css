@@ -92,4 +92,6 @@
 
   /* soft card shadow, tinted with primary so it reads on the page color */
   --shadow-card: 0 6px 24px rgb(30 58 138 / 0.06);
+  /* active segment in a segmented picker, tinted with secondary */
+  --shadow-segment: 0 2px 8px rgb(124 108 240 / 0.35);
 }
