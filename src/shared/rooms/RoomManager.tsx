@@ -232,7 +232,7 @@ export function RoomManager({
       type="button"
       onClick={() => setEditingId(room.id)}
       aria-label={`Edit ${room.code}`}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border transition-colors hover:bg-page"
     >
       <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
     </button>
@@ -323,7 +323,7 @@ export function RoomManager({
         {canChangeManager && picked.length > 0 && (
           <section
             aria-label="Ganti pengelola ruangan terpilih"
-            className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md bg-primary-soft px-4 py-2"
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-primary-soft px-4 py-2"
           >
             <p className="text-sm font-semibold text-primary">{picked.length} ruangan dipilih</p>
             <div className="flex items-center gap-2">

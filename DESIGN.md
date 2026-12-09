@@ -413,13 +413,13 @@ Urutan z: header 20, popover dan sel sudut kalender yang sticky 30, daftar `Filt
 ## Shapes
 
 - `sm` 4px: indikator kecil.
-- `inner` 6px: tombol dialog hasil, select per halaman.
-- `md` 8px: **default** untuk tombol, input, kartu kalender.
+- `inner` 6px: tidak dipakai lagi di halaman aplikasi.
 - `lg` 10px juga untuk segmen di dalam segmented picker; wadahnya `xl`.
 - Penanda halaman aktif paginasi: kotak 32px `lg` berisi `secondary-strong` dengan angka putih. Tombol panah paginasi dan tombol aksi ikon di tabel memakai `xl`.
-- `lg` 10px: dialog dan bar mengambang.
-- `xl` 14px: popover, CTA hero, item menu sidebar.
-- `2xl` 18px: `Card`.
+- `xl` 14px: semua kontrol yang bisa ditekan atau diisi: `Button`, `INPUT_CLASS`, `DatePicker`, chip pilihan, item menu, tombol ikon 44px, kotak info di dalam kartu, CTA hero, item menu sidebar.
+- `2xl` 18px: permukaan: `Card`, `Modal`, `ResultDialog`, `Popover`, daftar `FilterSelect`, kalender `DatePicker`, `Toast`, panel halaman kosong/error. Permukaan tanpa bingkai, dibedakan dengan `shadow-card` (di atas `page`) atau `shadow-lg` (mengambang).
+- `md` 8px tinggal untuk `Badge` kecil.
+- Chip pilihan (`ChipRadios`) yang terpilih: latar `secondary-soft`, teks `secondary-ink` tebal; hover item menu juga `secondary-soft`.
 - `full`: avatar dan indikator bulat.
 
 Radius lebih besar (`rounded-3xl`, `rounded-4xl`) hanya di landing dan kartu login. Elemen anak memakai radius lebih kecil daripada induknya. Hindari garis aksen di sisi kiri kartu; bedakan dengan isi soft dan bingkai penuh.
@@ -478,7 +478,7 @@ Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain.
 
 **Lakukan**
 
-- Pakai utility dari token (`bg-primary`, `text-muted`, `rounded-md`).
+- Pakai utility dari token (`bg-primary`, `text-muted`, `rounded-xl`).
 - Pakai komponen di `src/components/` dan konstanta kelas bersama.
 - Jaga target sentuh 44px dan fokus yang terlihat.
 - Sediakan state loading, kosong, dan error untuk setiap daftar.

@@ -61,7 +61,7 @@ export function RoomCheckoutBar({
                   return (
                     <span
                       key={chip.key}
-                      className="inline-flex items-center gap-1 rounded-md border border-primary/25 bg-primary-soft py-1 pr-1 pl-2.5 text-xs font-medium text-primary"
+                      className="inline-flex items-center gap-1 rounded-xl border border-primary/25 bg-primary-soft py-1 pr-1 pl-2.5 text-xs font-medium text-primary"
                     >
                       <span className="tabular-nums">
                         {chip.roomCode} · {range}
@@ -95,7 +95,7 @@ export function RoomCheckoutBar({
                 aria-haspopup="dialog"
                 aria-expanded={rulesOpen}
                 title="Peraturan Reservasi"
-                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <svg
                   width="18"

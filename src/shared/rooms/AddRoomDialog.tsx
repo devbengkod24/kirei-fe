@@ -126,7 +126,7 @@ export function AddRoomDialog({
         <div className="grid grid-cols-2 gap-3">
           <div className="flex min-w-0 flex-col gap-1">
             <p className="text-xs text-primary">Gedung</p>
-            <p className="flex min-h-11 items-center rounded-md bg-page px-3 text-sm break-words">{building.name}</p>
+            <p className="flex min-h-11 items-center rounded-xl bg-page px-3 text-sm break-words">{building.name}</p>
           </div>
           <Field label="Lantai" htmlFor="new-room-floor">
             <SelectInput id="new-room-floor" value={floor} onChange={(event) => setFloor(Number(event.target.value))}>
@@ -140,7 +140,7 @@ export function AddRoomDialog({
         </div>
         {canChangeManager &&
           (lockedToUniversity ? (
-            <div className="flex flex-col gap-1 rounded-md border border-border bg-page p-3">
+            <div className="flex flex-col gap-1 rounded-xl border border-border bg-page p-3">
               <p className="text-xs font-medium text-primary">Dikelola oleh</p>
               <p className="text-sm font-medium">{managedByLabel("universitas", building.name, true)}</p>
               <p className="text-[11px] text-muted">

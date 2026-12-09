@@ -47,8 +47,8 @@ export function ChipRadios<T extends string>({ legend, name, options, value, onC
           return (
             <label
               key={option.value}
-              className={`flex min-h-11 items-center rounded-md px-3 text-xs has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
-                checked ? "bg-primary-soft font-semibold text-primary" : "bg-page text-ink hover:bg-primary-soft"
+              className={`flex min-h-11 items-center rounded-xl px-3 text-xs has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
+                checked ? "bg-secondary-soft font-semibold text-secondary-ink" : "bg-page text-ink hover:bg-secondary-soft"
               }`}
             >
               <input type="radio" name={name} checked={checked} onChange={() => onChange(option.value)} className="sr-only" />

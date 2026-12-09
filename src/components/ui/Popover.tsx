@@ -59,7 +59,7 @@ export function Popover({ open, onOpenChange, trigger, triggerClassName = "", di
           id={panelId}
           role="dialog"
           aria-label={label}
-          className="absolute top-full right-0 z-30 mt-2 w-[min(310px,calc(100vw-2rem))] rounded-xl border border-border bg-surface p-5 shadow-lg"
+          className="absolute top-full right-0 z-30 mt-2 w-[min(310px,calc(100vw-2rem))] rounded-2xl bg-surface p-5 shadow-lg"
         >
           {children}
         </div>

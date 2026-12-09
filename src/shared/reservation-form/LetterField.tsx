@@ -35,14 +35,14 @@ export function LetterField({ file, onChange, error, variant }: LetterFieldProps
       {variant === "dropzone" ? (
         <label
           htmlFor={id}
-          className={`flex min-h-15 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed border-primary-tint-border bg-primary-tint px-2 py-2 text-center text-primary hover:bg-primary-soft ${FOCUS_WITHIN}`}
+          className={`flex min-h-15 flex-col items-center justify-center gap-0.5 rounded-xl border border-dashed border-primary-tint-border bg-primary-tint px-2 py-2 text-center text-primary hover:bg-primary-soft ${FOCUS_WITHIN}`}
         >
           {input}
           <span className="text-[13px] font-medium">{file ? "Ganti berkas" : "Upload Berkas"}</span>
           <span className="max-w-full truncate text-[11px]">{file ? file.name : "PDF, opsional saat menyimpan draft"}</span>
         </label>
       ) : (
-        <div className="flex min-h-11 items-center justify-between gap-2 rounded-md border border-border px-2 py-1">
+        <div className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-border px-2 py-1">
           <span className={`min-w-0 truncate text-sm ${file ? "" : "text-muted"}`}>{file ? file.name : "Belum ada surat"}</span>
           <label
             htmlFor={id}

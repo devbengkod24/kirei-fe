@@ -146,7 +146,7 @@ function FloorAvailability({ data }: { data: OperatorFloorData }) {
                       setVisibleIds((current) => toggleRoom(current, item.id));
                       setNotice("");
                     }}
-                    className={`min-h-11 rounded-md border text-xs transition-colors ${
+                    className={`min-h-11 rounded-xl border text-xs transition-colors ${
                       visible ? "border-primary bg-primary text-on-primary hover:bg-primary-hover" : "border-border bg-surface hover:bg-primary-soft"
                     }`}
                   >
@@ -252,7 +252,7 @@ function FloorAvailability({ data }: { data: OperatorFloorData }) {
                   type="button"
                   onClick={openCreateAnywhere}
                   aria-label="Buat reservasi"
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-2 text-sm font-medium text-primary hover:bg-primary-soft"
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-2 text-sm font-medium text-primary hover:bg-primary-soft"
                 >
                   <span className="flex size-7 items-center justify-center rounded-sm bg-primary text-on-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">

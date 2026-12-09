@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 export const INPUT_CLASS =
-  "min-h-11 w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted hover:border-primary/50 focus-visible:border-primary disabled:bg-page aria-invalid:border-danger-strong";
+  "min-h-11 w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted hover:border-primary/50 focus-visible:border-primary disabled:bg-page aria-invalid:border-danger-strong";
 
 /** Small uppercase label used in summaries and detail dialogs. */
 export const CAPS_LABEL_CLASS = "text-[11px] tracking-wide text-primary uppercase";

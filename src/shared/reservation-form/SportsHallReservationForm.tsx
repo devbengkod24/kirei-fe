@@ -260,7 +260,7 @@ export function SportsHallReservationForm({
                 />
               </FilterField>
             ) : (
-              <span className="rounded-md bg-page px-2.5 py-1 text-xs font-medium text-muted">{activeHall.name}</span>
+              <span className="rounded-xl bg-page px-2.5 py-1 text-xs font-medium text-muted">{activeHall.name}</span>
             )}
           </div>
           <hr className="border-border" />
@@ -273,7 +273,7 @@ export function SportsHallReservationForm({
                 aria-label="Minggu sebelumnya"
                 disabled={activeWeekIndex === 0}
                 onClick={() => setWeekIndex((current) => Math.max(0, current - 1))}
-                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span aria-hidden="true" className="text-lg font-bold leading-none">
                   &lsaquo;
@@ -291,7 +291,7 @@ export function SportsHallReservationForm({
                         wibToIso(day.dateKey, "12:00"),
                       )}
                       onClick={() => chooseDay(day.dateKey)}
-                      className={`flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-md py-2 ${
+                      className={`flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-xl py-2 ${
                         active
                           ? "bg-primary text-on-primary"
                           : "text-ink hover:bg-primary-soft"
@@ -316,7 +316,7 @@ export function SportsHallReservationForm({
                 onClick={() =>
                   setWeekIndex((current) => Math.min(totalWeeks - 1, current + 1))
                 }
-                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-ink transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span aria-hidden="true" className="text-lg font-bold leading-none">
                   &rsaquo;
@@ -417,7 +417,7 @@ export function SportsHallReservationForm({
             >
               Nama {requesterLabel}
             </PanelHeading>
-            <p className="flex min-h-10 items-center justify-center rounded-md border border-border px-2 text-xs">
+            <p className="flex min-h-10 items-center justify-center rounded-xl border border-border px-2 text-xs">
               {requester.name}
             </p>
           </Card>
@@ -435,7 +435,7 @@ export function SportsHallReservationForm({
             >
               Jenis Kegiatan
             </PanelHeading>
-            <div className="flex min-h-11 items-center gap-2 rounded-md border border-border px-2.5">
+            <div className="flex min-h-11 items-center gap-2 rounded-xl border border-border px-2.5">
               <label
                 htmlFor="reservation-activity"
                 className="shrink-0 text-xs"
@@ -487,7 +487,7 @@ export function SportsHallReservationForm({
               rows={4}
               placeholder="Opsional, mis. jumlah pemain atau nama acara"
               aria-invalid={errors.notes ? true : undefined}
-              className="max-h-40 min-h-24 w-full resize-y rounded-md border border-border px-2 py-1.5 text-xs aria-invalid:border-danger-strong"
+              className="max-h-40 min-h-24 w-full resize-y rounded-xl border border-border px-2 py-1.5 text-xs aria-invalid:border-danger-strong"
               {...register("notes")}
             />
             {errors.notes && <p className={ERROR}>{errors.notes.message}</p>}

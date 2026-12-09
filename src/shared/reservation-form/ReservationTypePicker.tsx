@@ -18,7 +18,7 @@ export interface ReservationTypePickerProps {
 export function ReservationTypePicker({ hrefs }: ReservationTypePickerProps) {
   return (
     <div className="flex flex-1 flex-col gap-4 min-h-0">
-      <header className="flex flex-col gap-1 rounded-md bg-primary-soft px-4 py-3">
+      <header className="flex flex-col gap-1 rounded-xl bg-primary-soft px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-primary">
           <Image src="/icons/reservation-steps.svg" alt="" width={20} height={20} />
           Kategori Reservasi Fasilitas

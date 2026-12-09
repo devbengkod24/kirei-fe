@@ -10,8 +10,8 @@ export function PageSkeleton({ label }: PageSkeletonProps) {
       <p className="sr-only" role="status">
         {label}
       </p>
-      <div className="h-10 w-48 rounded-md bg-primary-soft" />
-      <div className="h-[420px] rounded-md border border-border bg-surface" />
+      <div className="h-10 w-48 rounded-xl bg-primary-soft" />
+      <div className="h-[420px] rounded-xl border border-border bg-surface" />
     </div>
   );
 }

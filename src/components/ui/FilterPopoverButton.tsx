@@ -6,7 +6,7 @@ import { Popover } from "./Popover";
 
 /** Primary compact toolbar action button styling (used by filter toggles and table action buttons). */
 export const TOOLBAR_BUTTON_CLASS =
-  "flex min-h-11 items-center gap-1 rounded-md bg-primary px-4 text-xs font-medium text-on-primary hover:bg-primary-hover";
+  "flex min-h-11 items-center gap-1 rounded-xl bg-primary px-4 text-xs font-medium text-on-primary hover:bg-primary-hover";
 
 export interface FilterPopoverButtonProps {
   open: boolean;

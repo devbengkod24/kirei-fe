@@ -134,7 +134,7 @@ export function TimelineDetailPopover({ item, anchor, container, onClose }: Time
       </dl>
 
       {item.kind === "siadin" && (
-        <p className="rounded-md bg-warning-soft px-3 py-2 text-xs text-warning">
+        <p className="rounded-xl bg-warning-soft px-3 py-2 text-xs text-warning">
           Jadwal dari Siadin, tidak bisa diubah atau dihapus di KIREI.
         </p>
       )}

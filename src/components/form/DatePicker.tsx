@@ -22,12 +22,14 @@ export interface DatePickerProps {
    * `field`: bordered trigger like INPUT_CLASS for forms, panel hanging from the left of the field.
    */
   variant?: DatePickerVariant;
+  /** Field variant only: 12px text and 8px padding, for forms whose inputs are that small. */
+  compact?: boolean;
 }
 
 const TRIGGER: Record<DatePickerVariant, string> = {
   filter: "min-h-10 py-1 font-medium text-ink focus-visible:outline-none data-invalid:text-danger",
   field:
-    "min-h-11 rounded-md border border-border bg-surface px-3 py-2 text-ink hover:border-primary/50 focus-visible:border-primary data-invalid:border-danger-strong",
+    "min-h-11 rounded-xl border border-border bg-surface py-2 text-ink hover:border-primary/50 focus-visible:border-primary data-invalid:border-danger-strong",
 };
 
 const PANEL: Record<DatePickerVariant, string> = {
@@ -76,7 +78,7 @@ const longLabel = (dateKey: string) => formatDateLongWIB(wibToIso(dateKey, "12:0
  * Keyboard follows the WAI-ARIA date picker dialog: the arrows move a day or a week, Page Up/Down a month,
  * Home/End the start or end of the week, Enter or Space picks, Escape closes and returns to the field.
  */
-export function DatePicker({ id, value, onChange, min, invalid = false, describedBy, variant = "field" }: DatePickerProps) {
+export function DatePicker({ id, value, onChange, min, invalid = false, describedBy, variant = "field", compact = false }: DatePickerProps) {
   const valid = KEY_PATTERN.test(value);
   const today = toWibDateKey(new Date());
   const [open, setOpen] = useState(false);
@@ -162,7 +164,7 @@ export function DatePicker({ id, value, onChange, min, invalid = false, describe
         data-invalid={invalid || undefined}
         aria-describedby={describedBy}
         onClick={() => (open ? setOpen(false) : openPicker())}
-        className={`flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-left text-sm ${TRIGGER[variant]}`}
+        className={`flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 text-left ${variant === "field" && compact ? "px-2 text-xs" : variant === "field" ? "px-3 text-sm" : "text-sm"} ${TRIGGER[variant]}`}
       >
         <span className="truncate">{valid ? formatDateWIB(wibToIso(value, "12:00")) : <span className="text-muted">Pilih tanggal</span>}</span>
         <MaskIcon src="/icons/admin/caret-down.svg" size={16} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />

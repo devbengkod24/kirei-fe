@@ -162,7 +162,7 @@ export function ReservationHistoryTable({
                   <ReservationStatusBadge status={reservation.status} size="sm" />
                 </div>
                 {reservation.status === "ditolak" && (
-                  <p className="mb-2 rounded-md bg-danger-soft px-2 py-1 text-xs text-danger">
+                  <p className="mb-2 rounded-xl bg-danger-soft px-2 py-1 text-xs text-danger">
                     <span className="font-semibold">Alasan ditolak:</span> {rejectionText(reservation)}
                   </p>
                 )}

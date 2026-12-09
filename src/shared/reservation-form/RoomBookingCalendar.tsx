@@ -157,7 +157,7 @@ export function RoomBookingCalendar({
                           <div
                             title={`${room.code}: ${title} (${range} WIB)`}
                             onClick={openDetail}
-                            className={`flex h-full min-h-24 w-full cursor-pointer gap-4 rounded-md border p-2.5 text-left text-ink transition-[filter] hover:brightness-[0.97] ${
+                            className={`flex h-full min-h-24 w-full cursor-pointer gap-4 rounded-xl border p-2.5 text-left text-ink transition-[filter] hover:brightness-[0.97] ${
                               span > 1 ? "items-center justify-between" : "flex-col justify-between gap-2"
                             } ${booking.isLecture ? "border-schedule bg-schedule-soft" : "border-booked bg-booked-soft"}`}
                           >
@@ -172,7 +172,7 @@ export function RoomBookingCalendar({
                             <button
                               type="button"
                               aria-label={`${room.code} ${slotLabel} (${range} WIB) ${status}: ${title}. Detil`}
-                              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-surface px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
+                              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-primary/35 bg-surface px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
                                 span > 1 ? "sticky right-3" : "self-end"
                               }`}
                             >

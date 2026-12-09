@@ -75,13 +75,13 @@ const TRIP_KINDS = Object.keys(TRIP_KIND_LABEL) as (keyof typeof TRIP_KIND_LABEL
 
 const LABEL = "text-[10px] font-medium tracking-wide text-plan-selected";
 const INPUT =
-  "min-h-11 w-full rounded-md border border-border bg-surface px-2 text-xs aria-invalid:border-danger-strong";
+  "min-h-11 w-full rounded-xl border border-border bg-surface px-2 text-xs aria-invalid:border-danger-strong";
 const CHOICE =
-  "flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-xs has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
+  "flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-xs has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
 
 // A small tile per vehicle type: icon and name. The color says whether it seats the group; the checked one gets the primary outline.
 const TILE =
-  "flex cursor-pointer flex-col items-center gap-1 rounded-md border px-2 py-2.5 text-center has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:disabled]:cursor-not-allowed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
+  "flex cursor-pointer flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:disabled]:cursor-not-allowed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
 
 type TileState = "waiting" | "available" | "short" | "belowMin" | "gone";
 
@@ -281,7 +281,7 @@ export function VehicleReservationForm({
               className={`flex flex-col gap-1 ${askPhone ? "" : "sm:col-span-2"}`}
             >
               <p className={LABEL}>Nama {requesterLabel}</p>
-              <p className="flex min-h-11 items-center rounded-md border border-border bg-page px-2 text-xs">
+              <p className="flex min-h-11 items-center rounded-xl border border-border bg-page px-2 text-xs">
                 {requester.name}
               </p>
             </div>
@@ -311,6 +311,7 @@ export function VehicleReservationForm({
               </label>
               <DatePicker
                 id="vehicle-startDate"
+                compact
                 value={startDate}
                 min={todayKey}
                 invalid={Boolean(errors.startDate)}
@@ -328,6 +329,7 @@ export function VehicleReservationForm({
               </label>
               <DatePicker
                 id="vehicle-endDate"
+                compact
                 value={endDate}
                 min={startDate || todayKey}
                 invalid={Boolean(errors.endDate)}
@@ -461,7 +463,7 @@ export function VehicleReservationForm({
                     onClick={() => changeUnits(unitCount - 1)}
                     disabled={!(unitCount > 1)}
                     aria-label="Kurangi unit"
-                    className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
+                    className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
                   >
                     −
                   </button>
@@ -480,7 +482,7 @@ export function VehicleReservationForm({
                     onClick={() => changeUnits(unitCount + 1)}
                     disabled={!(unitCount < maxUnits)}
                     aria-label="Tambah unit"
-                    className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
+                    className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
                   >
                     +
                   </button>
@@ -508,7 +510,7 @@ export function VehicleReservationForm({
                           type="button"
                           onClick={() => destinationFields.remove(index)}
                           aria-label={`Hapus tujuan ${index + 1}`}
-                          className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border text-sm text-danger hover:bg-danger-soft"
+                          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border text-sm text-danger hover:bg-danger-soft"
                         >
                           ×
                         </button>
@@ -522,7 +524,7 @@ export function VehicleReservationForm({
                 <button
                   type="button"
                   onClick={() => destinationFields.append({ name: "" })}
-                  className="flex min-h-11 items-center justify-center gap-1 rounded-md border border-dashed border-primary text-xs font-medium text-primary hover:bg-primary-soft"
+                  className="flex min-h-11 items-center justify-center gap-1 rounded-xl border border-dashed border-primary text-xs font-medium text-primary hover:bg-primary-soft"
                 >
                   + Tambah tujuan
                 </button>

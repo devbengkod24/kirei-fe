@@ -135,7 +135,7 @@ export function ImportScheduleDialog({ format, roomCodes, semester: current, tem
             onChange={(event) => void pickFile(event.target.files?.[0])}
             aria-invalid={fileError ? true : undefined}
             aria-describedby={fileError ? "schedule-file-error schedule-format" : "schedule-format"}
-            className={`${INPUT_CLASS} file:mr-3 file:rounded-md file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-primary`}
+            className={`${INPUT_CLASS} file:mr-3 file:rounded-xl file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-primary`}
           />
         </Field>
         {isPdf ? (
@@ -155,7 +155,7 @@ export function ImportScheduleDialog({ format, roomCodes, semester: current, tem
         )}
 
         {picked?.kind === "csv" && errors.length > 0 && (
-          <div role="alert" className="flex flex-col gap-2 rounded-md bg-danger-soft px-3 py-2 text-xs text-danger">
+          <div role="alert" className="flex flex-col gap-2 rounded-xl bg-danger-soft px-3 py-2 text-xs text-danger">
             <p className="font-semibold">
               {errors.length} baris di {picked.fileName} perlu diperbaiki. Perbaiki berkasnya, lalu pilih ulang.
             </p>
@@ -169,12 +169,12 @@ export function ImportScheduleDialog({ format, roomCodes, semester: current, tem
           </div>
         )}
         {picked?.kind === "csv" && errors.length === 0 && (
-          <p role="status" className="rounded-md bg-primary-soft px-3 py-2 text-xs text-primary">
+          <p role="status" className="rounded-xl bg-primary-soft px-3 py-2 text-xs text-primary">
             {entries.length} jadwal dari {picked.fileName} siap disimpan.
           </p>
         )}
         {saveError && (
-          <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-xs text-danger">
+          <p role="alert" className="rounded-xl bg-danger-soft px-3 py-2 text-xs text-danger">
             {saveError}
           </p>
         )}

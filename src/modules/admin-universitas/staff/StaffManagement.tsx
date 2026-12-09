@@ -75,7 +75,7 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
       type="button"
       onClick={() => setEditing(member)}
       aria-label={`Lihat detail ${member.name}`}
-      className="flex size-11 items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
+      className="flex size-11 items-center justify-center rounded-xl border border-border transition-colors hover:bg-page"
     >
       <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
     </button>

@@ -1,4 +1,4 @@
-const BLOCK = "rounded-md border border-border bg-surface";
+const BLOCK = "rounded-xl border border-border bg-surface";
 
 export function DashboardSkeleton() {
   return (

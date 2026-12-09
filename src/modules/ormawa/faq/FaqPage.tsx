@@ -13,7 +13,7 @@ export async function FaqPage() {
         {items.map((item) => (
           <li key={item.question}>
             <details className="group">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-4 rounded-md p-4 text-sm leading-[1.2] font-bold text-primary hover:bg-page [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-4 rounded-xl p-4 text-sm leading-[1.2] font-bold text-primary hover:bg-page [&::-webkit-details-marker]:hidden">
                 <span className="flex-1">{item.question}</span>
                 <svg
                   width="20"

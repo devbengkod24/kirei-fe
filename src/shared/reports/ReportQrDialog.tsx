@@ -104,7 +104,7 @@ export function ReportQrDialog({ onClose }: ReportQrDialogProps) {
         </p>
 
         {error ? (
-          <p role="alert" className="w-full rounded-md bg-danger-soft px-3 py-2 text-xs text-danger">
+          <p role="alert" className="w-full rounded-xl bg-danger-soft px-3 py-2 text-xs text-danger">
             {error}
           </p>
         ) : qrUrl ? (
@@ -119,7 +119,7 @@ export function ReportQrDialog({ onClose }: ReportQrDialogProps) {
         )}
 
         {targetUrl && (
-          <p className="w-full break-all rounded-md bg-page px-3 py-2 text-[11px] text-muted">{targetUrl}</p>
+          <p className="w-full break-all rounded-xl bg-page px-3 py-2 text-[11px] text-muted">{targetUrl}</p>
         )}
       </div>
     </Modal>

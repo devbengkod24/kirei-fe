@@ -319,7 +319,7 @@ export function RoomReservationForm({
     );
 
   const inspectedPanel = inspectedRoom && (
-    <div aria-live="polite" className="flex flex-col gap-1 rounded-md border border-border bg-page p-2.5 text-[11px]">
+    <div aria-live="polite" className="flex flex-col gap-1 rounded-xl border border-border bg-page p-2.5 text-[11px]">
       <p className="flex items-start justify-between gap-2">
         <span className="font-semibold">
           Jadwal {inspectedRoom.code}
@@ -408,7 +408,7 @@ export function RoomReservationForm({
       ) : (
         <div className="flex flex-col gap-1.5">
           <p className={SUMMARY_LABEL}>Daftar Slot Dipilih ({chips.length} slot)</p>
-          <div className="flex flex-col gap-1.5 rounded-md border border-border bg-page p-2.5 text-xs">
+          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-page p-2.5 text-xs">
             <p className="font-medium text-ink">
               {building.name} · {formatDateLongWIB(wibToIso(date, "12:00"))}
             </p>
@@ -521,7 +521,7 @@ export function RoomReservationForm({
               title="Detail Jadwal"
               titleAside={
                 booking.scheduleId ? (
-                  <span className="rounded-md bg-schedule-soft px-2 py-0.5 text-xs font-semibold text-ink tabular-nums">
+                  <span className="rounded-xl bg-schedule-soft px-2 py-0.5 text-xs font-semibold text-ink tabular-nums">
                     <span className="sr-only">ID jadwal </span>
                     {booking.scheduleId}
                   </span>
@@ -584,7 +584,7 @@ export function RoomReservationForm({
                         {bookingRange}
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
                       <MaskIcon src="/icons/room.svg" size={12} />
                       {room.code}
                     </span>
@@ -631,7 +631,7 @@ export function RoomReservationForm({
                       {bookingRange}
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
                     <MaskIcon src="/icons/room.svg" size={12} />
                     {room.code}
                   </span>

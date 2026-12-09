@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CONTACT } from "@/config/contact";
 
-const CHANNEL = "flex gap-3 rounded-md border border-border bg-surface p-4";
+const CHANNEL = "flex gap-3 rounded-xl border border-border bg-surface p-4";
 const CHANNEL_LINK = `${CHANNEL} hover:border-primary/50 focus-visible:border-primary`;
 const CHANNEL_TITLE = "text-sm font-semibold tracking-[0.075em] text-muted uppercase";
 

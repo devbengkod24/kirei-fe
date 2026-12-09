@@ -26,7 +26,7 @@ export function LoginForm() {
   return (
     <form onSubmit={submit} noValidate className="flex w-full flex-col gap-4">
       {errors.root?.server && (
-        <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-xs text-danger">
+        <p role="alert" className="rounded-xl bg-danger-soft px-3 py-2 text-xs text-danger">
           {errors.root.server.message}
         </p>
       )}

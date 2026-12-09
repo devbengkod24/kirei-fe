@@ -1,4 +1,4 @@
-const BLOCK = "rounded-md border border-border bg-surface";
+const BLOCK = "rounded-xl border border-border bg-surface";
 
 export function ReservationFormSkeleton() {
   return (
@@ -12,7 +12,7 @@ export function ReservationFormSkeleton() {
         <div className={`h-[97px] ${BLOCK}`} />
         <div className={`h-[140px] ${BLOCK}`} />
         <div className={`h-[113px] ${BLOCK}`} />
-        <div className="h-12 rounded-md bg-primary-soft" />
+        <div className="h-12 rounded-xl bg-primary-soft" />
       </div>
     </div>
   );

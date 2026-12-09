@@ -33,7 +33,7 @@ export function SummaryValue({ label, children }: { label: string; children: Rea
   return (
     <div className="flex flex-col gap-1">
       <p className={SUMMARY_LABEL}>{label}</p>
-      <p className="flex min-h-11 items-center rounded-md border border-border bg-page px-3 text-sm">{children}</p>
+      <p className="flex min-h-11 items-center rounded-xl border border-border bg-page px-3 text-sm">{children}</p>
     </div>
   );
 }

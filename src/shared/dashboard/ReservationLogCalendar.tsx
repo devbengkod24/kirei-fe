@@ -60,7 +60,7 @@ export function ReservationLogCalendar({ todayKey, reservationStarts, className 
             id="reservation-log-month"
             value={selected}
             onChange={(event) => setSelected(Number(event.target.value))}
-            className="min-h-11 appearance-none [field-sizing:content] rounded-md bg-transparent py-1 pr-8 pl-2.5 text-[15px] font-semibold text-primary hover:bg-primary-soft"
+            className="min-h-11 appearance-none [field-sizing:content] rounded-xl bg-transparent py-1 pr-8 pl-2.5 text-[15px] font-semibold text-primary hover:bg-primary-soft"
           >
             {options.map((option, index) => (
               <option key={`${option.year}-${option.monthIndex}`} value={index}>

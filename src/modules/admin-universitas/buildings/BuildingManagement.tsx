@@ -120,7 +120,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
       type="button"
       onClick={() => setEditing(building)}
       aria-label={`Edit ${building.name}`}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border transition-colors hover:bg-page"
     >
       <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
     </button>
