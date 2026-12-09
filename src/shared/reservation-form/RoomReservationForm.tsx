@@ -313,7 +313,7 @@ export function RoomReservationForm({
         showHint={false}
       />
     ) : (
-      <p className="flex min-h-48 flex-1 items-center justify-center rounded-lg border border-border px-6 text-center text-xs text-muted">
+      <p className="flex min-h-48 flex-1 items-center justify-center rounded-2xl bg-page px-6 text-center text-xs text-muted">
         Belum ada ruangan untuk lantai ini. Pilih lantai atau gedung lain.
       </p>
     );
@@ -535,7 +535,7 @@ export function RoomReservationForm({
             >
               <div className="flex flex-col gap-4 text-ink">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-schedule-soft text-ink">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-schedule-soft text-ink">
                     <MaskIcon src="/icons/classroom.svg" size={22} />
                   </span>
                   <div className="flex min-w-0 flex-col gap-1">
@@ -576,7 +576,7 @@ export function RoomReservationForm({
                   <h4 className="text-xs font-semibold text-muted">
                     Sesi {meta.sessionNumber} · {meta.classTimeStatus}
                   </h4>
-                  <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                  <div className="flex items-center justify-between gap-3 rounded-xl bg-page px-3 py-2.5">
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <p className="text-sm font-medium">{dateLabel}</p>
                       <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">
@@ -609,7 +609,7 @@ export function RoomReservationForm({
           >
             <div className="flex flex-col gap-4 text-ink">
               <div className="flex items-start gap-3">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-booked-soft text-ink">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-booked-soft text-ink">
                   <MaskIcon src="/icons/calendar-outline.svg" size={22} />
                 </span>
                 <div className="flex min-w-0 flex-col gap-1">
@@ -623,7 +623,7 @@ export function RoomReservationForm({
 
               <section aria-label="Waktu pemakaian" className="flex flex-col gap-2 border-t border-border pt-4">
                 <h4 className="text-xs font-semibold text-muted">Waktu pemakaian</h4>
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-page px-3 py-2.5">
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <p className="text-sm font-medium">{dateLabel}</p>
                     <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">

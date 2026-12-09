@@ -11,7 +11,7 @@ export function PageSkeleton({ label }: PageSkeletonProps) {
         {label}
       </p>
       <div className="h-10 w-48 rounded-xl bg-primary-soft" />
-      <div className="h-[420px] rounded-xl border border-border bg-surface" />
+      <div className="h-[420px] rounded-2xl bg-surface shadow-card" />
     </div>
   );
 }

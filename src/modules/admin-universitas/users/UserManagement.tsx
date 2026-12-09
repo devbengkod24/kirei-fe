@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
+import { ChoiceFilterForm, countChoiceFilterChanges, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
@@ -158,6 +158,7 @@ export function UserManagement({ role, users: initial, fakultasOptions, building
                 onOpenChange={setFilterOpen}
                 label={`Filter ${label.toLowerCase()}`}
                 active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+                activeCount={countChoiceFilterChanges(filter, DEFAULT_FILTER)}
               >
                 <ChoiceFilterForm
                   name="user-filter"

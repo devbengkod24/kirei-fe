@@ -257,7 +257,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
               control={form.control}
               name="lockedToUniversity"
               render={({ field }) => (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-page p-3">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-page p-3">
                   <div className="flex flex-col gap-0.5">
                     <label htmlFor="building-locked" className="text-sm font-medium">
                       Dikunci ke Admin Universitas (BIUM)
@@ -292,7 +292,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
             />
           </>
         ) : (
-          <p className="rounded-xl border border-border bg-page p-3 text-xs text-muted">
+          <p className="rounded-xl bg-page p-3 text-xs text-muted">
             GOR baru mengikuti pola pengelolaan gedung dan dapat langsung ditugaskan ke akun Admin Gedung khusus GOR di menu Kelola Pengguna.
           </p>
         )}

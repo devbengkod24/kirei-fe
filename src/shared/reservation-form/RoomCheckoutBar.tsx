@@ -40,7 +40,7 @@ export function RoomCheckoutBar({
     <>
       <section
         aria-label="Ringkasan pilihan slot"
-        className="sticky bottom-0 z-20 shrink-0 rounded-lg border border-border bg-surface p-3 shadow-sm"
+        className="sticky bottom-0 z-20 shrink-0 rounded-2xl bg-surface p-3 shadow-lg"
       >
         {error && (
           <p role="alert" className="mb-2 text-xs text-danger">

@@ -61,7 +61,7 @@ export function ReservationTypeIllustration({ type }: { type: ReservationType })
   return (
     <div
       aria-hidden="true"
-      className="flex min-h-[160px] flex-1 items-center justify-center rounded-lg bg-primary-soft p-6 transition-colors"
+      className="flex min-h-[160px] flex-1 items-center justify-center rounded-2xl bg-primary-soft p-6 transition-colors"
     >
       <svg
         viewBox="0 0 160 96"

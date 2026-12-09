@@ -44,12 +44,12 @@ export function ReservationTypePicker({ hrefs }: ReservationTypePickerProps) {
                 {href ? (
                   <Link
                     href={href}
-                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover active:bg-primary-hover/90 transition-colors shadow-xs"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover active:bg-primary-hover/90 transition-colors shadow-xs"
                   >
                     Pilih &amp; Reservasi {label}
                   </Link>
                 ) : (
-                  <p className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-chip px-4 text-sm font-medium text-muted">
+                  <p className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-chip px-4 text-sm font-medium text-muted">
                     Segera hadir
                   </p>
                 )}

@@ -6,7 +6,7 @@ export interface DashboardHeroProps {
 
 export function DashboardHero({ userName }: DashboardHeroProps) {
   return (
-    <section aria-label="Sambutan" className="relative flex min-h-[152px] items-center overflow-hidden rounded-lg bg-primary">
+    <section aria-label="Sambutan" className="relative flex min-h-[152px] items-center overflow-hidden rounded-2xl bg-primary">
       <Image
         src="/images/dashboard-hero.png"
         alt=""

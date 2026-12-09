@@ -79,7 +79,7 @@ export function CreateReservationPanel({
   return (
     <section aria-labelledby="operator-create-title" className="flex flex-col gap-2">
       <form onSubmit={submit} noValidate className="flex flex-col gap-2">
-        <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3">
+        <div className="flex flex-col gap-3 rounded-2xl bg-surface p-3 shadow-card">
           <div className="flex items-stretch gap-2">
             <button
               type="button"

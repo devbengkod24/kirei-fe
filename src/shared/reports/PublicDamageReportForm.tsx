@@ -193,7 +193,7 @@ export function PublicDamageReportForm({ initialRoomCode = "" }: PublicDamageRep
             </Field>
 
             {previewUrl && (
-              <div className="flex flex-col gap-2 rounded-xl border border-border bg-page p-2">
+              <div className="flex flex-col gap-2 rounded-xl bg-page p-2">
                 <div className="relative aspect-video overflow-hidden rounded-sm">
                   {/* eslint-disable-next-line @next/next/no-img-element -- local file preview before upload */}
                   <img

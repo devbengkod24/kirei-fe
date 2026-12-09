@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
+import { ChoiceFilterForm, countChoiceFilterChanges, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
@@ -140,6 +140,7 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
               onOpenChange={setFilterOpen}
               label="Filter kendaraan"
               active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+              activeCount={countChoiceFilterChanges(filter, DEFAULT_FILTER)}
             >
               <ChoiceFilterForm
                 name="vehicle-filter"

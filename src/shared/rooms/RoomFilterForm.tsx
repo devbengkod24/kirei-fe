@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChipRadios } from "@/components/form/ChoiceGroups";
+import { ChipRadios, FilterFormFooter } from "@/components/form/ChoiceGroups";
 import { Field, SelectInput } from "@/components/form/Field";
-import { Button } from "@/components/ui/Button";
 import type { Building, RoomType } from "@/types/room";
 import { ROOM_TYPE_LABEL } from "./room-labels";
 import type { RoomFilters, RoomStatusFilter } from "./roomFilters";
@@ -60,7 +59,7 @@ export function RoomFilterForm({ value, buildings, onApply }: RoomFilterFormProp
         event.preventDefault();
         onApply(draft);
       }}
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-4"
     >
       {/* Admin gedung usually manages one building, so there is nothing to pick. */}
       {buildings.length > 1 && (
@@ -101,19 +100,13 @@ export function RoomFilterForm({ value, buildings, onApply }: RoomFilterFormProp
         value={draft.status}
         onChange={(status) => setDraft({ ...draft, status })}
       />
-      <div className="mt-2 flex justify-end gap-2">
-        <Button
-          variant="outline"
-          onClick={() => {
+      <FilterFormFooter
+        onReset={() => {
             const initial = defaultRoomFilter(buildings);
             setDraft(initial);
             onApply(initial);
-          }}
-        >
-          Reset
-        </Button>
-        <Button type="submit">Terapkan</Button>
-      </div>
+        }}
+      />
     </form>
   );
 }

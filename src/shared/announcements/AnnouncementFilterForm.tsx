@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckboxGrid, ChipRadios, RadioRow } from "@/components/form/ChoiceGroups";
-import { Button } from "@/components/ui/Button";
+import { CheckboxGrid, ChipRadios, RadioRow, FilterFormFooter } from "@/components/form/ChoiceGroups";
 import { TIME_PERIOD_OPTIONS } from "@/lib/period";
 import { SORT_OPTIONS } from "@/shared/reports/ReportFilterForm";
 import type { AnnouncementCategory } from "@/types/announcement";
@@ -24,7 +23,7 @@ export function AnnouncementFilterForm({ value, authors, onApply }: Announcement
         event.preventDefault();
         onApply(draft);
       }}
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-4"
     >
       <RadioRow legend="Urutkan" name="announcement-sort" options={SORT_OPTIONS} value={draft.sort} onChange={(sort) => setDraft({ ...draft, sort })} />
       <ChipRadios
@@ -53,18 +52,12 @@ export function AnnouncementFilterForm({ value, authors, onApply }: Announcement
           onChange={(selected) => setDraft({ ...draft, authors: selected })}
         />
       )}
-      <div className="mt-2 flex justify-end gap-2">
-        <Button
-          variant="outline"
-          onClick={() => {
+      <FilterFormFooter
+        onReset={() => {
             setDraft(DEFAULT_ANNOUNCEMENT_FILTER);
             onApply(DEFAULT_ANNOUNCEMENT_FILTER);
-          }}
-        >
-          Reset
-        </Button>
-        <Button type="submit">Terapkan</Button>
-      </div>
+        }}
+      />
     </form>
   );
 }

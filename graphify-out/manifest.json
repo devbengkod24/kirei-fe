@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/app/(ormawa)/reservasi/baru/kendaraan/loading.tsx": {
-    "mtime": 1796803433.8762405,
-    "seen": 1796803495.0685837,
-    "ast_hash": "2f29c024f1e91b0966a57d64554cefc6",
+    "mtime": 1796803768.152603,
+    "seen": 1796803813.310633,
+    "ast_hash": "bd2f226a58d209c2d02ff33ac1c41d90",
     "semantic_hash": ""
   },
   "src/app/(ormawa)/reservasi/baru/kendaraan/page.tsx": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "src/components/feedback/PageSkeleton.tsx": {
-    "mtime": 1796803420.0639,
-    "seen": 1796803495.0695558,
-    "ast_hash": "c503abd542413ed6a298a75d3eb046e3",
+    "mtime": 1796803768.1606028,
+    "seen": 1796803813.3116329,
+    "ast_hash": "bdffeff977bc15cee68dd6940a13defc",
     "semantic_hash": ""
   },
   "src/components/feedback/ResultDialog.tsx": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "src/components/form/ChoiceGroups.tsx": {
-    "mtime": 1796803419.9131274,
-    "seen": 1796803495.0695558,
-    "ast_hash": "f0055cb397a253197a5ac5eb535d1f01",
+    "mtime": 1796804417.9558034,
+    "seen": 1796804474.1015673,
+    "ast_hash": "1f6094d52d41939857780d29ca9173da",
     "semantic_hash": ""
   },
   "src/components/form/Field.tsx": {
@@ -798,9 +798,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/users/UserManagement.tsx": {
-    "mtime": 1796803446.920948,
-    "seen": 1796803495.0786796,
-    "ast_hash": "73137d7d1c5dfe9fba1711b11586336d",
+    "mtime": 1796804418.432897,
+    "seen": 1796804474.1102045,
+    "ast_hash": "edd12e97c3c901902bc2e39922af6e07",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/users/getManagedUsers.ts": {
@@ -828,9 +828,9 @@
     "semantic_hash": ""
   },
   "src/modules/operator/CreateReservationPanel.tsx": {
-    "mtime": 1796803433.88124,
-    "seen": 1796803495.0796762,
-    "ast_hash": "8d8042f448d526e3edee0d4d8e67a5b5",
+    "mtime": 1796803768.1606028,
+    "seen": 1796803813.324633,
+    "ast_hash": "42dccd6b5d9ed5e76c78ff270a222358",
     "semantic_hash": ""
   },
   "src/modules/operator/OperatorAccountBar.tsx": {
@@ -912,9 +912,9 @@
     "semantic_hash": ""
   },
   "src/modules/ormawa/drafts/DraftsSkeleton.tsx": {
-    "mtime": 1796803433.882241,
-    "seen": 1796803495.0806696,
-    "ast_hash": "7b717c733f0dbcf8c56df5ab4cfb40b2",
+    "mtime": 1796803768.1536033,
+    "seen": 1796803813.325633,
+    "ast_hash": "b6809723d6945fc50f080da1b6aef441",
     "semantic_hash": ""
   },
   "src/modules/ormawa/drafts/draftActions.ts": {
@@ -972,9 +972,9 @@
     "semantic_hash": ""
   },
   "src/shared/admin-dashboard/AdminDashboardSkeleton.tsx": {
-    "mtime": 1796803433.882241,
-    "seen": 1796803495.0806696,
-    "ast_hash": "4e1dbcf0bf075d943220ee211072c91c",
+    "mtime": 1796803768.1536033,
+    "seen": 1796803813.3266332,
+    "ast_hash": "7e4ccb59f00d29c990ab40bf5fb4a91c",
     "semantic_hash": ""
   },
   "src/shared/admin-dashboard/LatestReportsCard.tsx": {
@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "src/shared/announcements/AnnouncementFilterForm.tsx": {
-    "mtime": 1793371148.183588,
-    "seen": 1794818106.5108883,
-    "ast_hash": "e08ac44d6ecd08b0152ff25522313cd6",
+    "mtime": 1796804433.7720184,
+    "seen": 1796804474.1148186,
+    "ast_hash": "1ea592557c726e979afc6246e5df4bea",
     "semantic_hash": ""
   },
   "src/shared/announcements/AnnouncementManager.test.tsx": {
@@ -1080,15 +1080,15 @@
     "semantic_hash": ""
   },
   "src/shared/dashboard/DashboardHero.tsx": {
-    "mtime": 1793371148.1856275,
-    "seen": 1794818106.5108883,
-    "ast_hash": "999f1d03f6b01b715385cd53f0c6e519",
+    "mtime": 1796803768.1606028,
+    "seen": 1796803813.329633,
+    "ast_hash": "366fd43311c55ac9a3b61aabdd50d407",
     "semantic_hash": ""
   },
   "src/shared/dashboard/DashboardSkeleton.tsx": {
-    "mtime": 1796803433.8842404,
-    "seen": 1796803495.0838366,
-    "ast_hash": "90fa43b183e8d6ae2d61b35619dfc073",
+    "mtime": 1796803768.1596038,
+    "seen": 1796803813.329633,
+    "ast_hash": "d52034151e071a8a949bd4896e359804",
     "semantic_hash": ""
   },
   "src/shared/dashboard/LatestAnnouncementsCard.tsx": {
@@ -1098,9 +1098,9 @@
     "semantic_hash": ""
   },
   "src/shared/dashboard/ReservationLogCalendar.tsx": {
-    "mtime": 1796803433.8842404,
-    "seen": 1796803495.0838366,
-    "ast_hash": "95a95d9126a2bbb8894df2b190ed2d5e",
+    "mtime": 1796803768.1606028,
+    "seen": 1796803813.329633,
+    "ast_hash": "b304ae207b5706d76f73421437b35f0b",
     "semantic_hash": ""
   },
   "src/shared/dashboard/ReservationTotal.tsx": {
@@ -1224,9 +1224,9 @@
     "semantic_hash": ""
   },
   "src/shared/reports/ReportFilterForm.tsx": {
-    "mtime": 1793371148.1895869,
-    "seen": 1794818106.5108883,
-    "ast_hash": "e2bfd34174d95e563665dfdf400132e5",
+    "mtime": 1796804433.7780044,
+    "seen": 1796804474.1214101,
+    "ast_hash": "effec9c03a33a6efe4e4d80000dce76e",
     "semantic_hash": ""
   },
   "src/shared/reports/UserReportList.test.tsx": {
@@ -1320,21 +1320,21 @@
     "semantic_hash": ""
   },
   "src/shared/reservation-form/ReservationTypeIllustration.tsx": {
-    "mtime": 1793808195.9117608,
-    "seen": 1794818106.5108883,
-    "ast_hash": "c9324ed5123c5298e30f3fb19c8ea5f9",
+    "mtime": 1796803768.161603,
+    "seen": 1796803813.3376331,
+    "ast_hash": "839bd455ac6df03371fbb8d13475b28d",
     "semantic_hash": ""
   },
   "src/shared/reservation-form/ReservationTypePicker.tsx": {
-    "mtime": 1796803433.8882394,
-    "seen": 1796803495.088899,
-    "ast_hash": "e306e6040ad20534409cd3f0201ec89a",
+    "mtime": 1796803768.161603,
+    "seen": 1796803813.3376331,
+    "ast_hash": "050b0625579e48042797b826afc1540f",
     "semantic_hash": ""
   },
   "src/shared/reservation-form/RoomReservationForm.tsx": {
-    "mtime": 1796803433.8892407,
-    "seen": 1796803495.08988,
-    "ast_hash": "ed1c0ae920b3fefdf26c3ba0d2ddebcb",
+    "mtime": 1796803768.161603,
+    "seen": 1796803813.3376331,
+    "ast_hash": "8e68e2763436c795f0c53f4ca80ba1c7",
     "semantic_hash": ""
   },
   "src/shared/reservation-form/SportsHallReservationForm.tsx": {
@@ -1512,9 +1512,9 @@
     "semantic_hash": ""
   },
   "src/shared/reservation-management/ReservationTable.tsx": {
-    "mtime": 1796803433.8912408,
-    "seen": 1796803495.0929475,
-    "ast_hash": "729be3afab0b74c25c18537cf535c96b",
+    "mtime": 1796804418.7112906,
+    "seen": 1796804474.1270018,
+    "ast_hash": "22e1bf4d7ee7f79e2236f482a39ea1e5",
     "semantic_hash": ""
   },
   "src/shared/reservation-management/getReservationRequests.test.ts": {
@@ -1536,9 +1536,9 @@
     "semantic_hash": ""
   },
   "src/shared/reservation/ReservationDetailDialog.tsx": {
-    "mtime": 1796803433.8872406,
-    "seen": 1796803495.0940003,
-    "ast_hash": "8e78b738f70c696eaee3a5c6fe94d51e",
+    "mtime": 1796803768.163603,
+    "seen": 1796803813.3426325,
+    "ast_hash": "61c6591bedf0b1e96fa2d078c53a85ab",
     "semantic_hash": ""
   },
   "src/shared/reservation/ReservationStatusBadge.tsx": {
@@ -3006,9 +3006,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/staff/StaffManagement.tsx": {
-    "mtime": 1796803446.892085,
-    "seen": 1796803495.0786796,
-    "ast_hash": "2974e51e196336b41ba92e4fb384b4b8",
+    "mtime": 1796804418.2982078,
+    "seen": 1796804474.1102045,
+    "ast_hash": "b0b93aeabb09bdc95d63eec9be5057da",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/staff/staffSchema.test.ts": {
@@ -3036,9 +3036,9 @@
     "semantic_hash": ""
   },
   "src/shared/floor-timeline/TimelineDetailPopover.tsx": {
-    "mtime": 1796803433.8852408,
-    "seen": 1796803495.0848975,
-    "ast_hash": "061dbe95568c4c8b9cd69a158d60d030",
+    "mtime": 1796803768.161603,
+    "seen": 1796803813.331633,
+    "ast_hash": "bd134520c6cd0a2bec0cdf3f4d7487de",
     "semantic_hash": ""
   },
   "src/shared/floor-timeline/slots.test.ts": {
@@ -3144,15 +3144,15 @@
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/vehicles/VehicleDialog.tsx": {
-    "mtime": 1796803433.8802402,
-    "seen": 1796803495.0786796,
-    "ast_hash": "702e2fca103452db89daabce02cd4d98",
+    "mtime": 1796803768.162603,
+    "seen": 1796803813.323633,
+    "ast_hash": "c4776067ac7b6dec83f02b0cfb50d734",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/vehicles/VehicleManagement.tsx": {
-    "mtime": 1796803446.9491663,
-    "seen": 1796803495.0786796,
-    "ast_hash": "a562bb0c086e35f55a5492024698b87c",
+    "mtime": 1796804418.6194963,
+    "seen": 1796804474.1112099,
+    "ast_hash": "ceec8fb320576e5b5992062406d88b3d",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/vehicles/getVehicles.ts": {
@@ -3216,15 +3216,15 @@
     "semantic_hash": ""
   },
   "src/shared/reports/PublicDamageReportForm.tsx": {
-    "mtime": 1796803433.8862405,
-    "seen": 1796803495.0878975,
-    "ast_hash": "4c18d9b707f9f115f790cf86713225f9",
+    "mtime": 1796803768.163603,
+    "seen": 1796803813.3346329,
+    "ast_hash": "4a7812592be39cdc938e4e8fc9369506",
     "semantic_hash": ""
   },
   "src/shared/reports/ReportQrDialog.tsx": {
-    "mtime": 1796803433.8872406,
-    "seen": 1796803495.0878975,
-    "ast_hash": "7872fb8725016943b2916801861cfe88",
+    "mtime": 1796803781.182708,
+    "seen": 1796803813.3346329,
+    "ast_hash": "56dfa2ac1448d3f19e11cef338596a3c",
     "semantic_hash": ""
   },
   "src/shared/reports/damageReportSchema.test.ts": {
@@ -5280,9 +5280,9 @@
     "semantic_hash": ""
   },
   "src/components/ui/FilterPopoverButton.tsx": {
-    "mtime": 1796803419.7860916,
-    "seen": 1796803495.070576,
-    "ast_hash": "1aa9cddc0dfe19851b50f09cfd15252c",
+    "mtime": 1796804547.9664297,
+    "seen": 1796804617.1887832,
+    "ast_hash": "94bdafbf220e11458e8768ed4847b321",
     "semantic_hash": ""
   },
   "src/modules/admin-gedung/nav.test.ts": {
@@ -5298,9 +5298,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/buildings/BuildingDialog.tsx": {
-    "mtime": 1796803446.829298,
-    "seen": 1796803495.0766654,
-    "ast_hash": "5df230242a341f9be4d704a482ade7fa",
+    "mtime": 1796803768.161603,
+    "seen": 1796803813.321633,
+    "ast_hash": "576cb4616a58b46c704137d46bc19620",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/buildings/BuildingManagement.test.tsx": {
@@ -5310,9 +5310,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/buildings/BuildingManagement.tsx": {
-    "mtime": 1796803446.8561416,
-    "seen": 1796803495.0766654,
-    "ast_hash": "75f863ba43a72d18e784e51cb90206a8",
+    "mtime": 1796804548.0174525,
+    "seen": 1796804617.1959183,
+    "ast_hash": "b60f678644933b7f1f2040fbfb4655d3",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/buildings/buildingSchema.test.ts": {
@@ -5340,9 +5340,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/users/BuildingAccessChecklist.tsx": {
-    "mtime": 1796803433.8802402,
-    "seen": 1796803495.0786796,
-    "ast_hash": "d3b7103b41f6cb7550ef11dfb31c7753",
+    "mtime": 1796803768.162603,
+    "seen": 1796803813.323633,
+    "ast_hash": "bfa016cff94e270f5aa4b199a61aac3a",
     "semantic_hash": ""
   },
   "src/modules/admin-universitas/users/UserManagement.test.tsx": {
@@ -5388,9 +5388,9 @@
     "semantic_hash": ""
   },
   "src/shared/contact/SarprasContactCards.tsx": {
-    "mtime": 1796803433.8842404,
-    "seen": 1796803495.0827525,
-    "ast_hash": "db7dbb54a08e6cd72cd6a11d2608d3f9",
+    "mtime": 1796803768.1606028,
+    "seen": 1796803813.329633,
+    "ast_hash": "f5e10665def0aebb79e1c79bdc68da17",
     "semantic_hash": ""
   },
   "src/shared/export/ExportMenuButton.test.tsx": {
@@ -5424,9 +5424,9 @@
     "semantic_hash": ""
   },
   "src/shared/reservation-form/RoomCheckoutBar.tsx": {
-    "mtime": 1796803447.0034232,
-    "seen": 1796803495.08988,
-    "ast_hash": "58c1f3d51982ba1052cb8aad0c578bf6",
+    "mtime": 1796803768.1606028,
+    "seen": 1796803813.3376331,
+    "ast_hash": "e38f26094e273a7634e83b6cde9227b8",
     "semantic_hash": ""
   },
   "src/shared/reservation-form/RoomReservationForm.test.tsx": {
@@ -7260,9 +7260,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796803500.2510295,
-    "seen": 1796803599.500475,
-    "ast_hash": "9b6e6c31cf665dd55627b47bd7c6dc83",
+    "mtime": 1796804455.4392772,
+    "seen": 1796804474.158876,
+    "ast_hash": "fe02b162fffbed8e2ba2754ca81b4935",
     "semantic_hash": ""
   },
   ".agents/skills/design-taste-frontend/assets/components/fx-photo/meeting-room.jpg": {
@@ -13938,15 +13938,15 @@
     "semantic_hash": ""
   },
   "src/shared/rooms/RoomFilterForm.tsx": {
-    "mtime": 1796799090.7262502,
-    "seen": 1796800740.0980642,
-    "ast_hash": "93bb400dae9ee9213f010ed337b1a957",
+    "mtime": 1796804433.7829194,
+    "seen": 1796804474.1300085,
+    "ast_hash": "b27224f657f2051db9a80affdb75d00d",
     "semantic_hash": ""
   },
   "src/components/form/ChoiceFilterForm.tsx": {
-    "mtime": 1796799090.637253,
-    "seen": 1796800740.0712266,
-    "ast_hash": "c090d9d619fcf36459f33756332d4f82",
+    "mtime": 1796804417.9617922,
+    "seen": 1796804474.1015673,
+    "ast_hash": "16fd2f81aa35389a268313f708b2b1b8",
     "semantic_hash": ""
   },
   "src/components/ui/ListToolbar.tsx": {
@@ -14043,6 +14043,12 @@
     "mtime": 1796803528.1030405,
     "seen": 1796803599.4404745,
     "ast_hash": "498a1ab61eefb0868e5e099d8cf0df4e",
+    "semantic_hash": ""
+  },
+  "mockups/filter-popover-violet.html": {
+    "mtime": 1796804333.0700102,
+    "seen": 1796804474.158876,
+    "ast_hash": "cacdc6daa6bde332c237aa230fcec3fc",
     "semantic_hash": ""
   }
 }

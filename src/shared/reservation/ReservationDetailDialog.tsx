@@ -120,7 +120,7 @@ export function ReservationDetailDialog({
                 )}
               </span>
               {reservation.type === "ruangan" && reservation.slots && reservation.slots.length > 1 && (
-                <div className="mt-1 flex flex-col gap-1 rounded-xl border border-border bg-page p-2">
+                <div className="mt-1 flex flex-col gap-1 rounded-xl bg-page p-2">
                   <span className="flex items-center gap-1 text-[11px] font-medium text-ink">
                     <Image src="/icons/admin/detail-building.svg" alt="Gedung" width={13} height={15} />
                     {reservation.buildingName} ({reservation.slots.length} slot)

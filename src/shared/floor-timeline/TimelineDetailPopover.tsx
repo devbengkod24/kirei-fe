@@ -85,7 +85,7 @@ export function TimelineDetailPopover({ item, anchor, container, onClose }: Time
 
   const placement = floating
     ? {
-        className: "fixed z-40 w-80 rounded-xl shadow-lg",
+        className: "fixed z-40 w-80 rounded-2xl shadow-lg",
         style:
           position && position !== "hidden"
             ? { left: position.left, top: position.top }
@@ -93,7 +93,7 @@ export function TimelineDetailPopover({ item, anchor, container, onClose }: Time
               { left: -9999, top: 0, visibility: position === "hidden" ? ("hidden" as const) : undefined },
       }
     : {
-        className: "fixed inset-x-0 bottom-0 z-40 max-h-[75vh] overflow-y-auto rounded-t-xl pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg",
+        className: "fixed inset-x-0 bottom-0 z-40 max-h-[75vh] overflow-y-auto rounded-t-2xl pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg",
         style: undefined,
       };
 
@@ -103,12 +103,12 @@ export function TimelineDetailPopover({ item, anchor, container, onClose }: Time
       role="dialog"
       aria-labelledby="timeline-detail-title"
       aria-describedby="timeline-detail-subtitle"
-      className={`flex flex-col gap-4 border border-border bg-surface p-4 ${placement.className}`}
+      className={`flex flex-col gap-4 bg-surface p-4 ${placement.className}`}
       style={placement.style}
     >
       <div className="flex items-start gap-3">
         <span
-          className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${
+          className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
             item.kind === "siadin" ? "bg-warning-soft text-warning" : "bg-primary-soft text-primary"
           }`}
         >

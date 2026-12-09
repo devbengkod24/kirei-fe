@@ -5,7 +5,7 @@ import { useId, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ChoiceFilterForm, isDefaultChoiceFilter } from "@/components/form/ChoiceFilterForm";
+import { ChoiceFilterForm, countChoiceFilterChanges, isDefaultChoiceFilter } from "@/components/form/ChoiceFilterForm";
 import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
 import { ListToolbar } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
@@ -262,6 +262,7 @@ export function ReservationTable({
                 onOpenChange={setFilterOpen}
                 label="Filter reservasi"
                 active={!isDefaultChoiceFilter(filter, DEFAULT_RESERVATION_FILTER)}
+                activeCount={countChoiceFilterChanges(filter, DEFAULT_RESERVATION_FILTER)}
               >
                 <ChoiceFilterForm
                   name="reservation-filter"

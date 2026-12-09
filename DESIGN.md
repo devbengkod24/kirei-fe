@@ -419,7 +419,10 @@ Urutan z: header 20, popover dan sel sudut kalender yang sticky 30, daftar `Filt
 - `xl` 14px: semua kontrol yang bisa ditekan atau diisi: `Button`, `INPUT_CLASS`, `DatePicker`, chip pilihan, item menu, tombol ikon 44px, kotak info di dalam kartu, CTA hero, item menu sidebar.
 - `2xl` 18px: permukaan: `Card`, `Modal`, `ResultDialog`, `Popover`, daftar `FilterSelect`, kalender `DatePicker`, `Toast`, panel halaman kosong/error. Permukaan tanpa bingkai, dibedakan dengan `shadow-card` (di atas `page`) atau `shadow-lg` (mengambang).
 - `md` 8px tinggal untuk `Badge` kecil.
-- Chip pilihan (`ChipRadios`) yang terpilih: latar `secondary-soft`, teks `secondary-ink` tebal; hover item menu juga `secondary-soft`.
+- Kotak info di dalam kartu atau dialog (ringkasan, aturan, daftar centang, pratinjau): latar `page` radius `xl` tanpa bingkai. Bingkai tetap untuk isian dan kotak baca-saja yang meniru isian.
+- Panel yang berdiri di atas `page` (kerangka loading, kartu kontak, panel operator, bar checkout): soft card `2xl` tanpa bingkai; bar checkout yang sticky memakai `shadow-lg`.
+- Chip pilihan (`ChipRadios`): pil `rounded-full` 44px dalam grid 2 kolom sama lebar, teks 13px. Belum terpilih: putih berbingkai `border`, hover `secondary-soft`. Terpilih: `secondary-strong` teks putih bobot 500 dengan centang 14px dan `shadow-segment`. Hover item menu juga `secondary-soft`.
+- Popover filter: judul grup 12px `muted` bobot 500, jarak antar grup 16px, radio dan checkbox ber-aksen `secondary-strong`. Footer `FilterFormFooter` dipisah garis `border` selebar panel: Reset tombol teks `muted` di kiri, Terapkan `primary` di kanan. Tombol Filter menampilkan badge bulat putih berisi jumlah grup yang bukan default (`activeCount`), atau titik putih bila jumlahnya tidak dihitung.
 - `full`: avatar dan indikator bulat.
 
 Radius lebih besar (`rounded-3xl`, `rounded-4xl`) hanya di landing dan kartu login. Elemen anak memakai radius lebih kecil daripada induknya. Hindari garis aksen di sisi kiri kartu; bedakan dengan isi soft dan bingkai penuh.

@@ -35,11 +35,11 @@ export function BuildingAccessChecklist({
     <fieldset className="flex flex-col gap-1.5">
       <legend className="text-sm font-medium">{label}</legend>
       {assignable.length === 0 ? (
-        <p className="rounded-xl border border-border bg-page px-3 py-2 text-xs text-muted">
+        <p className="rounded-xl bg-page px-3 py-2 text-xs text-muted">
           Belum ada gedung atau GOR yang bisa ditugaskan. Tambahkan terlebih dahulu di menu Kelola Gedung.
         </p>
       ) : (
-        <div className="grid max-h-52 gap-1.5 overflow-y-auto rounded-xl border border-border bg-page p-2 sm:grid-cols-2">
+        <div className="grid max-h-52 gap-1.5 overflow-y-auto rounded-xl bg-page p-2 sm:grid-cols-2">
           {assignable.map((building) => {
             const checked = selectedSet.has(building.id);
             const gor = isGorBuilding(building);
