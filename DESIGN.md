@@ -360,7 +360,7 @@ Skala aplikasi kecil dan padat: `body-sm` 12px dan `body-md` 14px adalah teks ha
 
 - Hierarki dibangun dari bobot (500/600) lebih dulu, baru ukuran.
 - Label field: 12px `primary`. Label ringkasan/detail: 11px uppercase `primary` dengan tracking lebar.
-- Tabel: 12px dengan tracking lebar; header 600.
+- Tabel: 12px dengan tracking lebar; header bobot 500 warna `muted` di atas `page` 60%, sel ber-padding vertikal 12px.
 - Angka yang dibandingkan secara vertikal (jam, slot) memakai `tabular-nums`.
 - `display` hanya untuk landing dan login (30px di mobile, 36px di tablet, 48px di desktop). Bobot 700 di landing dimuat lewat sintesis browser untuk Poppins karena font hanya memuat sampai 600.
 
@@ -405,10 +405,11 @@ Urutan z: header 20, popover 30, drawer dan toast 50. Dialog memakai top layer n
 
 ## Shapes
 
-- `sm` 4px: badge kecil, penanda halaman.
+- `sm` 4px: indikator kecil.
 - `inner` 6px: tombol dialog hasil, select per halaman.
 - `md` 8px: **default** untuk tombol, input, kartu kalender.
 - `lg` 10px juga untuk segmen di dalam segmented picker; wadahnya `xl`.
+- Penanda halaman aktif paginasi: kotak 32px `lg` berisi `secondary-strong` dengan angka putih. Tombol panah paginasi dan tombol aksi ikon di tabel memakai `xl`.
 - `lg` 10px: dialog dan bar mengambang.
 - `xl` 14px: popover, CTA hero, item menu sidebar.
 - `2xl` 18px: `Card`.
@@ -443,7 +444,7 @@ Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain.
 | Kebutuhan | Komponen | Catatan |
 |---|---|---|
 | Tombol | `ui/Button.tsx` | Varian: primary, danger, outline, primary-outline, success-outline, danger-outline. Disabled: opacity 50% |
-| Badge status | `ui/Badge.tsx` | `size="md"` adalah pill status di tabel (lebar minimum 96px) |
+| Badge status | `ui/Badge.tsx` | `size="md"` adalah pill status di tabel (lebar minimum 96px, `rounded-full`); `size="sm"` bersudut `md` |
 | Kartu | `ui/Card.tsx` | Bingkai 1px, tanpa padding bawaan |
 | Dialog | `ui/Modal.tsx` | `<dialog>` native. Lebar: default 464px, medium 640px, wide 896px. Footer rata kanan |
 | Hasil aksi | `feedback/ResultDialog.tsx` | Sukses atau gagal, satu tombol, lebar 348px |

@@ -15,7 +15,7 @@ export interface PaginationProps {
 
 /** Callback-driven pagination for client lists; looks the same as LinkPagination, which uses URLs. */
 const ARROW_BUTTON =
-  "flex size-11 items-center justify-center rounded-md hover:bg-primary-soft active:bg-border disabled:opacity-30 disabled:hover:bg-transparent";
+  "flex size-11 items-center justify-center rounded-xl hover:bg-page active:bg-border disabled:opacity-30 disabled:hover:bg-transparent";
 
 export function Pagination({ page, pageCount, pageSize, onPageChange, onPageSizeChange }: PaginationProps) {
   const sizeId = useId();
@@ -28,7 +28,7 @@ export function Pagination({ page, pageCount, pageSize, onPageChange, onPageSize
             id={sizeId}
             value={pageSize}
             onChange={(event) => onPageSizeChange(Number(event.target.value))}
-            className="min-h-11 appearance-none rounded-inner bg-primary-soft py-1 pr-6 pl-2 text-xs hover:bg-border"
+            className="min-h-11 appearance-none rounded-lg border border-border bg-surface py-1 pr-6 pl-2 text-xs hover:bg-page"
           >
             {PAGE_SIZE_OPTIONS.map((size) => (
               <option key={size} value={size}>
@@ -48,7 +48,7 @@ export function Pagination({ page, pageCount, pageSize, onPageChange, onPageSize
       </div>
 
       <nav aria-label="Halaman" className="flex items-center gap-1">
-        <span className="rounded-sm bg-primary-soft px-2 py-1" aria-current="page">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-secondary-strong font-semibold text-on-primary" aria-current="page">
           {page}
         </span>
         <span>dari {pageCount} halaman</span>

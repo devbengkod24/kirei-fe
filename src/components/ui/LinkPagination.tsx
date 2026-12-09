@@ -12,7 +12,7 @@ export interface LinkPaginationProps {
 
 function PageLink({ href, label, iconSrc }: { href: string | null; label: string; iconSrc: string }) {
   const icon = <Image src={iconSrc} alt="" width={20} height={20} />;
-  const className = "flex size-11 items-center justify-center rounded-md";
+  const className = "flex size-11 items-center justify-center rounded-xl";
 
   if (!href) {
     return (
@@ -23,7 +23,7 @@ function PageLink({ href, label, iconSrc }: { href: string | null; label: string
   }
 
   return (
-    <Link href={href} scroll={false} aria-label={label} className={`${className} hover:bg-primary-soft active:bg-border`}>
+    <Link href={href} scroll={false} aria-label={label} className={`${className} hover:bg-page active:bg-border`}>
       {icon}
     </Link>
   );
@@ -32,7 +32,7 @@ function PageLink({ href, label, iconSrc }: { href: string | null; label: string
 export function LinkPagination({ page, totalPages, prevHref, nextHref }: LinkPaginationProps) {
   return (
     <nav aria-label="Halaman" className="flex items-center gap-1 text-xs">
-      <span className="rounded-sm bg-primary-soft px-2 py-1" aria-current="page">
+      <span className="flex size-8 items-center justify-center rounded-lg bg-secondary-strong font-semibold text-on-primary" aria-current="page">
         {page}
       </span>
       <span>dari {totalPages} halaman</span>

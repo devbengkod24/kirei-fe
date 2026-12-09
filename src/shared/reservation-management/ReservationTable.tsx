@@ -66,7 +66,7 @@ export interface ReservationTableProps {
 
 const TH = `${TABLE_HEAD_CELL} text-left`;
 const TD = TABLE_CELL;
-const ICON_BUTTON = "flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border transition-colors";
+const ICON_BUTTON = "flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border transition-colors";
 
 const DEFAULT_LAYOUT = { table: "hidden lg:block", list: "flex flex-col lg:hidden" };
 const WIDE_LAYOUT = { table: "hidden overflow-x-auto xl:block", list: "flex flex-col xl:hidden" };

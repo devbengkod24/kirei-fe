@@ -50951,7 +50951,7 @@
       "node_kind": "heading",
       "norm_label": "components",
       "source_file": "DESIGN.md",
-      "source_location": "L439"
+      "source_location": "L440"
     },
     {
       "id": "design_do_s_and_don_ts",
@@ -50963,7 +50963,7 @@
       "node_kind": "heading",
       "norm_label": "do's and don'ts",
       "source_file": "DESIGN.md",
-      "source_location": "L469"
+      "source_location": "L470"
     },
     {
       "id": "design_elevation_depth",
@@ -50999,7 +50999,7 @@
       "node_kind": "heading",
       "norm_label": "motion & micro-interaction",
       "source_file": "DESIGN.md",
-      "source_location": "L419"
+      "source_location": "L420"
     },
     {
       "id": "design_overview",
@@ -51047,7 +51047,7 @@
       "node_kind": "heading",
       "norm_label": "voice & content strategy",
       "source_file": "DESIGN.md",
-      "source_location": "L426"
+      "source_location": "L427"
     },
     {
       "id": "agents_skills_design_taste_frontend_assets_motion_motion",
@@ -268498,7 +268498,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L419",
+      "source_location": "L420",
       "weight": 1.0
     },
     {
@@ -268509,7 +268509,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L426",
+      "source_location": "L427",
       "weight": 1.0
     },
     {
@@ -268520,7 +268520,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L439",
+      "source_location": "L440",
       "weight": 1.0
     },
     {
@@ -268531,7 +268531,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L469",
+      "source_location": "L470",
       "weight": 1.0
     },
     {
@@ -294008,7 +294008,7 @@
       "confidence_score": 0.95,
       "context": "Card",
       "source_file": "DESIGN.md",
-      "source_location": "L414",
+      "source_location": "L415",
       "weight": 1.0
     },
     {
@@ -294020,7 +294020,7 @@
       "confidence_score": 0.95,
       "context": "CheckboxGrid",
       "source_file": "DESIGN.md",
-      "source_location": "L454",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -294032,7 +294032,7 @@
       "confidence_score": 0.95,
       "context": "ChipRadios",
       "source_file": "DESIGN.md",
-      "source_location": "L454",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -294164,7 +294164,7 @@
       "confidence_score": 0.95,
       "context": "FilterPopoverButton",
       "source_file": "DESIGN.md",
-      "source_location": "L457",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -294332,7 +294332,7 @@
       "confidence_score": 0.95,
       "context": "PageSkeleton",
       "source_file": "DESIGN.md",
-      "source_location": "L433",
+      "source_location": "L434",
       "weight": 1.0
     },
     {
@@ -294392,7 +294392,7 @@
       "confidence_score": 0.95,
       "context": "RadioRow",
       "source_file": "DESIGN.md",
-      "source_location": "L454",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -294512,7 +294512,7 @@
       "confidence_score": 0.95,
       "context": "ReservationHistoryTable",
       "source_file": "DESIGN.md",
-      "source_location": "L457",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -294728,7 +294728,7 @@
       "confidence_score": 0.95,
       "context": "RoomFilterForm",
       "source_file": "DESIGN.md",
-      "source_location": "L457",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -294836,7 +294836,7 @@
       "confidence_score": 0.95,
       "context": "SegmentedNav",
       "source_file": "DESIGN.md",
-      "source_location": "L455",
+      "source_location": "L456",
       "weight": 1.0
     },
     {
@@ -294860,7 +294860,7 @@
       "confidence_score": 0.95,
       "context": "SelectInput",
       "source_file": "DESIGN.md",
-      "source_location": "L452",
+      "source_location": "L453",
       "weight": 1.0
     },
     {
@@ -295004,7 +295004,7 @@
       "confidence_score": 0.95,
       "context": "TypeViewSwitch",
       "source_file": "DESIGN.md",
-      "source_location": "L455",
+      "source_location": "L456",
       "weight": 1.0
     },
     {
@@ -297176,7 +297176,7 @@
       "confidence_score": 0.95,
       "context": "surface",
       "source_file": "DESIGN.md",
-      "source_location": "L455",
+      "source_location": "L456",
       "weight": 1.0
     },
     {
@@ -297445,5 +297445,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c4c0fdf75d95465fdbcfe96a55e10b90ac2f6a4a"
+  "built_at_commit": "6bcb92748a0476fad4567ea30dc836e011109767"
 }

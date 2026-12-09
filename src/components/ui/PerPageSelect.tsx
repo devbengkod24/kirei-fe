@@ -32,7 +32,7 @@ export function PerPageSelect({ value, options, baseParams, paramName }: PerPage
           id={id}
           value={value}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="min-h-11 appearance-none rounded-inner bg-primary-soft py-1 pr-6 pl-2 hover:bg-border"
+          className="min-h-11 appearance-none rounded-lg border border-border bg-surface py-1 pr-6 pl-2 hover:bg-page"
         >
           {options.map((option) => (
             <option key={option} value={option}>
