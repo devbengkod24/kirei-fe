@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { SelectInput } from "@/components/form/Field";
-import { FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
+import { FilterField } from "@/components/form/FilterField";
+import { FilterSelect } from "@/components/form/FilterSelect";
 import { Card } from "@/components/ui/Card";
 import {
   SPORTS_HALL_BOOKING_DAYS,
@@ -252,18 +252,12 @@ export function SportsHallReservationForm({
             />
             {availableHalls.length > 1 ? (
               <FilterField label="Lokasi GOR :" htmlFor="reservation-gor">
-                <SelectInput
+                <FilterSelect
                   id="reservation-gor"
                   value={activeHall.id}
-                  onChange={(event) => chooseHall(event.target.value)}
-                  className={`${FILTER_SELECT_CLASS} cursor-pointer`}
-                >
-                  {availableHalls.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name}
-                    </option>
-                  ))}
-                </SelectInput>
+                  options={availableHalls.map((item) => ({ value: item.id, label: item.name }))}
+                  onChange={chooseHall}
+                />
               </FilterField>
             ) : (
               <span className="rounded-md bg-page px-2.5 py-1 text-xs font-medium text-muted">{activeHall.name}</span>

@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo } from "react";
+import { DatePicker } from "@/components/form/DatePicker";
 import { FormProvider, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { Card } from "@/components/ui/Card";
 import { formatDayRangeShortWIB, toWibDateKey, wibToIso } from "@/lib/date";
@@ -240,6 +241,12 @@ export function VehicleReservationForm({
   const destinationNames = (destinations ?? []).map((item) => item.name.trim()).filter(Boolean);
   const destinationError = errors.destinations?.message ?? errors.destinations?.root?.message;
 
+  /** The date pickers are not native inputs, so they set the value and re-check the fields that depend on it. */
+  const chooseDate = (name: "startDate" | "endDate", next: string) => {
+    setValue(name, next, { shouldDirty: true, shouldTouch: true });
+    void trigger([name, name === "startDate" ? "endDate" : "startDate", "tripKind", "vehicleId", "units"]);
+  };
+
   const field = (id: string, error?: string) => ({
     id: `vehicle-${id}`,
     "aria-invalid": error ? true : undefined,
@@ -302,11 +309,13 @@ export function VehicleReservationForm({
               <label htmlFor="vehicle-startDate" className={LABEL}>
                 Mulai<RequiredMark />
               </label>
-              <input
-                type="date"
+              <DatePicker
+                id="vehicle-startDate"
+                value={startDate}
                 min={todayKey}
-                {...field("startDate", errors.startDate?.message)}
-                {...register("startDate", { deps: ["endDate", "tripKind", "vehicleId", "units"] })}
+                invalid={Boolean(errors.startDate)}
+                describedBy={errors.startDate ? "vehicle-startDate-error" : undefined}
+                onChange={(next) => chooseDate("startDate", next)}
               />
               <FieldError
                 id="vehicle-startDate-error"
@@ -317,11 +326,13 @@ export function VehicleReservationForm({
               <label htmlFor="vehicle-endDate" className={LABEL}>
                 Selesai<RequiredMark />
               </label>
-              <input
-                type="date"
+              <DatePicker
+                id="vehicle-endDate"
+                value={endDate}
                 min={startDate || todayKey}
-                {...field("endDate", errors.endDate?.message)}
-                {...register("endDate", { deps: ["startDate", "tripKind", "vehicleId", "units"] })}
+                invalid={Boolean(errors.endDate)}
+                describedBy={errors.endDate ? "vehicle-endDate-error" : undefined}
+                onChange={(next) => chooseDate("endDate", next)}
               />
               <FieldError
                 id="vehicle-endDate-error"

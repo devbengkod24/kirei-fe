@@ -3,8 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo, useState } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { SelectInput } from "@/components/form/Field";
-import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
+import { FilterDatePicker } from "@/components/form/FilterDatePicker";
+import { FilterField } from "@/components/form/FilterField";
+import { FilterSelect } from "@/components/form/FilterSelect";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -269,31 +270,22 @@ export function RoomReservationForm({
     );
   }
 
-  const buildingField = register("buildingId", {
-    onChange: (event) => {
-      setValue("floorId", firstFloorId(buildings.find((b) => b.id === event.target.value)));
-      clearSelections();
-    },
-  });
-  const floorField = register("floorId", { onChange: clearSelections });
-  const buildingOptions = buildings.map((option) => (
-    <option key={option.id} value={option.id}>
-      {option.name}
-    </option>
-  ));
-  const floorOptions = building?.floors.map((option) => (
-    <option key={option.id} value={option.id}>
-      {option.number}
-    </option>
-  ));
+  const chooseBuilding = (id: string) => {
+    setValue("buildingId", id, { shouldDirty: true });
+    setValue("floorId", firstFloorId(buildings.find((b) => b.id === id)), { shouldDirty: true });
+    clearSelections();
+  };
+  const chooseFloor = (id: string) => {
+    setValue("floorId", id, { shouldDirty: true });
+    clearSelections();
+  };
+  const buildingOptions = buildings.map((option) => ({ value: option.id, label: option.name }));
+  const floorOptions = (building?.floors ?? []).map((option) => ({ value: option.id, label: String(option.number) }));
 
-  const dateInputProps = {
-    id: "reservation-date",
-    type: "date",
-    min: addDaysToKey(todayKey, minDaysAhead),
-    "aria-invalid": errors.date ? true : undefined,
-    ...register("date", { onChange: clearSelections }),
-  } as const;
+  const chooseDate = (dateKey: string) => {
+    setValue("date", dateKey, { shouldDirty: true, shouldValidate: true });
+    clearSelections();
+  };
 
   const roomById = new Map((floor?.rooms ?? []).map((room) => [room.id, room]));
   const chips = selections.map((item) => ({
@@ -464,18 +456,20 @@ export function RoomReservationForm({
           {/* Admin gedung manages one building, so there is nothing to pick; multi-building roles pick one. */}
           {buildings.length > 1 && (
             <FilterField label="Lokasi" htmlFor="reservation-building" icon="/icons/map-pin.svg" variant="card">
-              <SelectInput id="reservation-building" className={FILTER_SELECT_CLASS} {...buildingField}>
-                {buildingOptions}
-              </SelectInput>
+              <FilterSelect id="reservation-building" value={buildingId} options={buildingOptions} onChange={chooseBuilding} />
             </FilterField>
           )}
           <FilterField label="Lantai" htmlFor="reservation-floor" icon="/icons/stairs.svg" variant="card">
-            <SelectInput id="reservation-floor" className={FILTER_SELECT_CLASS} {...floorField}>
-              {floorOptions}
-            </SelectInput>
+            <FilterSelect id="reservation-floor" value={floorId} options={floorOptions} onChange={chooseFloor} />
           </FilterField>
           <FilterField label="Tanggal" htmlFor="reservation-date" icon="/icons/calendar-outline.svg" variant="card">
-            <input {...dateInputProps} className={FILTER_INPUT_CLASS} />
+            <FilterDatePicker
+              id="reservation-date"
+              value={date}
+              min={addDaysToKey(todayKey, minDaysAhead)}
+              invalid={Boolean(errors.date)}
+              onChange={chooseDate}
+            />
           </FilterField>
           </div>
           {minDaysAhead > 0 && (

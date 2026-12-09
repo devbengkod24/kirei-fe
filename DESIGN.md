@@ -385,6 +385,9 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 - Toolbar kepala kartu (`ListToolbar`): di mobile, pencarian dan Filter berbagi baris pertama (Filter di tepi kanan), lalu tombol aksi di baris berikutnya, rata kanan supaya menu seperti Unduh Laporan tidak keluar layar; dari `lg` urutannya pencarian, Filter, aksi (aksi utama paling kanan) dalam satu baris bila muat, dan tetap membungkus rata kanan bila tidak. Kelola Reservasi (Persetujuan dan Riwayat, semua role) memakai toolbar yang sama di atas tabelnya: cari pemesan/ruangan/keperluan, Filter berisi Hard Copy + Pemesan di Persetujuan atau Status + Pemesan di Riwayat (kendaraan tanpa Pemesan), dan Unduh Laporan mengikuti hasil filter.
 - Dua gaya filter saja: halaman kalender/jadwal (Buat Reservasi, Reservasi Internal, Kelola Jadwal) memakai kotak `FilterField` yang selalu terlihat karena gedung/lantai/tanggal wajib dipilih; halaman daftar/tabel memakai pencarian + tombol Filter karena filternya opsional.
   - `FilterField` punya dua varian. `card` (Buat Reservasi / Reservasi Internal ruangan): soft card putih sendiri di atas `page`, ikon `secondary` 18px, label `muted` 12px, nilai `ink` 14px bobot 500; tiga kotak sama lebar dalam satu baris dari `sm`, bertumpuk di mobile, di bawah kartu Tahapan Reservasi. `inset` (default, filter di dalam kartu): kotak `page` radius `xl` tanpa bingkai.
+  - Pilihan di filter `card` memakai `FilterSelect` (combobox select-only buatan sendiri, bukan `<select>` bawaan), supaya daftarnya tetap di dalam layar dan bergaya soft card: daftar menggantung di bawah kotak filter selebar kotaknya, radius `2xl`, `shadow-lg`, opsi 44px, opsi aktif berlatar `secondary-soft`, opsi terpilih teks `secondary-ink` dengan centang. Keyboard mengikuti pola WAI-ARIA: panah, Home/End, Enter/Spasi, Escape, dan huruf untuk melompat.
+  - Semua input tanggal memakai `DatePicker` (kalender bulan buatan sendiri, bukan `<input type="date">`). Varian `field` untuk formulir: pemicu berbingkai seperti `INPUT_CLASS`, panel menempel ke kiri field, placeholder "Pilih tanggal". Varian `filter` lewat `FilterDatePicker`: panel soft card radius `2xl` selebar maks. 320px yang menempel ke kanan kotak filter, minggu mulai Senin, sel hari 40px radius `xl`. Hari terpilih `secondary-strong` teks putih, hari ini teks `secondary-ink` dengan titik di bawah, hari sebelum `min` pudar dan tak bisa dipilih. Keyboard: panah per hari/minggu, Page Up/Down per bulan, Home/End awal/akhir minggu, Escape menutup.
+  - Dipakai di filter Lokasi, Lantai, Tanggal reservasi ruangan, Lokasi GOR, serta Lantai dan Tanggal Kelola Jadwal. `DatePicker` varian `field` dipakai di tanggal Mulai/Selesai reservasi kendaraan dan semester di dialog Import Jadwal.
 - `Popover` membuka ke kiri dari tepi kanan pemicunya (`right-0`, lebar `min(310px, 100vw - 2rem)`), jadi pemicunya harus berada di tepi kanan wadah di mobile.
 - Target sentuh minimal 44px.
 
@@ -405,7 +408,7 @@ Bayangan hanya untuk lapisan yang mengambang:
 - Dialog: tanpa bayangan khusus, dipisahkan backdrop `ink` 40%.
 - `shadow-xl` / `shadow-2xl`: terutama halaman publik.
 
-Urutan z: header 20, popover 30, drawer dan toast 50. Dialog memakai top layer native.
+Urutan z: header 20, popover dan sel sudut kalender yang sticky 30, daftar `FilterSelect` 40 (harus di atas sel sudut kalender di bawahnya), drawer dan toast 50. Dialog memakai top layer native.
 
 ## Shapes
 

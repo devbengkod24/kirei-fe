@@ -1,5 +1,6 @@
 "use client";
 
+import { DatePicker } from "@/components/form/DatePicker";
 import { useState, useTransition } from "react";
 import { Field, INPUT_CLASS } from "@/components/form/Field";
 import { Button } from "@/components/ui/Button";
@@ -107,25 +108,21 @@ export function ImportScheduleDialog({ format, roomCodes, semester: current, tem
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Mulai semester" htmlFor="semester-start" error={semesterErrors.startDate}>
-            <input
+            <DatePicker
               id="semester-start"
-              type="date"
               value={semester.startDate}
-              onChange={(event) => setSemester({ ...semester, startDate: event.target.value })}
-              aria-invalid={semesterErrors.startDate ? true : undefined}
-              aria-describedby={semesterErrors.startDate ? "semester-start-error" : undefined}
-              className={INPUT_CLASS}
+              onChange={(next) => setSemester({ ...semester, startDate: next })}
+              invalid={Boolean(semesterErrors.startDate)}
+              describedBy={semesterErrors.startDate ? "semester-start-error" : undefined}
             />
           </Field>
           <Field label="Selesai semester" htmlFor="semester-end" error={semesterErrors.endDate}>
-            <input
+            <DatePicker
               id="semester-end"
-              type="date"
               value={semester.endDate}
-              onChange={(event) => setSemester({ ...semester, endDate: event.target.value })}
-              aria-invalid={semesterErrors.endDate ? true : undefined}
-              aria-describedby={semesterErrors.endDate ? "semester-end-error" : undefined}
-              className={INPUT_CLASS}
+              onChange={(next) => setSemester({ ...semester, endDate: next })}
+              invalid={Boolean(semesterErrors.endDate)}
+              describedBy={semesterErrors.endDate ? "semester-end-error" : undefined}
             />
           </Field>
         </div>

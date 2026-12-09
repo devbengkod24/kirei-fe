@@ -95,9 +95,10 @@ describe("SportsHallReservationForm", () => {
     expect(screen.getByRole("button", { name: "09.00 sampai 10.00, Dipilih" })).toBeTruthy();
 
     // Switch to GOR Satria: 08.00-09.00 is free, 10.00-11.00 is booked, previous slot selection cleared.
-    const selector = screen.getByLabelText("Lokasi GOR :") as HTMLSelectElement;
-    expect(selector.value).toBe("gor-udinus");
-    fireEvent.change(selector, { target: { value: "gor-satria" } });
+    const selector = screen.getByRole("combobox", { name: "Lokasi GOR :" });
+    expect(selector.textContent).toContain("GOR Udinus");
+    fireEvent.click(selector);
+    fireEvent.click(screen.getByRole("option", { name: "GOR Satria" }));
 
     expect(screen.queryByRole("button", { name: /Dipilih/ })).toBeNull();
     expect((screen.getByRole("button", { name: "10.00 sampai 11.00, Sudah dipesan" }) as HTMLButtonElement).disabled).toBe(true);
