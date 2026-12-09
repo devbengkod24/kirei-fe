@@ -109,7 +109,7 @@ function NavList({
                   ? "bg-primary text-on-primary"
                   : childActive
                     ? "bg-primary-soft text-primary font-medium"
-                    : "text-ink hover:bg-primary-soft hover:text-primary";
+                    : "text-muted hover:bg-page hover:text-ink";
 
                 return (
                   <li key={item.href} className="py-0.5">
@@ -119,7 +119,7 @@ function NavList({
                         aria-expanded={isOpen}
                         aria-controls={subMenuId}
                         onClick={() => onToggleItem(item.href, isOpen)}
-                        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-4 text-left text-sm transition-colors ${parentClass}`}
+                        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-4 text-left text-sm font-medium transition-colors ${parentClass}`}
                       >
                         <span className="flex items-center gap-2">
                           {item.icon}
@@ -136,14 +136,14 @@ function NavList({
                         href={item.href}
                         onClick={onNavigate}
                         aria-current={parentActive ? "page" : undefined}
-                        className={`flex min-h-11 items-center gap-2 rounded-md px-4 text-sm transition-colors ${parentClass}`}
+                        className={`flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-medium transition-colors ${parentClass}`}
                       >
                         {item.icon}
                         <span>{item.label}</span>
                       </Link>
                     )}
                     {hasChildren && isOpen && item.children && (
-                      <ul id={subMenuId} className="mt-0.5 ml-6 flex flex-col gap-0.5 border-l border-border pl-2">
+                      <ul id={subMenuId} className="mt-0.5 ml-6 flex flex-col gap-0.5 border-l-2 border-border pl-2">
                         {item.children.map((child) => {
                           const subActive = matches(pathname, child);
                           return (
@@ -152,10 +152,10 @@ function NavList({
                                 href={child.href}
                                 onClick={onNavigate}
                                 aria-current={subActive ? "page" : undefined}
-                                className={`flex min-h-11 items-center rounded-md px-3 text-sm transition-colors ${
+                                className={`flex min-h-11 items-center rounded-xl px-3 text-sm font-medium transition-colors ${
                                   subActive
                                     ? "bg-primary text-on-primary"
-                                    : "text-ink hover:bg-primary-soft hover:text-primary"
+                                    : "text-muted hover:bg-page hover:text-ink"
                                 }`}
                               >
                                 <span>{child.label}</span>
@@ -249,7 +249,7 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, segmentLabel
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Tutup menu"
-                  className="flex size-11 items-center justify-center rounded-md text-ink hover:bg-primary-soft"
+                  className="flex size-11 items-center justify-center rounded-xl text-ink hover:bg-page"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path strokeLinecap="round" d="M6 18 18 6M6 6l12 12" />
@@ -272,7 +272,7 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, segmentLabel
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-[69px] items-center justify-between gap-3 bg-surface px-4 md:px-6">
+        <header className="sticky top-0 z-20 flex h-[69px] items-center justify-between gap-3 bg-page/90 px-4 backdrop-blur-md md:px-6">
           <div className="flex min-w-0 items-center gap-2">
             <button
               ref={menuButtonRef}
@@ -280,7 +280,7 @@ export function Shell({ brand, navGroups, sidebarFooter, headerEnd, segmentLabel
               onClick={() => setDrawerOpen(true)}
               aria-label="Buka menu"
               aria-expanded={drawerOpen}
-              className="-ml-2 flex size-11 items-center justify-center rounded-md text-ink hover:bg-primary-soft md:hidden"
+              className="flex size-11 items-center justify-center rounded-xl bg-surface text-ink shadow-card hover:bg-primary-soft md:hidden"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />

@@ -24,7 +24,15 @@
   --color-primary-tint: #e2ecff;
   --color-primary-tint-border: #b7cfff;
 
-  --color-page: #f7f9fa;
+  /* Lavender secondary, paired with primary navy. Fill for charts, icons, and accents;
+     white text on #7c6cf0 is only ~4.0:1, so anything carrying white text uses secondary-strong (~5.4:1).
+     secondary-ink is text on secondary-soft. Never a status color. */
+  --color-secondary: #7c6cf0;
+  --color-secondary-strong: #6553e0;
+  --color-secondary-soft: #f1efff;
+  --color-secondary-ink: #4c3bb8;
+
+  --color-page: #f4f6fb;
   --color-surface: #ffffff;
   --color-border: #dedfe1;
   --color-border-focus: #3c82f6;
@@ -79,4 +87,9 @@
   --radius-md: 8px;
   --radius-lg: 10px;
   --radius-xl: 14px;
+  /* soft card: page-level cards and the cards in the admin redesign */
+  --radius-2xl: 18px;
+
+  /* soft card shadow, tinted with primary so it reads on the page color */
+  --shadow-card: 0 6px 24px rgb(30 58 138 / 0.06);
 }

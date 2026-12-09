@@ -10,7 +10,11 @@ colors:
   on-primary: "#ffffff"
   primary-tint: "#e2ecff"
   primary-tint-border: "#b7cfff"
-  page: "#f7f9fa"
+  secondary: "#7c6cf0"
+  secondary-strong: "#6553e0"
+  secondary-soft: "#f1efff"
+  secondary-ink: "#4c3bb8"
+  page: "#f4f6fb"
   surface: "#ffffff"
   border: "#dedfe1"
   border-focus: "#3c82f6"
@@ -312,7 +316,8 @@ Sumber nilai: `src/styles/tokens.css` (dari Figma "KIREI - RESERVASI" halaman V3
 - **primary** `#1e3a8a`: biru tua. Tombol utama, menu aktif, label field, heading beraksen. `primary-hover` untuk hover.
 - **primary-soft** `#f0f5fe`: hover netral, pilihan terpilih, avatar tanpa foto.
 - **primary-tint** dan **primary-tint-border**: drop zone, time picker, state active tombol primary-outline.
-- **page** / **surface**: latar halaman / kartu, header, sidebar, dialog.
+- **secondary** `#7c6cf0` (lavender): pendamping `primary`. Isian grafik seri kedua, ikon kategori, dan aksen. Teks putih di atasnya hanya ~4.0:1, jadi elemen yang memuat teks putih (segmen aktif, nomor tahapan, halaman aktif paginasi) memakai **secondary-strong** `#6553e0` (~5.4:1). **secondary-soft** `#f1efff` untuk latar lembut dengan teks **secondary-ink** `#4c3bb8`. Lavender bukan warna status.
+- **page** / **surface**: latar halaman / kartu, sidebar, dialog. Header aplikasi memakai `page` 90% dengan blur supaya menyatu dengan latar.
 - **border** `#dedfe1`: satu-satunya garis pemisah. **border-focus** `#3c82f6` khusus outline fokus.
 - **ink** / **muted**: teks utama / teks sekunder.
 
@@ -368,7 +373,8 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 - Desktop (mulai `md`, 768px): sidebar tetap 250px di kiri, header sticky 69px, konten fleksibel.
 - Di bawah `md`: sidebar menjadi drawer 288px (maksimum 85vw) dengan backdrop `ink` 40%.
 - Padding konten: 16px horizontal (24px dari `md`), 20px atas, 24px bawah.
-- Header berisi breadcrumb satu baris yang bisa digeser; judul halaman ada sebagai `h1` khusus pembaca layar.
+- Header berisi breadcrumb satu baris yang bisa digeser; judul halaman ada sebagai `h1` khusus pembaca layar. Tombol menu mobile berupa kotak `surface` dengan `shadow-card`.
+- Item menu: radius `xl`, teks `muted` bobot 500, hover latar `page`. Item aktif `primary` penuh dengan teks putih; induk yang anaknya aktif memakai `primary-soft` dengan teks `primary`. Submenu bergaris kiri 2px `border`.
 
 **Responsif:** mobile-first. Kelas tanpa prefix untuk 375px; `sm` dan `lg` adalah breakpoint utama; `xl` untuk grid kartu lebar. Dialog selalu menyisakan 16px di tiap sisi. Tabel dan kalender yang lebar menggulir di dalam wadahnya, dengan kolom ruangan dan aksi dibuat sticky; tabel daftar diganti daftar `dl` di bawah `lg`.
 
@@ -388,6 +394,7 @@ Halaman aplikasi **datar**. Hierarki dibentuk oleh bingkai 1px `border` dan beda
 
 Bayangan hanya untuk lapisan yang mengambang:
 
+- `shadow-card` (`0 6px 24px` primary 6%): kartu gaya baru (soft card) yang sedang dipakai bertahap di halaman admin, dan tombol menu mobile. Kartu soft card tanpa bingkai; kartu lama tetap berbingkai tanpa bayangan sampai halamannya dipindahkan.
 - `shadow-sm`: bar checkout sticky.
 - `shadow-lg`: popover dan toast.
 - Dialog: tanpa bayangan khusus, dipisahkan backdrop `ink` 40%.
@@ -401,7 +408,8 @@ Urutan z: header 20, popover 30, drawer dan toast 50. Dialog memakai top layer n
 - `inner` 6px: segmen di dalam segmented picker, tombol dialog hasil, select per halaman.
 - `md` 8px: **default** untuk tombol, input, kartu, item menu, kartu kalender.
 - `lg` 10px: dialog dan bar mengambang.
-- `xl` 14px: popover, CTA hero.
+- `xl` 14px: popover, CTA hero, item menu sidebar.
+- `2xl` 18px: kartu soft card di halaman admin.
 - `full`: avatar dan indikator bulat.
 
 Radius lebih besar (`rounded-3xl`, `rounded-4xl`) hanya di landing dan kartu login. Elemen anak memakai radius lebih kecil daripada induknya. Hindari garis aksen di sisi kiri kartu; bedakan dengan isi soft dan bingkai penuh.
