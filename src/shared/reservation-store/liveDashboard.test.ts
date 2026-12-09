@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeBorrowers, ownReservationFigures, roomRequestsInScope, todaysReservations, weeklyCounts } from "./liveDashboard";
+import { ownReservationFigures, roomRequestsInScope, runsOnDay, todaysReservations, weeklyCounts } from "./liveDashboard";
 import type { MockReservation, MockReservationState } from "./reservationStore";
 
 const TODAY = "2026-11-16";
@@ -54,12 +54,20 @@ describe("live dashboard figures", () => {
     expect(todaysReservations(roomRequestsInScope(STATE, FIK), TODAY).map((item) => item.id)).toEqual(["a"]);
   });
 
-  it("puts this month's outcomes in their week", () => {
-    expect(weeklyCounts(roomRequestsInScope(STATE, FIK), TODAY)).toEqual({ succeeded: [0, 0, 1, 0], cancelled: [1, 0, 0, 0] });
+  it("counts a multi-day trip on every day it runs", () => {
+    // 16-18 Nov WIB; endsAt is midnight WIB of the 19th, which the trip does not run on.
+    const trip = { startsAt: "2026-11-16T01:00:00.000Z", endsAt: "2026-11-18T17:00:00.000Z" };
+    expect(["2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"].map((day) => runsOnDay(trip, day))).toEqual([
+      false,
+      true,
+      true,
+      true,
+      false,
+    ]);
   });
 
-  it("counts borrowers with a request this month", () => {
-    expect(activeBorrowers(roomRequestsInScope(STATE, FIK), TODAY)).toBe(2);
+  it("puts this month's outcomes in their week", () => {
+    expect(weeklyCounts(roomRequestsInScope(STATE, FIK), TODAY)).toEqual({ succeeded: [0, 0, 1, 0], cancelled: [1, 0, 0, 0] });
   });
 
   it("gives a borrower their own totals and today's reservation", () => {

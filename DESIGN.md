@@ -41,7 +41,6 @@ colors:
   plan-selected: "#2563eb"
   plan-booked: "#8e1b2a"
   plan-filtered: "#c4c7cc"
-  calendar-past: "#dedfe1"
   hero-start: "rgb(30 50 105 / 0.85)"
   hero-end: "rgb(15 14 127 / 0.85)"
 
@@ -268,18 +267,9 @@ components:
     rounded: "{rounded.xl}"
     padding: "{spacing.xl}"
     width: 310px
-  stat-tile-accent:
-    backgroundColor: "{colors.stat-accent-soft}"
-    textColor: "{colors.stat-accent}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.sm}"
-  stat-tile-teal:
-    backgroundColor: "{colors.stat-teal-soft}"
-    textColor: "{colors.stat-teal}"
-    rounded: "{rounded.md}"
-  stat-tile-orange:
-    backgroundColor: "{colors.warning-soft}"
-    textColor: "{colors.warning}"
+  stat-tile:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.md}"
   booking-card-lecture:
     backgroundColor: "{colors.schedule-soft}"
@@ -333,8 +323,9 @@ Sumber nilai: `src/styles/tokens.css` (dari Figma "KIREI - RESERVASI" halaman V3
 ### Warna domain (jangan dipakai di luar konteksnya)
 
 - **Kalender ruangan:** `schedule` (biru) untuk jadwal kuliah, `booked` (oranye) untuk reservasi. Isi memakai `-soft`, bingkai memakai warna penuh, teks `ink`.
-- **Denah lantai:** `plan-available`, `plan-selected`, `plan-booked`, `plan-filtered`. Sel kalender yang sudah lewat: `calendar-past`.
-- **Stat tile dashboard:** satu hue per metrik (`stat-accent`, `stat-teal`, `warning`).
+- **Denah lantai:** `plan-available`, `plan-selected`, `plan-booked`, `plan-filtered`.
+- **Log Reservasi dashboard:** tanggal yang ada reservasinya (lewat maupun mendatang) memakai `primary-soft` dengan teks `primary`; hari ini ditandai titik.
+- **Stat tile dashboard:** kartu putih berbingkai tipis seperti kartu lain; angka `ink`, label `muted`. Hue per metrik (`stat-accent`, `stat-teal`, `warning`) hanya mewarnai chip ikon kecil di kiri judul, tidak pernah teks atau latar kartu.
 - **Overlay login:** gradien `hero-start` ke `hero-end`, atas ke bawah.
 
 ### Kontras (WCAG AA, teks normal 4.5:1)
@@ -345,14 +336,13 @@ Pasangan inti lolos: putih di `primary` 10.4:1, `muted` di `surface` 6.1:1, `pri
 
 | Pasangan | Rasio | Dipakai di |
 |---|---|---|
-| `stat-accent` di `stat-accent-soft` | 2.3:1 | stat tile accent |
-| `warning` di `warning-soft` | 2.8:1 | badge warning, stat tile orange |
+| `warning` di `warning-soft` | 2.8:1 | badge warning |
 | `info` di `info-soft` | 3.1:1 | pasangan info |
 | `warning` di `surface` | 3.4:1 | teks warning |
 
 Komentar di kepala `tokens.css` menyebut warna pengganti yang lolos AA (mis. warning `#b03a0a`), tetapi nilai token di bawahnya berbeda. Jangan menambah pemakaian pasangan di tabel untuk teks kecil sampai ini diputuskan.
 
-**Catatan linter** (`npx @google/design.md lint DESIGN.md`): linter tidak memperhitungkan transparansi warna `-soft`, sehingga badge danger, success, warning serta stat tile teal dan orange dilaporkan 1.0:1 atau 1.8:1. Rasio sebenarnya di atas putih: danger 6.9:1, success 4.6:1, teal 4.7:1 (lolos), warning 2.8:1 (tidak lolos). Peringatan untuk token `motion` muncul karena versi linter yang terbit belum mengenali kunci itu, walau spesifikasi mencantumkannya.
+**Catatan linter** (`npx @google/design.md lint DESIGN.md`): linter tidak memperhitungkan transparansi warna `-soft`, sehingga badge danger, success, dan warning dilaporkan 1.0:1 atau 1.8:1. Rasio sebenarnya di atas putih: danger 6.9:1, success 4.6:1, warning 2.8:1 (tidak lolos). Peringatan untuk token `motion` muncul karena versi linter yang terbit belum mengenali kunci itu, walau spesifikasi mencantumkannya.
 
 Jangan menyampaikan status hanya dengan warna: sertakan teks (label badge, legenda kalender).
 
@@ -380,7 +370,13 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 - Padding konten: 16px horizontal (24px dari `md`), 20px atas, 24px bawah.
 - Header berisi breadcrumb satu baris yang bisa digeser; judul halaman ada sebagai `h1` khusus pembaca layar.
 
-**Responsif:** mobile-first. `sm` dan `lg` adalah breakpoint utama; `xl` untuk grid kartu lebar. Dialog selalu menyisakan 16px di tiap sisi. Tabel dan kalender yang lebar menggulir di dalam wadahnya, dengan kolom ruangan dan aksi dibuat sticky.
+**Responsif:** mobile-first. Kelas tanpa prefix untuk 375px; `sm` dan `lg` adalah breakpoint utama; `xl` untuk grid kartu lebar. Dialog selalu menyisakan 16px di tiap sisi. Tabel dan kalender yang lebar menggulir di dalam wadahnya, dengan kolom ruangan dan aksi dibuat sticky; tabel daftar diganti daftar `dl` di bawah `lg`.
+
+- Di 375px tidak boleh ada konten terpotong atau scroll horizontal di level halaman.
+- Toolbar kepala kartu (`ListToolbar`): di mobile, pencarian dan Filter berbagi baris pertama (Filter di tepi kanan), lalu tombol aksi di baris berikutnya, rata kanan supaya menu seperti Unduh Laporan tidak keluar layar; dari `lg` urutannya pencarian, Filter, aksi (aksi utama paling kanan) dalam satu baris bila muat, dan tetap membungkus rata kanan bila tidak. Kelola Reservasi (Persetujuan dan Riwayat, semua role) memakai toolbar yang sama di atas tabelnya: cari pemesan/ruangan/keperluan, Filter berisi Hard Copy + Pemesan di Persetujuan atau Status + Pemesan di Riwayat (kendaraan tanpa Pemesan), dan Unduh Laporan mengikuti hasil filter.
+- Dua gaya filter saja: halaman kalender/jadwal (Buat Reservasi, Reservasi Internal, Kelola Jadwal) memakai kotak `FilterField` yang selalu terlihat karena gedung/lantai/tanggal wajib dipilih; halaman daftar/tabel memakai pencarian + tombol Filter karena filternya opsional.
+- `Popover` membuka ke kiri dari tepi kanan pemicunya (`right-0`, lebar `min(310px, 100vw - 2rem)`), jadi pemicunya harus berada di tepi kanan wadah di mobile.
+- Target sentuh minimal 44px.
 
 **Halaman publik:** kontainer `max-w-7xl` (FAQ `max-w-4xl`), hero setinggi layar, judul seksi di tengah dengan jarak bawah 48px (64px dari `lg`).
 
@@ -447,7 +443,8 @@ Komponen generik ada di `src/components/` dan tidak boleh memuat istilah domain.
 | Filter halaman | `form/FilterField.tsx` | Label kiri, kontrol kanan, satu bingkai |
 | Pilihan | `form/ChoiceGroups.tsx` | `RadioRow`, `ChipRadios`, `CheckboxGrid` |
 | Navigasi | `layout/Shell.tsx`, `ui/Breadcrumb.tsx`, `ui/SegmentedNav.tsx` | Segmented picker menyimpan pilihan di URL |
-| Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role |
+| Switch tipe di kartu dashboard | `shared/admin-dashboard/TypeViewSwitch.tsx` | Tampilan segmented picker, tetapi pilihannya lokal di kartu: Semua + satu per tipe. Dipakai grafik Distribusi Reservasi serta kartu Permohonan dan Hari Ini Admin Universitas; tab satu tipe menyembunyikan kolom Tipe dan mengarahkan "Lihat/Tinjau semua" ke halaman tipe itu |
+| Tabel | `ui/table.ts` | Konstanta kelas bersama untuk semua role. Pola halaman daftar mengikuti Riwayat Reservasi (`ReservationHistoryTable`): judul kartu di kiri; di kanan `ui/ListToolbar.tsx` (pencarian, `FilterPopoverButton` tepat di sebelahnya, lalu aksi dengan aksi utama `TOOLBAR_ACTION_CLASS` ber-ikon plus paling kanan; isi popover `form/ChoiceFilterForm.tsx` atau form khusus seperti `RoomFilterForm`), sel berisi teks biasa, kolom Status dan Aksi rata tengah, pagination menempel di bawah kartu, dan di bawah `lg` diganti daftar `dl` |
 | Paginasi | `ui/Pagination.tsx`, `ui/LinkPagination.tsx` | Opsi 5, 10, 20 per halaman |
 | Lainnya | `ui/Avatar.tsx`, `ui/MaskIcon.tsx`, `ui/MenuButton.tsx`, `charts/LineChart.tsx`, `brand/AppBrand.tsx` | |
 | State halaman | `feedback/PageSkeleton.tsx`, `feedback/RouteError.tsx`, `feedback/ComingSoon.tsx` | |

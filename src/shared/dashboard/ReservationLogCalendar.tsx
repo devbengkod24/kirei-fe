@@ -19,11 +19,6 @@ const WEEKDAYS = [
 const MONTHS_BACK = 6;
 const MONTHS_AHEAD = 5;
 
-const MARKER_LABEL = {
-  past: "ada reservasi yang sudah lewat",
-  upcoming: "ada reservasi mendatang",
-} as const;
-
 export interface ReservationLogCalendarProps {
   todayKey: string;
   /** ISO start times of the user's reservations */
@@ -33,8 +28,7 @@ export interface ReservationLogCalendarProps {
 
 function cellClass(cell: CalendarCell) {
   if (!cell.inMonth) return "text-ink/40";
-  if (cell.marker === "past") return "bg-calendar-past font-medium text-muted";
-  if (cell.marker === "upcoming") return "bg-primary-soft font-medium text-primary";
+  if (cell.reserved) return "bg-primary-soft font-medium text-primary";
   if (cell.isToday) return "font-semibold text-ink";
   return "text-ink";
 }
@@ -86,7 +80,7 @@ export function ReservationLogCalendar({ todayKey, reservationStarts, className 
 
       <table className="w-full flex-1 table-fixed border-separate border-spacing-y-1 text-center">
         <caption className="sr-only">
-          Kalender reservasi {labelOf(month)}. Abu-abu: reservasi yang sudah lewat. Biru: reservasi mendatang.
+          Kalender reservasi {labelOf(month)}. Biru: tanggal yang ada reservasinya.
         </caption>
         <thead>
           <tr>
@@ -111,7 +105,7 @@ export function ReservationLogCalendar({ todayKey, reservationStarts, className 
                     <span className="sr-only">
                       {cell.day} {monthName(Number(cell.dateKey.slice(5, 7)) - 1)}
                       {cell.isToday ? ", hari ini" : ""}
-                      {cell.marker ? `, ${MARKER_LABEL[cell.marker]}` : ""}
+                      {cell.reserved ? ", ada reservasi" : ""}
                     </span>
                     {cell.isToday && (
                       <Image

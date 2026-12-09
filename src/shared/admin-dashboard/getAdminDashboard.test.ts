@@ -12,24 +12,27 @@ afterEach(() => {
 });
 
 describe("getAdminDashboard", () => {
-  it("loads room summaries and cross-faculty pending requests for building admins", async () => {
+  it("loads room summaries, cross-faculty pending requests and the rooms in scope for building admins", async () => {
     const data = await getAdminDashboard({ buildingIds: ["gedung-h"] });
     expect(data.scopeLabel).toBe("Gedung H");
     expect(data.managedTypes).toEqual(["ruangan"]);
     expect(data.summaries).toHaveLength(1);
     expect(data.summaries[0].type).toBe("ruangan");
-    expect(data.crossFacultyPendingCount).toBeGreaterThan(0);
     expect(data.pendingRequests.some((req) => req.isCrossFaculty && req.buildingName === "Gedung H")).toBe(true);
+    // The rooms Kosong sekarang counts from, limited to the admin's building.
+    expect(data.rooms.length).toBe(data.summaries[0].totalUnits);
+    expect(data.rooms.every((room) => data.buildingIds.includes(room.buildingId))).toBe(true);
   });
 
-  it("loads GOR summaries and cross-faculty GOR requests for Admin GOR", async () => {
+  it("loads GOR summaries, cross-faculty GOR requests and the GOR units for Admin GOR", async () => {
     const data = await getAdminDashboard({ buildingIds: ["gor-udinus"] });
     expect(data.scopeLabel).toBe("GOR Udinus");
     expect(data.managedTypes).toEqual(["gor"]);
     expect(data.summaries).toHaveLength(1);
     expect(data.summaries[0].type).toBe("gor");
-    expect(data.crossFacultyPendingCount).toBeGreaterThan(0);
+    expect(data.pendingRequests.some((req) => req.isCrossFaculty)).toBe(true);
     expect(data.pendingRequests.every((req) => req.type === "gor")).toBe(true);
+    expect(data.gorUnits).toEqual([{ name: "GOR Udinus", isActive: true }]);
   });
 
   it("supports mixed classroom building + GOR assignments and empty mode", async () => {

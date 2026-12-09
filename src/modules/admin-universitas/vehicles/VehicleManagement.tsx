@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import { INPUT_CLASS } from "@/components/form/Field";
+import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
+import { ListToolbar, TOOLBAR_ACTION_CLASS } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { usePagination } from "@/hooks/usePagination";
@@ -38,6 +39,19 @@ function StatusBadge({ isActive, size = "md" }: { isActive: boolean; size?: "sm"
 
 const passengers = (vehicle: Vehicle) => `${vehicle.minPassengers ?? 1}–${vehicle.capacity} orang`;
 
+const FILTER_GROUPS: ChoiceFilterGroup<"status">[] = [
+  {
+    key: "status",
+    legend: "Status peminjaman",
+    options: [
+      { value: "semua", label: "Semua" },
+      { value: "dibuka", label: "Dibuka" },
+      { value: "ditutup", label: "Ditutup" },
+    ],
+  },
+];
+const DEFAULT_FILTER = { status: "semua" };
+
 /** Kelola Kendaraan: the campus vehicle types, their passenger rule and units free today. Search, add, change, and close for borrowing. */
 export function VehicleManagement({ vehicles: initial, bookings: serverBookings, now }: VehicleManagementProps) {
   // TODO: persist through the orval client; changes live in this page until then.
@@ -47,7 +61,11 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
   const [editing, setEditing] = useState<Vehicle | null | undefined>(undefined);
   const [notice, setNotice] = useState("");
   const searchId = useId();
-  const visible = searchVehicles(vehicles, query);
+  const [filter, setFilter] = useState(DEFAULT_FILTER);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const visible = searchVehicles(vehicles, query).filter(
+    (vehicle) => filter.status === "semua" || vehicle.isActive === (filter.status === "dibuka"),
+  );
   const paging = usePagination(visible, 10);
 
   // Units taken today by waiting or approved requests, including ones made in this browser's demo store.
@@ -83,6 +101,7 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
     } else {
       setVehicles([{ ...values, id: `vehicle-new-${Date.now().toString(36)}` }, ...vehicles]);
       setQuery("");
+      setFilter(DEFAULT_FILTER);
       paging.setPage(1);
       setNotice(`${values.name} ditambahkan.`);
     }
@@ -95,23 +114,44 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
         <h2 id="vehicles-title" className="text-base font-semibold">
           Jenis Kendaraan
         </h2>
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <label htmlFor={searchId} className="sr-only">
-            Cari jenis kendaraan
-          </label>
-          <input
-            id={searchId}
-            type="search"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
+        <ListToolbar
+          search={{
+            id: searchId,
+            label: "Cari jenis kendaraan",
+            value: query,
+            placeholder: "Cari jenis kendaraan",
+            onChange: (value) => {
+              setQuery(value);
               paging.setPage(1);
-            }}
-            placeholder="Cari jenis kendaraan"
-            className={`${INPUT_CLASS} min-w-0 flex-1 sm:w-72`}
-          />
-          <Button onClick={() => setEditing(null)}>+ Tambah Kendaraan</Button>
-        </div>
+            },
+          }}
+          actions={
+            <button type="button" onClick={() => setEditing(null)} className={TOOLBAR_ACTION_CLASS}>
+              <Image src="/icons/admin/plus.svg" alt="" width={14} height={14} />
+              Tambah Kendaraan
+            </button>
+          }
+          filter={
+            <FilterPopoverButton
+              open={filterOpen}
+              onOpenChange={setFilterOpen}
+              label="Filter kendaraan"
+              active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+            >
+              <ChoiceFilterForm
+                name="vehicle-filter"
+                groups={FILTER_GROUPS}
+                value={filter}
+                defaults={DEFAULT_FILTER}
+                onApply={(next) => {
+                  setFilter(next);
+                  paging.setPage(1);
+                  setFilterOpen(false);
+                }}
+              />
+            </FilterPopoverButton>
+          }
+        />
       </div>
 
       <p role="status" className={notice ? "text-sm text-success" : "sr-only"}>
@@ -120,7 +160,9 @@ export function VehicleManagement({ vehicles: initial, bookings: serverBookings,
 
       {visible.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted">
-          {vehicles.length === 0 ? "Belum ada jenis kendaraan." : `Tidak ada kendaraan yang cocok dengan "${query.trim()}".`}
+          {vehicles.length === 0 ? "Belum ada jenis kendaraan." : query.trim()
+              ? `Tidak ada kendaraan yang cocok dengan "${query.trim()}".`
+              : "Tidak ada kendaraan yang cocok dengan filter."}
         </p>
       ) : (
         <>

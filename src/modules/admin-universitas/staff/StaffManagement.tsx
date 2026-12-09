@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
-import { INPUT_CLASS } from "@/components/form/Field";
+import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
+import { ListToolbar, TOOLBAR_ACTION_CLASS } from "@/components/ui/ListToolbar";
 import { Pagination } from "@/components/ui/Pagination";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { usePagination } from "@/hooks/usePagination";
@@ -30,6 +31,27 @@ function StatusBadge({ isActive, size = "md" }: { isActive: boolean; size?: "sm"
   );
 }
 
+const FILTER_GROUPS: ChoiceFilterGroup<"role" | "status">[] = [
+  {
+    key: "role",
+    legend: "Peran",
+    options: [
+      { value: "semua", label: "Semua" },
+      ...Object.entries(STAFF_ROLE_LABEL).map(([value, label]) => ({ value, label })),
+    ],
+  },
+  {
+    key: "status",
+    legend: "Status",
+    options: [
+      { value: "semua", label: "Semua" },
+      { value: "aktif", label: "Aktif" },
+      { value: "nonaktif", label: "Tidak aktif" },
+    ],
+  },
+];
+const DEFAULT_FILTER = { role: "semua", status: "semua" };
+
 /** Staf tab of Kelola Pengguna: drivers and co-drivers of the campus vehicles. Search, add, change, and switch off. */
 export function StaffManagement({ staff: initial }: StaffManagementProps) {
   const [staff, setStaff] = useStaff(initial);
@@ -38,7 +60,13 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
   const [editing, setEditing] = useState<Staff | null | undefined>(undefined);
   const [notice, setNotice] = useState("");
   const searchId = useId();
-  const visible = searchStaff(staff, query);
+  const [filter, setFilter] = useState(DEFAULT_FILTER);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const visible = searchStaff(staff, query).filter(
+    (member) =>
+      (filter.role === "semua" || member.role === filter.role) &&
+      (filter.status === "semua" || member.isActive === (filter.status === "aktif")),
+  );
   const paging = usePagination(visible, 10);
 
   const editButton = (member: Staff) => (
@@ -60,6 +88,7 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
     } else {
       setStaff([{ ...values, id: `staff-new-${Date.now().toString(36)}` }, ...staff]);
       setQuery("");
+      setFilter(DEFAULT_FILTER);
       paging.setPage(1);
       setNotice(`${STAFF_ROLE_LABEL[values.role]} ${values.name} ditambahkan.`);
     }
@@ -74,23 +103,44 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
           <h2 id="staff-title" className="text-base font-semibold">
             Sopir dan Kenek
           </h2>
-          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-            <label htmlFor={searchId} className="sr-only">
-              Cari staf
-            </label>
-            <input
-              id={searchId}
-              type="search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
+          <ListToolbar
+            search={{
+              id: searchId,
+              label: "Cari staf",
+              value: query,
+              placeholder: "Cari nama atau no telp",
+              onChange: (value) => {
+                setQuery(value);
                 paging.setPage(1);
-              }}
-              placeholder="Cari nama atau no telp"
-              className={`${INPUT_CLASS} min-w-0 flex-1 sm:w-72`}
-            />
-            <Button onClick={() => setEditing(null)}>+ Tambah Staf</Button>
-          </div>
+              },
+            }}
+            actions={
+              <button type="button" onClick={() => setEditing(null)} className={TOOLBAR_ACTION_CLASS}>
+                <Image src="/icons/admin/plus.svg" alt="" width={14} height={14} />
+                Tambah Staf
+              </button>
+            }
+            filter={
+              <FilterPopoverButton
+                open={filterOpen}
+                onOpenChange={setFilterOpen}
+                label="Filter staf"
+                active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+              >
+                <ChoiceFilterForm
+                  name="staff-filter"
+                  groups={FILTER_GROUPS}
+                  value={filter}
+                  defaults={DEFAULT_FILTER}
+                  onApply={(next) => {
+                    setFilter(next);
+                    paging.setPage(1);
+                    setFilterOpen(false);
+                  }}
+                />
+              </FilterPopoverButton>
+            }
+          />
         </div>
 
         <p role="status" className={notice ? "text-sm text-success" : "sr-only"}>
@@ -99,7 +149,9 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
 
         {visible.length === 0 ? (
           <p className="py-12 text-center text-sm text-muted">
-            {staff.length === 0 ? "Belum ada sopir atau kenek." : `Tidak ada staf yang cocok dengan "${query.trim()}".`}
+            {staff.length === 0 ? "Belum ada sopir atau kenek." : query.trim()
+              ? `Tidak ada staf yang cocok dengan "${query.trim()}".`
+              : "Tidak ada staf yang cocok dengan filter."}
           </p>
         ) : (
           <>

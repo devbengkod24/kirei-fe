@@ -30,7 +30,7 @@ export interface NavGroup {
 
 export interface ShellProps {
   brand: React.ReactNode;
-  /** Each group is separated by a divider line and optional domain heading. */
+  /** Each group is set apart by spacing and an optional domain heading. */
   navGroups: NavGroup[];
   sidebarFooter?: React.ReactNode;
   headerEnd?: React.ReactNode;
@@ -87,7 +87,7 @@ function NavList({
         return (
           <div
             key={group.label ?? index}
-            className={index > 0 ? "mx-4 mt-3 border-t border-border pt-3" : "mx-4"}
+            className={index > 0 ? "mx-4 mt-6" : "mx-4"}
           >
             {group.label && (
               <p
