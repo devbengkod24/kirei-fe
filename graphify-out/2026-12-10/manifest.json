@@ -1716,9 +1716,9 @@
     "semantic_hash": ""
   },
   "src/shared/landing/LandingIcons.tsx": {
-    "mtime": 1794882514.0241475,
-    "seen": 1795143029.1846364,
-    "ast_hash": "ae1bd6268a1fe19a23bf1191821cb2a1",
+    "mtime": 1796878183.4744787,
+    "seen": 1796878247.683402,
+    "ast_hash": "fdc76273a41d5a7e04293e5438138650",
     "semantic_hash": ""
   },
   "src/shared/landing/LandingPage.test.tsx": {
@@ -2094,465 +2094,465 @@
     "semantic_hash": ""
   },
   "public/icons/admin/approve.svg": {
-    "mtime": 1793371148.1145859,
-    "seen": 1794818106.5108883,
-    "ast_hash": "29ad27c0bd9092d0661b3cfea1a3d358",
+    "mtime": 1796878142.6149857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "930bd8dc5c541a1246788feafdf8ea5f",
     "semantic_hash": ""
   },
   "public/icons/admin/avatar-edit.svg": {
-    "mtime": 1793371148.1145859,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1a82a4250b2b6100155f16dc54e84b5d",
+    "mtime": 1796878142.6149857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "4980ee677a1a23d96d665462bf720544",
     "semantic_hash": ""
   },
   "public/icons/admin/building-primary.svg": {
-    "mtime": 1793371148.1145859,
-    "seen": 1794818106.5108883,
-    "ast_hash": "74647b25fb007bc5ad391fa38a19ddca",
+    "mtime": 1796878142.6149857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "e083765fd59e6cf65f2dcbf17df7ffeb",
     "semantic_hash": ""
   },
   "public/icons/admin/calendar-input.svg": {
-    "mtime": 1793371148.1145859,
-    "seen": 1794818106.5108883,
-    "ast_hash": "921d64ba369bf497176ec701d83a1702",
+    "mtime": 1796878142.6149857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "e5d30bc6d0b55239bd86b873873d896e",
     "semantic_hash": ""
   },
   "public/icons/admin/caret-down.svg": {
-    "mtime": 1793371148.1145859,
-    "seen": 1794818106.5108883,
-    "ast_hash": "6b4fd6804a97d06e7909976a696d0862",
+    "mtime": 1796878142.615983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "d65a868f11fb302e11afb6d4de825963",
     "semantic_hash": ""
   },
   "public/icons/admin/date-primary.svg": {
-    "mtime": 1793371148.1265862,
-    "seen": 1794818106.5108883,
-    "ast_hash": "9e25765d8f624f99bb7ccfee94dde78c",
+    "mtime": 1796878142.615983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "86f8027d5d1dc121c3c3f1aec35e450a",
     "semantic_hash": ""
   },
   "public/icons/admin/detail-arrow.svg": {
-    "mtime": 1793371148.1265862,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1ec55e76a1312d777415c393f5efa469",
+    "mtime": 1796878142.615983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "262277ff0e4e3d34f6c30b4088f8788b",
     "semantic_hash": ""
   },
   "public/icons/admin/detail-building.svg": {
-    "mtime": 1793371148.1275868,
-    "seen": 1794818106.5108883,
-    "ast_hash": "e3ca8dc584a62ad94b2b4bee8b962536",
+    "mtime": 1796878142.615983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "8d3f2896c0642268cf02ed5d8af3f340",
     "semantic_hash": ""
   },
   "public/icons/admin/detail-date.svg": {
-    "mtime": 1793371148.1275868,
-    "seen": 1794818106.5108883,
-    "ast_hash": "128223f8dcb052a0b7c9d804806b9c37",
+    "mtime": 1796878142.615983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "0fd18c20904f10bd743d12080ed92f54",
     "semantic_hash": ""
   },
   "public/icons/admin/detail-room.svg": {
-    "mtime": 1793371148.1275868,
-    "seen": 1794818106.5108883,
-    "ast_hash": "5cc1f4aed712ef0aa5bcba28782f4f81",
+    "mtime": 1796878142.6169858,
+    "seen": 1796878248.0042531,
+    "ast_hash": "2cb6ad675cc603c553ad343959887fae",
     "semantic_hash": ""
   },
   "public/icons/admin/detail-time.svg": {
-    "mtime": 1793371148.1275868,
-    "seen": 1794818106.5108883,
-    "ast_hash": "a669055d936c6877bb032ca2d2e9a08d",
+    "mtime": 1796878142.6169858,
+    "seen": 1796878248.0042531,
+    "ast_hash": "10bdafdf1c42797e93bb7a4eb4788e6b",
     "semantic_hash": ""
   },
   "public/icons/admin/edit-room.svg": {
-    "mtime": 1793371148.1275868,
-    "seen": 1794818106.5108883,
-    "ast_hash": "73836990d6a38b258d625cd1f235d645",
+    "mtime": 1796878142.6169858,
+    "seen": 1796878248.0042531,
+    "ast_hash": "1e280eb5b5f2e3de2fe1107317885aa4",
     "semantic_hash": ""
   },
   "public/icons/admin/eye-off.svg": {
-    "mtime": 1793371148.1275868,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1e1f40d1ac2a4744802712c69b8febfb",
+    "mtime": 1796878142.6169858,
+    "seen": 1796878248.0042531,
+    "ast_hash": "308938915ebae8f79923b88d6d642df3",
     "semantic_hash": ""
   },
   "public/icons/admin/filter.svg": {
-    "mtime": 1793371148.1285887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "fcccdbfd017775a130f0df92dcf897ca",
+    "mtime": 1796878142.6179855,
+    "seen": 1796878248.0042531,
+    "ast_hash": "824b3b7fbbb10606e8dc4a83ef379851",
     "semantic_hash": ""
   },
   "public/icons/admin/page-next.svg": {
-    "mtime": 1793371148.1285887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "22d7ac1332516fcf1d1c2dfc0984ff7b",
+    "mtime": 1796878142.6179855,
+    "seen": 1796878248.0042531,
+    "ast_hash": "6fb0de1a4f2dd4af0a33a6fdcc3eba71",
     "semantic_hash": ""
   },
   "public/icons/admin/page-prev.svg": {
-    "mtime": 1793371148.1285887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "4aa0d43deabf2fed87ccdc8fdac46ee2",
+    "mtime": 1796878142.6179855,
+    "seen": 1796878248.0042531,
+    "ast_hash": "9d8d37d3f123e5f6dfb288bf34b5fec6",
     "semantic_hash": ""
   },
   "public/icons/admin/page-size-chevron.svg": {
-    "mtime": 1793371148.1285887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "5ac3ee805225c907b1e25620665e8fb5",
+    "mtime": 1796878142.6179855,
+    "seen": 1796878248.0042531,
+    "ast_hash": "04f2b98249f267c25474747ad1ecbd0c",
     "semantic_hash": ""
   },
   "public/icons/admin/plus.svg": {
-    "mtime": 1793371148.1285887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "dd512731a5bb942097a145fe84a09e91",
+    "mtime": 1796878142.6179855,
+    "seen": 1796878248.0042531,
+    "ast_hash": "b5146b08139e97cbae9ca296fa5191b5",
     "semantic_hash": ""
   },
   "public/icons/admin/reject.svg": {
-    "mtime": 1793371148.1285887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "f5222dfbd2f138c1e71ae04dee79bada",
+    "mtime": 1796878142.6189854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "b384c4f940092a0a59f28868013b6cc1",
     "semantic_hash": ""
   },
   "public/icons/admin/rules.svg": {
-    "mtime": 1793371148.1295857,
-    "seen": 1794818106.5108883,
-    "ast_hash": "ab7001b07718e7676811d8ddf572c605",
+    "mtime": 1796878142.6189854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "93b5ea6f48dfb0a5e7c7f9f827349c6b",
     "semantic_hash": ""
   },
   "public/icons/admin/stat-checkin.svg": {
-    "mtime": 1793371148.1295857,
-    "seen": 1794818106.5108883,
-    "ast_hash": "db262b5cab2c903c8ba28bdba044f832",
+    "mtime": 1796878142.6189854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "b1b729f33270092179038cd46de4e36f",
     "semantic_hash": ""
   },
   "public/icons/admin/stat-rooms.svg": {
-    "mtime": 1793371148.1295857,
-    "seen": 1794818106.5108883,
-    "ast_hash": "f95abfd3554ae6d00903b3779cbf79be",
+    "mtime": 1796878142.6189854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "a231839a207d4d96819abff57ae5440b",
     "semantic_hash": ""
   },
   "public/icons/admin/stat-today.svg": {
-    "mtime": 1793371148.1295857,
-    "seen": 1794818106.5108883,
-    "ast_hash": "13a56fbd08dfc2aac0f454e7521dcb07",
+    "mtime": 1796878142.6189854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "3fe8fa87abd86a6a8914bfe5ccf19a24",
     "semantic_hash": ""
   },
   "public/icons/admin/step-arrow.svg": {
-    "mtime": 1793371148.1295857,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1ec55e76a1312d777415c393f5efa469",
+    "mtime": 1796878142.6199832,
+    "seen": 1796878248.0042531,
+    "ast_hash": "262277ff0e4e3d34f6c30b4088f8788b",
     "semantic_hash": ""
   },
   "public/icons/admin/step-date.svg": {
-    "mtime": 1793371148.1295857,
-    "seen": 1794818106.5108883,
-    "ast_hash": "9e25765d8f624f99bb7ccfee94dde78c",
+    "mtime": 1796878142.6199832,
+    "seen": 1796878248.0042531,
+    "ast_hash": "86f8027d5d1dc121c3c3f1aec35e450a",
     "semantic_hash": ""
   },
   "public/icons/admin/step-file.svg": {
-    "mtime": 1793371148.1305885,
-    "seen": 1794818106.5108883,
-    "ast_hash": "a4bf989405cbe2a21f5cf2b908c68fca",
+    "mtime": 1796878142.6199832,
+    "seen": 1796878248.0042531,
+    "ast_hash": "3869e6abbc8f3d8dfb3b00c144dc12ef",
     "semantic_hash": ""
   },
   "public/icons/admin/step-room.svg": {
-    "mtime": 1793371148.1305885,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1d982bb1e1723400f571a5f31df9caa9",
+    "mtime": 1796878142.6199832,
+    "seen": 1796878248.0042531,
+    "ast_hash": "3f84a9db36954de649f7694218073293",
     "semantic_hash": ""
   },
   "public/icons/admin/step-time.svg": {
-    "mtime": 1793371148.1315887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "7dd7546559efede1abafeb2ce90702c8",
+    "mtime": 1796878142.6199832,
+    "seen": 1796878248.0042531,
+    "ast_hash": "58dac0a4c6493c9d1010eed1efd5ac14",
     "semantic_hash": ""
   },
   "public/icons/admin/steps.svg": {
-    "mtime": 1793371148.1315887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "369ff6f04a97265633381634ace6bb2f",
+    "mtime": 1796878142.6209857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "b98cc9da68fc904e2d51375acdaa629f",
     "semantic_hash": ""
   },
   "public/icons/admin/time-primary.svg": {
-    "mtime": 1793371148.1315887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "0504be10477972f5b933d8e1b6b71715",
+    "mtime": 1796878142.6209857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "58dac0a4c6493c9d1010eed1efd5ac14",
     "semantic_hash": ""
   },
   "public/icons/admin/users-active.svg": {
-    "mtime": 1793371148.1315887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "bff1c48879fa50f815355883c18ed258",
+    "mtime": 1796878142.6209857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "f135c76cd07c13802c2413bdb8ebeb4f",
     "semantic_hash": ""
   },
   "public/icons/admin/view.svg": {
-    "mtime": 1793371148.1315887,
-    "seen": 1794818106.5108883,
-    "ast_hash": "031b758f7028bc714bb68ebcfd5c1f05",
+    "mtime": 1796878142.6209857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "f34f314863a154e6f651de9fae3252d8",
     "semantic_hash": ""
   },
   "public/icons/announcement.svg": {
-    "mtime": 1793371148.1325881,
-    "seen": 1794818106.5108883,
-    "ast_hash": "3f2cc52408f3e03cb35613aa85056fb8",
+    "mtime": 1796878142.6209857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "d5631577a25e959f4951b8ddd62ad709",
     "semantic_hash": ""
   },
   "public/icons/building-solid.svg": {
-    "mtime": 1793371148.1325881,
-    "seen": 1794818106.5108883,
-    "ast_hash": "bf6a3e8096e5f6a6a74e53ff1f34b7c9",
+    "mtime": 1796878142.6219857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "e083765fd59e6cf65f2dcbf17df7ffeb",
     "semantic_hash": ""
   },
   "public/icons/building.svg": {
-    "mtime": 1793371148.1325881,
-    "seen": 1794818106.5108883,
-    "ast_hash": "d65cb5c4950eb40171bc59ec31d1ad6f",
+    "mtime": 1796878142.6219857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "d23188d1e942a3ef1ddfc7418f69cda6",
     "semantic_hash": ""
   },
   "public/icons/calendar-clock.svg": {
-    "mtime": 1793371148.1335883,
-    "seen": 1794818106.5108883,
-    "ast_hash": "5d000e29b05405cbd4c240bcd0084d51",
+    "mtime": 1796878142.6219857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "1dea62d10e782882d2c3d0ce7ea61603",
     "semantic_hash": ""
   },
   "public/icons/calendar-log.svg": {
-    "mtime": 1793371148.1335883,
-    "seen": 1794818106.5108883,
-    "ast_hash": "6886a8d340ae9c9f215130535f7455e0",
+    "mtime": 1796878142.6219857,
+    "seen": 1796878248.0042531,
+    "ast_hash": "54420f80b07d07b3b25b54914bac183d",
     "semantic_hash": ""
   },
   "public/icons/calendar-outline.svg": {
-    "mtime": 1793371148.1335883,
-    "seen": 1794818106.5108883,
-    "ast_hash": "9e25765d8f624f99bb7ccfee94dde78c",
+    "mtime": 1796878142.6229854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "86f8027d5d1dc121c3c3f1aec35e450a",
     "semantic_hash": ""
   },
   "public/icons/caret-down.svg": {
-    "mtime": 1793371148.1335883,
-    "seen": 1794818106.5108883,
-    "ast_hash": "6b4fd6804a97d06e7909976a696d0862",
+    "mtime": 1796878142.6229854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "d65a868f11fb302e11afb6d4de825963",
     "semantic_hash": ""
   },
   "public/icons/chevron-down-small.svg": {
-    "mtime": 1793371148.1335883,
-    "seen": 1794818106.5108883,
-    "ast_hash": "5ac3ee805225c907b1e25620665e8fb5",
+    "mtime": 1796878142.6229854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "04f2b98249f267c25474747ad1ecbd0c",
     "semantic_hash": ""
   },
   "public/icons/chevron-down.svg": {
-    "mtime": 1793371148.1335883,
-    "seen": 1794818106.5108883,
-    "ast_hash": "19867c9b9612e349f1051f1bde083af5",
+    "mtime": 1796878142.6229854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "d65a868f11fb302e11afb6d4de825963",
     "semantic_hash": ""
   },
   "public/icons/chevron-right-all.svg": {
-    "mtime": 1793371148.1345878,
-    "seen": 1794818106.5108883,
-    "ast_hash": "d248238708b1693b72226eff6467006f",
+    "mtime": 1796878142.6229854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "c3551c9e4d7eb91950d4905010fdeedc",
     "semantic_hash": ""
   },
   "public/icons/chevron-right-detail.svg": {
-    "mtime": 1793371148.1345878,
-    "seen": 1794818106.5108883,
-    "ast_hash": "02d0d1d78675e8dd64a0b4aecb8cdc50",
+    "mtime": 1796878142.6239853,
+    "seen": 1796878248.0042531,
+    "ast_hash": "2235b451bacf38a990fe2413ff7704b7",
     "semantic_hash": ""
   },
   "public/icons/classroom.svg": {
-    "mtime": 1793371148.1345878,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1d982bb1e1723400f571a5f31df9caa9",
+    "mtime": 1796878142.6239853,
+    "seen": 1796878248.0042531,
+    "ast_hash": "1ebee98a843bf90d629e8dcadd589fc2",
     "semantic_hash": ""
   },
   "public/icons/clock-outline.svg": {
-    "mtime": 1793371148.1345878,
-    "seen": 1794818106.5108883,
-    "ast_hash": "bd344f2ca5121e4c7f03606d2a3c68c0",
+    "mtime": 1796878142.6239853,
+    "seen": 1796878248.0042531,
+    "ast_hash": "58dac0a4c6493c9d1010eed1efd5ac14",
     "semantic_hash": ""
   },
   "public/icons/clock.svg": {
-    "mtime": 1793371148.135589,
-    "seen": 1794818106.5108883,
-    "ast_hash": "7ddc23ef2994cd8cfa20a2c7b5061fb8",
+    "mtime": 1796878142.6239853,
+    "seen": 1796878248.0042531,
+    "ast_hash": "10bdafdf1c42797e93bb7a4eb4788e6b",
     "semantic_hash": ""
   },
   "public/icons/contact-chat.svg": {
-    "mtime": 1793377452.8045683,
-    "seen": 1794818106.5108883,
-    "ast_hash": "326c399735e3303fafac31866529a4cf",
+    "mtime": 1796878142.6239853,
+    "seen": 1796878248.0042531,
+    "ast_hash": "88b397aef5fdbc9e3d6c5a733e4e6176",
     "semantic_hash": ""
   },
   "public/icons/contact-location.svg": {
-    "mtime": 1793377452.8045683,
-    "seen": 1794818106.5108883,
-    "ast_hash": "213466b000d88b1c357c18037c99d74a",
+    "mtime": 1796878142.6249852,
+    "seen": 1796878248.0042531,
+    "ast_hash": "62e39bd5a16ac75963b172c89810d648",
     "semantic_hash": ""
   },
   "public/icons/contact-mail.svg": {
-    "mtime": 1793377452.8055673,
-    "seen": 1794818106.5108883,
-    "ast_hash": "7866a1041b1e755cd993269a8ddfd5a9",
+    "mtime": 1796878142.6249852,
+    "seen": 1796878248.0042531,
+    "ast_hash": "d7019125f5181f763dfefda9808cf3bb",
     "semantic_hash": ""
   },
   "public/icons/nav/announcements.svg": {
-    "mtime": 1793371148.135589,
-    "seen": 1794818106.5108883,
-    "ast_hash": "22ed113c3cf976195c588d28811286ee",
+    "mtime": 1796878142.6249852,
+    "seen": 1796878248.0042531,
+    "ast_hash": "d5631577a25e959f4951b8ddd62ad709",
     "semantic_hash": ""
   },
   "public/icons/nav/contact.svg": {
-    "mtime": 1793371148.135589,
-    "seen": 1794818106.5108883,
-    "ast_hash": "11ca64f1b16ff21d853154654a35d85b",
+    "mtime": 1796878142.6249852,
+    "seen": 1796878248.0042531,
+    "ast_hash": "3a14187745275c2c12121b8ec391533d",
     "semantic_hash": ""
   },
   "public/icons/nav/create-reservation.svg": {
-    "mtime": 1793371148.1365902,
-    "seen": 1794818106.5108883,
-    "ast_hash": "bd037942c98e58a9bca6023f5e8b3d99",
+    "mtime": 1796878142.625983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "f6d38d7d9bb3ea8d886f3054945d3a7b",
     "semantic_hash": ""
   },
   "public/icons/nav/dashboard.svg": {
-    "mtime": 1793371148.1365902,
-    "seen": 1794818106.5108883,
-    "ast_hash": "6ad0e2b57d125964acab242b12ec70c8",
+    "mtime": 1796878142.625983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "1c4048e80a0b34caccd6897d51002056",
     "semantic_hash": ""
   },
   "public/icons/nav/draft-reservation.svg": {
-    "mtime": 1793371148.1365902,
-    "seen": 1794818106.5108883,
-    "ast_hash": "9b3faaed53d78045b96b387d94520311",
+    "mtime": 1796878142.625983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "fec2835280415bb4d1ce2e88b2a5e215",
     "semantic_hash": ""
   },
   "public/icons/nav/faq.svg": {
-    "mtime": 1793371148.1365902,
-    "seen": 1794818106.5108883,
-    "ast_hash": "6c65a60e1521e80c856cdece8ec71343",
+    "mtime": 1796878142.625983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "3075ebee2428a55b34f80957d31f6459",
     "semantic_hash": ""
   },
   "public/icons/nav/floor-plan.svg": {
-    "mtime": 1793449834.8512125,
-    "seen": 1794818106.5108883,
-    "ast_hash": "455329e1a08b9f02a50e7accfa023b42",
+    "mtime": 1796878142.625983,
+    "seen": 1796878248.0042531,
+    "ast_hash": "9521cc3b4fb45dd1a10aad0ade4a7697",
     "semantic_hash": ""
   },
   "public/icons/nav/internal-reservation.svg": {
-    "mtime": 1793371148.1375878,
-    "seen": 1794818106.5108883,
-    "ast_hash": "bd037942c98e58a9bca6023f5e8b3d99",
+    "mtime": 1796878142.6269822,
+    "seen": 1796878248.0042531,
+    "ast_hash": "7c53012e96087424c57fef4d14451218",
     "semantic_hash": ""
   },
   "public/icons/nav/manage-reservations.svg": {
-    "mtime": 1793371148.1375878,
-    "seen": 1794818106.5108883,
-    "ast_hash": "d0702427d84087591768217262c38774",
+    "mtime": 1796878142.6269822,
+    "seen": 1796878248.0042531,
+    "ast_hash": "673aea9904fdd1d283acba2d3682f513",
     "semantic_hash": ""
   },
   "public/icons/nav/manage-rooms.svg": {
-    "mtime": 1793371148.1375878,
-    "seen": 1794818106.5108883,
-    "ast_hash": "6366e72fc23ad5851398d26686f19345",
+    "mtime": 1796878142.6269822,
+    "seen": 1796878248.0042531,
+    "ast_hash": "e847917a7c3f1dc42ceb2a982bbdef08",
     "semantic_hash": ""
   },
   "public/icons/nav/manage-users.svg": {
-    "mtime": 1793449834.8512125,
-    "seen": 1794818106.5108883,
-    "ast_hash": "419b03ef079274cf53732be9807933c9",
+    "mtime": 1796878142.6269822,
+    "seen": 1796878248.0042531,
+    "ast_hash": "e7cd79074b9f6c8e38312d83be95b320",
     "semantic_hash": ""
   },
   "public/icons/nav/profile.svg": {
-    "mtime": 1793371148.1385877,
-    "seen": 1794818106.5108883,
-    "ast_hash": "643aa4b8f8f6faad4f1c62d0c273ecf1",
+    "mtime": 1796878142.6279824,
+    "seen": 1796878248.0042531,
+    "ast_hash": "8e5ef79d4209be35454316d6bf8e4606",
     "semantic_hash": ""
   },
   "public/icons/nav/reservation-history.svg": {
-    "mtime": 1793371148.1385877,
-    "seen": 1794818106.5108883,
-    "ast_hash": "43a3081ba28f2a37ca3a6c65a3ad5a01",
+    "mtime": 1796878142.6279824,
+    "seen": 1796878248.0042531,
+    "ast_hash": "c7de53d2270dafb5ce7ccc88cd13e9e3",
     "semantic_hash": ""
   },
   "public/icons/nav/user-reports.svg": {
-    "mtime": 1793371148.1385877,
-    "seen": 1794818106.5108883,
-    "ast_hash": "86e7eef8ca0b7160ce4b80afe9b35469",
+    "mtime": 1796878142.6279824,
+    "seen": 1796878248.0042531,
+    "ast_hash": "54135c6576c7652748ca25a672bb6719",
     "semantic_hash": ""
   },
   "public/icons/notes.svg": {
-    "mtime": 1793371148.1385877,
-    "seen": 1794818106.5108883,
-    "ast_hash": "b88a58ebb66bc054fee0639b4fd6f6ca",
+    "mtime": 1796878142.6279824,
+    "seen": 1796878248.0042531,
+    "ast_hash": "6b8393642bb73d7dc6f47984d353353f",
     "semantic_hash": ""
   },
   "public/icons/page-next.svg": {
-    "mtime": 1793371148.1395862,
-    "seen": 1794818106.5108883,
-    "ast_hash": "22d7ac1332516fcf1d1c2dfc0984ff7b",
+    "mtime": 1796878142.6289825,
+    "seen": 1796878248.0042531,
+    "ast_hash": "6fb0de1a4f2dd4af0a33a6fdcc3eba71",
     "semantic_hash": ""
   },
   "public/icons/page-prev.svg": {
-    "mtime": 1793371148.1395862,
-    "seen": 1794818106.5108883,
-    "ast_hash": "4aa0d43deabf2fed87ccdc8fdac46ee2",
+    "mtime": 1796878142.6289825,
+    "seen": 1796878248.0042531,
+    "ast_hash": "9d8d37d3f123e5f6dfb288bf34b5fec6",
     "semantic_hash": ""
   },
   "public/icons/person-circle.svg": {
-    "mtime": 1793371148.1395862,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1b5b998288dd847f0a7029b48bcd29dc",
+    "mtime": 1796878142.6289825,
+    "seen": 1796878248.0042531,
+    "ast_hash": "0a403010e0cbd73904366fc74a888988",
     "semantic_hash": ""
   },
   "public/icons/reservation-steps.svg": {
-    "mtime": 1793371148.1395862,
-    "seen": 1794818106.5108883,
-    "ast_hash": "369ff6f04a97265633381634ace6bb2f",
+    "mtime": 1796878142.6289825,
+    "seen": 1796878248.0042531,
+    "ast_hash": "eedeae3cbfa9a733e520661c50214c22",
     "semantic_hash": ""
   },
   "public/icons/reservation.svg": {
-    "mtime": 1793371148.1395862,
-    "seen": 1794818106.5108883,
-    "ast_hash": "2e1d2f297363344c6eabf3e0d0fecb3d",
+    "mtime": 1796878142.6289825,
+    "seen": 1796878248.0042531,
+    "ast_hash": "673aea9904fdd1d283acba2d3682f513",
     "semantic_hash": ""
   },
   "public/icons/result-failure.svg": {
-    "mtime": 1793371148.1405876,
-    "seen": 1794818106.5108883,
-    "ast_hash": "ac1a135f0390856c4e2f0a0d1f0db65d",
+    "mtime": 1796878142.6289825,
+    "seen": 1796878248.0042531,
+    "ast_hash": "9c6afbda2127882a6d05e0c5a4365972",
     "semantic_hash": ""
   },
   "public/icons/result-success.svg": {
-    "mtime": 1793371148.1405876,
-    "seen": 1794818106.5108883,
-    "ast_hash": "82a376b7ff2d3c96d8f61c0a73a8ad4b",
+    "mtime": 1796878142.629982,
+    "seen": 1796878248.0042531,
+    "ast_hash": "1d4e2e5439cf3ba06b63d231811df240",
     "semantic_hash": ""
   },
   "public/icons/room.svg": {
-    "mtime": 1793371148.1405876,
-    "seen": 1794818106.5108883,
-    "ast_hash": "5cc1f4aed712ef0aa5bcba28782f4f81",
+    "mtime": 1796878142.629982,
+    "seen": 1796878248.0042531,
+    "ast_hash": "2cb6ad675cc603c553ad343959887fae",
     "semantic_hash": ""
   },
   "public/icons/running.svg": {
-    "mtime": 1793371148.1405876,
-    "seen": 1794818106.5108883,
-    "ast_hash": "ecccd7de499ac937a961468578c1598c",
+    "mtime": 1796878142.629982,
+    "seen": 1796878248.0042531,
+    "ast_hash": "94307239eccedc7f6fbde495dc80309d",
     "semantic_hash": ""
   },
   "public/icons/slot-check.svg": {
-    "mtime": 1793371148.1416357,
-    "seen": 1794818106.5108883,
-    "ast_hash": "d16fe7f9db2c971beee28a1b6856172c",
+    "mtime": 1796878142.629982,
+    "seen": 1796878248.0042531,
+    "ast_hash": "7787a5be436ad519a7152fdf7ef36c77",
     "semantic_hash": ""
   },
   "public/icons/stat-reservation.svg": {
-    "mtime": 1793371148.1416357,
-    "seen": 1794818106.5108883,
-    "ast_hash": "7a72e2721cb74254be78ce0ac517f369",
+    "mtime": 1796878142.6309829,
+    "seen": 1796878248.0042531,
+    "ast_hash": "3278935d09f8861fcb2d44d57baf3ffb",
     "semantic_hash": ""
   },
   "public/icons/step-arrow.svg": {
-    "mtime": 1793371148.1416357,
-    "seen": 1794818106.5108883,
-    "ast_hash": "1ec55e76a1312d777415c393f5efa469",
+    "mtime": 1796878142.6309829,
+    "seen": 1796878248.0042531,
+    "ast_hash": "262277ff0e4e3d34f6c30b4088f8788b",
     "semantic_hash": ""
   },
   "public/icons/sticky-note.svg": {
-    "mtime": 1793371148.1416357,
-    "seen": 1794818106.5108883,
-    "ast_hash": "a4bf989405cbe2a21f5cf2b908c68fca",
+    "mtime": 1796878142.6309829,
+    "seen": 1796878248.0042531,
+    "ast_hash": "09a1e2510b17c53590999d635fbd76c1",
     "semantic_hash": ""
   },
   "public/icons/today-dot.svg": {
@@ -2562,9 +2562,9 @@
     "semantic_hash": ""
   },
   "public/icons/upload.svg": {
-    "mtime": 1793371148.1425893,
-    "seen": 1794818106.5108883,
-    "ast_hash": "5bc2279a9aac9634fea151f7e6dba23f",
+    "mtime": 1796878142.6309829,
+    "seen": 1796878248.0042531,
+    "ast_hash": "6da29e47c2638fd34f7bd473b4ed519e",
     "semantic_hash": ""
   },
   "public/images/dashboard-hero.png": {
@@ -3288,9 +3288,9 @@
     "semantic_hash": ""
   },
   "src/shared/reservation-form/VehicleIcon.tsx": {
-    "mtime": 1795594953.465179,
-    "seen": 1795748299.3712664,
-    "ast_hash": "b1ce59bd3461791cafb94666e32eaa56",
+    "mtime": 1796878183.4744787,
+    "seen": 1796878247.695407,
+    "ast_hash": "bdd6ca51be9894de2af30c21da5c6c52",
     "semantic_hash": ""
   },
   "src/shared/reservation-form/roomCalendarSegments.test.ts": {
@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "public/icons/nav/manage-vehicles.svg": {
-    "mtime": 1795594953.445172,
-    "seen": 1795748299.3712664,
-    "ast_hash": "4dca2e4c4a8a9ee40fde3644c79c5fb9",
+    "mtime": 1796878142.6279824,
+    "seen": 1796878248.0042531,
+    "ast_hash": "9f5510d86907a33775867a7e6339339d",
     "semantic_hash": ""
   },
   "public/landing/facility-auditorium.svg": {
@@ -5424,9 +5424,9 @@
     "semantic_hash": ""
   },
   "src/shared/reservation-form/RoomCheckoutBar.tsx": {
-    "mtime": 1796876238.927226,
-    "seen": 1796876295.6728761,
-    "ast_hash": "bd5d49c3af28c626eb39603f138cda6d",
+    "mtime": 1796878183.475471,
+    "seen": 1796878247.6943998,
+    "ast_hash": "bed2571c67518b6be91c93be9adfaf9a",
     "semantic_hash": ""
   },
   "src/shared/reservation-form/RoomReservationForm.test.tsx": {
@@ -7260,9 +7260,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796877242.6674547,
-    "seen": 1796877271.8630176,
-    "ast_hash": "8542de8da0c7c290e2b00d72f90ba79b",
+    "mtime": 1796878225.8321078,
+    "seen": 1796878247.7804067,
+    "ast_hash": "ed2b438282634933a571d5acc981987e",
     "semantic_hash": ""
   },
   ".agents/skills/design-taste-frontend/assets/components/fx-photo/meeting-room.jpg": {
@@ -13920,9 +13920,9 @@
     "semantic_hash": ""
   },
   "public/icons/nav/manage-buildings.svg": {
-    "mtime": 1796355918.0272772,
-    "seen": 1796697214.800573,
-    "ast_hash": "c12c4a143b43a072925e7f6f9aa3aa0a",
+    "mtime": 1796878142.6269822,
+    "seen": 1796878248.0042531,
+    "ast_hash": "efc69efc9c96194e2c3c84479eeedd96",
     "semantic_hash": ""
   },
   "src/shared/rooms/roomFilters.test.ts": {
@@ -13992,15 +13992,15 @@
     "semantic_hash": ""
   },
   "public/icons/map-pin.svg": {
-    "mtime": 1796801664.3543804,
-    "seen": 1796801727.9736989,
-    "ast_hash": "a9f9414a2202d9899955db08813e356b",
+    "mtime": 1796878142.6249852,
+    "seen": 1796878248.0042531,
+    "ast_hash": "e1da741de5bc0cedeb48f539a0f1ee0c",
     "semantic_hash": ""
   },
   "public/icons/stairs.svg": {
-    "mtime": 1796801664.3928876,
-    "seen": 1796801727.9776964,
-    "ast_hash": "2518fb0211e8ea41e26e676efb421cca",
+    "mtime": 1796878142.629982,
+    "seen": 1796878248.0042531,
+    "ast_hash": "2e5a7adc66352167ba4fdebf79caba7d",
     "semantic_hash": ""
   },
   "src/components/form/FilterSelect.test.tsx": {
@@ -14016,9 +14016,9 @@
     "semantic_hash": ""
   },
   "public/icons/check.svg": {
-    "mtime": 1796802180.0535216,
-    "seen": 1796802339.2006834,
-    "ast_hash": "595e55b8313e4804552ce66b55d3cefb",
+    "mtime": 1796878142.6229854,
+    "seen": 1796878248.0042531,
+    "ast_hash": "32d50d2b6f5da663d7d1be346f852c38",
     "semantic_hash": ""
   },
   "src/components/form/FilterDatePicker.tsx": {
