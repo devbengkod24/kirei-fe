@@ -38,7 +38,7 @@ export function ReservationSteps({ steps, className = "" }: { steps: Reservation
   return (
     <section aria-labelledby="reservation-steps-title" className={`flex flex-col gap-2 ${className}`}>
       <div className="flex items-center gap-2">
-        <MaskIcon src="/icons/reservation-steps.svg" size={20} className="text-secondary" />
+        <MaskIcon src="/icons/reservation-steps.svg" size={20} className="text-secondary-ink" />
         <h2 id="reservation-steps-title" className="text-base font-semibold">
           Tahapan Reservasi
         </h2>
@@ -47,12 +47,12 @@ export function ReservationSteps({ steps, className = "" }: { steps: Reservation
         {steps.map((step, index) => (
           <li key={step.label} className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-3">
             {index > 0 && (
-              <MaskIcon src="/icons/step-arrow.svg" size={18} className="ml-0.5 rotate-90 text-secondary sm:ml-0 sm:rotate-0" />
+              <MaskIcon src="/icons/step-arrow.svg" size={18} className="ml-0.5 rotate-90 text-secondary-ink sm:ml-0 sm:rotate-0" />
             )}
             <span className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary-strong text-xs font-semibold text-on-primary"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary-strong text-xs font-semibold text-ink"
               >
                 {index + 1}
               </span>

@@ -225,7 +225,7 @@ export function DatePicker({ id, value, onChange, min, invalid = false, describe
                           onClick={() => pick(dateKey)}
                           className={`relative mx-auto flex size-10 items-center justify-center rounded-xl text-sm tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-border-focus ${
                             selected
-                              ? "bg-secondary-strong font-semibold text-on-primary"
+                              ? "bg-secondary-strong font-semibold text-ink"
                               : disabled
                                 ? "cursor-not-allowed text-muted/50"
                                 : "cursor-pointer text-ink hover:bg-secondary-soft hover:text-secondary-ink"
@@ -235,7 +235,7 @@ export function DatePicker({ id, value, onChange, min, invalid = false, describe
                           {dateKey === today && (
                             <span
                               aria-hidden="true"
-                              className={`absolute bottom-1 size-1 rounded-full ${selected ? "bg-on-primary" : "bg-secondary-strong"}`}
+                              className={`absolute bottom-1 size-1 rounded-full ${selected ? "bg-ink" : "bg-secondary-ink"}`}
                             />
                           )}
                         </button>

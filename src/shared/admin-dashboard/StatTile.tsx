@@ -8,7 +8,7 @@ export const STAT_TONES = {
   accent: "text-primary",
   teal: "text-stat-teal",
   orange: "text-warning",
-  violet: "text-secondary",
+  violet: "text-stat-violet",
   yellow: "text-stat-yellow",
 } as const;
 

@@ -43,7 +43,7 @@ export function TypeViewSwitch({ name, label, types, value, onChange }: TypeView
           <label
             key={option}
             className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-lg px-2 text-xs transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus sm:flex-none sm:px-4 ${
-              value === option ? "bg-secondary-strong font-medium text-on-primary shadow-segment" : "font-medium text-muted hover:bg-page hover:text-ink"
+              value === option ? "bg-secondary-strong font-medium text-ink shadow-segment" : "font-medium text-muted hover:bg-page hover:text-ink"
             }`}
           >
             <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} className="sr-only" />

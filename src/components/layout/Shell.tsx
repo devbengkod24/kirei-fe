@@ -106,10 +106,10 @@ function NavList({
                 const isOpen = hasChildren ? (openOverrides[item.href] ?? isRouteInside) : false;
                 const subMenuId = `${headingIdPrefix}-submenu-${index}-${itemIndex}`;
                 const parentClass = parentActive
-                  ? "bg-primary text-on-primary"
+                  ? "bg-secondary-strong font-semibold text-ink shadow-segment"
                   : childActive
-                    ? "bg-primary-soft text-primary font-medium"
-                    : "text-muted hover:bg-page hover:text-ink";
+                    ? "font-semibold text-secondary-ink hover:bg-secondary-soft"
+                    : "text-muted hover:bg-secondary-soft hover:text-secondary-ink";
 
                 return (
                   <li key={item.href} className="py-0.5">
@@ -154,8 +154,8 @@ function NavList({
                                 aria-current={subActive ? "page" : undefined}
                                 className={`flex min-h-11 items-center rounded-xl px-3 text-sm font-medium transition-colors ${
                                   subActive
-                                    ? "bg-primary text-on-primary"
-                                    : "text-muted hover:bg-page hover:text-ink"
+                                    ? "bg-secondary-strong font-semibold text-ink shadow-segment"
+                                    : "text-muted hover:bg-secondary-soft hover:text-secondary-ink"
                                 }`}
                               >
                                 <span>{child.label}</span>

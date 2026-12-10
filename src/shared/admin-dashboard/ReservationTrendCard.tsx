@@ -75,7 +75,7 @@ export function ReservationTrendCard({
         labels={labels}
         series={[
           { name: "Reservasi Berhasil", color: "var(--color-primary)", values: counts.succeeded },
-          { name: "Reservasi Dibatalkan", color: "var(--color-secondary)", values: counts.cancelled },
+          { name: "Reservasi Dibatalkan", color: "var(--color-secondary-ink)", values: counts.cancelled },
         ]}
       />
     </Card>

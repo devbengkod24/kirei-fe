@@ -69,11 +69,11 @@ describe("Shell", () => {
 
     const parentButton = within(aside).getByRole("button", { name: "Menu Induk" });
     expect(parentButton.getAttribute("aria-expanded")).toBe("true");
-    expect(parentButton.className).toContain("bg-primary-soft");
+    expect(parentButton.className).toContain("text-secondary-ink");
 
     const childLink = within(aside).getByRole("link", { name: "Anak B" });
     expect(childLink.getAttribute("aria-current")).toBe("page");
-    expect(childLink.className).toContain("bg-primary");
+    expect(childLink.className).toContain("bg-secondary-strong");
 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Anak B");
   });

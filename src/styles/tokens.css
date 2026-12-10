@@ -13,7 +13,7 @@
  * - selected room on the floor plan #3c82f6 -> #2563eb, so its white label reaches 4.5:1
  */
 @theme {
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-brand: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --color-primary: #1e3a8a;
@@ -24,13 +24,14 @@
   --color-primary-tint: #e2ecff;
   --color-primary-tint-border: #b7cfff;
 
-  /* Lavender secondary, paired with primary navy. Fill for charts, icons, and accents;
-     white text on #7c6cf0 is only ~4.0:1, so anything carrying white text uses secondary-strong (~5.4:1).
-     secondary-ink is text on secondary-soft. Never a status color. */
-  --color-secondary: #7c6cf0;
-  --color-secondary-strong: #6553e0;
-  --color-secondary-soft: #f1efff;
-  --color-secondary-ink: #4c3bb8;
+  /* Bright yellow secondary, paired with primary navy. A fill only: selected chips, segments, days, pages,
+     slots and the active sidebar item, always with ink text (~13:1); white text on it is ~1.4:1, never.
+     Yellow on white is too faint for icons, lines and text, so those use secondary-ink (~5.6:1 on white).
+     secondary-soft is the hover/tint. Never a status color. */
+  --color-secondary: #ffd23f;
+  --color-secondary-strong: #ffd23f;
+  --color-secondary-soft: #fff9e0;
+  --color-secondary-ink: #8a6400;
 
   --color-page: #f4f6fb;
   --color-surface: #ffffff;
@@ -62,6 +63,7 @@
   --color-stat-teal-soft: rgb(27 167 148 / 0.15);
   /* GOR icon on white: deep yellow, since a bright yellow icon disappears on white (~3.1:1) */
   --color-stat-yellow: #b88a00;
+  --color-stat-violet: #7c6cf0;
 
   /* room booking calendar cards: Electric Azure for class schedules, Sunset Orange for bookings.
      Cards use the soft fill (each color at 15% on white) with a border in the full color; black text 18:1. */
@@ -95,5 +97,5 @@
   /* soft card shadow, tinted with primary so it reads on the page color */
   --shadow-card: 0 6px 24px rgb(30 58 138 / 0.06);
   /* active segment in a segmented picker, tinted with secondary */
-  --shadow-segment: 0 2px 8px rgb(124 108 240 / 0.35);
+  --shadow-segment: 0 2px 8px rgb(255 210 63 / 0.5);
 }

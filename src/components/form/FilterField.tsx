@@ -36,7 +36,7 @@ export function FilterField({ label, htmlFor, icon, variant = "inset", className
     <div
       className={`relative flex min-h-12 min-w-0 items-center gap-2.5 py-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-border-focus ${VARIANT[variant]} ${className}`}
     >
-      {icon && <MaskIcon src={icon} size={18} className="shrink-0 text-secondary" />}
+      {icon && <MaskIcon src={icon} size={18} className="shrink-0 text-secondary-ink" />}
       <label htmlFor={htmlFor} className="shrink-0 text-xs whitespace-nowrap text-muted">
         {label}
       </label>

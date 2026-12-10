@@ -58632,6 +58632,17 @@
       "source_location": "L1"
     },
     {
+      "id": "src_app_layout_dmsans",
+      "label": "dmSans",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "LoginPage.tsx",
+      "file_type": "code",
+      "norm_label": "dmsans",
+      "source_file": "src/app/layout.tsx",
+      "source_location": "L6"
+    },
+    {
       "id": "src_app_layout_inter",
       "label": "inter",
       "_origin": "ast",
@@ -58652,17 +58663,6 @@
       "norm_label": "metadata",
       "source_file": "src/app/layout.tsx",
       "source_location": "L20"
-    },
-    {
-      "id": "src_app_layout_poppins",
-      "label": "poppins",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "LoginPage.tsx",
-      "file_type": "code",
-      "norm_label": "poppins",
-      "source_file": "src/app/layout.tsx",
-      "source_location": "L6"
     },
     {
       "id": "src_app_login_page",
@@ -271557,7 +271557,7 @@
     },
     {
       "source": "src_app_layout",
-      "target": "src_app_layout_poppins",
+      "target": "src_app_layout_dmsans",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -299074,5 +299074,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "6ec3ab14a6235ee2e8477f88c7d7a856652ae9dc"
+  "built_at_commit": "3b0f6f3c0a9fbb2bef4470331dac5594b8ea1254"
 }

@@ -48,7 +48,7 @@ export function Pagination({ page, pageCount, pageSize, onPageChange, onPageSize
       </div>
 
       <nav aria-label="Halaman" className="flex items-center gap-1">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-secondary-strong font-semibold text-on-primary" aria-current="page">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-secondary-strong font-semibold text-ink" aria-current="page">
           {page}
         </span>
         <span>dari {pageCount} halaman</span>

@@ -28,7 +28,7 @@ export function RadioRow<T extends string>({ legend, name, options, value, onCha
               name={name}
               checked={value === option.value}
               onChange={() => onChange(option.value)}
-              className="size-4 accent-secondary-strong"
+              className="size-4 accent-secondary-ink"
             />
             {option.label}
           </label>
@@ -51,7 +51,7 @@ export function ChipRadios<T extends string>({ legend, name, options, value, onC
               key={option.value}
               className={`flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-center text-[13px] leading-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-border-focus ${
                 checked
-                  ? "border-transparent bg-secondary-strong font-medium text-on-primary shadow-segment"
+                  ? "border-transparent bg-secondary-strong font-medium text-ink shadow-segment"
                   : "border-border bg-surface text-ink hover:border-transparent hover:bg-secondary-soft hover:text-secondary-ink"
               }`}
             >
@@ -81,7 +81,7 @@ export function CheckboxGrid<T extends string>({ legend, name, options, values, 
               onChange={(event) =>
                 onChange(event.target.checked ? [...values, option.value] : values.filter((value) => value !== option.value))
               }
-              className="size-4 accent-secondary-strong"
+              className="size-4 accent-secondary-ink"
             />
             {option.label}
           </label>

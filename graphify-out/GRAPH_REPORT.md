@@ -1,7 +1,7 @@
-# Graph Report - kirei-fe  (2026-12-09)
+# Graph Report - kirei-fe  (2026-12-10)
 
 ## Corpus Check
-- 995 files · ~2,496,723 words
+- 995 files · ~2,498,842 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 107 file(s) not represented in the graph (top: .css 85, (none) 12, .toml 5)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6ec3ab14`
+- Built from commit: `3b0f6f3c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -412,7 +412,7 @@ Nodes (39): audit(), backdrop(), bordered(), buttonExtras(), buttonLook(), check
 
 ### Community 2 - "LoginPage.tsx"
 Cohesion: 0.16
-Nodes (11): src_app_globals, inter, metadata, poppins, metadata, Page(), SITE, LoginPage() (+3 more)
+Nodes (11): src_app_globals, dmSans, inter, metadata, metadata, Page(), SITE, LoginPage() (+3 more)
 
 ### Community 3 - "ScheduleManager.tsx"
 Cohesion: 0.07

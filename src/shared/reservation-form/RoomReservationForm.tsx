@@ -481,7 +481,7 @@ export function RoomReservationForm({
         <Card className="flex min-h-0 flex-1 flex-col gap-3 p-4">
           {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
             <p className="flex items-center gap-2 px-1 text-[15px] leading-5 font-semibold">
-              <MaskIcon src="/icons/calendar-outline.svg" size={18} className="text-secondary" />
+              <MaskIcon src="/icons/calendar-outline.svg" size={18} className="text-secondary-ink" />
               <time dateTime={date}>{formatDateLongWIB(wibToIso(date, "12:00"))}</time>
             </p>
           )}

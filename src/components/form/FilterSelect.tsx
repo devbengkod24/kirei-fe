@@ -161,7 +161,7 @@ export function FilterSelect({ id, value, options, onChange, disabled = false }:
                 } ${index === active ? "bg-secondary-soft" : ""}`}
               >
                 <span className="truncate">{option.label}</span>
-                {isSelected && <MaskIcon src="/icons/check.svg" size={16} className="shrink-0 text-secondary-strong" />}
+                {isSelected && <MaskIcon src="/icons/check.svg" size={16} className="shrink-0 text-secondary-ink" />}
               </li>
             );
           })}

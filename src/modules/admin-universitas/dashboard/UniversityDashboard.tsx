@@ -23,8 +23,8 @@ const routesByType = (tab: "persetujuan" | "riwayat") =>
 
 const TONE: Record<ReservationType, keyof typeof STAT_TONES> = {
   ruangan: "accent",
-  gor: "yellow",
-  kendaraan: "violet",
+  gor: "violet",
+  kendaraan: "yellow",
 };
 
 export interface UniversityDashboardProps {

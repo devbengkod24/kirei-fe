@@ -24,7 +24,7 @@ export function SegmentedNav({ label, items }: SegmentedNavProps) {
               scroll={false}
               aria-current={item.active ? "page" : undefined}
               className={`flex min-h-11 items-center justify-center rounded-lg px-2 text-center text-xs transition-colors sm:min-w-32 sm:px-4 sm:whitespace-nowrap ${
-                item.active ? "bg-secondary-strong font-medium text-on-primary shadow-segment" : "font-medium text-muted hover:bg-page hover:text-ink"
+                item.active ? "bg-secondary-strong font-medium text-ink shadow-segment" : "font-medium text-muted hover:bg-page hover:text-ink"
               }`}
             >
               {item.label}
