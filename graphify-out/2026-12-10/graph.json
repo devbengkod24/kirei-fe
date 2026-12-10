@@ -43711,7 +43711,7 @@
       "node_kind": "heading",
       "norm_label": "components",
       "source_file": "DESIGN.md",
-      "source_location": "L452"
+      "source_location": "L453"
     },
     {
       "id": "design_shapes",
@@ -43723,7 +43723,7 @@
       "node_kind": "heading",
       "norm_label": "shapes",
       "source_file": "DESIGN.md",
-      "source_location": "L414"
+      "source_location": "L415"
     },
     {
       "id": "docs_roles_and_pages_admin_universitas",
@@ -59973,7 +59973,7 @@
       "node_kind": "heading",
       "norm_label": "typography",
       "source_file": "DESIGN.md",
-      "source_location": "L357"
+      "source_location": "L358"
     },
     {
       "id": "agents_skills_design_taste_frontend_assets_ui_apps_fragment",
@@ -71848,7 +71848,7 @@
       "node_kind": "heading",
       "norm_label": "layout",
       "source_file": "DESIGN.md",
-      "source_location": "L370"
+      "source_location": "L371"
     },
     {
       "id": "src_app_admin_gedung_gedung_dashboard_page",
@@ -83288,7 +83288,7 @@
       "node_kind": "heading",
       "norm_label": "colors",
       "source_file": "DESIGN.md",
-      "source_location": "L313"
+      "source_location": "L314"
     },
     {
       "id": "design_do_s_and_don_ts",
@@ -83300,7 +83300,7 @@
       "node_kind": "heading",
       "norm_label": "do's and don'ts",
       "source_file": "DESIGN.md",
-      "source_location": "L482"
+      "source_location": "L483"
     },
     {
       "id": "design_elevation_depth",
@@ -83312,7 +83312,7 @@
       "node_kind": "heading",
       "norm_label": "elevation & depth",
       "source_file": "DESIGN.md",
-      "source_location": "L399"
+      "source_location": "L400"
     },
     {
       "id": "design_inti",
@@ -83324,7 +83324,7 @@
       "node_kind": "heading",
       "norm_label": "inti",
       "source_file": "DESIGN.md",
-      "source_location": "L315"
+      "source_location": "L316"
     },
     {
       "id": "design_kirei_design_system",
@@ -83336,7 +83336,7 @@
       "node_kind": "heading",
       "norm_label": "kirei design system",
       "source_file": "DESIGN.md",
-      "source_location": "L300"
+      "source_location": "L301"
     },
     {
       "id": "design_kontras_wcag_aa_teks_normal_4_5_1",
@@ -83348,7 +83348,7 @@
       "node_kind": "heading",
       "norm_label": "kontras (wcag aa, teks normal 4.5:1)",
       "source_file": "DESIGN.md",
-      "source_location": "L339"
+      "source_location": "L340"
     },
     {
       "id": "design_motion_micro_interaction",
@@ -83360,7 +83360,7 @@
       "node_kind": "heading",
       "norm_label": "motion & micro-interaction",
       "source_file": "DESIGN.md",
-      "source_location": "L432"
+      "source_location": "L433"
     },
     {
       "id": "design_overview",
@@ -83372,7 +83372,7 @@
       "node_kind": "heading",
       "norm_label": "overview",
       "source_file": "DESIGN.md",
-      "source_location": "L302"
+      "source_location": "L303"
     },
     {
       "id": "design_status",
@@ -83384,7 +83384,7 @@
       "node_kind": "heading",
       "norm_label": "status",
       "source_file": "DESIGN.md",
-      "source_location": "L325"
+      "source_location": "L326"
     },
     {
       "id": "design_voice_content_strategy",
@@ -83396,7 +83396,7 @@
       "node_kind": "heading",
       "norm_label": "voice & content strategy",
       "source_file": "DESIGN.md",
-      "source_location": "L439"
+      "source_location": "L440"
     },
     {
       "id": "design_warna_domain_jangan_dipakai_di_luar_konteksnya",
@@ -83408,7 +83408,7 @@
       "node_kind": "heading",
       "norm_label": "warna domain (jangan dipakai di luar konteksnya)",
       "source_file": "DESIGN.md",
-      "source_location": "L329"
+      "source_location": "L330"
     },
     {
       "id": "src_config_reservation",
@@ -269619,7 +269619,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L300",
+      "source_location": "L301",
       "weight": 1.0
     },
     {
@@ -269630,7 +269630,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L315",
+      "source_location": "L316",
       "weight": 1.0
     },
     {
@@ -269641,7 +269641,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L325",
+      "source_location": "L326",
       "weight": 1.0
     },
     {
@@ -269652,7 +269652,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L329",
+      "source_location": "L330",
       "weight": 1.0
     },
     {
@@ -269663,7 +269663,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L339",
+      "source_location": "L340",
       "weight": 1.0
     },
     {
@@ -269674,7 +269674,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L302",
+      "source_location": "L303",
       "weight": 1.0
     },
     {
@@ -269685,7 +269685,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L313",
+      "source_location": "L314",
       "weight": 1.0
     },
     {
@@ -269696,7 +269696,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L357",
+      "source_location": "L358",
       "weight": 1.0
     },
     {
@@ -269707,7 +269707,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L370",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -269718,7 +269718,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L399",
+      "source_location": "L400",
       "weight": 1.0
     },
     {
@@ -269729,7 +269729,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L414",
+      "source_location": "L415",
       "weight": 1.0
     },
     {
@@ -269740,7 +269740,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L432",
+      "source_location": "L433",
       "weight": 1.0
     },
     {
@@ -269751,7 +269751,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L439",
+      "source_location": "L440",
       "weight": 1.0
     },
     {
@@ -269762,7 +269762,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L452",
+      "source_location": "L453",
       "weight": 1.0
     },
     {
@@ -269773,7 +269773,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "DESIGN.md",
-      "source_location": "L482",
+      "source_location": "L483",
       "weight": 1.0
     },
     {
@@ -295469,7 +295469,7 @@
       "confidence_score": 0.95,
       "context": "Badge",
       "source_file": "DESIGN.md",
-      "source_location": "L422",
+      "source_location": "L423",
       "weight": 1.0
     },
     {
@@ -295505,7 +295505,7 @@
       "confidence_score": 0.95,
       "context": "Card",
       "source_file": "DESIGN.md",
-      "source_location": "L401",
+      "source_location": "L402",
       "weight": 1.0
     },
     {
@@ -295517,7 +295517,7 @@
       "confidence_score": 0.95,
       "context": "Card",
       "source_file": "DESIGN.md",
-      "source_location": "L421",
+      "source_location": "L422",
       "weight": 1.0
     },
     {
@@ -295529,7 +295529,7 @@
       "confidence_score": 0.95,
       "context": "CheckboxGrid",
       "source_file": "DESIGN.md",
-      "source_location": "L467",
+      "source_location": "L468",
       "weight": 1.0
     },
     {
@@ -295541,7 +295541,7 @@
       "confidence_score": 0.95,
       "context": "ChipRadios",
       "source_file": "DESIGN.md",
-      "source_location": "L467",
+      "source_location": "L468",
       "weight": 1.0
     },
     {
@@ -295553,7 +295553,7 @@
       "confidence_score": 0.95,
       "context": "ChipRadios",
       "source_file": "DESIGN.md",
-      "source_location": "L426",
+      "source_location": "L427",
       "weight": 1.0
     },
     {
@@ -295589,7 +295589,7 @@
       "confidence_score": 0.95,
       "context": "DatePicker",
       "source_file": "DESIGN.md",
-      "source_location": "L390",
+      "source_location": "L391",
       "weight": 1.0
     },
     {
@@ -295601,7 +295601,7 @@
       "confidence_score": 0.95,
       "context": "DatePicker",
       "source_file": "DESIGN.md",
-      "source_location": "L420",
+      "source_location": "L421",
       "weight": 1.0
     },
     {
@@ -295697,7 +295697,7 @@
       "confidence_score": 0.95,
       "context": "FilterDatePicker",
       "source_file": "DESIGN.md",
-      "source_location": "L390",
+      "source_location": "L391",
       "weight": 1.0
     },
     {
@@ -295709,7 +295709,7 @@
       "confidence_score": 0.95,
       "context": "FilterField",
       "source_file": "DESIGN.md",
-      "source_location": "L386",
+      "source_location": "L387",
       "weight": 1.0
     },
     {
@@ -295721,7 +295721,7 @@
       "confidence_score": 0.95,
       "context": "FilterFormFooter",
       "source_file": "DESIGN.md",
-      "source_location": "L427",
+      "source_location": "L428",
       "weight": 1.0
     },
     {
@@ -295733,7 +295733,7 @@
       "confidence_score": 0.95,
       "context": "FilterPopoverButton",
       "source_file": "DESIGN.md",
-      "source_location": "L470",
+      "source_location": "L471",
       "weight": 1.0
     },
     {
@@ -295757,7 +295757,7 @@
       "confidence_score": 0.95,
       "context": "FilterSelect",
       "source_file": "DESIGN.md",
-      "source_location": "L412",
+      "source_location": "L413",
       "weight": 1.0
     },
     {
@@ -295769,7 +295769,7 @@
       "confidence_score": 0.95,
       "context": "FilterSelect",
       "source_file": "DESIGN.md",
-      "source_location": "L389",
+      "source_location": "L390",
       "weight": 1.0
     },
     {
@@ -295781,7 +295781,7 @@
       "confidence_score": 0.95,
       "context": "FilterSelect",
       "source_file": "DESIGN.md",
-      "source_location": "L421",
+      "source_location": "L422",
       "weight": 1.0
     },
     {
@@ -295877,7 +295877,7 @@
       "confidence_score": 0.95,
       "context": "ListToolbar",
       "source_file": "DESIGN.md",
-      "source_location": "L385",
+      "source_location": "L386",
       "weight": 1.0
     },
     {
@@ -295925,7 +295925,7 @@
       "confidence_score": 0.95,
       "context": "Modal",
       "source_file": "DESIGN.md",
-      "source_location": "L421",
+      "source_location": "L422",
       "weight": 1.0
     },
     {
@@ -295949,7 +295949,7 @@
       "confidence_score": 0.95,
       "context": "PageSkeleton",
       "source_file": "DESIGN.md",
-      "source_location": "L446",
+      "source_location": "L447",
       "weight": 1.0
     },
     {
@@ -295985,7 +295985,7 @@
       "confidence_score": 0.95,
       "context": "Popover",
       "source_file": "DESIGN.md",
-      "source_location": "L392",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -295997,7 +295997,7 @@
       "confidence_score": 0.95,
       "context": "Popover",
       "source_file": "DESIGN.md",
-      "source_location": "L421",
+      "source_location": "L422",
       "weight": 1.0
     },
     {
@@ -296021,7 +296021,7 @@
       "confidence_score": 0.95,
       "context": "RadioRow",
       "source_file": "DESIGN.md",
-      "source_location": "L467",
+      "source_location": "L468",
       "weight": 1.0
     },
     {
@@ -296141,7 +296141,7 @@
       "confidence_score": 0.95,
       "context": "ReservationHistoryTable",
       "source_file": "DESIGN.md",
-      "source_location": "L470",
+      "source_location": "L471",
       "weight": 1.0
     },
     {
@@ -296297,7 +296297,7 @@
       "confidence_score": 0.95,
       "context": "ResultDialog",
       "source_file": "DESIGN.md",
-      "source_location": "L421",
+      "source_location": "L422",
       "weight": 1.0
     },
     {
@@ -296369,7 +296369,7 @@
       "confidence_score": 0.95,
       "context": "RoomFilterForm",
       "source_file": "DESIGN.md",
-      "source_location": "L470",
+      "source_location": "L471",
       "weight": 1.0
     },
     {
@@ -296477,7 +296477,7 @@
       "confidence_score": 0.95,
       "context": "SegmentedNav",
       "source_file": "DESIGN.md",
-      "source_location": "L468",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -296501,7 +296501,7 @@
       "confidence_score": 0.95,
       "context": "SelectInput",
       "source_file": "DESIGN.md",
-      "source_location": "L465",
+      "source_location": "L466",
       "weight": 1.0
     },
     {
@@ -296609,7 +296609,7 @@
       "confidence_score": 0.95,
       "context": "Toast",
       "source_file": "DESIGN.md",
-      "source_location": "L421",
+      "source_location": "L422",
       "weight": 1.0
     },
     {
@@ -296657,7 +296657,7 @@
       "confidence_score": 0.95,
       "context": "TypeViewSwitch",
       "source_file": "DESIGN.md",
-      "source_location": "L468",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -297533,7 +297533,7 @@
       "confidence_score": 0.95,
       "context": "display",
       "source_file": "DESIGN.md",
-      "source_location": "L368",
+      "source_location": "L369",
       "weight": 1.0
     },
     {
@@ -298841,7 +298841,7 @@
       "confidence_score": 0.95,
       "context": "surface",
       "source_file": "DESIGN.md",
-      "source_location": "L468",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -298853,7 +298853,7 @@
       "confidence_score": 0.95,
       "context": "surface",
       "source_file": "DESIGN.md",
-      "source_location": "L341",
+      "source_location": "L342",
       "weight": 1.0
     },
     {
@@ -298865,7 +298865,7 @@
       "confidence_score": 0.95,
       "context": "surface",
       "source_file": "DESIGN.md",
-      "source_location": "L379",
+      "source_location": "L380",
       "weight": 1.0
     },
     {

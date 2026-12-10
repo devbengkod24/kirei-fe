@@ -1,7 +1,7 @@
 # Graph Report - kirei-fe  (2026-12-10)
 
 ## Corpus Check
-- 995 files · ~2,496,245 words
+- 995 files · ~2,496,262 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 107 file(s) not represented in the graph (top: .css 85, (none) 12, .toml 5)
 

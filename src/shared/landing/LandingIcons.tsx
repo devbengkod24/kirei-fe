@@ -24,7 +24,7 @@ function Stroke({ className = "", children }: IconProps & { children: React.Reac
 export function ArrowRightIcon({ className }: IconProps) {
   return (
     <Stroke className={className}>
-      <path d="M17 8l4 4m0 0-4 4m4-4H3" />
+      <path d="M5 12h14M12 5l7 7-7 7" />
     </Stroke>
   );
 }

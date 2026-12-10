@@ -395,6 +395,8 @@ Basis spasi 4px (skala Tailwind). Jarak yang dominan: 4, 8, 12, dan 16px. 20px u
 
 **Halaman publik:** kontainer `max-w-7xl` (FAQ `max-w-4xl`), hero setinggi layar, judul seksi di tengah dengan jarak bawah 48px (64px dari `lg`).
 
+**Ikon:** semua ikon dari [Lucide](https://lucide.dev/icons/) (ISC): garis 2px, viewBox 24, sudut membulat. File di `public/icons/` adalah SVG Lucide dengan nama file lama tetap; warna garisnya diset ke warna asli (untuk `<Image>`), sedangkan `MaskIcon` memakai warna teks. Ikon baru: ambil dari Lucide, jangan menggambar sendiri. Ikon inline (`<svg>` di kode, mis. X, menu, chevron, kendaraan) juga memakai path Lucide.
+
 **Target sentuh:** minimum 44px untuk tombol, input, item navigasi, dan tombol ikon. Pengecualian hanya di dalam grid padat (mis. tombol "Detil" 32px, dengan seluruh kartu ikut bisa diklik).
 
 ## Elevation & Depth
