@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { TABLE, TABLE_CELL, TABLE_HEAD_CELL, TABLE_ROW } from "@/components/ui/table";
 import { formatDateShortWIB, formatTimeWIB } from "@/lib/date";
@@ -82,18 +81,9 @@ export function IncomingRequestsCard({ requests, allHref, showType = false, type
                 {rows.map((request) => (
                   <tr key={request.id} className={`${TABLE_ROW} last:border-b-0`}>
                     <td className={TABLE_CELL}>
-                      <div className="flex flex-col gap-1">
-                        <span className="max-w-[200px] truncate font-medium" title={request.borrowerName}>
-                          {request.borrowerName}
-                        </span>
-                        {request.isCrossFaculty && (
-                          <div>
-                            <Badge tone="warning" size="sm">
-                              {request.borrowerFakultasName ? `Lintas Fakultas (${request.borrowerFakultasName})` : "Lintas Fakultas"}
-                            </Badge>
-                          </div>
-                        )}
-                      </div>
+                      <span className="block max-w-[200px] truncate font-medium" title={request.borrowerName}>
+                        {request.borrowerName}
+                      </span>
                     </td>
                     {withType && <td className={`${TABLE_CELL} whitespace-nowrap`}>{RESERVATION_TYPE_LABEL[request.type]}</td>}
                     <td className={`${TABLE_CELL} whitespace-nowrap`}>{unitText(request)}</td>
@@ -115,11 +105,6 @@ export function IncomingRequestsCard({ requests, allHref, showType = false, type
               <li key={request.id} className="border-b border-border py-3 first:pt-0 last:border-b-0">
                 <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                   <span className="min-w-0 text-sm font-medium break-words">{request.borrowerName}</span>
-                  {request.isCrossFaculty && (
-                    <Badge tone="warning" size="sm">
-                      Lintas Fakultas
-                    </Badge>
-                  )}
                 </div>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
                   {withType && (

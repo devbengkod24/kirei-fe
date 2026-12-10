@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ChoiceFilterForm, countChoiceFilterChanges, isDefaultChoiceFilter } from "@/components/form/ChoiceFilterForm";
@@ -317,16 +316,7 @@ export function ReservationTable({
                 <tr key={reservation.id} className={TABLE_ROW}>
                   <td className={`${TD} whitespace-nowrap`}>{reservationDateShort(reservation)}</td>
                   <td className={TD}>
-                    <div className="flex flex-col gap-1">
-                      <span>{reservation.borrowerName}</span>
-                      {reservation.isCrossFaculty && (
-                        <div>
-                          <Badge tone="warning" size="sm">
-                            {reservation.borrowerFakultasName ? `Lintas Fakultas (${reservation.borrowerFakultasName})` : "Lintas Fakultas"}
-                          </Badge>
-                        </div>
-                      )}
-                    </div>
+                    {reservation.borrowerName}
                   </td>
                   {columns.map((column) => (
                     <td key={column.header} className={column.nowrap ? `${TD} whitespace-nowrap` : TD}>
@@ -387,11 +377,6 @@ export function ReservationTable({
                 <dt className="text-primary">Pemesan</dt>
                 <dd className="flex flex-wrap items-center gap-1.5 break-words">
                   <span>{reservation.borrowerName}</span>
-                  {reservation.isCrossFaculty && (
-                    <Badge tone="warning" size="sm">
-                      Lintas Fakultas
-                    </Badge>
-                  )}
                 </dd>
                 {columns.map((column) => (
                   <div key={column.header} className="contents">
