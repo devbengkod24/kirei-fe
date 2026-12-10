@@ -95,7 +95,7 @@ export function RoomBookingCalendar({
                       title={isSelectedRoom ? `Batalkan semua pilihan di ${room.code}` : `Lihat jadwal ${room.code}`}
                       className={`flex h-full min-h-[60px] w-full cursor-pointer flex-col items-start justify-center px-3 py-2 text-left transition-colors ${
                         isSelectedRoom
-                          ? "bg-secondary-strong text-ink"
+                          ? "bg-secondary-strong text-on-secondary"
                           : "bg-surface text-ink hover:bg-secondary-soft"
                       }`}
                     >
@@ -203,7 +203,7 @@ export function RoomBookingCalendar({
                           aria-label={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} slot ${slot.slot} (${slotRange} WIB)`}
                           className={`group flex h-full min-h-14 w-full cursor-pointer flex-col items-center justify-center rounded-lg border px-1.5 py-1 text-center transition-colors ${
                             isPickedCell
-                              ? "border-secondary-strong bg-secondary-strong text-ink"
+                              ? "border-secondary-strong bg-secondary-strong text-on-secondary"
                               : "border-transparent text-muted hover:border-dashed hover:border-secondary-ink hover:bg-secondary-soft hover:text-secondary-ink focus-visible:border-dashed focus-visible:border-secondary-strong focus-visible:bg-secondary-soft focus-visible:text-secondary-ink"
                           }`}
                         >

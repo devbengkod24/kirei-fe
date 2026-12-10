@@ -66,7 +66,9 @@ describe("SportsHallReservationForm", () => {
       />,
     );
 
-    expect(screen.queryByLabelText("Lokasi GOR :")).toBeNull();
+    expect(screen.queryByLabelText("Lokasi GOR")).toBeNull();
+    expect(screen.getByText("Pilih tanggal")).toBeTruthy();
+    expect(screen.getByText("Lokasi GOR:")).toBeTruthy();
     expect(screen.getByText("GOR Udinus")).toBeTruthy();
   });
 
@@ -95,7 +97,8 @@ describe("SportsHallReservationForm", () => {
     expect(screen.getByRole("button", { name: "09.00 sampai 10.00, Dipilih" })).toBeTruthy();
 
     // Switch to GOR Satria: 08.00-09.00 is free, 10.00-11.00 is booked, previous slot selection cleared.
-    const selector = screen.getByRole("combobox", { name: "Lokasi GOR :" });
+    expect(screen.getByText("Pilih GOR & tanggal")).toBeTruthy();
+    const selector = screen.getByRole("combobox", { name: "Lokasi GOR" });
     expect(selector.textContent).toContain("GOR Udinus");
     fireEvent.click(selector);
     fireEvent.click(screen.getByRole("option", { name: "GOR Satria" }));

@@ -254,7 +254,7 @@ function FloorAvailability({ data }: { data: OperatorFloorData }) {
                   aria-label="Buat reservasi"
                   className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-2 text-sm font-medium text-primary hover:bg-primary-soft"
                 >
-                  <span className="flex size-7 items-center justify-center rounded-sm bg-primary text-on-primary">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-secondary-strong text-on-secondary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                       <path strokeLinecap="round" d="M12 5v14M5 12h14" />
                     </svg>

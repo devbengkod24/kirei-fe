@@ -106,7 +106,7 @@ function NavList({
                 const isOpen = hasChildren ? (openOverrides[item.href] ?? isRouteInside) : false;
                 const subMenuId = `${headingIdPrefix}-submenu-${index}-${itemIndex}`;
                 const parentClass = parentActive
-                  ? "bg-secondary-strong font-semibold text-ink shadow-segment"
+                  ? "bg-secondary-strong font-semibold text-on-secondary shadow-segment"
                   : childActive
                     ? "font-semibold text-secondary-ink hover:bg-secondary-soft"
                     : "text-muted hover:bg-secondary-soft hover:text-secondary-ink";
@@ -154,7 +154,7 @@ function NavList({
                                 aria-current={subActive ? "page" : undefined}
                                 className={`flex min-h-11 items-center rounded-xl px-3 text-sm font-medium transition-colors ${
                                   subActive
-                                    ? "bg-secondary-strong font-semibold text-ink shadow-segment"
+                                    ? "bg-secondary-strong font-semibold text-on-secondary shadow-segment"
                                     : "text-muted hover:bg-secondary-soft hover:text-secondary-ink"
                                 }`}
                               >

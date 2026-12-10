@@ -32,6 +32,8 @@
   --color-secondary-strong: #ffd23f;
   --color-secondary-soft: #fff9e0;
   --color-secondary-ink: #8a6400;
+  /* Text and icons on a yellow fill. */
+  --color-on-secondary: var(--color-primary);
 
   --color-page: #f4f6fb;
   --color-surface: #ffffff;

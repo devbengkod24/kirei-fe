@@ -38,7 +38,7 @@ const HIGHLIGHT_MS = 2500;
 
 const TH = `${TABLE_HEAD_CELL} text-left`;
 const TD = TABLE_CELL;
-const CHECKBOX = "size-4 cursor-pointer accent-primary";
+const CHECKBOX = "size-4 cursor-pointer accent-secondary-ink";
 
 export interface RoomManagerProps {
   buildings: Building[];

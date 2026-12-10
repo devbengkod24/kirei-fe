@@ -87,7 +87,7 @@ export function CreateReservationPanel({
               aria-label="Tutup form buat reservasi"
               className="flex min-h-11 w-11 shrink-0 items-center justify-center rounded-xl text-primary hover:bg-primary-soft"
             >
-              <span className="flex size-7 items-center justify-center rounded-sm bg-primary text-on-primary">
+              <span className="flex size-7 items-center justify-center rounded-full bg-secondary-strong text-on-secondary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />
                 </svg>

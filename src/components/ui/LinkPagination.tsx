@@ -32,7 +32,7 @@ function PageLink({ href, label, iconSrc }: { href: string | null; label: string
 export function LinkPagination({ page, totalPages, prevHref, nextHref }: LinkPaginationProps) {
   return (
     <nav aria-label="Halaman" className="flex items-center gap-1 text-xs">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-secondary-strong font-semibold text-ink" aria-current="page">
+      <span className="flex size-8 items-center justify-center rounded-lg bg-secondary-strong font-semibold text-on-secondary" aria-current="page">
         {page}
       </span>
       <span>dari {totalPages} halaman</span>

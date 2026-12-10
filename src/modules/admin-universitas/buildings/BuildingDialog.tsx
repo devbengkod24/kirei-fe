@@ -111,7 +111,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
                       key={option.value}
                       className={`flex min-h-11 flex-col gap-0.5 rounded-xl border p-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
                         editing ? "cursor-not-allowed opacity-75" : "cursor-pointer"
-                      } ${selected ? "border-primary bg-primary-soft" : "border-border bg-surface hover:bg-page"}`}
+                      } ${selected ? "border-secondary-ink bg-secondary-soft" : "border-border bg-surface hover:bg-secondary-soft"}`}
                     >
                       <input
                         type="radio"

@@ -47,7 +47,7 @@ export function BuildingAccessChecklist({
               <label
                 key={building.id}
                 className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
-                  checked ? "border-primary bg-primary-soft font-medium text-primary" : "border-border bg-surface text-ink hover:bg-page"
+                  checked ? "border-secondary-ink bg-secondary-soft font-medium text-secondary-ink" : "border-border bg-surface text-ink hover:bg-secondary-soft"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2">
@@ -55,7 +55,7 @@ export function BuildingAccessChecklist({
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggle(building.id)}
-                    className="size-4 shrink-0 cursor-pointer accent-primary"
+                    className="size-4 shrink-0 cursor-pointer accent-secondary-ink"
                   />
                   <span className="truncate">{building.name}</span>
                 </span>

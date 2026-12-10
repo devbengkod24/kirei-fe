@@ -52,7 +52,7 @@ export function ReservationSteps({ steps, className = "" }: { steps: Reservation
             <span className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary-strong text-xs font-semibold text-ink"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary-strong text-xs font-semibold text-on-secondary"
               >
                 {index + 1}
               </span>

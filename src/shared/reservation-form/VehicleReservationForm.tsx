@@ -77,11 +77,11 @@ const LABEL = "text-[10px] font-medium tracking-wide text-plan-selected";
 const INPUT =
   "min-h-11 w-full rounded-xl border border-border bg-surface px-2 text-xs aria-invalid:border-danger-strong";
 const CHOICE =
-  "flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-xs has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
+  "flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-xs has-[:checked]:border-secondary-ink has-[:checked]:bg-secondary-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
 
-// A small tile per vehicle type: icon and name. The color says whether it seats the group; the checked one gets the primary outline.
+// A small tile per vehicle type: icon and name. The color says whether it seats the group; the checked one gets the accent outline.
 const TILE =
-  "flex cursor-pointer flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:disabled]:cursor-not-allowed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
+  "flex cursor-pointer flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center has-[:checked]:border-secondary-ink has-[:checked]:bg-secondary-soft has-[:disabled]:cursor-not-allowed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
 
 type TileState = "waiting" | "available" | "short" | "belowMin" | "gone";
 
@@ -353,7 +353,7 @@ export function VehicleReservationForm({
                     <input
                       type="radio"
                       value={kind}
-                      className="size-4 accent-primary"
+                      className="size-4 accent-secondary-ink"
                       {...register("tripKind", { onChange: () => void trigger("tripKind") })}
                     />
                     {TRIP_KIND_LABEL[kind]}

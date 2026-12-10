@@ -61,7 +61,7 @@ export function RoomCheckoutBar({
                   return (
                     <span
                       key={chip.key}
-                      className="inline-flex items-center gap-1 rounded-xl border border-primary/25 bg-primary-soft py-1 pr-1 pl-2.5 text-xs font-medium text-primary"
+                      className="inline-flex items-center gap-1 rounded-xl border border-secondary bg-secondary-soft py-1 pr-1 pl-2.5 text-xs font-medium text-secondary-ink"
                     >
                       <span className="tabular-nums">
                         {chip.roomCode} · {range}

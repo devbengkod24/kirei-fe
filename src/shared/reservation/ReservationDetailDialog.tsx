@@ -211,7 +211,7 @@ export function ReservationDetailDialog({
                         selected
                           ? option.value
                             ? "border-success bg-success-soft text-success"
-                            : "border-primary bg-primary-soft text-primary"
+                            : "border-secondary-ink bg-secondary-soft text-secondary-ink"
                           : "border-border bg-surface text-muted hover:bg-page hover:text-ink"
                       }`}
                     >
