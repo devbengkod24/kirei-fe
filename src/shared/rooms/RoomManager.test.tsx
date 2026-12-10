@@ -62,7 +62,7 @@ function openFilter() {
 /** Picks the choices in the Filter popover and applies them. */
 function applyFilter(choice: FilterChoice) {
   const popover = openFilter();
-  if (choice.gedung) fireEvent.change(popover.getByLabelText("Gedung"), { target: { value: choice.gedung } });
+  if (choice.gedung) fireEvent.change(popover.getByLabelText("Gedung", { selector: "select" }), { target: { value: choice.gedung } });
   const groups: [keyof FilterChoice, string][] = [["lantai", "Lantai"], ["tipe", "Tipe"], ["status", "Status"]];
   for (const [key, legend] of groups) {
     const label = choice[key];
@@ -132,10 +132,10 @@ describe("RoomManager", () => {
 
     expect(within(dialog).queryByRole("combobox", { name: "Gedung" })).toBeNull();
     expect(within(dialog).getByText("Gedung H")).toBeTruthy();
-    expect((within(dialog).getByLabelText("Lantai") as HTMLSelectElement).value).toBe("5");
+    expect((within(dialog).getByLabelText("Lantai", { selector: "select" }) as HTMLSelectElement).value).toBe("5");
     fireEvent.change(within(dialog).getByLabelText("Nama Ruangan"), { target: { value: " H.6.1 " } });
-    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "lab" } });
-    fireEvent.change(within(dialog).getByLabelText("Lantai"), { target: { value: "6" } });
+    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan", { selector: "select" }), { target: { value: "lab" } });
+    fireEvent.change(within(dialog).getByLabelText("Lantai", { selector: "select" }), { target: { value: "6" } });
     fireEvent.click(within(dialog).getByRole("radio", { name: /Tidak Aktif/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
@@ -165,7 +165,7 @@ describe("RoomManager", () => {
     applyFilter({ tipe: "Ruang Kelas" });
     const dialog = openEditDialog("H.5.1");
 
-    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "meeting_room" } });
+    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan", { selector: "select" }), { target: { value: "meeting_room" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
     await waitFor(() => expect(rowOf("H.5.1").getByText("Meeting Room")).toBeTruthy());
@@ -179,7 +179,7 @@ describe("RoomManager", () => {
     const dialog = openEditDialog("H.5.1");
 
     expect(within(dialog).queryByRole("combobox", { name: "Gedung" })).toBeNull();
-    fireEvent.change(within(dialog).getByLabelText("Lantai"), { target: { value: "6" } });
+    fireEvent.change(within(dialog).getByLabelText("Lantai", { selector: "select" }), { target: { value: "6" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
     await waitFor(() => expect(rowOf("H.5.1").getByRole("cell", { name: "6" })).toBeTruthy());
@@ -210,14 +210,14 @@ describe("RoomManager", () => {
     expect(rowOf("H.5.2").getByText("Admin Gedung H")).toBeTruthy();
 
     const editDialog = openEditDialog("H.5.2");
-    fireEvent.change(within(editDialog).getByLabelText("Dikelola oleh"), { target: { value: "universitas" } });
+    fireEvent.change(within(editDialog).getByLabelText("Dikelola oleh", { selector: "select" }), { target: { value: "universitas" } });
     fireEvent.click(within(editDialog).getByRole("button", { name: "Simpan" }));
     await waitFor(() => expect(rowOf("H.5.2").getByText("Admin Universitas")).toBeTruthy());
 
     expect(screen.queryByText(/ruangan dipilih/)).toBeNull();
     fireEvent.click(rowOf("H.5.1").getByRole("checkbox", { name: "Pilih H.5.1" }));
     expect(screen.getByText("1 ruangan dipilih")).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Pengelola baru"), { target: { value: "universitas" } });
+    fireEvent.change(screen.getByLabelText("Pengelola baru", { selector: "select" }), { target: { value: "universitas" } });
     fireEvent.click(screen.getByRole("button", { name: "Ganti pengelola" }));
 
     await waitFor(() => expect(screen.getByRole("status").textContent).toBe("1 ruangan sekarang dikelola Admin Universitas."));
@@ -270,7 +270,7 @@ describe("RoomManager", () => {
     fireEvent.click(within(editDialog).getByRole("button", { name: "Kembali" }));
 
     fireEvent.click(rowOf("E.2.1").getByRole("checkbox", { name: "Pilih E.2.1" }));
-    const gedungOption = screen.getByRole("option", { name: "Admin gedung" }) as HTMLOptionElement;
+    const gedungOption = screen.getByRole("option", { name: "Admin gedung", hidden: true }) as HTMLOptionElement;
     expect(gedungOption.disabled).toBe(true);
   });
 
@@ -287,10 +287,10 @@ describe("RoomManager", () => {
     expect(screen.getByText("Belum ada ruangan di Gedung Baru lantai 2.")).toBeTruthy();
 
     const dialog = openAddDialog("+ Tambah Ruangan di Lantai 2");
-    expect((within(dialog).getByLabelText("Lantai") as HTMLSelectElement).value).toBe("2");
+    expect((within(dialog).getByLabelText("Lantai", { selector: "select" }) as HTMLSelectElement).value).toBe("2");
     fireEvent.change(within(dialog).getByLabelText("Nama Ruangan"), { target: { value: "B.2.1" } });
-    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "meeting_room" } });
-    fireEvent.change(within(dialog).getByLabelText("Dikelola oleh"), { target: { value: "universitas" } });
+    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan", { selector: "select" }), { target: { value: "meeting_room" } });
+    fireEvent.change(within(dialog).getByLabelText("Dikelola oleh", { selector: "select" }), { target: { value: "universitas" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
     expect(rowOf("B.2.1").getByText("Meeting Room")).toBeTruthy();
@@ -308,7 +308,7 @@ describe("RoomManager", () => {
     expect(within(dialog).getByText("Admin Universitas (BIUM)")).toBeTruthy();
 
     fireEvent.change(within(dialog).getByLabelText("Nama Ruangan"), { target: { value: "E.2.9" } });
-    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan"), { target: { value: "ruang_kelas" } });
+    fireEvent.change(within(dialog).getByLabelText("Tipe Ruangan", { selector: "select" }), { target: { value: "ruang_kelas" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 
     expect(rowOf("E.2.9").getByText("Admin Universitas (BIUM)")).toBeTruthy();

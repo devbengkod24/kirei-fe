@@ -1,5 +1,6 @@
 "use client";
 
+import { SelectInput } from "@/components/form/SelectInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import { useMemo, useState } from "react";
@@ -522,27 +523,19 @@ export function SportsHallReservationForm({
                 Kegiatan
                 <RequiredMark /> :
               </label>
-              <div className="relative flex-1">
-                <select
-                  id="reservation-activity"
-                  aria-invalid={errors.activity ? true : undefined}
-                  className="min-h-11 w-full min-w-0 appearance-none rounded-xl bg-primary-soft py-1 pr-7 pl-2 text-center text-[11px] font-medium text-primary hover:bg-primary-tint lg:min-h-8"
-                  {...register("activity")}
-                >
-                  {activeHall.activities.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-                <Image
-                  src="/icons/caret-down.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2"
-                />
-              </div>
+              <SelectInput
+                id="reservation-activity"
+                aria-invalid={errors.activity ? true : undefined}
+                className="flex-1"
+                triggerClassName="flex min-h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-xl bg-primary-soft py-1 pr-2 pl-3 text-left text-xs font-medium text-primary hover:bg-primary-tint lg:min-h-8"
+                {...register("activity")}
+              >
+                {activeHall.activities.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </SelectInput>
             </div>
             {errors.activity && (
               <p className={ERROR}>{errors.activity.message}</p>

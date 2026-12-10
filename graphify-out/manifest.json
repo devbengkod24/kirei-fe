@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "src/components/form/Field.tsx": {
-    "mtime": 1796803419.7483518,
-    "seen": 1796803495.070576,
-    "ast_hash": "e24a46950f8f57a2cf4508305f5c8a41",
+    "mtime": 1796881488.2854724,
+    "seen": 1796881947.0374925,
+    "ast_hash": "8efc5415a5895e794425700758c97d0d",
     "semantic_hash": ""
   },
   "src/components/layout/Shell.tsx": {
@@ -450,15 +450,15 @@
     "semantic_hash": ""
   },
   "src/components/ui/Pagination.tsx": {
-    "mtime": 1796877165.7929554,
-    "seen": 1796877271.7307565,
-    "ast_hash": "c84ab13ded02a12d8b6fd755939c76d6",
+    "mtime": 1796881892.3176186,
+    "seen": 1796881947.0384924,
+    "ast_hash": "99362c314b693a8a1d79e662417f1014",
     "semantic_hash": ""
   },
   "src/components/ui/PerPageSelect.tsx": {
-    "mtime": 1796801164.81041,
-    "seen": 1796801223.7184327,
-    "ast_hash": "38b160fc175d2c3b65dc9e491f569336",
+    "mtime": 1796881895.0471911,
+    "seen": 1796881947.0384924,
+    "ast_hash": "ddd3fa8c02d9a4e7c19f3edd5a22aa5e",
     "semantic_hash": ""
   },
   "src/components/ui/Popover.tsx": {
@@ -1014,9 +1014,9 @@
     "semantic_hash": ""
   },
   "src/shared/announcements/AnnouncementManager.test.tsx": {
-    "mtime": 1796799083.76879,
-    "seen": 1796800740.083269,
-    "ast_hash": "628442d6773413af944c0382167376e2",
+    "mtime": 1796881650.912992,
+    "seen": 1796881947.050495,
+    "ast_hash": "cbce093108c9a860205a6501cd7561f5",
     "semantic_hash": ""
   },
   "src/shared/announcements/AnnouncementManager.tsx": {
@@ -1098,9 +1098,9 @@
     "semantic_hash": ""
   },
   "src/shared/dashboard/ReservationLogCalendar.tsx": {
-    "mtime": 1796803768.1606028,
-    "seen": 1796803813.329633,
-    "ast_hash": "b304ae207b5706d76f73421437b35f0b",
+    "mtime": 1796881737.925007,
+    "seen": 1796881947.0524964,
+    "ast_hash": "5f561a2ec471b27562ed4a3abf00e947",
     "semantic_hash": ""
   },
   "src/shared/dashboard/ReservationTotal.tsx": {
@@ -1338,9 +1338,9 @@
     "semantic_hash": ""
   },
   "src/shared/reservation-form/SportsHallReservationForm.tsx": {
-    "mtime": 1796877166.2061071,
-    "seen": 1796877271.7789607,
-    "ast_hash": "d32d74f59bebe0a09d5dfbcb53150ddf",
+    "mtime": 1796881738.023275,
+    "seen": 1796881947.059493,
+    "ast_hash": "2c09e8c310212708d9fcad5a0d29f214",
     "semantic_hash": ""
   },
   "src/shared/reservation-form/VehicleReservationForm.tsx": {
@@ -1506,9 +1506,9 @@
     "semantic_hash": ""
   },
   "src/shared/reservation-management/ReservationTable.test.tsx": {
-    "mtime": 1796799083.7715907,
-    "seen": 1796800740.0950634,
-    "ast_hash": "addaae1021d14a7ce0d33e1e2f6ce001",
+    "mtime": 1796881704.2123652,
+    "seen": 1796881947.0634851,
+    "ast_hash": "221f521522172d0f7df885918769049f",
     "semantic_hash": ""
   },
   "src/shared/reservation-management/ReservationTable.tsx": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "src/shared/reports/PublicDamageReportForm.test.tsx": {
-    "mtime": 1796355918.0702753,
-    "seen": 1796697214.7875733,
-    "ast_hash": "eb1b96ba2af971cd28082d7c5c3a4ada",
+    "mtime": 1796881650.9049444,
+    "seen": 1796881947.0564992,
+    "ast_hash": "34cc1a53edd82561c5a9b990e42884cf",
     "semantic_hash": ""
   },
   "src/shared/reports/PublicDamageReportForm.tsx": {
@@ -3348,9 +3348,9 @@
     "semantic_hash": ""
   },
   "src/shared/rooms/RoomManager.test.tsx": {
-    "mtime": 1796799090.7272496,
-    "seen": 1796800740.0980642,
-    "ast_hash": "75d97c6fa17f98f05703402894dfc23c",
+    "mtime": 1796881676.194812,
+    "seen": 1796881947.066489,
+    "ast_hash": "104d9fa4ce6750448a2232d3ba02ee96",
     "semantic_hash": ""
   },
   "public/icons/nav/manage-vehicles.svg": {
@@ -7260,9 +7260,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796878225.8321078,
-    "seen": 1796878247.7804067,
-    "ast_hash": "ed2b438282634933a571d5acc981987e",
+    "mtime": 1796881911.7688272,
+    "seen": 1796881947.0964797,
+    "ast_hash": "827857faba2235bed05fc1ff51bb4f27",
     "semantic_hash": ""
   },
   ".agents/skills/design-taste-frontend/assets/components/fx-photo/meeting-room.jpg": {
@@ -14010,9 +14010,9 @@
     "semantic_hash": ""
   },
   "src/components/form/FilterSelect.tsx": {
-    "mtime": 1796875198.4396968,
-    "seen": 1796875281.5524757,
-    "ast_hash": "78c78aaffdc6cd62636be43d67a07d54",
+    "mtime": 1796881738.0752785,
+    "seen": 1796881947.0374925,
+    "ast_hash": "8efd12b246c956eef02e66bbabfaaef6",
     "semantic_hash": ""
   },
   "public/icons/check.svg": {
@@ -14037,6 +14037,18 @@
     "mtime": 1796877171.1914387,
     "seen": 1796877271.727798,
     "ast_hash": "b88709cfc556ddce530f2395d05a27d4",
+    "semantic_hash": ""
+  },
+  "src/components/form/SelectInput.test.tsx": {
+    "mtime": 1796881793.4612758,
+    "seen": 1796881947.0374925,
+    "ast_hash": "9336ea3b2d46f1f215f452b5537ba06c",
+    "semantic_hash": ""
+  },
+  "src/components/form/SelectInput.tsx": {
+    "mtime": 1796881837.128654,
+    "seen": 1796881947.0374925,
+    "ast_hash": "6bbcb052c581be5280d41d59071ec871",
     "semantic_hash": ""
   }
 }

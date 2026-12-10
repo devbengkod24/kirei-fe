@@ -42,7 +42,7 @@ describe("AnnouncementManager", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Tambah Pengumuman" }));
     const dialog = screen.getByRole("dialog", { name: "Tambah Pengumuman" });
-    fireEvent.change(within(dialog).getByLabelText("Tipe Pengumuman"), { target: { value: "pemberitahuan" } });
+    fireEvent.change(within(dialog).getByLabelText("Tipe Pengumuman", { selector: "select" }), { target: { value: "pemberitahuan" } });
     fireEvent.change(within(dialog).getByLabelText("Judul Pengumuman"), { target: { value: "Jadwal Pemeliharaan" } });
     fireEvent.change(within(dialog).getByLabelText("Isi Pengumuman"), { target: { value: "Pemeliharaan dilakukan hari Jumat." } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));

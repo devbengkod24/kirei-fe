@@ -1,10 +1,16 @@
 "use client";
 
+import { SelectInput } from "@/components/form/SelectInput";
 import Image from "next/image";
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { monthName, toWibDateKey } from "@/lib/date";
-import { buildMonthGrid, monthOfKey, monthRange, type CalendarCell } from "./calendar";
+import {
+  buildMonthGrid,
+  monthOfKey,
+  monthRange,
+  type CalendarCell,
+} from "./calendar";
 
 const WEEKDAYS = [
   { short: "Mo", long: "Senin" },
@@ -33,22 +39,39 @@ function cellClass(cell: CalendarCell) {
   return "text-ink";
 }
 
-export function ReservationLogCalendar({ todayKey, reservationStarts, className = "" }: ReservationLogCalendarProps) {
+export function ReservationLogCalendar({
+  todayKey,
+  reservationStarts,
+  className = "",
+}: ReservationLogCalendarProps) {
   const todayMonth = monthOfKey(todayKey);
   const options = monthRange(todayMonth, MONTHS_BACK, MONTHS_AHEAD);
   const [selected, setSelected] = useState(MONTHS_BACK);
   const month = options[selected];
-  const weeks = buildMonthGrid(month, todayKey, reservationStarts.map(toWibDateKey));
+  const weeks = buildMonthGrid(
+    month,
+    todayKey,
+    reservationStarts.map(toWibDateKey),
+  );
 
   const labelOf = (option: typeof month) =>
-    option.year === todayMonth.year ? monthName(option.monthIndex) : `${monthName(option.monthIndex)} ${option.year}`;
+    option.year === todayMonth.year
+      ? monthName(option.monthIndex)
+      : `${monthName(option.monthIndex)} ${option.year}`;
 
   return (
-    <Card as="section" aria-labelledby="reservation-log-title" className={`flex flex-col gap-2.5 px-5 py-4 ${className}`}>
+    <Card
+      as="section"
+      aria-labelledby="reservation-log-title"
+      className={`flex flex-col gap-2.5 px-5 py-4 ${className}`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-x-2">
         <div className="flex items-center gap-2.5">
           <Image src="/icons/calendar-log.svg" alt="" width={26} height={26} />
-          <h2 id="reservation-log-title" className="text-[15px] font-medium whitespace-nowrap">
+          <h2
+            id="reservation-log-title"
+            className="text-[15px] font-medium whitespace-nowrap"
+          >
             Log Reservasi
           </h2>
         </div>
@@ -56,36 +79,35 @@ export function ReservationLogCalendar({ todayKey, reservationStarts, className 
           <label htmlFor="reservation-log-month" className="sr-only">
             Pilih bulan
           </label>
-          <select
+          <SelectInput
             id="reservation-log-month"
             value={selected}
             onChange={(event) => setSelected(Number(event.target.value))}
-            className="min-h-11 appearance-none [field-sizing:content] rounded-xl bg-transparent py-1 pr-8 pl-2.5 text-[15px] font-semibold text-primary hover:bg-primary-soft"
+            triggerClassName="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl py-1 pr-2 pl-2.5 text-[15px] font-semibold whitespace-nowrap text-primary hover:bg-primary-soft"
+            listClassName="right-0 left-auto w-max min-w-full"
           >
             {options.map((option, index) => (
               <option key={`${option.year}-${option.monthIndex}`} value={index}>
                 {labelOf(option)}
               </option>
             ))}
-          </select>
-          <Image
-            src="/icons/chevron-down.svg"
-            alt=""
-            width={21}
-            height={21}
-            className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2"
-          />
+          </SelectInput>
         </div>
       </div>
 
       <table className="w-full flex-1 table-fixed border-separate border-spacing-y-1 text-center">
         <caption className="sr-only">
-          Kalender reservasi {labelOf(month)}. Biru: tanggal yang ada reservasinya.
+          Kalender reservasi {labelOf(month)}. Biru: tanggal yang ada
+          reservasinya.
         </caption>
         <thead>
           <tr>
             {WEEKDAYS.map((weekday) => (
-              <th key={weekday.short} scope="col" className="pb-1 font-brand text-[17px] font-semibold">
+              <th
+                key={weekday.short}
+                scope="col"
+                className="pb-1 font-brand text-[17px] font-semibold"
+              >
                 <abbr title={weekday.long} className="no-underline">
                   {weekday.short}
                 </abbr>
@@ -103,7 +125,8 @@ export function ReservationLogCalendar({ todayKey, reservationStarts, className 
                   >
                     <span aria-hidden="true">{cell.day}</span>
                     <span className="sr-only">
-                      {cell.day} {monthName(Number(cell.dateKey.slice(5, 7)) - 1)}
+                      {cell.day}{" "}
+                      {monthName(Number(cell.dateKey.slice(5, 7)) - 1)}
                       {cell.isToday ? ", hari ini" : ""}
                       {cell.reserved ? ", ada reservasi" : ""}
                     </span>
