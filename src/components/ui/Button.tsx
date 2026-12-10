@@ -18,7 +18,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       type={type}
-      className={`inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-medium transition-colors disabled:opacity-50 disabled:hover:bg-surface ${VARIANT_STYLES[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors disabled:opacity-50 disabled:hover:bg-surface ${VARIANT_STYLES[variant]} ${className}`}
       {...props}
     >
       {children}

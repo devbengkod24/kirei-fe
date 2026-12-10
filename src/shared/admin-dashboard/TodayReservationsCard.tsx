@@ -33,11 +33,11 @@ export function TodayReservationsCard({ reservations, allHref, showType = false,
   const href = (view !== "semua" && hrefByType?.[view]) || allHref;
 
   return (
-    <Card as="section" aria-labelledby="today-reservations-title" className={`flex flex-col gap-3 p-3 ${className}`}>
+    <Card as="section" aria-labelledby="today-reservations-title" className={`flex flex-col gap-3 p-4 ${className}`}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Image src="/icons/reservation.svg" alt="" width={20} height={20} />
-          <h2 id="today-reservations-title" className="text-sm font-medium">
+          <h2 id="today-reservations-title" className="text-base font-semibold sm:text-lg">
             Reservasi Hari Ini
           </h2>
         </div>

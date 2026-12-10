@@ -28,7 +28,7 @@ export interface ReservationDetailDialogProps {
   onHardCopyChange?: (submitted: boolean) => void;
 }
 
-const READONLY_BOX = "flex min-h-10 items-center rounded-md border border-border px-2 py-2 text-xs tracking-[0.05em]";
+const READONLY_BOX = "flex min-h-10 items-center rounded-xl border border-border px-2 py-2 text-xs tracking-[0.05em]";
 
 /** Details that depend on what is reserved, shown under the time. Rooms show their place inline instead. */
 const TYPE_DETAILS: Record<ReservationType, (reservation: ReservationRequest) => { label: string; value: string }[]> = {
@@ -120,7 +120,7 @@ export function ReservationDetailDialog({
                 )}
               </span>
               {reservation.type === "ruangan" && reservation.slots && reservation.slots.length > 1 && (
-                <div className="mt-1 flex flex-col gap-1 rounded-md border border-border bg-page p-2">
+                <div className="mt-1 flex flex-col gap-1 rounded-xl bg-page p-2">
                   <span className="flex items-center gap-1 text-[11px] font-medium text-ink">
                     <Image src="/icons/admin/detail-building.svg" alt="Gedung" width={13} height={15} />
                     {reservation.buildingName} ({reservation.slots.length} slot)
@@ -158,7 +158,7 @@ export function ReservationDetailDialog({
       {reservation.status === "ditolak" && (
         <div className="flex flex-col gap-1">
           <dt className={CAPS_LABEL_CLASS}>Alasan penolakan</dt>
-          <dd className="rounded-md bg-danger-soft px-2 py-2 text-xs text-danger">
+          <dd className="rounded-xl bg-danger-soft px-2 py-2 text-xs text-danger">
             {reservation.rejectionReason ?? "Alasan belum dicatat."}
           </dd>
         </div>
@@ -207,11 +207,11 @@ export function ReservationDetailDialog({
                       role="radio"
                       aria-checked={selected}
                       onClick={() => onHardCopyChange(option.value)}
-                      className={`min-h-11 flex-1 cursor-pointer rounded-md border px-3 text-xs font-medium transition-colors ${
+                      className={`min-h-11 flex-1 cursor-pointer rounded-xl border px-3 text-xs font-medium transition-colors ${
                         selected
                           ? option.value
                             ? "border-success bg-success-soft text-success"
-                            : "border-primary bg-primary-soft text-primary"
+                            : "border-secondary-ink bg-secondary-soft text-secondary-ink"
                           : "border-border bg-surface text-muted hover:bg-page hover:text-ink"
                       }`}
                     >

@@ -1,4 +1,4 @@
-const BLOCK = "rounded-md border border-border bg-surface";
+const BLOCK = "rounded-2xl bg-surface shadow-card";
 
 export default function Loading() {
   return (
@@ -9,7 +9,7 @@ export default function Loading() {
       <div className={`h-[250px] ${BLOCK}`} />
       <div className={`h-[112px] ${BLOCK}`} />
       <div className={`h-[113px] ${BLOCK}`} />
-      <div className="h-12 rounded-md bg-primary-soft" />
+      <div className="h-12 rounded-xl bg-primary-soft" />
     </div>
   );
 }

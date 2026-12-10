@@ -38,7 +38,7 @@ export function Modal({ open, onClose, title, titleAside, children, footer, size
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
-      className={`m-auto max-h-[calc(100dvh-2rem)] ${WIDTH[size]} rounded-lg border border-border bg-surface p-0 text-ink backdrop:bg-ink/40 ${className}`}
+      className={`m-auto max-h-[calc(100dvh-2rem)] ${WIDTH[size]} rounded-2xl bg-surface p-0 text-ink shadow-lg backdrop:bg-ink/40 ${className}`}
     >
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-start justify-between gap-2 border-b border-border pb-3">
@@ -50,7 +50,7 @@ export function Modal({ open, onClose, title, titleAside, children, footer, size
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-primary-soft active:bg-border"
+            className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-xl hover:bg-page active:bg-border"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path strokeLinecap="round" d="M6 18 18 6M6 6l12 12" />

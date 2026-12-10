@@ -1,4 +1,4 @@
-const BLOCK = "rounded-md border border-border bg-surface";
+const BLOCK = "rounded-2xl bg-surface shadow-card";
 
 export function DraftsSkeleton() {
   return (

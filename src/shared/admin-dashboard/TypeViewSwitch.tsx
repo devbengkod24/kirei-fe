@@ -38,12 +38,12 @@ export function TypeViewSwitch({ name, label, types, value, onChange }: TypeView
   return (
     <fieldset>
       <legend className="sr-only">{label}</legend>
-      <div className="flex w-full gap-0.5 rounded-md border border-border bg-surface p-0.5 sm:inline-flex sm:w-auto">
+      <div className="flex w-full gap-1 rounded-xl bg-surface p-1 shadow-card sm:inline-flex sm:w-auto">
         {views.map((option) => (
           <label
             key={option}
-            className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-inner px-2 text-xs transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus sm:flex-none sm:px-4 ${
-              value === option ? "bg-primary font-medium text-on-primary" : "text-ink hover:bg-primary-soft hover:text-primary"
+            className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-lg px-2 text-xs transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus sm:flex-none sm:px-4 ${
+              value === option ? "bg-secondary-strong font-medium text-on-secondary shadow-segment" : "font-medium text-muted hover:bg-page hover:text-on-secondary"
             }`}
           >
             <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} className="sr-only" />

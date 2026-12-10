@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckboxGrid, ChipRadios, RadioRow } from "@/components/form/ChoiceGroups";
+import { CheckboxGrid, ChipRadios, RadioRow, FilterFormFooter } from "@/components/form/ChoiceGroups";
 import { INPUT_CLASS } from "@/components/form/Field";
-import { Button } from "@/components/ui/Button";
 import { TIME_PERIOD_OPTIONS } from "@/lib/period";
 import type { ReportCategory } from "@/types/report";
 import { DEFAULT_REPORT_FILTER, type ReportFilter, type SortOrder } from "./filterReports";
@@ -29,7 +28,7 @@ export function ReportFilterForm({ value, onApply }: ReportFilterFormProps) {
         event.preventDefault();
         onApply(draft);
       }}
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-4"
     >
       <RadioRow legend="Urutkan" name="report-sort" options={SORT_OPTIONS} value={draft.sort} onChange={(sort) => setDraft({ ...draft, sort })} />
       <ChipRadios
@@ -58,18 +57,12 @@ export function ReportFilterForm({ value, onApply }: ReportFilterFormProps) {
           className={INPUT_CLASS}
         />
       </div>
-      <div className="mt-2 flex justify-end gap-2">
-        <Button
-          variant="outline"
-          onClick={() => {
+      <FilterFormFooter
+        onReset={() => {
             setDraft(DEFAULT_REPORT_FILTER);
             onApply(DEFAULT_REPORT_FILTER);
-          }}
-        >
-          Reset
-        </Button>
-        <Button type="submit">Terapkan</Button>
-      </div>
+        }}
+      />
     </form>
   );
 }

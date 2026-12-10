@@ -36,8 +36,8 @@ export function AdminDashboard({ data, links }: AdminDashboardProps) {
     // One three-column grid, so every card edge lines up with a tile above it: the approval queue
     // spans two tiles, the reports sit under the third, today's reservations run across the bottom.
     // Below xl the cards stack in source order, so today's reservations come before the reports on a phone.
-    <div className="grid gap-2 xl:grid-cols-3">
-      <div className="grid gap-2 sm:grid-cols-3 xl:col-span-3">
+    <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3 xl:col-span-3">
         {data.summaries.map((summary) => (
           <TypeSummaryCard
             key={summary.type}

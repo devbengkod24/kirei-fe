@@ -36,7 +36,7 @@ export interface RoomBookingCalendarProps {
 }
 
 const LEGEND = [
-  { label: "Dipilih", className: "border-primary bg-primary" },
+  { label: "Dipilih", className: "border-secondary-strong bg-secondary-strong" },
   { label: "Jadwal Kuliah", className: "border-schedule bg-schedule-soft" },
   { label: "Dipesan", className: "border-booked bg-booked-soft" },
   { label: "Tersedia", className: "border-border bg-surface" },
@@ -78,7 +78,7 @@ export function RoomBookingCalendar({
       <SksGridTable
         caption="Kalender ketersediaan ruangan per slot SKS, 07.00 sampai 21.00 WIB"
         slotWidthClassName="w-44 min-w-44"
-        scrollClassName={`rounded-lg border border-border ${fill ? "min-h-60 flex-1 lg:min-h-0" : "max-h-[460px]"}`}
+        scrollClassName={`rounded-xl border border-border ${fill ? "min-h-60 flex-1 lg:min-h-0" : "max-h-[460px]"}`}
       >
         {rooms.map((room) => {
               const roomSelections = selections.filter((item) => item.roomId === room.id);
@@ -95,8 +95,8 @@ export function RoomBookingCalendar({
                       title={isSelectedRoom ? `Batalkan semua pilihan di ${room.code}` : `Lihat jadwal ${room.code}`}
                       className={`flex h-full min-h-[60px] w-full cursor-pointer flex-col items-start justify-center px-3 py-2 text-left transition-colors ${
                         isSelectedRoom
-                          ? "bg-primary text-on-primary"
-                          : "bg-surface text-ink hover:bg-primary-soft"
+                          ? "bg-secondary-strong text-on-secondary"
+                          : "bg-surface text-ink hover:bg-secondary-soft"
                       }`}
                     >
                       <RoomLabel code={room.code} category={room.category} selected={isSelectedRoom} />
@@ -157,7 +157,7 @@ export function RoomBookingCalendar({
                           <div
                             title={`${room.code}: ${title} (${range} WIB)`}
                             onClick={openDetail}
-                            className={`flex h-full min-h-24 w-full cursor-pointer gap-4 rounded-md border p-2.5 text-left text-ink transition-[filter] hover:brightness-[0.97] ${
+                            className={`flex h-full min-h-24 w-full cursor-pointer gap-4 rounded-xl border p-2.5 text-left text-ink transition-[filter] hover:brightness-[0.97] ${
                               span > 1 ? "items-center justify-between" : "flex-col justify-between gap-2"
                             } ${booking.isLecture ? "border-schedule bg-schedule-soft" : "border-booked bg-booked-soft"}`}
                           >
@@ -172,7 +172,7 @@ export function RoomBookingCalendar({
                             <button
                               type="button"
                               aria-label={`${room.code} ${slotLabel} (${range} WIB) ${status}: ${title}. Detil`}
-                              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-primary/35 bg-surface px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
+                              className={`inline-flex min-h-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-primary/35 bg-surface px-4 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${
                                 span > 1 ? "sticky right-3" : "self-end"
                               }`}
                             >
@@ -192,7 +192,7 @@ export function RoomBookingCalendar({
                       <td
                         key={slot.slot}
                         className={`border-r border-b border-border p-1 align-stretch last:border-r-0 ${breakClass} ${
-                          isPickedCell ? "bg-primary-soft/65" : "bg-surface"
+                          isPickedCell ? "bg-secondary-soft/65" : "bg-surface"
                         }`}
                       >
                         <button
@@ -201,10 +201,10 @@ export function RoomBookingCalendar({
                           onClick={() => onToggleSlot(room, cells, index)}
                           title={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} (${slotRange} WIB)`}
                           aria-label={`${isPickedCell ? "Batalkan" : "Pilih"} ${room.code} slot ${slot.slot} (${slotRange} WIB)`}
-                          className={`group flex h-full min-h-14 w-full cursor-pointer flex-col items-center justify-center rounded-md border px-1.5 py-1 text-center transition-colors ${
+                          className={`group flex h-full min-h-14 w-full cursor-pointer flex-col items-center justify-center rounded-lg border px-1.5 py-1 text-center transition-colors ${
                             isPickedCell
-                              ? "border-primary bg-primary text-on-primary"
-                              : "border-transparent text-muted hover:border-dashed hover:border-primary/60 hover:bg-primary-soft hover:text-primary focus-visible:border-dashed focus-visible:border-primary focus-visible:bg-primary-soft focus-visible:text-primary"
+                              ? "border-secondary-strong bg-secondary-strong text-on-secondary"
+                              : "border-transparent text-muted hover:border-dashed hover:border-secondary-ink hover:bg-secondary-soft hover:text-secondary-ink focus-visible:border-dashed focus-visible:border-secondary-strong focus-visible:bg-secondary-soft focus-visible:text-secondary-ink"
                           }`}
                         >
                           {isPickedCell ? (

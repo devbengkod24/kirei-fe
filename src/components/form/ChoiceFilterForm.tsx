@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { ChipRadios, type Choice } from "./ChoiceGroups";
+import { ChipRadios, FilterFormFooter, type Choice } from "./ChoiceGroups";
 
 export interface ChoiceFilterGroup<K extends string> {
   key: K;
@@ -25,6 +24,10 @@ export interface ChoiceFilterFormProps<K extends string> {
 export const isDefaultChoiceFilter = <K extends string>(value: ChoiceFilterValue<K>, defaults: ChoiceFilterValue<K>) =>
   (Object.keys(defaults) as K[]).every((key) => value[key] === defaults[key]);
 
+/** How many groups differ from their default, for the badge on the Filter button. */
+export const countChoiceFilterChanges = <K extends string>(value: ChoiceFilterValue<K>, defaults: ChoiceFilterValue<K>) =>
+  (Object.keys(defaults) as K[]).filter((key) => value[key] !== defaults[key]).length;
+
 /** Filter popover body made of chip groups. Edits a draft; nothing changes in the list until "Terapkan". */
 export function ChoiceFilterForm<K extends string>({ name, groups, value, defaults, onApply }: ChoiceFilterFormProps<K>) {
   const [draft, setDraft] = useState(value);
@@ -35,7 +38,7 @@ export function ChoiceFilterForm<K extends string>({ name, groups, value, defaul
         event.preventDefault();
         onApply(draft);
       }}
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-4"
     >
       {groups.map((group) => (
         <ChipRadios
@@ -47,18 +50,12 @@ export function ChoiceFilterForm<K extends string>({ name, groups, value, defaul
           onChange={(next) => setDraft({ ...draft, [group.key]: next })}
         />
       ))}
-      <div className="mt-2 flex justify-end gap-2">
-        <Button
-          variant="outline"
-          onClick={() => {
+      <FilterFormFooter
+        onReset={() => {
             setDraft(defaults);
             onApply(defaults);
-          }}
-        >
-          Reset
-        </Button>
-        <Button type="submit">Terapkan</Button>
-      </div>
+        }}
+      />
     </form>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { SelectInput } from "@/components/form/Field";
-import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
+import { FilterDatePicker } from "@/components/form/FilterDatePicker";
+import { FilterField } from "@/components/form/FilterField";
+import { FilterSelect } from "@/components/form/FilterSelect";
 import { Card } from "@/components/ui/Card";
 import { MaskIcon } from "@/components/ui/MaskIcon";
 import { Toast } from "@/components/ui/Toast";
@@ -107,34 +108,25 @@ export function ScheduleManager({ fakultasId, building: serverBuilding, schedule
         </h2>
         <div className="flex flex-wrap items-center gap-2">
           <FilterField label="Lantai" htmlFor="schedule-floor">
-            <SelectInput
+            <FilterSelect
               id="schedule-floor"
-              className={FILTER_SELECT_CLASS}
               value={floor?.id ?? ""}
-              onChange={(event) => {
-                setFloorId(event.target.value);
+              options={building.floors.map((level) => ({ value: level.id, label: String(level.number) }))}
+              onChange={(id) => {
+                setFloorId(id);
                 setDetail(null);
               }}
               disabled={building.floors.length === 0}
-            >
-              {building.floors.map((level) => (
-                <option key={level.id} value={level.id}>
-                  {level.number}
-                </option>
-              ))}
-            </SelectInput>
+            />
           </FilterField>
           <FilterField label="Tanggal" htmlFor="schedule-date">
-            <input
+            <FilterDatePicker
               id="schedule-date"
-              type="date"
               value={dateKey}
-              onChange={(event) => {
-                if (!event.target.value) return;
-                setDateKey(event.target.value);
+              onChange={(next) => {
+                setDateKey(next);
                 setDetail(null);
               }}
-              className={FILTER_INPUT_CLASS}
             />
           </FilterField>
           <MenuButton

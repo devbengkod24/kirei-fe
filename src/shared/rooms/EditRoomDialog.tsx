@@ -79,7 +79,7 @@ export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, 
         <div className="grid grid-cols-2 gap-3">
           <div className="flex min-w-0 flex-col gap-1">
             <p className="text-xs text-primary">Gedung</p>
-            <p className="flex min-h-11 items-center rounded-md bg-page px-3 text-sm break-words">{draftBuilding?.name ?? "-"}</p>
+            <p className="flex min-h-11 items-center rounded-xl bg-page px-3 text-sm break-words">{draftBuilding?.name ?? "-"}</p>
           </div>
           <Field label="Lantai" htmlFor="room-floor">
             <SelectInput id="room-floor" value={draft.floor} onChange={(event) => setDraft({ ...draft, floor: Number(event.target.value) })}>
@@ -94,7 +94,7 @@ export function EditRoomDialog({ room, buildings, canChangeManager, takenCodes, 
         <p className="-mt-2 text-[11px] text-muted">Gedung tidak bisa diubah.</p>
         {canChangeManager &&
           (lockedToUniversity ? (
-            <div className="flex flex-col gap-1 rounded-md border border-border bg-page p-3">
+            <div className="flex flex-col gap-1 rounded-xl border border-border bg-page p-3">
               <p className="text-xs font-medium text-primary">Dikelola oleh</p>
               <p className="text-sm font-medium">{managedByLabel("universitas", draftBuilding?.name ?? "", true)}</p>
               <p className="text-[11px] text-muted">

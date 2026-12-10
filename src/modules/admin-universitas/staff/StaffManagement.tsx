@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
-import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
+import { ChoiceFilterForm, countChoiceFilterChanges, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
@@ -75,7 +75,7 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
       type="button"
       onClick={() => setEditing(member)}
       aria-label={`Lihat detail ${member.name}`}
-      className="flex size-11 items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
+      className="flex size-11 items-center justify-center rounded-xl border border-border transition-colors hover:bg-page"
     >
       <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
     </button>
@@ -128,6 +128,7 @@ export function StaffManagement({ staff: initial }: StaffManagementProps) {
                 onOpenChange={setFilterOpen}
                 label="Filter staf"
                 active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+                activeCount={countChoiceFilterChanges(filter, DEFAULT_FILTER)}
               >
                 <ChoiceFilterForm
                   name="staff-filter"

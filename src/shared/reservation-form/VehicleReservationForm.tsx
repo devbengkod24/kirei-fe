@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo } from "react";
+import { DatePicker } from "@/components/form/DatePicker";
 import { FormProvider, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { Card } from "@/components/ui/Card";
 import { formatDayRangeShortWIB, toWibDateKey, wibToIso } from "@/lib/date";
@@ -74,13 +75,13 @@ const TRIP_KINDS = Object.keys(TRIP_KIND_LABEL) as (keyof typeof TRIP_KIND_LABEL
 
 const LABEL = "text-[10px] font-medium tracking-wide text-plan-selected";
 const INPUT =
-  "min-h-11 w-full rounded-md border border-border bg-surface px-2 text-xs aria-invalid:border-danger-strong";
+  "min-h-11 w-full rounded-xl border border-border bg-surface px-2 text-xs aria-invalid:border-danger-strong";
 const CHOICE =
-  "flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-xs has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
+  "flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-xs has-[:checked]:border-secondary-ink has-[:checked]:bg-secondary-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
 
-// A small tile per vehicle type: icon and name. The color says whether it seats the group; the checked one gets the primary outline.
+// A small tile per vehicle type: icon and name. The color says whether it seats the group; the checked one gets the accent outline.
 const TILE =
-  "flex cursor-pointer flex-col items-center gap-1 rounded-md border px-2 py-2.5 text-center has-[:checked]:border-primary has-[:checked]:bg-primary-soft has-[:disabled]:cursor-not-allowed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
+  "flex cursor-pointer flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center has-[:checked]:border-secondary-ink has-[:checked]:bg-secondary-soft has-[:disabled]:cursor-not-allowed has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus";
 
 type TileState = "waiting" | "available" | "short" | "belowMin" | "gone";
 
@@ -240,6 +241,12 @@ export function VehicleReservationForm({
   const destinationNames = (destinations ?? []).map((item) => item.name.trim()).filter(Boolean);
   const destinationError = errors.destinations?.message ?? errors.destinations?.root?.message;
 
+  /** The date pickers are not native inputs, so they set the value and re-check the fields that depend on it. */
+  const chooseDate = (name: "startDate" | "endDate", next: string) => {
+    setValue(name, next, { shouldDirty: true, shouldTouch: true });
+    void trigger([name, name === "startDate" ? "endDate" : "startDate", "tripKind", "vehicleId", "units"]);
+  };
+
   const field = (id: string, error?: string) => ({
     id: `vehicle-${id}`,
     "aria-invalid": error ? true : undefined,
@@ -274,7 +281,7 @@ export function VehicleReservationForm({
               className={`flex flex-col gap-1 ${askPhone ? "" : "sm:col-span-2"}`}
             >
               <p className={LABEL}>Nama {requesterLabel}</p>
-              <p className="flex min-h-11 items-center rounded-md border border-border bg-page px-2 text-xs">
+              <p className="flex min-h-11 items-center rounded-xl border border-border bg-page px-2 text-xs">
                 {requester.name}
               </p>
             </div>
@@ -302,11 +309,14 @@ export function VehicleReservationForm({
               <label htmlFor="vehicle-startDate" className={LABEL}>
                 Mulai<RequiredMark />
               </label>
-              <input
-                type="date"
+              <DatePicker
+                id="vehicle-startDate"
+                compact
+                value={startDate}
                 min={todayKey}
-                {...field("startDate", errors.startDate?.message)}
-                {...register("startDate", { deps: ["endDate", "tripKind", "vehicleId", "units"] })}
+                invalid={Boolean(errors.startDate)}
+                describedBy={errors.startDate ? "vehicle-startDate-error" : undefined}
+                onChange={(next) => chooseDate("startDate", next)}
               />
               <FieldError
                 id="vehicle-startDate-error"
@@ -317,11 +327,14 @@ export function VehicleReservationForm({
               <label htmlFor="vehicle-endDate" className={LABEL}>
                 Selesai<RequiredMark />
               </label>
-              <input
-                type="date"
+              <DatePicker
+                id="vehicle-endDate"
+                compact
+                value={endDate}
                 min={startDate || todayKey}
-                {...field("endDate", errors.endDate?.message)}
-                {...register("endDate", { deps: ["startDate", "tripKind", "vehicleId", "units"] })}
+                invalid={Boolean(errors.endDate)}
+                describedBy={errors.endDate ? "vehicle-endDate-error" : undefined}
+                onChange={(next) => chooseDate("endDate", next)}
               />
               <FieldError
                 id="vehicle-endDate-error"
@@ -340,7 +353,7 @@ export function VehicleReservationForm({
                     <input
                       type="radio"
                       value={kind}
-                      className="size-4 accent-primary"
+                      className="size-4 accent-secondary-ink"
                       {...register("tripKind", { onChange: () => void trigger("tripKind") })}
                     />
                     {TRIP_KIND_LABEL[kind]}
@@ -450,7 +463,7 @@ export function VehicleReservationForm({
                     onClick={() => changeUnits(unitCount - 1)}
                     disabled={!(unitCount > 1)}
                     aria-label="Kurangi unit"
-                    className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
+                    className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
                   >
                     −
                   </button>
@@ -469,7 +482,7 @@ export function VehicleReservationForm({
                     onClick={() => changeUnits(unitCount + 1)}
                     disabled={!(unitCount < maxUnits)}
                     aria-label="Tambah unit"
-                    className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
+                    className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border text-sm text-primary hover:bg-primary-soft disabled:text-muted disabled:hover:bg-transparent"
                   >
                     +
                   </button>
@@ -497,7 +510,7 @@ export function VehicleReservationForm({
                           type="button"
                           onClick={() => destinationFields.remove(index)}
                           aria-label={`Hapus tujuan ${index + 1}`}
-                          className="flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border text-sm text-danger hover:bg-danger-soft"
+                          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border text-sm text-danger hover:bg-danger-soft"
                         >
                           ×
                         </button>
@@ -511,7 +524,7 @@ export function VehicleReservationForm({
                 <button
                   type="button"
                   onClick={() => destinationFields.append({ name: "" })}
-                  className="flex min-h-11 items-center justify-center gap-1 rounded-md border border-dashed border-primary text-xs font-medium text-primary hover:bg-primary-soft"
+                  className="flex min-h-11 items-center justify-center gap-1 rounded-xl border border-dashed border-primary text-xs font-medium text-primary hover:bg-primary-soft"
                 >
                   + Tambah tujuan
                 </button>

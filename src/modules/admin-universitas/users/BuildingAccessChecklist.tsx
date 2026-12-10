@@ -35,19 +35,19 @@ export function BuildingAccessChecklist({
     <fieldset className="flex flex-col gap-1.5">
       <legend className="text-sm font-medium">{label}</legend>
       {assignable.length === 0 ? (
-        <p className="rounded-md border border-border bg-page px-3 py-2 text-xs text-muted">
+        <p className="rounded-xl bg-page px-3 py-2 text-xs text-muted">
           Belum ada gedung atau GOR yang bisa ditugaskan. Tambahkan terlebih dahulu di menu Kelola Gedung.
         </p>
       ) : (
-        <div className="grid max-h-52 gap-1.5 overflow-y-auto rounded-md border border-border bg-page p-2 sm:grid-cols-2">
+        <div className="grid max-h-52 gap-1.5 overflow-y-auto rounded-xl bg-page p-2 sm:grid-cols-2">
           {assignable.map((building) => {
             const checked = selectedSet.has(building.id);
             const gor = isGorBuilding(building);
             return (
               <label
                 key={building.id}
-                className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
-                  checked ? "border-primary bg-primary-soft font-medium text-primary" : "border-border bg-surface text-ink hover:bg-page"
+                className={`flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
+                  checked ? "border-secondary-ink bg-secondary-soft font-medium text-secondary-ink" : "border-border bg-surface text-ink hover:bg-secondary-soft"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2">
@@ -55,7 +55,7 @@ export function BuildingAccessChecklist({
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggle(building.id)}
-                    className="size-4 shrink-0 cursor-pointer accent-primary"
+                    className="size-4 shrink-0 cursor-pointer accent-secondary-ink"
                   />
                   <span className="truncate">{building.name}</span>
                 </span>

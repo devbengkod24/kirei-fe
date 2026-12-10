@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SelectInput } from "@/components/form/SelectInput";
 import { usePathname, useRouter } from "next/navigation";
 import { useId } from "react";
 
@@ -14,7 +14,12 @@ export interface PerPageSelectProps {
 }
 
 /** Page size picker. Changing it goes back to page 1 by dropping the page param. */
-export function PerPageSelect({ value, options, baseParams, paramName }: PerPageSelectProps) {
+export function PerPageSelect({
+  value,
+  options,
+  baseParams,
+  paramName,
+}: PerPageSelectProps) {
   const router = useRouter();
   const pathname = usePathname();
   const id = useId();
@@ -27,27 +32,20 @@ export function PerPageSelect({ value, options, baseParams, paramName }: PerPage
 
   return (
     <div className="flex items-center gap-2 text-xs">
-      <div className="relative">
-        <select
-          id={id}
-          value={value}
-          onChange={(event) => onChange(Number(event.target.value))}
-          className="min-h-11 appearance-none rounded-inner bg-primary-soft py-1 pr-6 pl-2 hover:bg-border"
-        >
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-        <Image
-          src="/icons/chevron-down-small.svg"
-          alt=""
-          width={16}
-          height={16}
-          className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2"
-        />
-      </div>
+      <SelectInput
+        id={id}
+        compact
+        listClassName="top-auto bottom-full mt-0 mb-2 min-w-24"
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="w-[4.5rem]"
+      >
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </SelectInput>
       <label htmlFor={id}>per halaman</label>
     </div>
   );

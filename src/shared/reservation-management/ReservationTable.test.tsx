@@ -195,7 +195,7 @@ describe("ReservationTable vehicle drivers and report", () => {
     fireEvent.click(within(screen.getByRole("table")).getByRole("button", { name: `Setujui reservasi ${TRIP.borrowerName}` }));
     const dialog = screen.getByRole("dialog", { name: "Setujui Reservasi" });
 
-    fireEvent.change(within(dialog).getByLabelText(/Sopir utama/), { target: { value: "staff-1" } });
+    fireEvent.change(within(dialog).getByLabelText(/Sopir utama/, { selector: "select" }), { target: { value: "staff-1" } });
     fireEvent.change(within(dialog).getByLabelText("Uang jalan (Rp)"), { target: { value: "300000" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Simpan" }));
 

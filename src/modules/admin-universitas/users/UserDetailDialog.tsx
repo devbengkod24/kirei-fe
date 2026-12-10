@@ -135,7 +135,7 @@ export function UserDetailDialog({ user, placement, buildings, onClose, onSave }
 
         <fieldset className="flex flex-col gap-1">
           <legend className={`${CAPS_LABEL_CLASS} mb-1`}>Status akun {roleLabel.toLowerCase()}</legend>
-          <div className="grid grid-cols-2 gap-1 rounded-md bg-page p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-page p-1">
             {STATUS_OPTIONS.map((option) => (
               <label
                 key={option.label}

@@ -35,7 +35,7 @@ export function MenuButton({ label, menuLabel, options, disabled = false, classN
         onOpenChange={setOpen}
         label={menuLabel}
         disabled={disabled}
-        triggerClassName="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover disabled:opacity-50 disabled:hover:bg-primary"
+        triggerClassName="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover disabled:opacity-50 disabled:hover:bg-primary"
         trigger={
           <>
             {label}
@@ -52,7 +52,7 @@ export function MenuButton({ label, menuLabel, options, disabled = false, classN
                   setOpen(false);
                   option.onSelect();
                 }}
-                className="flex min-h-11 w-full flex-col items-start rounded-md px-3 py-2 text-left hover:bg-primary-soft"
+                className="flex min-h-11 w-full flex-col items-start rounded-xl px-3 py-2 text-left hover:bg-secondary-soft"
               >
                 <span className="text-sm font-medium">{option.label}</span>
                 <span className="text-[11px] text-muted">{option.hint}</span>

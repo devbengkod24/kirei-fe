@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import { ChoiceFilterForm, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
+import { ChoiceFilterForm, countChoiceFilterChanges, isDefaultChoiceFilter, type ChoiceFilterGroup } from "@/components/form/ChoiceFilterForm";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { FilterPopoverButton } from "@/components/ui/FilterPopoverButton";
@@ -120,7 +120,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
       type="button"
       onClick={() => setEditing(building)}
       aria-label={`Edit ${building.name}`}
-      className="flex size-11 cursor-pointer items-center justify-center rounded-md border border-border transition-colors hover:bg-page"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border transition-colors hover:bg-page"
     >
       <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
     </button>
@@ -195,7 +195,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
             id: searchId,
             label: "Cari gedung atau GOR",
             value: query,
-            placeholder: "Cari gedung, GOR, admin",
+            placeholder: "Cari gedung, admin",
             onChange: (value) => {
               setQuery(value);
               paging.setPage(1);
@@ -213,6 +213,7 @@ export function BuildingManagement({ buildings: initial, admins: initialAdmins, 
               onOpenChange={setFilterOpen}
               label="Filter gedung"
               active={!isDefaultChoiceFilter(filter, DEFAULT_FILTER)}
+              activeCount={countChoiceFilterChanges(filter, DEFAULT_FILTER)}
             >
               <ChoiceFilterForm
                 name="building-filter"

@@ -79,21 +79,21 @@ export function CreateReservationPanel({
   return (
     <section aria-labelledby="operator-create-title" className="flex flex-col gap-2">
       <form onSubmit={submit} noValidate className="flex flex-col gap-2">
-        <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3">
+        <div className="flex flex-col gap-3 rounded-2xl bg-surface p-3 shadow-card">
           <div className="flex items-stretch gap-2">
             <button
               type="button"
               onClick={onCollapse}
               aria-label="Tutup form buat reservasi"
-              className="flex min-h-11 w-11 shrink-0 items-center justify-center rounded-md text-primary hover:bg-primary-soft"
+              className="flex min-h-11 w-11 shrink-0 items-center justify-center rounded-xl text-primary hover:bg-primary-soft"
             >
-              <span className="flex size-7 items-center justify-center rounded-sm bg-primary text-on-primary">
+              <span className="flex size-7 items-center justify-center rounded-full bg-secondary-strong text-on-secondary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />
                 </svg>
               </span>
             </button>
-            <div className="flex flex-1 flex-col items-center justify-center rounded-md bg-primary-soft px-2 py-1 text-center">
+            <div className="flex flex-1 flex-col items-center justify-center rounded-xl bg-primary-soft px-2 py-1 text-center">
               <h2 id="operator-create-title" className="text-sm font-semibold text-primary">
                 Buat Reservasi
               </h2>

@@ -45,7 +45,7 @@ export function DataModeSwitch({ mode: initial }: DataModeSwitchProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div role="group" aria-label="Data aplikasi" className="grid grid-cols-2 gap-1 rounded-md border border-border p-1">
+      <div role="group" aria-label="Data aplikasi" className="grid grid-cols-2 gap-1 rounded-xl border border-border p-1">
         {MODES.map((item) => (
           <button
             key={item.value}

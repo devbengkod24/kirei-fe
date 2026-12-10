@@ -206,7 +206,7 @@ export function FloorTimeline({
                             data-timeline-card
                             title={`${meta.courseCode} · ${meta.courseName} (${range} WIB) - ${lecturerName}`}
                             style={{ left, width }}
-                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-warning/30 bg-warning-soft/80 px-2.5 py-1.5 text-left ${
+                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-xl border border-warning/30 bg-warning-soft/80 px-2.5 py-1.5 text-left ${
                               active ? activeRing : ""
                             }`}
                           >
@@ -271,7 +271,7 @@ export function FloorTimeline({
                             data-timeline-card
                             title={`${reservation.bookerName} (${range} WIB) - ${reservation.purpose}`}
                             style={{ left, width }}
-                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-md border border-primary/25 bg-primary-soft px-2.5 py-1.5 text-left ${
+                            className={`absolute inset-y-1.5 z-10 flex flex-col justify-between overflow-hidden rounded-xl border border-primary/25 bg-primary-soft px-2.5 py-1.5 text-left ${
                               active ? activeRing : ""
                             }`}
                           >
@@ -318,7 +318,7 @@ export function FloorTimeline({
                           aria-label={`${room.code} kosong ${range} WIB. Buat reservasi`}
                           title={`Buat reservasi ${room.code} (${range} WIB)`}
                           style={{ left, width }}
-                          className="absolute inset-y-1.5 flex cursor-pointer items-center justify-center rounded-md border border-transparent text-[11px] text-transparent transition-colors hover:border-dashed hover:border-primary/50 hover:bg-primary-soft/60 hover:text-primary focus-visible:border-dashed focus-visible:border-primary focus-visible:bg-primary-soft/60 focus-visible:text-primary"
+                          className="absolute inset-y-1.5 flex cursor-pointer items-center justify-center rounded-xl border border-transparent text-[11px] text-transparent transition-colors hover:border-dashed hover:border-primary/50 hover:bg-primary-soft/60 hover:text-primary focus-visible:border-dashed focus-visible:border-primary focus-visible:bg-primary-soft/60 focus-visible:text-primary"
                         >
                           <span className="truncate px-1 font-medium">+ Buat reservasi</span>
                         </button>

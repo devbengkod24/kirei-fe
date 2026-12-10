@@ -109,9 +109,9 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
                   return (
                     <label
                       key={option.value}
-                      className={`flex min-h-11 flex-col gap-0.5 rounded-md border p-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
+                      className={`flex min-h-11 flex-col gap-0.5 rounded-xl border p-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-border-focus ${
                         editing ? "cursor-not-allowed opacity-75" : "cursor-pointer"
-                      } ${selected ? "border-primary bg-primary-soft" : "border-border bg-surface hover:bg-page"}`}
+                      } ${selected ? "border-secondary-ink bg-secondary-soft" : "border-border bg-surface hover:bg-secondary-soft"}`}
                     >
                       <input
                         type="radio"
@@ -156,7 +156,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
             name="isActive"
             render={({ field }) => (
               <Field label="Status peminjaman" htmlFor="building-isActive">
-                <div className="flex min-h-11 items-center justify-between gap-3 rounded-md border border-border bg-surface px-3">
+                <div className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-border bg-surface px-3">
                   <span className={`text-sm font-medium ${field.value ? "text-success" : "text-muted"}`}>
                     {field.value ? "Aktif (dibuka)" : "Nonaktif (ditutup)"}
                   </span>
@@ -199,7 +199,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
                           onClick={() => field.onChange(Math.max(MIN_FLOOR_COUNT, safeCount - 1))}
                           disabled={safeCount <= MIN_FLOOR_COUNT}
                           aria-label="Kurangi jumlah lantai"
-                          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-base font-semibold hover:bg-page disabled:cursor-not-allowed disabled:opacity-40"
+                          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-base font-semibold hover:bg-page disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           -
                         </button>
@@ -224,7 +224,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
                           onClick={() => field.onChange(Math.min(MAX_FLOOR_COUNT, safeCount + 1))}
                           disabled={safeCount >= MAX_FLOOR_COUNT}
                           aria-label="Tambah jumlah lantai"
-                          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-base font-semibold hover:bg-page disabled:cursor-not-allowed disabled:opacity-40"
+                          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-base font-semibold hover:bg-page disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           +
                         </button>
@@ -257,7 +257,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
               control={form.control}
               name="lockedToUniversity"
               render={({ field }) => (
-                <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-page p-3">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-page p-3">
                   <div className="flex flex-col gap-0.5">
                     <label htmlFor="building-locked" className="text-sm font-medium">
                       Dikunci ke Admin Universitas (BIUM)
@@ -292,7 +292,7 @@ export function BuildingDialog({ building, existing, fakultasOptions, onClose, o
             />
           </>
         ) : (
-          <p className="rounded-md border border-border bg-page p-3 text-xs text-muted">
+          <p className="rounded-xl bg-page p-3 text-xs text-muted">
             GOR baru mengikuti pola pengelolaan gedung dan dapat langsung ditugaskan ke akun Admin Gedung khusus GOR di menu Kelola Pengguna.
           </p>
         )}

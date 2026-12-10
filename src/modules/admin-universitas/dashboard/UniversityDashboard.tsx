@@ -23,8 +23,8 @@ const routesByType = (tab: "persetujuan" | "riwayat") =>
 
 const TONE: Record<ReservationType, keyof typeof STAT_TONES> = {
   ruangan: "accent",
-  gor: "teal",
-  kendaraan: "orange",
+  gor: "violet",
+  kendaraan: "yellow",
 };
 
 export interface UniversityDashboardProps {
@@ -41,14 +41,14 @@ export function UniversityDashboard({ data, fakultasOptions, fakultas }: Univers
   const listNote = fakultas ? `Ruangan: ${fakultas.shortName} · GOR & kendaraan: semua` : undefined;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-4">
       <div className="flex justify-end">
         <FakultasFilter options={fakultasOptions} value={fakultas?.id ?? null} />
       </div>
 
       {/* One grid so every card edge lines up: the figures on top, then daily work, then the monthly chart. */}
-      <div className="grid gap-2 xl:grid-cols-3">
-        <div className="grid gap-2 sm:grid-cols-3 xl:col-span-3">
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3 xl:col-span-3">
           {data.summaries.map((summary) => (
             <TypeSummaryCard
               key={summary.type}
@@ -56,6 +56,7 @@ export function UniversityDashboard({ data, fakultasOptions, fakultas }: Univers
               scopeLabel={scopeLabel(summary.type)}
               href={reservationsRoute(summary.type, "persetujuan")}
               tone={TONE[summary.type]}
+              highlighted={summary.type === "ruangan"}
             />
           ))}
         </div>

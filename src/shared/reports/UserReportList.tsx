@@ -27,7 +27,7 @@ export interface UserReportListProps {
 const TH = `${TABLE_HEAD_CELL} text-left`;
 const TD = TABLE_CELL;
 const VIEW_BUTTON =
-  "flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-border transition-colors hover:bg-page";
+  "flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-border transition-colors hover:bg-page";
 
 export function UserReportList({ reports: serverReports, loadedAt }: UserReportListProps) {
   // Includes reports submitted via the borrower Hubungi Kami form and public QR /lapor form in this browser.

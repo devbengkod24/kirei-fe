@@ -40,7 +40,7 @@ export function RoomCheckoutBar({
     <>
       <section
         aria-label="Ringkasan pilihan slot"
-        className="sticky bottom-0 z-20 shrink-0 rounded-lg border border-border bg-surface p-3 shadow-sm"
+        className="sticky bottom-0 z-20 shrink-0 rounded-2xl bg-surface p-3 shadow-lg"
       >
         {error && (
           <p role="alert" className="mb-2 text-xs text-danger">
@@ -61,7 +61,7 @@ export function RoomCheckoutBar({
                   return (
                     <span
                       key={chip.key}
-                      className="inline-flex items-center gap-1 rounded-md border border-primary/25 bg-primary-soft py-1 pr-1 pl-2.5 text-xs font-medium text-primary"
+                      className="inline-flex items-center gap-1 rounded-xl border border-secondary bg-secondary-soft py-1 pr-1 pl-2.5 text-xs font-medium text-secondary-ink"
                     >
                       <span className="tabular-nums">
                         {chip.roomCode} · {range}
@@ -95,7 +95,7 @@ export function RoomCheckoutBar({
                 aria-haspopup="dialog"
                 aria-expanded={rulesOpen}
                 title="Peraturan Reservasi"
-                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <svg
                   width="18"
@@ -106,8 +106,8 @@ export function RoomCheckoutBar({
                   strokeWidth="2"
                   aria-hidden="true"
                 >
-                  <circle cx="12" cy="12" r="9" />
-                  <path strokeLinecap="round" d="M12 11v5M12 8h.01" />
+                  <circle cx="12" cy="12" r="10" />
+                  <path strokeLinecap="round" d="M12 16v-4M12 8h.01" />
                 </svg>
               </button>
             )}

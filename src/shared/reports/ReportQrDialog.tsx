@@ -104,22 +104,22 @@ export function ReportQrDialog({ onClose }: ReportQrDialogProps) {
         </p>
 
         {error ? (
-          <p role="alert" className="w-full rounded-md bg-danger-soft px-3 py-2 text-xs text-danger">
+          <p role="alert" className="w-full rounded-xl bg-danger-soft px-3 py-2 text-xs text-danger">
             {error}
           </p>
         ) : qrUrl ? (
-          <div className="rounded-lg border border-border bg-surface p-3">
+          <div className="rounded-xl bg-page p-3">
             {/* eslint-disable-next-line @next/next/no-img-element -- generated data URL PNG QR */}
             <img src={qrUrl} alt="QR Code Formulir Pengaduan" width={220} height={220} />
           </div>
         ) : (
-          <div className="flex h-[244px] w-[244px] items-center justify-center rounded-lg border border-border bg-page text-xs text-muted">
+          <div className="flex h-[244px] w-[244px] items-center justify-center rounded-xl bg-page text-xs text-muted">
             Membuat QR code...
           </div>
         )}
 
         {targetUrl && (
-          <p className="w-full break-all rounded-md bg-page px-3 py-2 text-[11px] text-muted">{targetUrl}</p>
+          <p className="w-full break-all rounded-xl bg-page px-3 py-2 text-[11px] text-muted">{targetUrl}</p>
         )}
       </div>
     </Modal>

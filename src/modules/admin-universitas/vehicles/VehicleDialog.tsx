@@ -97,7 +97,7 @@ export function VehicleDialog({ vehicle, existing, inUse, onClose, onSave }: Veh
             name="isActive"
             render={({ field }) => (
               <Field label="Status peminjaman" htmlFor="vehicle-isActive">
-                <div className="flex min-h-11 items-center justify-between gap-3 rounded-md border border-border bg-surface px-3">
+                <div className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-border bg-surface px-3">
                   <span className={`text-sm font-medium ${field.value ? "text-success" : "text-muted"}`}>
                     {field.value ? "Aktif (dibuka)" : "Nonaktif (ditutup)"}
                   </span>
@@ -128,7 +128,7 @@ export function VehicleDialog({ vehicle, existing, inUse, onClose, onSave }: Veh
             <output
               id="vehicle-available"
               aria-live="polite"
-              className="flex min-h-11 items-center justify-between gap-2 rounded-md border border-border bg-page px-3 text-sm tabular-nums"
+              className="flex min-h-11 items-center justify-between gap-2 rounded-xl bg-page px-3 text-sm tabular-nums"
             >
               {available === null ? "-" : `${available} unit`}
               <span className="text-xs text-muted">{inUse > 0 ? `${inUse} sedang dipinjam` : "Tidak ada yang dipinjam"}</span>
@@ -136,7 +136,7 @@ export function VehicleDialog({ vehicle, existing, inUse, onClose, onSave }: Veh
           </Field>
         </div>
 
-        <div role="group" aria-labelledby="vehicle-rule-title" className="flex flex-col gap-3 rounded-md border border-border bg-page p-3">
+        <div role="group" aria-labelledby="vehicle-rule-title" className="flex flex-col gap-3 rounded-xl bg-page p-3">
           <p id="vehicle-rule-title" className="text-sm font-semibold">
             Aturan jumlah penumpang
           </p>

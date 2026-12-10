@@ -18,7 +18,7 @@ export interface ReservationTypePickerProps {
 export function ReservationTypePicker({ hrefs }: ReservationTypePickerProps) {
   return (
     <div className="flex flex-1 flex-col gap-4 min-h-0">
-      <header className="flex flex-col gap-1 rounded-md bg-primary-soft px-4 py-3">
+      <header className="flex flex-col gap-1 rounded-xl bg-primary-soft px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-primary">
           <Image src="/icons/reservation-steps.svg" alt="" width={20} height={20} />
           Kategori Reservasi Fasilitas
@@ -44,12 +44,12 @@ export function ReservationTypePicker({ hrefs }: ReservationTypePickerProps) {
                 {href ? (
                   <Link
                     href={href}
-                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover active:bg-primary-hover/90 transition-colors shadow-xs"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover active:bg-primary-hover/90 transition-colors shadow-xs"
                   >
                     Pilih &amp; Reservasi {label}
                   </Link>
                 ) : (
-                  <p className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-chip px-4 text-sm font-medium text-muted">
+                  <p className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-chip px-4 text-sm font-medium text-muted">
                     Segera hadir
                   </p>
                 )}

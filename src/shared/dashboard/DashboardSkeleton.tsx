@@ -1,4 +1,4 @@
-const BLOCK = "rounded-md border border-border bg-surface";
+const BLOCK = "rounded-2xl bg-surface shadow-card";
 
 export function DashboardSkeleton() {
   return (
@@ -6,7 +6,7 @@ export function DashboardSkeleton() {
       <p className="sr-only" role="status">
         Memuat dashboard...
       </p>
-      <div className="h-[152px] rounded-lg bg-primary-soft" />
+      <div className="h-[152px] rounded-2xl bg-primary-soft" />
       <div className="grid gap-2 lg:grid-cols-2 xl:grid-cols-[332fr_312fr_485fr]">
         <div className={`h-[411px] ${BLOCK}`} />
         <div className={`h-[411px] ${BLOCK}`} />

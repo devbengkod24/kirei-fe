@@ -17,8 +17,8 @@ const TONE_STYLES = {
 } as const;
 
 const SIZE_STYLES = {
-  sm: "rounded-sm px-2 py-0.5 text-[11px] leading-4",
-  md: "min-w-24 rounded-md px-4 py-1 text-xs leading-5",
+  sm: "rounded-md px-2 py-0.5 text-[11px] leading-4",
+  md: "min-w-24 rounded-full px-4 py-1 text-xs leading-5",
 } as const;
 
 export function Badge({ tone = "primary", size = "sm", className = "", children }: BadgeProps) {

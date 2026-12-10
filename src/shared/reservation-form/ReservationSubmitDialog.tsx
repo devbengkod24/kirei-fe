@@ -88,7 +88,7 @@ export function ReservationSubmitDialog({
             href={submitted || !links.drafts ? links.history : links.drafts}
             // start over first, so going back shows a fresh form instead of this result
             onClick={onCreateAnother}
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover"
           >
             {submitted ? (links.historyLabel ?? "Lihat Reservasi & Riwayat") : "Buka Draft Reservasi"}
           </Link>
@@ -118,13 +118,13 @@ export function ReservationSubmitDialog({
         )}
 
         {approver && (
-          <p className="rounded-md bg-primary-soft px-3 py-2 text-xs text-primary">
+          <p className="rounded-xl bg-primary-soft px-3 py-2 text-xs text-primary">
             Ruangan ini milik {approver}. Reservasi akan disetujui admin {approver}.
           </p>
         )}
 
         {errors.root?.server && (
-          <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-xs text-danger">
+          <p role="alert" className="rounded-xl bg-danger-soft px-3 py-2 text-xs text-danger">
             {errors.root.server.message}
           </p>
         )}

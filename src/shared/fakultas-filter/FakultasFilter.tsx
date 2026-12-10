@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useId, useTransition } from "react";
-import { SelectInput } from "@/components/form/Field";
+import { FilterSelect } from "@/components/form/FilterSelect";
 import type { Fakultas } from "@/types/fakultas";
 import { FAKULTAS_PARAM } from "./fakultasScope";
 
@@ -27,7 +27,11 @@ export function FakultasFilter({ options, value }: FakultasFilterProps) {
     // A different faculty has different pages of results.
     params.delete("halaman");
     const query = params.toString();
-    startTransition(() => router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false }));
+    startTransition(() =>
+      router.replace(query ? `${pathname}?${query}` : pathname, {
+        scroll: false,
+      }),
+    );
   };
 
   return (
@@ -35,21 +39,23 @@ export function FakultasFilter({ options, value }: FakultasFilterProps) {
       <label htmlFor={id} className="text-xs whitespace-nowrap text-primary">
         Fakultas
       </label>
-      <div className="min-w-0 flex-1 sm:flex-none">
-        <SelectInput
+      {/* The list hangs from this box and spans its width. */}
+      <div
+        className="relative min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 sm:w-60 sm:flex-none"
+        aria-busy={pending || undefined}
+      >
+        <FilterSelect
           id={id}
           value={value ?? ""}
-          onChange={(event) => change(event.target.value)}
-          aria-busy={pending || undefined}
-          className="min-w-48 text-xs"
-        >
-          <option value="">Semua fakultas</option>
-          {options.map((fakultas) => (
-            <option key={fakultas.id} value={fakultas.id}>
-              {fakultas.name}
-            </option>
-          ))}
-        </SelectInput>
+          options={[
+            { value: "", label: "Semua fakultas" },
+            ...options.map((fakultas) => ({
+              value: fakultas.id,
+              label: fakultas.name,
+            })),
+          ]}
+          onChange={change}
+        />
       </div>
     </div>
   );

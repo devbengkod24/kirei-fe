@@ -12,7 +12,7 @@ export interface ReportDetailDialogProps {
   onClose: () => void;
 }
 
-const READONLY_BOX = "rounded-md border border-border px-2 py-2 text-xs tracking-[0.05em] break-words whitespace-pre-line";
+const READONLY_BOX = "rounded-xl border border-border px-2 py-2 text-xs tracking-[0.05em] break-words whitespace-pre-line";
 
 export function ReportDetailDialog({ report, onClose }: ReportDetailDialogProps) {
   return (
@@ -59,7 +59,7 @@ export function ReportDetailDialog({ report, onClose }: ReportDetailDialogProps)
           <div className="col-span-2 flex flex-col gap-1.5">
             <dt className={CAPS_LABEL_CLASS}>Foto kerusakan</dt>
             <dd className="flex flex-col gap-1.5">
-              <div className="relative aspect-video overflow-hidden rounded-md border border-border bg-page">
+              <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-page">
                 {/* eslint-disable-next-line @next/next/no-img-element -- displays both local data URLs and API photo URLs */}
                 <img
                   src={report.photoUrl}

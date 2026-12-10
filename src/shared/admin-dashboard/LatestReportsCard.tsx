@@ -14,11 +14,11 @@ export interface LatestReportsCardProps {
 
 export function LatestReportsCard({ reports, allHref, className = "" }: LatestReportsCardProps) {
   return (
-    <Card as="section" aria-labelledby="latest-reports-title" className={`flex flex-col gap-2 p-3 ${className}`}>
+    <Card as="section" aria-labelledby="latest-reports-title" className={`flex flex-col gap-3 p-4 ${className}`}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <MaskIcon src="/icons/nav/user-reports.svg" size={20} />
-          <h2 id="latest-reports-title" className="text-sm font-medium">
+          <h2 id="latest-reports-title" className="text-base font-semibold sm:text-lg">
             Laporan Pengguna
           </h2>
         </div>

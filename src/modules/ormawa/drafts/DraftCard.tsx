@@ -68,7 +68,7 @@ export function DraftCard({ draft, booker, onSubmitted, onRequestCancel }: Draft
         </h2>
 
         {expired ? (
-          <div className="flex items-center gap-3 rounded-md bg-danger-soft px-4 py-3.5">
+          <div className="flex items-center gap-3 rounded-xl bg-danger-soft px-4 py-3.5">
             <Image src="/icons/calendar-clock.svg" alt="" width={20} height={20} />
             <p className="text-xs leading-5 font-semibold tracking-wide text-danger">
               Tenggat unggah sudah lewat
@@ -76,7 +76,7 @@ export function DraftCard({ draft, booker, onSubmitted, onRequestCancel }: Draft
             </p>
           </div>
         ) : (
-          <div className="flex items-center gap-3 rounded-md bg-primary-soft px-4 py-3.5">
+          <div className="flex items-center gap-3 rounded-xl bg-primary-soft px-4 py-3.5">
             <Image src="/icons/calendar-clock.svg" alt="" width={20} height={20} />
             <p className="text-xs leading-5 font-semibold tracking-wide text-primary">
               Tersimpan di browser ini, slot belum dipesan

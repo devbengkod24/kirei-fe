@@ -94,7 +94,7 @@ describe("RoomReservationForm unified layout", () => {
     );
 
     const topBar = screen.getByRole("region", { name: "Lokasi dan tanggal" });
-    expect(within(topBar).getByLabelText("Lokasi :")).toBeTruthy();
+    expect(within(topBar).getByLabelText("Lokasi")).toBeTruthy();
     expect(within(topBar).getByLabelText("Lantai")).toBeTruthy();
     expect(within(topBar).getByLabelText("Tanggal")).toBeTruthy();
     expect(within(topBar).queryByRole("button", { name: "Reservasi sekarang" })).toBeNull();
@@ -205,20 +205,25 @@ describe("RoomReservationForm unified layout", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Kembali" }));
 
     // Switching floor clears selections
-    fireEvent.change(screen.getByLabelText("Lantai"), { target: { value: "h-6" } });
+    fireEvent.click(screen.getByRole("combobox", { name: "Lantai" }));
+    fireEvent.click(screen.getByRole("option", { name: "6" }));
     expect((within(checkoutBar).getByRole("button", { name: "Pilih slot kosong pada kalender" }) as HTMLButtonElement).disabled).toBe(true);
 
     // Re-pick on floor 6 then switch building -> clears selections
     fireEvent.click(screen.getByRole("button", { name: "Pilih H.6.1 slot 1 (07.00 - 07.50 WIB)" }));
     expect(within(checkoutBar).getByRole("button", { name: "Tinjau (1)" })).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Lokasi :"), { target: { value: "gedung-g" } });
+    fireEvent.click(screen.getByRole("combobox", { name: "Lokasi" }));
+    fireEvent.click(screen.getByRole("option", { name: "Gedung G" }));
     expect((within(checkoutBar).getByRole("button", { name: "Pilih slot kosong pada kalender" }) as HTMLButtonElement).disabled).toBe(true);
 
     // Re-pick on Gedung G then switch date -> clears selections
     fireEvent.click(screen.getByRole("button", { name: "Pilih G.2.1 slot 1 (07.00 - 07.50 WIB)" }));
     expect(within(checkoutBar).getByRole("button", { name: "Tinjau (1)" })).toBeTruthy();
     const nextDate = addDaysToKey(toWibDateKey(new Date()), 15);
-    fireEvent.change(screen.getByLabelText("Tanggal"), { target: { value: nextDate } });
+    fireEvent.click(screen.getByRole("button", { name: "Tanggal" }));
+    const findDay = () => screen.getByRole("dialog").querySelector<HTMLElement>(`[data-day="${nextDate}"]`);
+    if (!findDay()) fireEvent.click(screen.getByRole("button", { name: "Bulan berikutnya" }));
+    fireEvent.click(findDay()!);
     expect((within(checkoutBar).getByRole("button", { name: "Pilih slot kosong pada kalender" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
@@ -262,7 +267,7 @@ describe("RoomReservationForm unified layout", () => {
       />,
     );
 
-    expect(screen.queryByLabelText("Lokasi :")).toBeNull();
+    expect(screen.queryByLabelText("Lokasi")).toBeNull();
     expect(screen.getByText("Pilih lantai & tanggal")).toBeTruthy();
 
     rerender(
@@ -277,7 +282,7 @@ describe("RoomReservationForm unified layout", () => {
       />,
     );
 
-    expect(screen.getByLabelText("Lokasi :")).toBeTruthy();
+    expect(screen.getByLabelText("Lokasi")).toBeTruthy();
     expect(screen.getByText("Pilih lokasi & tanggal")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Pilih H.5.1 slot 1 (07.00 - 07.50 WIB)" }));

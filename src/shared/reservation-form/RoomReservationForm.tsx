@@ -3,8 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo, useState } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { SelectInput } from "@/components/form/Field";
-import { FILTER_INPUT_CLASS, FILTER_SELECT_CLASS, FilterField } from "@/components/form/FilterField";
+import { FilterDatePicker } from "@/components/form/FilterDatePicker";
+import { FilterField } from "@/components/form/FilterField";
+import { FilterSelect } from "@/components/form/FilterSelect";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -269,31 +270,22 @@ export function RoomReservationForm({
     );
   }
 
-  const buildingField = register("buildingId", {
-    onChange: (event) => {
-      setValue("floorId", firstFloorId(buildings.find((b) => b.id === event.target.value)));
-      clearSelections();
-    },
-  });
-  const floorField = register("floorId", { onChange: clearSelections });
-  const buildingOptions = buildings.map((option) => (
-    <option key={option.id} value={option.id}>
-      {option.name}
-    </option>
-  ));
-  const floorOptions = building?.floors.map((option) => (
-    <option key={option.id} value={option.id}>
-      {option.number}
-    </option>
-  ));
+  const chooseBuilding = (id: string) => {
+    setValue("buildingId", id, { shouldDirty: true });
+    setValue("floorId", firstFloorId(buildings.find((b) => b.id === id)), { shouldDirty: true });
+    clearSelections();
+  };
+  const chooseFloor = (id: string) => {
+    setValue("floorId", id, { shouldDirty: true });
+    clearSelections();
+  };
+  const buildingOptions = buildings.map((option) => ({ value: option.id, label: option.name }));
+  const floorOptions = (building?.floors ?? []).map((option) => ({ value: option.id, label: String(option.number) }));
 
-  const dateInputProps = {
-    id: "reservation-date",
-    type: "date",
-    min: addDaysToKey(todayKey, minDaysAhead),
-    "aria-invalid": errors.date ? true : undefined,
-    ...register("date", { onChange: clearSelections }),
-  } as const;
+  const chooseDate = (dateKey: string) => {
+    setValue("date", dateKey, { shouldDirty: true, shouldValidate: true });
+    clearSelections();
+  };
 
   const roomById = new Map((floor?.rooms ?? []).map((room) => [room.id, room]));
   const chips = selections.map((item) => ({
@@ -321,13 +313,13 @@ export function RoomReservationForm({
         showHint={false}
       />
     ) : (
-      <p className="flex min-h-48 flex-1 items-center justify-center rounded-lg border border-border px-6 text-center text-xs text-muted">
+      <p className="flex min-h-48 flex-1 items-center justify-center rounded-2xl bg-page px-6 text-center text-xs text-muted">
         Belum ada ruangan untuk lantai ini. Pilih lantai atau gedung lain.
       </p>
     );
 
   const inspectedPanel = inspectedRoom && (
-    <div aria-live="polite" className="flex flex-col gap-1 rounded-md border border-border bg-page p-2.5 text-[11px]">
+    <div aria-live="polite" className="flex flex-col gap-1 rounded-xl border border-border bg-page p-2.5 text-[11px]">
       <p className="flex items-start justify-between gap-2">
         <span className="font-semibold">
           Jadwal {inspectedRoom.code}
@@ -416,7 +408,7 @@ export function RoomReservationForm({
       ) : (
         <div className="flex flex-col gap-1.5">
           <p className={SUMMARY_LABEL}>Daftar Slot Dipilih ({chips.length} slot)</p>
-          <div className="flex flex-col gap-1.5 rounded-md border border-border bg-page p-2.5 text-xs">
+          <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-page p-2.5 text-xs">
             <p className="font-medium text-ink">
               {building.name} · {formatDateLongWIB(wibToIso(date, "12:00"))}
             </p>
@@ -455,34 +447,41 @@ export function RoomReservationForm({
   return (
     <FormProvider {...form}>
       <form noValidate onSubmit={(event) => event.preventDefault()} className={`flex flex-col gap-3 ${fitClassName}`}>
-        <Card as="section" aria-label="Lokasi dan tanggal" className="flex flex-wrap items-center gap-2 p-3">
-          <ReservationSteps steps={steps} className="mb-1 w-full" />
-          {/* Admin gedung manages one building, so there is nothing to pick; multi-building roles pick one. */}
-          {buildings.length > 1 && (
-            <FilterField label="Lokasi :" htmlFor="reservation-building">
-              <SelectInput id="reservation-building" className={FILTER_SELECT_CLASS} {...buildingField}>
-                {buildingOptions}
-              </SelectInput>
-            </FilterField>
-          )}
-          <FilterField label="Lantai" htmlFor="reservation-floor">
-            <SelectInput id="reservation-floor" className={FILTER_SELECT_CLASS} {...floorField}>
-              {floorOptions}
-            </SelectInput>
-          </FilterField>
-          <FilterField label="Tanggal" htmlFor="reservation-date">
-            <input {...dateInputProps} className={FILTER_INPUT_CLASS} />
-          </FilterField>
-          {minDaysAhead > 0 && (
-            <p className="w-full text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>
-          )}
-          {errors.date && <p className={`${ERROR} w-full`}>{errors.date.message}</p>}
+        <Card className="p-4">
+          <ReservationSteps steps={steps} />
         </Card>
 
-        <Card className="flex min-h-0 flex-1 flex-col gap-3 p-3">
+        <section aria-label="Lokasi dan tanggal" className="flex flex-col gap-2">
+          <div className="grid gap-3 sm:auto-cols-fr sm:grid-flow-col">
+          {/* Admin gedung manages one building, so there is nothing to pick; multi-building roles pick one. */}
+          {buildings.length > 1 && (
+            <FilterField label="Lokasi" htmlFor="reservation-building" icon="/icons/map-pin.svg" variant="card">
+              <FilterSelect id="reservation-building" value={buildingId} options={buildingOptions} onChange={chooseBuilding} />
+            </FilterField>
+          )}
+          <FilterField label="Lantai" htmlFor="reservation-floor" icon="/icons/stairs.svg" variant="card">
+            <FilterSelect id="reservation-floor" value={floorId} options={floorOptions} onChange={chooseFloor} />
+          </FilterField>
+          <FilterField label="Tanggal" htmlFor="reservation-date" icon="/icons/calendar-outline.svg" variant="card">
+            <FilterDatePicker
+              id="reservation-date"
+              value={date}
+              min={addDaysToKey(todayKey, minDaysAhead)}
+              invalid={Boolean(errors.date)}
+              onChange={chooseDate}
+            />
+          </FilterField>
+          </div>
+          {minDaysAhead > 0 && (
+            <p className="w-full px-1 text-[11px] text-muted">Ormawa dan UKM memesan paling cepat lusa.</p>
+          )}
+          {errors.date && <p className={`${ERROR} w-full px-1`}>{errors.date.message}</p>}
+        </section>
+
+        <Card className="flex min-h-0 flex-1 flex-col gap-3 p-4">
           {/^\d{4}-\d{2}-\d{2}$/.test(date) && (
-            <p className="flex items-center gap-1.5 px-1 text-xs font-semibold">
-              <MaskIcon src="/icons/calendar-outline.svg" size={14} className="text-muted" />
+            <p className="flex items-center gap-2 px-1 text-[15px] leading-5 font-semibold">
+              <MaskIcon src="/icons/calendar-outline.svg" size={18} className="text-secondary-ink" />
               <time dateTime={date}>{formatDateLongWIB(wibToIso(date, "12:00"))}</time>
             </p>
           )}
@@ -522,7 +521,7 @@ export function RoomReservationForm({
               title="Detail Jadwal"
               titleAside={
                 booking.scheduleId ? (
-                  <span className="rounded-md bg-schedule-soft px-2 py-0.5 text-xs font-semibold text-ink tabular-nums">
+                  <span className="rounded-xl bg-schedule-soft px-2 py-0.5 text-xs font-semibold text-ink tabular-nums">
                     <span className="sr-only">ID jadwal </span>
                     {booking.scheduleId}
                   </span>
@@ -536,7 +535,7 @@ export function RoomReservationForm({
             >
               <div className="flex flex-col gap-4 text-ink">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-schedule-soft text-ink">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-schedule-soft text-ink">
                     <MaskIcon src="/icons/classroom.svg" size={22} />
                   </span>
                   <div className="flex min-w-0 flex-col gap-1">
@@ -577,7 +576,7 @@ export function RoomReservationForm({
                   <h4 className="text-xs font-semibold text-muted">
                     Sesi {meta.sessionNumber} · {meta.classTimeStatus}
                   </h4>
-                  <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                  <div className="flex items-center justify-between gap-3 rounded-xl bg-page px-3 py-2.5">
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <p className="text-sm font-medium">{dateLabel}</p>
                       <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">
@@ -585,7 +584,7 @@ export function RoomReservationForm({
                         {bookingRange}
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
                       <MaskIcon src="/icons/room.svg" size={12} />
                       {room.code}
                     </span>
@@ -610,7 +609,7 @@ export function RoomReservationForm({
           >
             <div className="flex flex-col gap-4 text-ink">
               <div className="flex items-start gap-3">
-                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-booked-soft text-ink">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-booked-soft text-ink">
                   <MaskIcon src="/icons/calendar-outline.svg" size={22} />
                 </span>
                 <div className="flex min-w-0 flex-col gap-1">
@@ -624,7 +623,7 @@ export function RoomReservationForm({
 
               <section aria-label="Waktu pemakaian" className="flex flex-col gap-2 border-t border-border pt-4">
                 <h4 className="text-xs font-semibold text-muted">Waktu pemakaian</h4>
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-page px-3 py-2.5">
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-page px-3 py-2.5">
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <p className="text-sm font-medium">{dateLabel}</p>
                     <p className="flex items-center gap-1.5 text-xs text-muted tabular-nums">
@@ -632,7 +631,7 @@ export function RoomReservationForm({
                       {bookingRange}
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary-soft px-2 py-1 text-xs font-semibold text-primary tabular-nums">
                     <MaskIcon src="/icons/room.svg" size={12} />
                     {room.code}
                   </span>

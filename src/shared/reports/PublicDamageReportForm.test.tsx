@@ -29,7 +29,7 @@ describe("PublicDamageReportForm", () => {
 
     fireEvent.change(screen.getByLabelText("Nama Pengadu"), { target: { value: "Tester Pengaduan" } });
     fireEvent.change(roomInput, { target: { value: "H.5.1" } });
-    fireEvent.change(screen.getByLabelText("Kategori Pengaduan"), { target: { value: "kerusakan_alat" } });
+    fireEvent.change(screen.getByLabelText("Kategori Pengaduan", { selector: "select" }), { target: { value: "kerusakan_alat" } });
     fireEvent.change(screen.getByLabelText("Keterangan"), {
       target: { value: "Proyektor tidak menyala di ruang H.5.1 saat pengujian." },
     });

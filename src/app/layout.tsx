@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { DM_Sans, Inter } from "next/font/google";
 import { SITE } from "@/config/site";
 import "./globals.css";
 
-const poppins = Poppins({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-poppins",
+  variable: "--font-dm-sans",
 });
 
 // Inter is only used for the brand name and calendar weekdays, as in Figma.
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${poppins.variable} ${inter.variable}`}>
+    <html lang="id" className={`${dmSans.variable} ${inter.variable}`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

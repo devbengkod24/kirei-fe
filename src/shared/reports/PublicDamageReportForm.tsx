@@ -99,7 +99,7 @@ export function PublicDamageReportForm({ initialRoomCode = "" }: PublicDamageRep
         </div>
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-3 text-xs font-medium text-ink hover:bg-primary-soft hover:text-primary"
+          className="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface px-3 text-xs font-medium text-ink hover:bg-primary-soft hover:text-primary"
         >
           Beranda KIREI
         </Link>
@@ -185,7 +185,7 @@ export function PublicDamageReportForm({ initialRoomCode = "" }: PublicDamageRep
                   const file = event.target.files?.[0] ?? null;
                   form.setValue("photo", file, { shouldValidate: true });
                 }}
-                className={`${INPUT_CLASS} file:mr-3 file:rounded-md file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-primary`}
+                className={`${INPUT_CLASS} file:mr-3 file:rounded-xl file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-primary`}
               />
               <p id="lapor-photo-hint" className="text-[11px] text-muted">
                 Format JPG, PNG, atau WebP. Maksimal {REPORT_PHOTO_MAX_SIZE_MB} MB.
@@ -193,7 +193,7 @@ export function PublicDamageReportForm({ initialRoomCode = "" }: PublicDamageRep
             </Field>
 
             {previewUrl && (
-              <div className="flex flex-col gap-2 rounded-md border border-border bg-page p-2">
+              <div className="flex flex-col gap-2 rounded-xl bg-page p-2">
                 <div className="relative aspect-video overflow-hidden rounded-sm">
                   {/* eslint-disable-next-line @next/next/no-img-element -- local file preview before upload */}
                   <img

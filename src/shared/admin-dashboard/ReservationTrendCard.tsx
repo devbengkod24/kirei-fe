@@ -54,10 +54,10 @@ export function ReservationTrendCard({
   const buildingNote = scopeLabel ? ` · ${scopeLabel}` : "";
 
   return (
-    <Card as="section" aria-labelledby="reservation-trend-title" className={`flex flex-col gap-2 p-3 ${className}`}>
+    <Card as="section" aria-labelledby="reservation-trend-title" className={`flex flex-col gap-3 p-4 ${className}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 id="reservation-trend-title" className="text-sm font-medium">
+          <h2 id="reservation-trend-title" className="text-base font-semibold sm:text-lg">
             Distribusi Reservasi
           </h2>
           <p className="text-xs text-muted">
@@ -74,8 +74,8 @@ export function ReservationTrendCard({
         caption={`Jumlah reservasi berhasil dan dibatalkan per minggu bulan ini, ${subject}${roomScope}${buildingNote}`}
         labels={labels}
         series={[
-          { name: "Reservasi Berhasil", color: "var(--color-info)", values: counts.succeeded },
-          { name: "Reservasi Dibatalkan", color: "var(--color-danger-strong)", values: counts.cancelled },
+          { name: "Reservasi Berhasil", color: "var(--color-primary)", values: counts.succeeded },
+          { name: "Reservasi Dibatalkan", color: "var(--color-secondary-ink)", values: counts.cancelled },
         ]}
       />
     </Card>

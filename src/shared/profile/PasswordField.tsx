@@ -39,7 +39,7 @@ export function PasswordField({ id, label, placeholder, value, onChange, error, 
           aria-label={visible ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
           aria-pressed={visible}
           aria-controls={id}
-          className="absolute top-0 right-0 flex size-11 items-center justify-center rounded-md hover:bg-primary-soft aria-pressed:bg-primary-soft"
+          className="absolute top-0 right-0 flex size-11 items-center justify-center rounded-xl hover:bg-primary-soft aria-pressed:bg-primary-soft"
         >
           <Image src="/icons/admin/eye-off.svg" alt="" width={20} height={20} />
         </button>

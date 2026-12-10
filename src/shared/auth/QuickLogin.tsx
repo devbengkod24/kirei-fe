@@ -34,7 +34,7 @@ export function QuickLogin({ accounts }: QuickLoginProps) {
             <form action={quickLogin.bind(null, user.id)}>
               <button
                 type="submit"
-                className="flex min-h-11 w-full cursor-pointer flex-col items-start rounded-md border border-border px-3 py-2 text-left hover:border-primary hover:bg-primary-soft"
+                className="flex min-h-11 w-full cursor-pointer flex-col items-start rounded-xl border border-border px-3 py-2 text-left hover:border-primary hover:bg-primary-soft"
               >
                 <span className="text-xs font-semibold text-primary">{roleLabel(user)}</span>
                 <span className="w-full truncate text-[11px] text-muted">{user.name}</span>
