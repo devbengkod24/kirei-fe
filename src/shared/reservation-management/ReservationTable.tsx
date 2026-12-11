@@ -128,6 +128,8 @@ export function ReservationTable({
   const isApproval = tab === "persetujuan";
   // Vehicles are booked by whole days: the date column shows the range and there is no time column.
   const wholeDays = isWholeDayType(tipe);
+  // Vehicle history shows who drives instead of the rejection reason; the reason stays in the detail.
+  const showsDriver = tipe === "kendaraan";
   const columns = TYPE_COLUMNS[tipe];
   // Extra type columns need more room, so the card list stays on until xl.
   const layout = columns.length > 1 ? WIDE_LAYOUT : DEFAULT_LAYOUT;
@@ -156,7 +158,6 @@ export function ReservationTable({
     setNotice(`Laporan ${shown.length} reservasi ${label} diunduh.`);
   };
 
-  // Vehicle history shows who drives instead of the rejection reason; the reason stays in the detail.
   const driverName = (reservation: ReservationRequest) => {
     if (reservation.status === "ditolak") return "-";
     const driverId = store.assignments?.[reservation.id]?.driverId;
@@ -189,7 +190,7 @@ export function ReservationTable({
     <button
       type="button"
       onClick={() => setViewing(reservation)}
-      aria-label={`${reservation.status === "ditolak" ? "Lihat alasan penolakan" : "Lihat detail"} reservasi ${reservation.borrowerName}`}
+      aria-label={`Lihat detail reservasi ${reservation.borrowerName}`}
       className={`${ICON_BUTTON} border-border hover:bg-page`}
     >
       <Image src="/icons/admin/view.svg" alt="" width={14} height={11} />
@@ -306,7 +307,7 @@ export function ReservationTable({
                 {!wholeDays && <th scope="col" className={TH}>Waktu</th>}
                 <th scope="col" className={TH}>Keperluan</th>
                 {isApproval && <th scope="col" className={TH}>Hard Copy</th>}
-                {!isApproval && <th scope="col" className={TH}>Alasan Ditolak</th>}
+                {!isApproval && <th scope="col" className={TH}>{showsDriver ? "Nama Supir" : "Alasan Ditolak"}</th>}
                 {!isApproval && <th scope="col" className={TH}>Status</th>}
                 <th scope="col" className={TH}>Aksi</th>
               </tr>
@@ -334,11 +335,14 @@ export function ReservationTable({
                       <HardCopyBadge submitted={isHardCopySubmitted(reservation)} />
                     </td>
                   )}
-                  {!isApproval && (
-                    <td className={`${TD} max-w-56 ${reservation.status === "ditolak" ? "text-danger" : "text-muted"}`}>
-                      {rejectionText(reservation)}
-                    </td>
-                  )}
+                  {!isApproval &&
+                    (showsDriver ? (
+                      <td className={TD}>{driverName(reservation)}</td>
+                    ) : (
+                      <td className={`${TD} max-w-56 ${reservation.status === "ditolak" ? "text-danger" : "text-muted"}`}>
+                        {rejectionText(reservation)}
+                      </td>
+                    ))}
                   {!isApproval && (
                     <td className={TD}>
                       <ReservationStatusBadge status={reservation.status} />
@@ -368,7 +372,7 @@ export function ReservationTable({
                 </div>
                 {!isApproval && <ReservationStatusBadge status={reservation.status} size="sm" />}
               </div>
-              {!isApproval && !wholeDays && reservation.status === "ditolak" && (
+              {!isApproval && !showsDriver && reservation.status === "ditolak" && (
                 <p className="mb-2 rounded-xl bg-danger-soft px-2 py-1 text-xs text-danger">
                   <span className="font-semibold">Alasan ditolak:</span> {rejectionText(reservation)}
                 </p>
@@ -386,6 +390,12 @@ export function ReservationTable({
                 ))}
                 <dt className="text-primary">Keperluan</dt>
                 <dd className="break-words">{reservation.purpose}</dd>
+                {!isApproval && showsDriver && (
+                  <>
+                    <dt className="text-primary">Nama Supir</dt>
+                    <dd className="break-words">{driverName(reservation)}</dd>
+                  </>
+                )}
                 {isApproval && (
                   <>
                     <dt className="text-primary">Hard Copy</dt>
@@ -416,7 +426,7 @@ export function ReservationTable({
         <ReservationDetailDialog
           reservation={viewing}
           onClose={() => setViewing(null)}
-          aside={crewPanel(viewing)}
+          aside={crewPanel(viewing, true)}
           onHardCopyChange={(submitted) => updateHardCopy(viewing, submitted)}
         />
       )}

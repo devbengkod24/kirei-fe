@@ -148,16 +148,20 @@ describe("ReservationTable vehicle drivers and report", () => {
   ];
   const approved: ReservationRequest = { ...TRIP, id: "res-kendaraan-4", status: "disetujui" };
 
-  it("offers the report on every type's history, never while approving", () => {
+  it("offers Unduh Laporan on every type's history and the driver report on vehicles only, never while approving", () => {
     const { rerender } = render(<ReservationTable tipe="kendaraan" tab="riwayat" reservations={[approved]} roomCodes={null} staff={STAFF} />);
+    expect(screen.getByRole("button", { name: "Unduh Laporan" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Ekspor Laporan" })).toBeTruthy();
 
     rerender(<ReservationTable tipe="kendaraan" tab="persetujuan" reservations={[TRIP]} roomCodes={null} staff={STAFF} />);
+    expect(screen.queryByRole("button", { name: "Unduh Laporan" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Ekspor Laporan" })).toBeNull();
 
+    // Rooms and GOR have no drivers or costs, so their history only needs the PDF and Excel menu.
     const room: ReservationRequest = { ...approved, type: "ruangan", roomName: "H.5.1", trip: undefined };
     rerender(<ReservationTable tipe="ruangan" tab="riwayat" reservations={[room]} roomCodes={null} />);
-    expect(screen.getByRole("button", { name: "Ekspor Laporan" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Unduh Laporan" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Ekspor Laporan" })).toBeNull();
   });
 
   it("shows the assigned driver in the vehicle history", () => {
