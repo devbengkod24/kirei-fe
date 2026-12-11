@@ -11,7 +11,7 @@ export interface ContactPageProps {
 /** Shared complaint form next to the Sarpras contact channels. Used by borrowers and admin gedung. */
 export function ContactPage({ authorName, reporterType }: ContactPageProps) {
   return (
-    <Card className="flex flex-col gap-10 p-6 md:p-10 lg:flex-row lg:justify-between">
+    <Card className="flex flex-col gap-6 p-4 sm:p-6 lg:flex-row lg:justify-between lg:gap-10">
       <ComplaintForm authorName={authorName} reporterType={reporterType} />
       <SarprasContactCards className="lg:max-w-[326px]" />
     </Card>

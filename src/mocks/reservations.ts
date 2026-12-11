@@ -7,7 +7,7 @@ import { wibDateTime } from "./time";
 /** One sample PDF stands in for every uploaded letter. */
 const SAMPLE_LETTER_URL = "/samples/surat-peminjaman.pdf";
 
-const BOOKER ={ bookerName: "Dian Nuswantoro Computer Club", bookerEmail: "nurudin911@gmail.com" };
+const BOOKER ={ bookerName: "Dian Nuswantoro Computer Club", bookerEmail: "dncc@dinus.ac.id" };
 
 const UNITS: Record<ReservationType, string[]> = {
   ruangan: ["H.5.2", "H.4.6", "H.2.12", "H.6.7", "H.3.7"],

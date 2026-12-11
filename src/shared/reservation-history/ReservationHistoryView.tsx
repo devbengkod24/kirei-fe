@@ -35,9 +35,19 @@ export function ReservationHistoryView({ query, records, now, staff = [], ownerI
     return buildHistoryResult(withDrivers(all, store.assignments ?? {}, drivers), query, new Date(now));
   }, [records, store, drivers, query, ownerId, now]);
   const href = (next: Partial<HistoryQuery>) => historyHref(basePath, { ...query, ...next }, showTypeTabs);
+  // On a borrower's own list every reservation is theirs, so the booker adds nothing.
+  const showBooker = !ownerId;
 
   if (result.view === "aktif") {
-    return <ActiveReservationList tipe={query.tipe} today={result.today} upcoming={result.upcoming} createHref={createHref} />;
+    return (
+      <ActiveReservationList
+        tipe={query.tipe}
+        today={result.today}
+        upcoming={result.upcoming}
+        createHref={createHref}
+        showBooker={showBooker}
+      />
+    );
   }
   return (
     <ReservationHistoryTable
@@ -50,6 +60,7 @@ export function ReservationHistoryView({ query, records, now, staff = [], ownerI
       prevHref={result.page > 1 ? href({ page: result.page - 1 }) : null}
       nextHref={result.page < result.totalPages ? href({ page: result.page + 1 }) : null}
       baseParams={historySearchParams({ ...query, page: 1, perPage: DEFAULT_HISTORY_QUERY.perPage }, showTypeTabs)}
+      showBooker={showBooker}
     />
   );
 }

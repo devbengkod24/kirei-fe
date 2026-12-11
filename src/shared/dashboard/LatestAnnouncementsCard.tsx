@@ -14,11 +14,11 @@ export interface LatestAnnouncementsCardProps {
 
 export function LatestAnnouncementsCard({ announcements, allHref, className = "" }: LatestAnnouncementsCardProps) {
   return (
-    <Card as="section" aria-labelledby="latest-announcements-title" className={`flex flex-col gap-2 p-3 ${className}`}>
+    <Card as="section" aria-labelledby="latest-announcements-title" className={`flex flex-col gap-3 p-4 ${className}`}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Image src="/icons/announcement.svg" alt="" width={20} height={20} />
-          <h2 id="latest-announcements-title" className="text-[13px] font-medium">
+          <h2 id="latest-announcements-title" className="text-base font-semibold">
             Pengumuman
           </h2>
         </div>

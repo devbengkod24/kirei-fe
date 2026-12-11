@@ -44,7 +44,7 @@ export function ComplaintForm({ authorName, reporterType }: ComplaintFormProps) 
 
   return (
     <section aria-labelledby="complaint-title" className="flex min-w-0 flex-1 flex-col gap-4">
-      <h2 id="complaint-title" className="border-b border-border pb-2 text-xl font-semibold tracking-[0.05em]">
+      <h2 id="complaint-title" className="border-b border-border pb-2 text-lg font-semibold">
         Formulir Pengaduan
       </h2>
       <form onSubmit={submit} noValidate className="flex flex-1 flex-col gap-5">

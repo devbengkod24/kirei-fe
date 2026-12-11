@@ -1,10 +1,9 @@
-import { Card } from "@/components/ui/Card";
 import type { Announcement } from "@/types/announcement";
 import type { ReservationSummary } from "@/types/reservation";
+import { StatTile } from "@/shared/admin-dashboard/StatTile";
 import { DashboardHero } from "./DashboardHero";
 import { LatestAnnouncementsCard } from "./LatestAnnouncementsCard";
 import { ReservationLogCalendar } from "./ReservationLogCalendar";
-import { ReservationTotal } from "./ReservationTotal";
 import { TodayReservationCard } from "./TodayReservationCard";
 
 export interface UserDashboardData {
@@ -33,16 +32,14 @@ export interface UserDashboardProps {
 /** Dashboard for borrowers (ormawa and dosen share this screen). */
 export function UserDashboard({ data, links }: UserDashboardProps) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <DashboardHero userName={data.userName} />
 
-      <div className="grid gap-2 lg:grid-cols-2 xl:grid-cols-[332fr_312fr_485fr]">
+      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-[11fr_10fr_15fr]">
         <ReservationLogCalendar todayKey={data.todayKey} reservationStarts={data.reservationStarts} />
 
-        <div className="flex flex-col gap-2">
-          <Card className="p-3">
-            <ReservationTotal totalReservations={data.totalReservations} />
-          </Card>
+        <div className="flex flex-col gap-4">
+          <StatTile label="Total Reservasi" value={data.totalReservations} iconSrc="/icons/stat-reservation.svg" tone="accent" />
           <TodayReservationCard
             reservation={data.todayReservation}
             detailHref={links.reservationDetail}

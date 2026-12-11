@@ -61,11 +61,11 @@ export function ReservationTypeIllustration({ type }: { type: ReservationType })
   return (
     <div
       aria-hidden="true"
-      className="flex min-h-[160px] flex-1 items-center justify-center rounded-2xl bg-primary-soft p-6 transition-colors"
+      className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-primary-soft p-3 lg:size-auto lg:min-h-40 lg:flex-1 lg:p-6"
     >
       <svg
         viewBox="0 0 160 96"
-        className="h-28 w-auto md:h-36 lg:h-40 fill-none stroke-primary"
+        className="h-auto w-full fill-none stroke-primary lg:h-36 lg:w-auto xl:h-40"
         strokeWidth={2.5}
         strokeLinecap="round"
         strokeLinejoin="round"

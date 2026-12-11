@@ -63,14 +63,14 @@ export function ReservationLogCalendar({
     <Card
       as="section"
       aria-labelledby="reservation-log-title"
-      className={`flex flex-col gap-2.5 px-5 py-4 ${className}`}
+      className={`flex flex-col gap-3 p-4 ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-2">
         <div className="flex items-center gap-2.5">
-          <Image src="/icons/calendar-log.svg" alt="" width={26} height={26} />
+          <Image src="/icons/calendar-log.svg" alt="" width={20} height={20} />
           <h2
             id="reservation-log-title"
-            className="text-[15px] font-medium whitespace-nowrap"
+            className="text-base font-semibold whitespace-nowrap"
           >
             Log Reservasi
           </h2>

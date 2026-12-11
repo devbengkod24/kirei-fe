@@ -37,6 +37,8 @@ export interface ReservationHistoryTableProps {
   nextHref: string | null;
   /** Search params to keep when the page size changes (without page and page size). */
   baseParams: Record<string, string>;
+  /** The Nama Pemesan column. Off on a borrower's own history, where every row is theirs. */
+  showBooker?: boolean;
 }
 
 const TH = `${TABLE_HEAD_CELL} text-left`;
@@ -70,6 +72,7 @@ export function ReservationHistoryTable({
   prevHref,
   nextHref,
   baseParams,
+  showBooker = true,
 }: ReservationHistoryTableProps) {
   const unitLabel = RESERVATION_UNIT_LABEL[tipe];
   // Vehicles are booked by whole days: the date column shows the range and there is no time.
@@ -106,7 +109,7 @@ export function ReservationHistoryTable({
             <thead>
               <tr className={TABLE_ROW}>
                 <th scope="col" className={TH}>Tanggal</th>
-                <th scope="col" className={TH}>Nama Pemesan</th>
+                {showBooker && <th scope="col" className={TH}>Nama Pemesan</th>}
                 {unitLabel && <th scope="col" className={TH}>{unitLabel}</th>}
                 {!wholeDays && <th scope="col" className={TH}>Waktu (WIB)</th>}
                 <th scope="col" className={TH}>Keperluan</th>
@@ -118,7 +121,7 @@ export function ReservationHistoryTable({
               {items.map((reservation) => (
                 <tr key={reservation.id} className={TABLE_ROW}>
                   <td className={`${TD} whitespace-nowrap`}>{dateText(reservation)}</td>
-                  <td className={TD}>{reservation.bookerName}</td>
+                  {showBooker && <td className={TD}>{reservation.bookerName}</td>}
                   {unitLabel && (
                     <td className={TD}>
                       {reservation.unitName}
@@ -167,8 +170,12 @@ export function ReservationHistoryTable({
                   </p>
                 )}
                 <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-                  <dt className="text-primary">Pemesan</dt>
-                  <dd className="break-words">{reservation.bookerName}</dd>
+                  {showBooker && (
+                    <>
+                      <dt className="text-primary">Pemesan</dt>
+                      <dd className="break-words">{reservation.bookerName}</dd>
+                    </>
+                  )}
                   {unitLabel && (
                     <>
                       <dt className="text-primary">{unitLabel}</dt>

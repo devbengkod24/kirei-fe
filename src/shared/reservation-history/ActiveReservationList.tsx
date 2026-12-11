@@ -10,9 +10,11 @@ export interface ActiveReservationListProps {
   upcoming: ReservationRecord[];
   /** Shown in the empty state. Omit where the viewer cannot create reservations. */
   createHref?: string;
+  /** Name and email of who booked each one. Off on a borrower's own list. */
+  showBooker?: boolean;
 }
 
-function Group({ id, title, reservations }: { id: string; title: string; reservations: ReservationRecord[] }) {
+function Group({ id, title, reservations, showBooker }: { id: string; title: string; reservations: ReservationRecord[]; showBooker: boolean }) {
   if (reservations.length === 0) return null;
 
   return (
@@ -22,14 +24,14 @@ function Group({ id, title, reservations }: { id: string; title: string; reserva
       </h2>
       <div className="grid gap-3.5 xl:grid-cols-2">
         {reservations.map((reservation) => (
-          <ActiveReservationCard key={reservation.id} reservation={reservation} />
+          <ActiveReservationCard key={reservation.id} reservation={reservation} showBooker={showBooker} />
         ))}
       </div>
     </section>
   );
 }
 
-export function ActiveReservationList({ tipe, today, upcoming, createHref }: ActiveReservationListProps) {
+export function ActiveReservationList({ tipe, today, upcoming, createHref, showBooker = true }: ActiveReservationListProps) {
   if (today.length === 0 && upcoming.length === 0) {
     return (
       <Card className="flex flex-1 flex-col items-center justify-center gap-1 px-6 py-12 text-center">
@@ -46,8 +48,8 @@ export function ActiveReservationList({ tipe, today, upcoming, createHref }: Act
 
   return (
     <div className="flex flex-col gap-6">
-      <Group id="active-today" title="Hari ini" reservations={today} />
-      <Group id="active-upcoming" title="Akan datang" reservations={upcoming} />
+      <Group id="active-today" title="Hari ini" reservations={today} showBooker={showBooker} />
+      <Group id="active-upcoming" title="Akan datang" reservations={upcoming} showBooker={showBooker} />
     </div>
   );
 }

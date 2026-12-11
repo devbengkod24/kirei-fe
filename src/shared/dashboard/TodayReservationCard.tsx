@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { formatDateWIB, formatTimeRangeWIB } from "@/lib/date";
 import type { ReservationSummary } from "@/types/reservation";
+import { ReservationStatusBadge } from "@/shared/reservation/ReservationStatusBadge";
 
 export interface TodayReservationCardProps {
   reservation: ReservationSummary | null;
@@ -11,51 +12,55 @@ export interface TodayReservationCardProps {
   className?: string;
 }
 
+function Detail({ iconSrc, label, children }: { iconSrc: string; label: string; children: React.ReactNode }) {
+  return (
+    <li className="flex items-center gap-2">
+      <Image src={iconSrc} alt="" width={14} height={14} />
+      <span className="sr-only">{label}:</span>
+      {children}
+    </li>
+  );
+}
+
 export function TodayReservationCard({ reservation, detailHref, createHref, className = "" }: TodayReservationCardProps) {
   return (
-    <Card as="section" aria-labelledby="today-reservation-title" className={`flex flex-col gap-3 p-3 ${className}`}>
+    <Card as="section" aria-labelledby="today-reservation-title" className={`flex flex-col gap-3 p-4 ${className}`}>
       <div className="flex items-center gap-2">
-        <Image src="/icons/reservation.svg" alt="" width={21} height={21} />
-        <h2 id="today-reservation-title" className="text-[13px] font-medium">
-          Reservasi
+        <Image src="/icons/reservation.svg" alt="" width={20} height={20} />
+        <h2 id="today-reservation-title" className="text-base font-semibold">
+          Reservasi Hari Ini
         </h2>
       </div>
 
       {reservation ? (
-        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 p-1">
-          <div className="flex flex-col gap-1">
-            <p className="text-[11px] text-muted italic">Hari ini</p>
-            <p className="text-[13px] font-semibold text-primary">{formatDateWIB(reservation.startsAt)}</p>
-            <p className="flex items-center gap-1.5 text-xs">
-              <Image src="/icons/clock.svg" alt="" width={13} height={13} />
-              {formatTimeRangeWIB(reservation.startsAt, reservation.endsAt)}
-            </p>
+        // The whole box opens the list, so the link has room on narrow columns.
+        <Link
+          href={detailHref}
+          className="flex flex-col gap-2.5 rounded-xl bg-page p-3 transition-colors hover:bg-primary-soft"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <p className="text-sm font-semibold text-primary">{formatDateWIB(reservation.startsAt)}</p>
+            <ReservationStatusBadge status={reservation.status} size="sm" />
           </div>
-          <div className="flex flex-col items-end gap-3">
-            <div className="flex items-center gap-3 text-xs">
-              <span className="flex items-center gap-1">
-                <Image src="/icons/building.svg" alt="" width={13} height={15} />
-                <span className="sr-only">Gedung:</span>
-                {reservation.buildingName}
-              </span>
-              <span className="flex items-center gap-1">
-                <Image src="/icons/room.svg" alt="" width={19} height={19} />
-                <span className="sr-only">Ruangan:</span>
-                {reservation.roomName}
-              </span>
-            </div>
-            <Link
-              href={detailHref}
-              className="-my-3 inline-flex min-h-11 items-center gap-1.5 text-xs text-primary underline-offset-4 hover:underline"
-            >
-              Lihat detail
-              <Image src="/icons/chevron-right-detail.svg" alt="" width={4} height={7} />
-            </Link>
-          </div>
-        </div>
+          <ul className="flex flex-col gap-1.5 text-xs">
+            <Detail iconSrc="/icons/clock.svg" label="Waktu">
+              <span className="tabular-nums">{formatTimeRangeWIB(reservation.startsAt, reservation.endsAt)}</span>
+            </Detail>
+            <Detail iconSrc="/icons/building.svg" label="Gedung">
+              {reservation.buildingName}
+            </Detail>
+            <Detail iconSrc="/icons/room.svg" label="Ruangan">
+              {reservation.roomName}
+            </Detail>
+          </ul>
+          <span className="inline-flex items-center gap-1.5 self-end text-[11px] text-primary">
+            Lihat detail
+            <Image src="/icons/chevron-right-all.svg" alt="" width={4} height={6} />
+          </span>
+        </Link>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center gap-1 py-6 text-center">
-          <p className="text-xs text-muted">Tidak ada reservasi untuk hari ini.</p>
+          <p className="text-xs text-muted">Belum ada reservasi untuk hari ini.</p>
           <Link href={createHref} className="inline-flex min-h-11 items-center text-xs font-medium text-primary underline-offset-4 hover:underline">
             Buat reservasi
           </Link>

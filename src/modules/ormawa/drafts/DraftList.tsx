@@ -72,8 +72,8 @@ export function DraftList({ booker, links }: DraftListProps) {
   return (
     <>
       {drafts.length === 0 ? (
-        <Card className="mx-auto flex max-w-md flex-col items-center gap-1 px-6 py-12 text-center">
-          <p className="text-sm font-medium">Tidak ada draft reservasi.</p>
+        <Card className="flex flex-1 flex-col items-center justify-center gap-1 px-6 py-12 text-center">
+          <p className="text-sm font-medium">Belum ada draft reservasi.</p>
           <p className="text-xs text-muted">
             Reservasi yang disimpan tanpa surat peminjaman muncul di sini. Draft hanya tersimpan di browser ini.
           </p>
