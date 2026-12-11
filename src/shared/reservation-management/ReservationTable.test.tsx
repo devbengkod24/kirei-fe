@@ -209,6 +209,17 @@ describe("ReservationTable vehicle drivers and report", () => {
     });
   });
 
+  it("rejects a vehicle request in persetujuan without the driver and cost forms", () => {
+    render(<ReservationTable tipe="kendaraan" tab="persetujuan" reservations={[TRIP]} roomCodes={null} staff={STAFF} />);
+    fireEvent.click(within(screen.getByRole("table")).getByRole("button", { name: `Tolak reservasi ${TRIP.borrowerName}` }));
+    const dialog = screen.getByRole("dialog", { name: "Tolak Reservasi" });
+
+    expect(within(dialog).getByLabelText("Alasan penolakan")).toBeTruthy();
+    expect(within(dialog).queryByLabelText(/Sopir utama/)).toBeNull();
+    expect(within(dialog).queryByLabelText("Uang jalan (Rp)")).toBeNull();
+    expect(within(dialog).queryByRole("button", { name: "Simpan" })).toBeNull();
+  });
+
   it("leaves the drivers and costs out of a rejected trip", () => {
     const rejected = { ...TRIP, id: "res-kendaraan-5", status: "ditolak" as const, rejectionReason: "Bentrok" };
     render(<ReservationTable tipe="kendaraan" tab="riwayat" reservations={[rejected]} roomCodes={null} staff={STAFF} />);

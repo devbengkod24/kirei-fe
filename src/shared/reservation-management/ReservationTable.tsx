@@ -138,7 +138,8 @@ export function ReservationTable({
   const [browserStaff] = useStaff(staff ?? []);
   const vehicleCrew = tipe === "kendaraan" && staff ? browserStaff : null;
 
-  // Sopir and Uang beside every vehicle request: read-only in Riwayat, editable in Persetujuan.
+  // Sopir and Uang beside a vehicle request: editable while approving, read-only in the Riwayat detail.
+  // Rejecting has none, since a rejected trip gets no driver or costs.
   const crewPanel = (reservation: ReservationRequest, readOnly = false) =>
     vehicleCrew && reservation.status !== "ditolak" ? (
       <VehicleCrewPanel reservation={reservation} staff={vehicleCrew} readOnly={readOnly} />
@@ -445,7 +446,6 @@ export function ReservationTable({
       {rejecting && (
         <RejectReservationDialog
           reservation={rejecting}
-          aside={crewPanel(rejecting)}
           onHardCopyChange={(submitted) => updateHardCopy(rejecting, submitted)}
           onClose={() => setRejecting(null)}
           onReject={(reason) => {

@@ -40226,7 +40226,7 @@
       "file_type": "code",
       "norm_label": "rejectreservationdialog()",
       "source_file": "src/shared/reservation-management/RejectReservationDialog.tsx",
-      "source_location": "L26"
+      "source_location": "L27"
     },
     {
       "id": "src_shared_reservation_management_reservationfilters_filterreservations",
@@ -44655,7 +44655,7 @@
       "file_type": "code",
       "norm_label": "reason_example",
       "source_file": "src/shared/reservation-management/RejectReservationDialog.tsx",
-      "source_location": "L19"
+      "source_location": "L17"
     },
     {
       "id": "src_shared_reservation_management_vehiclecrewpanel",
@@ -84780,7 +84780,7 @@
       "source_location": "L33"
     },
     {
-      "id": "src_shared_reservation_management_reservationtable_rationale_168",
+      "id": "src_shared_reservation_management_reservationtable_rationale_169",
       "label": "TODO: POST approve/reject through the orval client, then refetch. Until then\u2026",
       "_origin": "ast",
       "community": 77,
@@ -84788,10 +84788,10 @@
       "file_type": "rationale",
       "norm_label": "todo: post approve/reject through the orval client, then refetch. until then...",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L168"
+      "source_location": "L169"
     },
     {
-      "id": "src_shared_reservation_management_reservationtable_rationale_176",
+      "id": "src_shared_reservation_management_reservationtable_rationale_177",
       "label": "TODO: PATCH /reservations/{id}/hard-copy through the orval client, then\u2026",
       "_origin": "ast",
       "community": 77,
@@ -84799,7 +84799,7 @@
       "file_type": "rationale",
       "norm_label": "todo: patch /reservations/{id}/hard-copy through the orval client, then...",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L176"
+      "source_location": "L177"
     },
     {
       "id": "agents_skills_design_taste_frontend_assets_effects_pick",
@@ -156299,7 +156299,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/RejectReservationDialog.tsx",
-      "source_location": "L43",
+      "source_location": "L38",
       "weight": 1.0
     },
     {
@@ -156311,7 +156311,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/RejectReservationDialog.tsx",
-      "source_location": "L52",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -156323,7 +156323,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/RejectReservationDialog.tsx",
-      "source_location": "L71",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -156443,7 +156443,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L144",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
@@ -156455,7 +156455,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L150",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -156467,7 +156467,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L151",
+      "source_location": "L152",
       "weight": 1.0
     },
     {
@@ -156479,7 +156479,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L155",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -156491,7 +156491,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L169",
+      "source_location": "L170",
       "weight": 1.0
     },
     {
@@ -156503,7 +156503,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L177",
+      "source_location": "L178",
       "weight": 1.0
     },
     {
@@ -156515,7 +156515,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L185",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -156527,7 +156527,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L227",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -156539,7 +156539,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L230",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -156551,7 +156551,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L231",
+      "source_location": "L232",
       "weight": 1.0
     },
     {
@@ -156563,7 +156563,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L235",
+      "source_location": "L236",
       "weight": 1.0
     },
     {
@@ -156575,7 +156575,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L244",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -156587,7 +156587,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L248",
+      "source_location": "L249",
       "weight": 1.0
     },
     {
@@ -156599,7 +156599,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L260",
+      "source_location": "L261",
       "weight": 1.0
     },
     {
@@ -156611,7 +156611,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L264",
+      "source_location": "L265",
       "weight": 1.0
     },
     {
@@ -156623,7 +156623,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L265",
+      "source_location": "L266",
       "weight": 1.0
     },
     {
@@ -156635,7 +156635,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L267",
+      "source_location": "L268",
       "weight": 1.0
     },
     {
@@ -156647,7 +156647,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L269",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -156659,7 +156659,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L291",
+      "source_location": "L292",
       "weight": 1.0
     },
     {
@@ -156671,7 +156671,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L318",
+      "source_location": "L319",
       "weight": 1.0
     },
     {
@@ -156683,7 +156683,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L329",
+      "source_location": "L330",
       "weight": 1.0
     },
     {
@@ -156695,7 +156695,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L335",
+      "source_location": "L336",
       "weight": 1.0
     },
     {
@@ -156707,7 +156707,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L335",
+      "source_location": "L336",
       "weight": 1.0
     },
     {
@@ -156719,7 +156719,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L343",
+      "source_location": "L344",
       "weight": 1.0
     },
     {
@@ -156731,7 +156731,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L348",
+      "source_location": "L349",
       "weight": 1.0
     },
     {
@@ -156743,7 +156743,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L417",
+      "source_location": "L418",
       "weight": 1.0
     },
     {
@@ -156755,7 +156755,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L426",
+      "source_location": "L427",
       "weight": 1.0
     },
     {
@@ -156767,7 +156767,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L434",
+      "source_location": "L435",
       "weight": 1.0
     },
     {
@@ -156779,7 +156779,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L446",
+      "source_location": "L447",
       "weight": 1.0
     },
     {
@@ -284632,7 +284632,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/reservation-management/RejectReservationDialog.tsx",
-      "source_location": "L19",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -284643,7 +284643,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/reservation-management/RejectReservationDialog.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -288915,25 +288915,25 @@
       "weight": 1.0
     },
     {
-      "source": "src_shared_reservation_management_reservationtable_rationale_168",
+      "source": "src_shared_reservation_management_reservationtable_rationale_169",
       "target": "src_shared_reservation_management_reservationtable",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L168",
+      "source_location": "L169",
       "weight": 1.0
     },
     {
-      "source": "src_shared_reservation_management_reservationtable_rationale_176",
+      "source": "src_shared_reservation_management_reservationtable_rationale_177",
       "target": "src_shared_reservation_management_reservationtable",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/shared/reservation-management/ReservationTable.tsx",
-      "source_location": "L176",
+      "source_location": "L177",
       "weight": 1.0
     },
     {
@@ -299573,5 +299573,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "d9306b4576e0da56d03f2e1cf79e7d1d21996b5c"
+  "built_at_commit": "22f0d93bf41115e0f5fa3e424a8200c8b0a2ad2b"
 }
